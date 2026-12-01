@@ -140,6 +140,11 @@ Leyenda: `[ ]` pendiente · `[~]` en curso (pon tu nombre) · `[x]` hecho
   (https://claude.ai/artifact/FH12LDbC4rbF4S6QiZcRhB): el dueño manda la receta y se pasa a los `.tres`
   (falta: escala y offsets de la otra mano en el equipo, cerrar dedos en el juego, animación de correr por arma)
 - [x] La voltereta de la esquiva ya no se corta a medias (cabe en la esquiva + `dodge_recovery`)
+- [~] (Claude) **Combat Lab** (https://claude.ai/artifact/UpMmvDnRqbyfmvAqeSaKRs): cada ataque como en el juego contra el
+  muñeco + editor de efectos por capas (fantasma, impacto, sangre, polvo, rotura del suelo; magias de fuego, rayo, agua
+  y viento). Cada parámetro de capa es uno de GPUParticles3D/ParticleProcessMaterial. Esperando la receta del dueño
+  para pasar los efectos al juego (escenas de partículas + fantasmas + rayos) y los cambios de los ataques.
+- [x] Fuera los efectos inventados de giro y golpe al suelo (whirl, slam)
 - [x] (de prueba, con BinbunVFX) Rueda del ratón = cambiar de magia (bola de fuego, llamarada, bola de rayo, rayo);
   aura roja tras la esquiva; área de fuego bajo los pies en el golpe cargado del mandoble. Pendiente: que el dueño
   elija qué efectos se quedan y para qué.
