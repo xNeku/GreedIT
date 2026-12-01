@@ -20,8 +20,6 @@
 [ext_resource type="Script" path="res://src/world/shader_warmup.gd" id="60_shaderwarm"]
 [ext_resource type="PackedScene" path="res://src/combat/projectiles/fireball.tscn" id="61_fireballts"]
 [ext_resource type="PackedScene" path="res://src/combat/fx/fireball_explosion.tscn" id="62_fireballex"]
-[ext_resource type="PackedScene" path="res://src/combat/fx/slam.tscn" id="63_slamtscn"]
-[ext_resource type="PackedScene" path="res://src/combat/fx/whirl.tscn" id="64_whirltscn"]
 [ext_resource type="PackedScene" path="res://src/combat/projectiles/bolt.tscn" id="65_bolttscn"]
 [ext_resource type="PackedScene" path="res://src/combat/projectiles/thrown_dagger.tscn" id="66_throwndagg"]
 [ext_resource type="PackedScene" path="res://src/combat/damage_label_3d.tscn" id="67_damagelabe"]
@@ -314,7 +312,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3001, 7)
 
 [node name="ShaderWarmup" type="Node3D" parent="PixelView/World"]
 script = ExtResource("60_shaderwarm")
-scenes = Array[PackedScene]([ExtResource("61_fireballts"), ExtResource("62_fireballex"), ExtResource("63_slamtscn"), ExtResource("64_whirltscn"), ExtResource("65_bolttscn"), ExtResource("66_throwndagg"), ExtResource("67_damagelabe"), ExtResource("70_firebolt"), ExtResource("71_lightball"), ExtResource("72_fireareaex"), ExtResource("73_lightstrike"), ExtResource("74_fireground"), ExtResource("75_dashaura")])
+scenes = Array[PackedScene]([ExtResource("61_fireballts"), ExtResource("62_fireballex"), ExtResource("65_bolttscn"), ExtResource("66_throwndagg"), ExtResource("67_damagelabe"), ExtResource("70_firebolt"), ExtResource("71_lightball"), ExtResource("72_fireareaex"), ExtResource("73_lightstrike"), ExtResource("74_fireground"), ExtResource("75_dashaura")])
 
 [node name="Players" type="Node3D" parent="PixelView/World"]
 unique_name_in_owner = true
