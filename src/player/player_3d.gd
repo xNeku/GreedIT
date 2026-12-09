@@ -119,6 +119,9 @@ var _attack_time := 0.0
 var _attack_length := 0.0
 var _attack_fired := false
 var _attack_bonus := 1.0
+var _attack_speed := 1.0
+## Animación de recuperación en curso (Attack3D.recovery_clip): no se corta por el reposo, solo al moverse.
+var _recovering_clip := ""
 var _leaping := false
 var _plunging := false
 var _queued := false
@@ -564,6 +567,7 @@ func _start_attack(attack: Attack3D, key: String, bonus: float = 1.0, speed_scal
 	if attack.plunge and not is_on_floor():
 		_plunging = true
 		velocity.y = -plunge_speed
+	_attack_speed = speed
 	if attack.clip != "":
 		_attack_length = avatar.clip_length(attack.clip) / maxf(speed, 0.01)
 		_play(attack.clip, speed, restart)
@@ -616,9 +620,13 @@ func _update_attack(delta: float) -> void:
 	var moving := _move_input() != Vector3.ZERO
 	if t >= 1.0 or (_queued and t >= 0.55) or (after_hit and moving and t >= 0.6):
 		var queued := _queued
+		var recovery := a.recovery_clip if not queued and not moving else ""
 		_cancel_attack()
 		if queued:
 			_light_attack()
+		elif recovery != "":
+			_recovering_clip = recovery
+			_play(recovery, _attack_speed, true)
 
 
 func _cancel_attack() -> void:
@@ -794,6 +802,8 @@ func _update_animation(flat: Vector3, _delta: float) -> void:
 	if current == "Jump_Land" and avatar.is_playing("Jump_Land") and flat.length() < 1.0:
 		return
 	if current == "Hit_A" and avatar.is_playing("Hit_A"):
+		return
+	if current == _recovering_clip and avatar.is_playing(current) and flat.length() < 0.6:
 		return
 	if flat.length() > 0.6:
 		# la zancada va a la velocidad real (en pasos de 0.1 para no saturar la red)

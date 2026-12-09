@@ -12,6 +12,9 @@ enum Leap {
 @export_group("Animación")
 ## Animación del modelo. Vacía = sigue la que esté (golpes al aterrizar).
 @export var clip := ""
+## Animación de vuelta a la guardia que sale al acabar el golpe si no encadenas otro ni te mueves (las de la
+## Universal Animation Library 2 vienen así: "Sword_Regular_A" + "Sword_Regular_A_Rec"). Vacío = ninguna.
+@export var recovery_clip := ""
 ## Velocidad de la animación (las de muestra van tranquilas; >1 = más ARPG).
 @export var speed := 1.6
 ## Momento del golpe (0..1 de la animación) y cuánto dura la ventana de golpe.
