@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="MobData" format=3]
+
+[ext_resource type="Script" path="res://src/enemies/mob_data.gd" id="1_mobdata"]
+[ext_resource type="PackedScene" path="res://src/enemies/mob_body.tscn" id="2_body"]
+[ext_resource type="PackedScene" path="res://src/enemies/rock_projectile.tscn" id="3_projectile"]
+
+[resource]
+script = ExtResource("1_mobdata")
+display_name = "Tirador"
+body_scene = ExtResource("2_body")
+body_scale = Vector3(0.95, 1, 0.95)
+tint = Color(0.55, 0.68, 0.95, 1)
+max_health = 40
+damage = 9
+knockback = 4
+knockback_taken = 1.1
+stagger_damage = 0
+attack_range = 13
+attack_cooldown = 2.2
+move_speed = 3.8
+turn_speed = 540
+keep_distance = 7.5
+idle_clip = "Idle"
+walk_clip = "Jog_Fwd"
+walk_anim_speed = 0.7
+attack_clip = "OverhandThrow"
+attack_anim_speed = 1.4
+attack_hit_time = 0.25
+projectile_scene = ExtResource("3_projectile")
+projectile_speed = 14

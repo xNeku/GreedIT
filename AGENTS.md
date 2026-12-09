@@ -49,7 +49,7 @@ src/
   combat/               HitData, Hitbox3D, Hurtbox3D, Projectile3D, Explosion3D, DamageLabel3D, OneShotFX,
                         projectiles/, fx/
   player/               Player3D
-  enemies/              muñeco de entrenamiento (y los enemigos cuando lleguen)
+  enemies/              Mob3D (mob.tscn) + MobData (types/*.tres), MobDirector (aparición), muñeco de entrenamiento
   world/                Game3D (red + jugadores), game_3d.tscn (el mundo), DayNightCycle, FollowCamera3D, PixelView + filtro
     gen/                generador de mundo: WorldGenerator (mapa grande), WorldStreamer (trozos), WorldSettings,
                         BiomeData, DecorationData; normal/ = reglas y biomas del mundo normal (.tres)
@@ -138,11 +138,19 @@ jugadores (`_spawn_player` corre en todos los peers y pone el dueño). Un client
   - El inicio (la base) está en el origen y llano (`base_radius`). Lo que tapa al jugador (montañas) se recorta
     alrededor de él (`occlusion_cutout` en world_lit; la cámara pone `occlusion_point`).
   - Tecla **M**: mapa de prueba con biomas, montañas, caminos, sitios y jugadores (`src/ui/world_map_view.gd`).
+- **Bichos** (de prueba, `src/enemies/`): `mob.tscn` (Mob3D) vale para todos; lo que cambia va en su `MobData`
+  (`types/brute|runner|fatso|shooter.tres`: vida, daño, velocidad, distancia de ataque, animaciones, tamaño y tinte,
+  proyectil). El cuerpo es `mob_body.tscn` (el maniquí de Quaternius con las mismas animaciones que el héroe).
+  `MobDirector` (en `game_3d.tscn`) los hace aparecer sin parar alrededor de los jugadores que están fuera de la zona
+  segura de la base (`safe_radius`, marcada en el suelo con `SafeZoneRing`), hasta un tope por jugador, con nivel
+  según la zona de dificultad, y borra los que se quedan lejos. Solo el host simula y crea (MobSpawner); `Sync` reparte
+  posición, giro, animación (`net_anim`) y vida. Su daño al jugador va por `player.hurtbox.receive_hit()`.
 - **Personaje** = `Avatar3D` (`src/characters/hero/hero.tscn`): la Universal Animation Library de Quaternius
   (`UAL1_Standard.glb`: esqueleto + animaciones; su maniquí va oculto) **retargeteada** al humanoide de Godot
   (`assets/models/retarget/`). Lo que lleva puesto es equipo de serie (`default_items`): `BODY` (cuerpo en ropa
   interior de Universal Base Characters), `FACE` (ojos y cejas), `HAIR` y `BEARD`. Las animaciones de armas vienen de
-  KayKit (`KayKit_Animations.glb`, retargeteado igual) vía `extra_animation_sources`; `clip_aliases` cambia la
+  la Universal Animation Library 2 (`UAL2_Standard.glb`, mismo esqueleto) y KayKit (`KayKit_Animations.glb`,
+  retargeteado igual) vía `extra_animation_sources`; `Attack3D.recovery_clip` = vuelta a la guardia (las de UAL2 traen `*_Rec`); `clip_aliases` cambia la
   carrera/esquiva/golpe por las de Quaternius. Las armas se pegan a `HandR/GripR` y `HandL/GripL` (se colocan a mano
   en el editor). Cuando lleve ropa encima, el cuerpo debe usar `body_male_covered_material.tres` (solo dibuja cuello
   y cabeza) para que no asome por la ropa.

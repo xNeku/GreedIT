@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="MobData" format=3]
+
+[ext_resource type="Script" path="res://src/enemies/mob_data.gd" id="1_mobdata"]
+[ext_resource type="PackedScene" path="res://src/enemies/mob_body.tscn" id="2_body"]
+
+[resource]
+script = ExtResource("1_mobdata")
+display_name = "Gordo"
+body_scene = ExtResource("2_body")
+body_scale = Vector3(1.4, 1.15, 1.4)
+tint = Color(0.7, 0.55, 0.85, 1)
+max_health = 170
+damage = 22
+knockback = 11
+knockback_taken = 0.25
+stagger_damage = 25
+attack_range = 2.1
+attack_cooldown = 2.0
+move_speed = 2.2
+turn_speed = 240
+keep_distance = 0
+idle_clip = "Zombie_Idle"
+walk_clip = "Zombie_Walk_Fwd"
+walk_anim_speed = 1.0
+attack_clip = "Zombie_Scratch"
+attack_anim_speed = 1.2
+attack_hit_time = 0.32

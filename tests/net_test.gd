@@ -37,6 +37,10 @@ func _run_host() -> void:
 		_fail("el cliente no llegó a aparecer")
 		return _finish()
 	var client := _client_player()
+	# un bicho lejos de los jugadores (fuera de su vista, a menos de 60 m para que no desaparezca): el cliente
+	# tiene que verlo y poder pegarle
+	var director := _world.find_child("MobDirector", true, false) as MobDirector
+	var mob_name := director.spawn_now(0, Vector3(45, 0, 0))
 	await _wait(0.3)
 	print("[host] cliente conectado: jugador '%s' con %s" % [client.name, client.avatar.name])
 	if client.avatar.equipped(EquipmentData.Slot.BODY) == null:
@@ -53,7 +57,10 @@ func _run_host() -> void:
 		_fail("no veo el escudo del cliente")
 	else:
 		print("[host] veo su escudo")
-	if not await _wait_until(func() -> bool: return client.net_anim.begins_with("1H_Melee"), 8.0):
+	var sword_clips := []
+	for attack in client.current_weapon.combo:
+		sword_clips.append(attack.clip)
+	if not await _wait_until(func() -> bool: return client.net_anim.get_slice("#", 0) in sword_clips, 8.0):
 		_fail("no veo las animaciones de ataque del cliente (%s)" % client.net_anim)
 	else:
 		print("[host] veo su animación: %s" % client.net_anim.get_slice("#", 0))
@@ -63,6 +70,11 @@ func _run_host() -> void:
 		print("[host] el cliente está junto al muñeco: posición sincronizada")
 	await _wait_until(func() -> bool: return _world.players.get_child_count() < 2, 40.0)
 	print("[host] el cliente se ha ido")
+	var mob := _world.find_child("Mobs", true, false).get_node_or_null(mob_name) as Mob3D
+	if mob == null or mob.health >= mob.data.max_health:
+		_fail("el golpe del cliente no le llegó al bicho")
+	else:
+		print("[host] el bicho %s tiene %d de vida tras el golpe del cliente" % [mob_name, mob.health])
 	_finish()
 
 
@@ -102,6 +114,20 @@ func _run_client() -> void:
 		_fail("mis virotes no llegan al muñeco")
 	else:
 		print("[cliente] virote en el muñeco: %d golpe(s) más" % (dummy.total_hits - before))
+	# 3) Bichos: los crea el host y salen aquí con el mismo nombre; mis golpes le llegan al host.
+	var mobs := _world.find_child("Mobs", true, false)
+	if not await _wait_until(func() -> bool: return mobs.get_child_count() > 0, 10.0):
+		_fail("no veo los bichos del host")
+	else:
+		var mob := mobs.get_child(0) as Mob3D
+		var full := mob.health
+		var hit := HitData.new()
+		hit.amount = 7
+		mob.hurtbox.receive_hit(hit)
+		if not await _wait_until(func() -> bool: return mob.health < full, 4.0):
+			_fail("mi golpe no le baja la vida al bicho (%d)" % mob.health)
+		else:
+			print("[cliente] veo el bicho %s y mi golpe le baja la vida a %d" % [mob.name, mob.health])
 	me.slot_index = 0
 	me.global_position = dummy.global_position + Vector3(0, 0, 1.6)
 	me.primary_down(); me.primary_up() # para que el host vea la animación de espada al final

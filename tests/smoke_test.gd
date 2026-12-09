@@ -46,6 +46,7 @@ func _run() -> void:
 	await _test_hud()
 	await _test_fireball()
 	await _test_menu()
+	await _test_mobs()
 	_finish()
 
 
@@ -224,6 +225,71 @@ func _test_fireball() -> void:
 		_fail("sin maná no debería lanzar")
 	_player.mana = maxf(before, _player.mana)
 	_player.aim_target_override = null
+
+
+## Bichos: persiguen y pegan al jugador fuera de la base, el tirador dispara, mueren y en la base no sale nada.
+func _test_mobs() -> void:
+	var director := _scene.find_child("MobDirector", true, false) as MobDirector
+	var land := _scene.land
+	director.enabled = false
+	# un sitio llano fuera de la zona segura
+	var spot := Vector3.INF
+	for i in 72:
+		var a := TAU * i / 72.0
+		var p := Vector3(cos(a), 0, sin(a)) * (director.safe_radius + 25.0)
+		if land.sample(p.x, p.z).y < 0.01 and land.sample(p.x + 4, p.z).y < 0.01 and land.sample(p.x - 12, p.z).y < 0.01:
+			spot = p
+			break
+	if spot == Vector3.INF:
+		_fail("no hay sitio llano fuera de la base para probar los bichos")
+		return
+	spot.y = land.height_at(spot.x, spot.z) + 0.2
+	_player._cancel_attack()
+	_player.global_position = spot
+	_player.velocity = Vector3.ZERO
+	_player.health = _player.max_health
+	await _wait(0.3)
+	var mobs := _scene.find_child("Mobs", true, false)
+	for i in director.types.size():
+		var data := director.types[i]
+		var offset := Vector3(10.0 if data.projectile_scene else 4.0, 0, 0)
+		var mob_name := director.spawn_now(i, spot + offset)
+		await _wait(0.1)
+		var mob := mobs.get_node_or_null(mob_name) as Mob3D
+		if mob == null:
+			_fail("no aparece el bicho %s" % data.display_name)
+			continue
+		var start_d := mob.global_position.distance_to(_player.global_position)
+		_player.health = _player.max_health
+		await _wait(3.5)
+		var hurt := _player.health < _player.max_health
+		var d := mob.global_position.distance_to(_player.global_position)
+		if not hurt:
+			_fail("%s no le hace daño al jugador" % data.display_name)
+		if not data.projectile_scene and d > start_d - 0.5:
+			_fail("%s no persigue al jugador" % data.display_name)
+		# matarlo
+		var hit := HitData.new()
+		hit.amount = 9999
+		mob.hurtbox.receive_hit(hit)
+		await _wait(0.1)
+		if not mob.is_dead():
+			_fail("%s no muere" % data.display_name)
+		print("  %s: persigue %.1f→%.1f m, pega (vida %d), muere" % [data.display_name, start_d, d, _player.health])
+		_player.health = _player.max_health
+		_player.global_position = spot
+	# en la base no aparece nada
+	_player.global_position = Vector3(0, 0.5, 3)
+	director.enabled = true
+	var before := mobs.get_child_count()
+	await _wait(director.spawn_interval * 2.5)
+	var spawned := 0
+	for child in mobs.get_children():
+		if not (child as Mob3D).is_dead():
+			spawned += 1
+	if spawned > 0:
+		_fail("dentro de la zona segura no deberían salir bichos (%d)" % spawned)
+	print("bichos: perseguir, pegar, disparar, morir y zona segura OK (%d cuerpos)" % before)
 
 
 func _test_hud() -> void:

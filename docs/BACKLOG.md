@@ -159,6 +159,13 @@ Leyenda: `[ ]` pendiente · `[~]` en curso (pon tu nombre) · `[x]` hecho
 
 ## Hito 2: Enemigos y progresión
 
+- [x] Bichos de prueba (bruto, corredor, gordo, tirador) que aparecen sin parar fuera de la zona segura de la base,
+  más fuertes según la zona, con daño en red; test de humo y de red los cubren
+- [x] Animaciones de la Universal Animation Library 2 (repo zombieresurrection) en armas y bichos
+- [ ] Ajustar números de los bichos jugando (vida, daño, velocidad, cuántos salen)
+- [ ] Botín y experiencia al matar
+- [ ] Cuerpos propios para los bichos (ahora el maniquí tintado)
+
 - [ ] Pathfinding (NavigationAgent3D) cuando haya obstáculos de verdad
 - [ ] XP y subida de nivel
 - [ ] Primer boss

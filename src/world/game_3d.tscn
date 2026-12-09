@@ -1,5 +1,15 @@
 [gd_scene format=3]
 
+[ext_resource type="Script" path="res://src/enemies/mob_director.gd" id="93_mobdirector"]
+[ext_resource type="PackedScene" path="res://src/enemies/mob.tscn" id="94_mob"]
+[ext_resource type="Resource" path="res://src/enemies/types/brute.tres" id="95_brute"]
+[ext_resource type="Resource" path="res://src/enemies/types/runner.tres" id="96_runner"]
+[ext_resource type="Resource" path="res://src/enemies/types/fatso.tres" id="97_fatso"]
+[ext_resource type="Resource" path="res://src/enemies/types/shooter.tres" id="98_shooter"]
+[ext_resource type="Script" path="res://src/enemies/mob_data.gd" id="99_mobdata"]
+[ext_resource type="Script" path="res://src/world/safe_zone_ring.gd" id="100_safering"]
+[ext_resource type="PackedScene" path="res://src/enemies/rock_projectile.tscn" id="101_rock"]
+[ext_resource type="PackedScene" path="res://src/enemies/mob_body.tscn" id="102_mobbody"]
 [ext_resource type="Script" path="res://src/world/gen/world_streamer.gd" id="90_streamer"]
 [ext_resource type="Resource" path="res://src/world/gen/normal/normal_world.tres" id="91_normalworld"]
 [ext_resource type="Material" path="res://src/world/gen/terrain_material.tres" id="92_terrainmat"]
@@ -128,6 +138,11 @@ colors = PackedColorArray(0.043, 0.071, 0.149, 1, 0.043, 0.071, 0.149, 1, 0.91, 
 properties/0/path = NodePath(".:hour")
 properties/0/spawn = true
 properties/0/replication_mode = 1
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_safering"]
+cull_mode = 2
+shading_mode = 0
+albedo_color = Color(0.95, 0.38, 0.25, 1)
 
 [node name="Game3D" type="Node"]
 script = ExtResource("1_game3dgd")
@@ -312,7 +327,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3001, 7)
 
 [node name="ShaderWarmup" type="Node3D" parent="PixelView/World"]
 script = ExtResource("60_shaderwarm")
-scenes = Array[PackedScene]([ExtResource("61_fireballts"), ExtResource("62_fireballex"), ExtResource("65_bolttscn"), ExtResource("66_throwndagg"), ExtResource("67_damagelabe"), ExtResource("70_firebolt"), ExtResource("71_lightball"), ExtResource("72_fireareaex"), ExtResource("73_lightstrike"), ExtResource("74_fireground"), ExtResource("75_dashaura")])
+scenes = Array[PackedScene]([ExtResource("61_fireballts"), ExtResource("62_fireballex"), ExtResource("65_bolttscn"), ExtResource("66_throwndagg"), ExtResource("67_damagelabe"), ExtResource("70_firebolt"), ExtResource("71_lightball"), ExtResource("72_fireareaex"), ExtResource("73_lightstrike"), ExtResource("74_fireground"), ExtResource("75_dashaura"), ExtResource("101_rock"), ExtResource("102_mobbody")])
 
 [node name="Players" type="Node3D" parent="PixelView/World"]
 unique_name_in_owner = true
@@ -321,6 +336,28 @@ unique_name_in_owner = true
 unique_name_in_owner = true
 spawn_path = NodePath("../Players")
 spawn_limit = 4
+
+[node name="SafeZoneRing" type="MeshInstance3D" parent="PixelView/World"]
+unique_name_in_owner = true
+cast_shadow = 0
+material_override = SubResource("StandardMaterial3D_safering")
+script = ExtResource("100_safering")
+
+[node name="Mobs" type="Node3D" parent="PixelView/World"]
+unique_name_in_owner = true
+
+[node name="MobSpawner" type="MultiplayerSpawner" parent="PixelView/World"]
+unique_name_in_owner = true
+spawn_path = NodePath("../Mobs")
+
+[node name="MobDirector" type="Node" parent="PixelView/World" node_paths=PackedStringArray("land", "spawner")]
+unique_name_in_owner = true
+script = ExtResource("93_mobdirector")
+land = NodePath("../Land")
+spawner = NodePath("../MobSpawner")
+mob_scene = ExtResource("94_mob")
+types = Array[ExtResource("99_mobdata")]([ExtResource("95_brute"), ExtResource("96_runner"), ExtResource("97_fatso"), ExtResource("98_shooter")])
+weights = PackedFloat32Array(4, 2, 1.5, 2)
 
 [node name="HUD" parent="." instance=ExtResource("68_hud3dtscn")]
 

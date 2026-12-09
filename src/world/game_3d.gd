@@ -26,6 +26,7 @@ func _ready() -> void:
 	Events.local_player_ready.connect(hud.set_player)
 	land.prepare() # el suelo de la base tiene que existir antes de que aparezca nadie
 	hud.world_map.land = land
+	%SafeZoneRing.build(land, %MobDirector.safe_radius)
 	if Net.start() != OK:
 		return
 	if multiplayer.is_server():

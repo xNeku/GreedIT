@@ -1,0 +1,32 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/combat/projectile_3d.gd" id="1_projectile"]
+[ext_resource type="Shader" path="res://assets/materials/world_lit.gdshader" id="2_worldlit"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_rock"]
+shader = ExtResource("2_worldlit")
+shader_parameter/albedo_color = Color(0.48, 0.42, 0.36, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_rock"]
+material = SubResource("ShaderMaterial_rock")
+radius = 0.16
+height = 0.28
+radial_segments = 6
+rings = 3
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_rock"]
+radius = 0.22
+
+[node name="RockProjectile" type="Area3D"]
+collision_layer = 64
+collision_mask = 33
+monitorable = false
+script = ExtResource("1_projectile")
+lifetime = 2.0
+knockback = 4.0
+
+[node name="Shape" type="CollisionShape3D" parent="."]
+shape = SubResource("SphereShape3D_rock")
+
+[node name="Mesh" type="MeshInstance3D" parent="."]
+mesh = SubResource("SphereMesh_rock")

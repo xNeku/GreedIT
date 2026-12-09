@@ -25,7 +25,7 @@ body_parts = {
 "body": "SuperHero_Male",
 "hair": "Hair_SimpleParted"
 }
-looping_clips = PackedStringArray("Idle", "Jog_Fwd", "Walk", "Sprint", "Sword_Idle", "Spell_Simple_Idle", "Crouch_Idle", "Running_A", "Jump_Idle", "2H_Melee_Idle", "Unarmed_Idle", "2H_Ranged_Aiming")
+looping_clips = PackedStringArray("Idle", "Jog_Fwd", "Walk", "Sprint", "Zombie_Idle", "Zombie_Walk_Fwd", "Sword_Idle", "Spell_Simple_Idle", "Crouch_Idle", "Running_A", "Jump_Idle", "2H_Melee_Idle", "Unarmed_Idle", "2H_Ranged_Aiming")
 extra_animation_sources = Array[PackedScene]([ExtResource("6_ual2"), ExtResource("6_kaykitanim")])
 animation_bone_remap = {
 "hand.l": "LeftHand",
