@@ -3,7 +3,7 @@
 [ext_resource type="Script" path="res://src/equipment/attack_3d.gd" id="1_0c3n2"]
 [ext_resource type="PackedScene" path="res://src/combat/projectiles/marking_dagger.tscn" id="2_02d8q"]
 [ext_resource type="PackedScene" path="res://src/combat/fx/dash_aura.tscn" id="3_uch4f"]
-[ext_resource type="Texture2D" path="res://assets/ui/icons/daggers.png" id="4_o4y83"]
+[ext_resource type="Texture2D" path="res://assets/ui/icons/dagger.png" id="4_o4y83"]
 [ext_resource type="PackedScene" path="res://assets/models/kaykit_adventurers/weapons/dagger.gltf" id="5_jxp88"]
 [ext_resource type="Script" path="res://src/equipment/weapon_3d_data.gd" id="6_mu2s3"]
 [ext_resource type="Script" path="res://src/equipment/combo_sequence.gd" id="7_cm1tj"]
@@ -118,6 +118,7 @@ fx_attached = true
 
 [resource]
 script = ExtResource("6_mu2s3")
+trail_color = Color(0.75, 0.4, 1, 0.9)
 moves_hint = "Clic: estocada, diagonales, subida con mortal atrás y carrera fantasma · Mantén tras el 1º: ráfaga · Der: daga que marca · Der sobre el marcado: tras él y puñalada (crítico)"
 base_damage = 9.0
 crit_chance = 0.3

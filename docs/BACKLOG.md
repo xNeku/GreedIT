@@ -159,7 +159,8 @@ Leyenda: `[ ]` pendiente · `[~]` en curso (pon tu nombre) · `[x]` hecho
   (https://claude.ai/artifact/FH12LDbC4rbF4S6QiZcRhB): el dueño manda la receta y se pasa a los `.tres`
   (falta: escala y offsets de la otra mano en el equipo, cerrar dedos en el juego, animación de correr por arma)
 - [x] La voltereta de la esquiva ya no se corta a medias (cabe en la esquiva + `dodge_recovery`)
-- [~] (Claude) **Combat Lab** (https://claude.ai/artifact/UpMmvDnRqbyfmvAqeSaKRs): cada ataque como en el juego contra el
+- [~] (Claude) **Combat Lab** (https://claude.ai/artifact/UpMmvDnRqbyfmvAqeSaKRs): portada = vídeos de cada ataque de cada arma
+  grabados en el juego (`tests/combat_reel.tscn`), con el juice nuevo; el simulador de antes sigue en `sim.html`. Simulador: cada ataque como en el juego contra el
   muñeco + editor de efectos por capas (fantasma, impacto, sangre, polvo, rotura del suelo; magias de fuego, rayo, agua
   y viento). Cada parámetro de capa es uno de GPUParticles3D/ParticleProcessMaterial. Esperando la receta del dueño
   para pasar los efectos al juego (escenas de partículas + fantasmas + rayos) y los cambios de los ataques.
@@ -172,7 +173,10 @@ Leyenda: `[ ]` pendiente · `[~]` en curso (pon tu nombre) · `[x]` hecho
 - [ ] Enemigos 3D (la IA del 2D está en el historial: enemy.gd)
 - [ ] Recolección 3D (minería, herboristería, pesca) e inventario
 - [ ] Armas a la espalda cuando no se usan
-- [ ] Estelas de arma y sonidos
+- [x] (Claude) Juice del combate por código: estelas de arma, fantasmas, impactos, críticos, muertes, golpe al suelo,
+  bloqueo, carga, fogonazos, estados con efectos, proyectiles y zonas restilizados, zoom de golpe (ver AGENTS.md)
+- [x] (Claude) Modelos de prueba por código (arco corto, arco largo, rifle, pistola láser, lanzallamas) e iconos
+- [ ] Sonidos de combate
 - [ ] Mando: apuntado con stick (ya existe `Player3D.aim_target_override`)
 
 ## Hito 2: Enemigos y progresión

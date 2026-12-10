@@ -1,17 +1,23 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://src/combat/one_shot_fx.gd" id="1_oneshot"]
+[ext_resource type="Shader" path="res://src/combat/fx/shaders/fx_streak.gdshader" id="2_1ay8m"]
+[ext_resource type="Shader" path="res://src/combat/fx/shaders/fx_sprite_mix.gdshader" id="3_5ou2i"]
 
-[sub_resource type="StandardMaterial3D" id="Mat_beam"]
-transparency = 1
-blend_mode = 1
-shading_mode = 0
-cull_mode = 2
-albedo_color = Color(0.45, 0.95, 1, 0.8)
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_maye0"]
+render_priority = 0
+shader = ExtResource("2_1ay8m")
+shader_parameter/width = 0.32
+shader_parameter/hot_color = null
+shader_parameter/hot_head = 0.0
+shader_parameter/energy = null
+shader_parameter/tint = Color(0.3, 0.9, 1, 1)
+shader_parameter/fade_along = 0.0
+shader_parameter/core = 0.35
+shader_parameter/flicker = 0.3
 
-[sub_resource type="BoxMesh" id="Mesh_beam"]
-material = SubResource("Mat_beam")
-size = Vector3(0.18, 0.18, 14)
+[sub_resource type="QuadMesh" id="QuadMesh_hbxae"]
+material = SubResource("ShaderMaterial_maye0")
 
 [sub_resource type="Animation" id="Animation_play"]
 resource_name = "play"
@@ -34,14 +40,59 @@ _data = {
 &"play": SubResource("Animation_play")
 }
 
-[node name="LaserBeam" type="Node3D"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ty5ld"]
+render_priority = 0
+shader = ExtResource("3_5ou2i")
+shader_parameter/shape = 1
+shader_parameter/billboard = null
+shader_parameter/particles = null
+shader_parameter/life = null
+shader_parameter/hot_color = null
+shader_parameter/hot = 0.5
+shader_parameter/bands = null
+shader_parameter/rays = 4
+shader_parameter/thickness = null
+shader_parameter/energy = null
+shader_parameter/tint = null
+shader_parameter/spin_speed = null
+
+[sub_resource type="QuadMesh" id="QuadMesh_dhcce"]
+material = SubResource("ShaderMaterial_ty5ld")
+
+[sub_resource type="Curve" id="Curve_ojo78"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.4, 0.8), 0.0, 0.0, 0, 0, Vector2(1, 0.2), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="Gradient" id="Gradient_5eru1"]
+offsets = PackedFloat32Array(0, 0.6, 1)
+colors = PackedColorArray(0.5, 0.95, 1, 1, 0.5, 0.95, 1, 1, 0.5, 0.95, 1, 0)
+
+[node name="LaserBeam" type="Node3D" unique_id=452400583]
 script = ExtResource("1_oneshot")
 
-[node name="Beam" type="MeshInstance3D" parent="."]
+[node name="Beam" type="MeshInstance3D" parent="." unique_id=638356300]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 7.3)
-mesh = SubResource("Mesh_beam")
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
-libraries = {
-&"": SubResource("AnimationLibrary_lib")
-}
+[node name="Ray" type="MeshInstance3D" parent="Beam" unique_id=2109122879]
+transform = Transform3D(1, 0, 0, 0, -6.119594e-07, -14, 0, 1, -4.371139e-08, 0, 0, 0)
+cast_shadow = 0
+mesh = SubResource("QuadMesh_hbxae")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1724245811]
+libraries/ = SubResource("AnimationLibrary_lib")
+
+[node name="Flash" type="CPUParticles3D" parent="." unique_id=1041893220]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0.4)
+emitting = false
+amount = 1
+lifetime = 0.12
+one_shot = true
+explosiveness = 1.0
+mesh = SubResource("QuadMesh_dhcce")
+gravity = Vector3(0, 0, 0)
+angle_min = 45.0
+angle_max = 45.0
+scale_amount_min = 1.4
+scale_amount_max = 1.4
+scale_amount_curve = SubResource("Curve_ojo78")
+color_ramp = SubResource("Gradient_5eru1")

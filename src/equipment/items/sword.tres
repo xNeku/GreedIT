@@ -88,6 +88,7 @@ lunge = 4.0
 
 [resource]
 script = ExtResource("5_g0e0p")
+trail_color = Color(0.4, 0.78, 1, 0.9)
 allows_shield = true
 moves_hint = "Clic: recto, recto y onda que te desliza · Mantén: golpe cargado que lanza · Der tras un clic: contraataque (3 golpes, rompe y aturde) · Der: marca el sitio; der otra vez: vuelves con un barrido · Con escudo, der = escudo"
 base_damage = 12.0

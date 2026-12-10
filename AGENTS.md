@@ -17,6 +17,10 @@ Si cambias una convención, actualiza este archivo en el mismo commit.
 - Los assets del mundo los elige él (te pide sitios donde buscarlos). Que el personaje de muestra sea low poly
   no obliga a que el resto del juego lo sea.
 - Lo técnico (rendimiento, bugs, código, red) sí puedes decidirlo tú.
+- **Suspendida por ahora para el combate** (lo pidió el dueño, diciembre 2026): los efectos, estelas, impactos y
+  modelos de armas de prueba los hace Claude por código (`tools/gen_fx.gd`, `tools/gen_weapon_models.gd`) y los
+  enseña en el Combat Lab. Esos generadores crean escenas que luego se pueden retocar en el editor, pero si se vuelven
+  a ejecutar las pisan (`--restyle` toca proyectiles y zonas existentes).
 
 ## Regla de oro: escenas y nodos reales
 
@@ -253,12 +257,35 @@ jugadores (`_spawn_player` corre en todos los peers y pone el dueño). Un client
     prueba (puntos de color).
   - Para añadir un arma: duplica un `.tres` de `src/equipment/items/`, ponle icono (`assets/ui/icons/`) y métela en
     `starting_bag` de `player_3d.tscn` (o en una tabla de botín). El bō es una escena propia (`src/equipment/weapons/bo_staff.tscn`).
-    Arcos, armas de fuego y algunos iconos usan **modelos de prueba** (ballestas, varita, bomba de humo): faltan los suyos.
+    Arcos, rifle, láser y lanzallamas usan **modelos de prueba hechos por código** (ver Efectos y juice).
 - **Hechizos**: `Player3D.spells` (lista de `Spell3DData`); **girar la rueda** cambia de hechizo (`spell_index`, el HUD
   lo enseña junto al orbe de maná) y el **clic de la rueda** lo lanza. Cada `.tres` (`fireball`, `fire_bolt`, `lightning_ball`,
   `lightning_bolt`) dice maná, enfriamiento, daño y su `cast` (un Attack3D con el proyectil). Los proyectiles con
   `explosion_scene` explotan (`Explosion3D`: daño en área, solo en el dueño). Los de prueba usan los efectos de
   BinbunVFX (`assets/vfx/binbun`) metidos dentro de nuestras escenas (`src/combat/projectiles`, `src/combat/fx`).
+- **Efectos y juice** (`src/combat/fx/`, los genera `tools/gen_fx.gd`): pixel art de colores sólidos (mezcla normal,
+  no aditiva: lo aditivo se quema a blanco sobre la hierba) con bordes tramados (Bayer) a la rejilla de 960x540.
+  - Shaders en `fx/shaders/`: `fx_sprite_*` (formas: brillo, estrella, anillo, humo, gota, esquirla, runa, tajo, cruz;
+    `_top` = sin prueba de profundidad, para que el cuerpo golpeado no tape el impacto), `fx_streak*` (chispas
+    alineadas con la velocidad), `fx_trail` (estela del arma), `fx_ghost` (fantasmas), `fx_fire`, `fx_crack` (suelo roto).
+  - `BurstFX` (escenas de una vez: `impacts/hit_spark`, `hit_crit`, `hit_kill`, `launch_burst`, `slam`,
+    `teleport_burst`, `block_spark`, `muzzle_flash`, `charge_full`; `BurstFX.spawn(escena, padre, sitio, hacia)`).
+  - `HitFX.show()` lo llaman `Mob3D._show_hit` y `TrainingDummy3D._show_hit` (RPC a todos): chispa o crítico, polvo si
+    lanza, estallido si mata; en el ordenador del que pega, además, parón (`hitstop`) y `camera_punch` (zoom de golpe,
+    señal de `Events`).
+  - `WeaponTrail3D` (`TrailMain`/`TrailOff` del jugador): estela entre `TrailBase` y `TrailTip`, que
+    `Player3D._fit_trail` coloca a lo largo del modelo del arma; color = `Weapon3DData.trail_color`.
+  - `GhostTrail3D` (`Ghosts`): fantasmas del cuerpo al ir rápido, al esquivar, saltar o teletransportarse.
+  - `PlayerCombat3D._update_juice` enciende estela y fantasmas en todos los peers (también en las copias); el golpe al
+    suelo, el bloqueo y la carga completa van por la RPC `_juice`.
+  - **Sin destello blanco** en los enemigos al golpearlos (lo pidió el dueño: juego masivo, basta con un aplastón
+    pequeño, el tambaleo del muñeco y los efectos de estado).
+  - Estados de los enemigos con efectos de verdad en `combat_status.tscn` (estrellas, fuego, gotas, hielo, runa).
+  - Capturas: `tests/combat_reel.tscn` (graba cada ataque de un arma contra el muñeco con Movie Maker:
+    `--weapon=sword --out=carpeta`, deja `clips.json`) y `tests/weapon_shots.tscn` (`--icons=carpeta` pinta los
+    iconos 48x48 de las armas; sin argumentos, un escaparate girando).
+- **Modelos de armas de prueba** (`tools/gen_weapon_models.gd`, low poly por código): `short_bow`, `long_bow`,
+  `rifle`, `laser_pistol`, `flamethrower` en `src/equipment/weapons/`.
 - **Aura de la esquiva**: `Player3D.dash_fx` (`src/combat/fx/dash_aura.tscn`, un `AuraFX`: efecto encima + tinte del
   cuerpo un rato). Sale en todos los peers por la RPC `_spawn_dash_fx`.
 - En red, los ataques se identifican por clave `"<conjunto>:<hueco>"` (`0:combo2`, `1:alt`, `2:heavy/rel`, `0:seq3`,

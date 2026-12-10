@@ -3,9 +3,9 @@
 [ext_resource type="PackedScene" path="res://src/combat/fx/laser_beam.tscn" id="1_6sy03"]
 [ext_resource type="Script" path="res://src/equipment/attack_3d.gd" id="2_i0h2q"]
 [ext_resource type="PackedScene" path="res://src/combat/projectiles/laser_orb.tscn" id="3_540uh"]
-[ext_resource type="Texture2D" path="res://assets/ui/icons/lightning_bolt.png" id="4_ifroi"]
+[ext_resource type="Texture2D" path="res://assets/ui/icons/laser.png" id="4_ifroi"]
 [ext_resource type="PackedScene" path="res://src/combat/projectiles/laser_bolt.tscn" id="5_03ued"]
-[ext_resource type="PackedScene" path="res://assets/models/kaykit_adventurers/weapons/wand.gltf" id="6_35l6g"]
+[ext_resource type="PackedScene" path="res://src/equipment/weapons/laser_pistol.tscn" id="6_35l6g"]
 [ext_resource type="Script" path="res://src/equipment/weapon_3d_data.gd" id="7_u66y6"]
 [ext_resource type="Script" path="res://src/equipment/combo_sequence.gd" id="8_gqbx6"]
 
@@ -48,6 +48,7 @@ projectile_speed_scale = 0.6
 
 [resource]
 script = ExtResource("7_u66y6")
+trail_color = Color(0.4, 0.95, 1, 0.8)
 kind = 1
 moves_hint = "Clic: bala láser (maná) · Mantén: carga una bola que atraviesa · Der: rayo continuo (gasta maná mientras lo mantienes)"
 base_damage = 9.0

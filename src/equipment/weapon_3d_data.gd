@@ -28,6 +28,8 @@ enum HoldMode { NONE, CHARGE, REPEAT, CHANNEL, SPRINT }
 @export var run_clip := ""
 ## Chuleta de controles que enseña el HUD.
 @export_multiline var moves_hint := ""
+## Color de la estela del arma y de los fantasmas de sus embestidas (alfa = fuerza; 0 = sin estela).
+@export var trail_color := Color(1.0, 0.95, 0.85, 0.85)
 
 @export_group("Daño")
 @export var base_damage := 10.0

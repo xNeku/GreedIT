@@ -35,6 +35,17 @@
 [ext_resource type="Resource" path="res://src/equipment/items/flamethrower.tres" id="40_flamethrower"]
 [ext_resource type="Resource" path="res://src/equipment/shield_moves.tres" id="41_shield"]
 
+[ext_resource type="PackedScene" path="res://src/combat/fx/impacts/charge_glow.tscn" id="50_chargeglow"]
+[ext_resource type="Script" path="res://src/combat/fx/weapon_trail_3d.gd" id="50_trail"]
+[ext_resource type="Script" path="res://src/combat/fx/ghost_trail_3d.gd" id="50_ghost"]
+[ext_resource type="Material" path="res://src/combat/fx/weapon_trail_material.tres" id="50_trailmat"]
+[ext_resource type="Material" path="res://src/combat/fx/ghost_material.tres" id="50_ghostmat"]
+[ext_resource type="PackedScene" path="res://src/combat/fx/impacts/teleport_burst.tscn" id="50_tele"]
+[ext_resource type="PackedScene" path="res://src/combat/fx/impacts/slam.tscn" id="50_slam"]
+[ext_resource type="PackedScene" path="res://src/combat/fx/impacts/block_spark.tscn" id="50_block"]
+[ext_resource type="PackedScene" path="res://src/combat/fx/impacts/charge_full.tscn" id="50_chargefull"]
+[ext_resource type="PackedScene" path="res://src/combat/fx/impacts/muzzle_flash.tscn" id="50_muzzle"]
+
 [sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_player"]
 properties/0/path = NodePath(".:position")
 properties/0/spawn = true
@@ -80,10 +91,6 @@ transparency = 1
 shading_mode = 0
 vertex_color_use_as_albedo = true
 albedo_color = Color(1, 0.85, 0.5, 0.9)
-
-[sub_resource type="BoxMesh" id="BoxMesh_chg"]
-material = SubResource("StandardMaterial3D_glow")
-size = Vector3(0.06, 0.06, 0.06)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_dust"]
 transparency = 1
@@ -136,21 +143,7 @@ shape = SubResource("BoxShape3D_hit")
 [node name="Muzzle" type="Marker3D" parent="AvatarHolder"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0.8)
 
-[node name="ChargeParticles" type="CPUParticles3D" parent="AvatarHolder"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
-emitting = false
-amount = 36
-lifetime = 0.45
-local_coords = true
-mesh = SubResource("BoxMesh_chg")
-emission_shape = 1
-emission_sphere_radius = 1.0
-gravity = Vector3(0, 1.5, 0)
-radial_accel_min = -9.0
-radial_accel_max = -6.0
-scale_amount_min = 0.6
-scale_amount_max = 1.3
-color = Color(1, 0.8, 0.4, 1)
+[node name="ChargeGlow" parent="AvatarHolder" instance=ExtResource("50_chargeglow")]
 
 [node name="Dust" type="CPUParticles3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)
@@ -197,6 +190,24 @@ shape = SubResource("CapsuleShape3D_hurt")
 [node name="Combat" type="Node" parent="."]
 script = ExtResource("23_combat")
 shield_moves = ExtResource("41_shield")
+slam_fx = ExtResource("50_slam")
+block_fx = ExtResource("50_block")
+charge_full_fx = ExtResource("50_chargefull")
+muzzle_fx = ExtResource("50_muzzle")
+
+[node name="TrailMain" type="MeshInstance3D" parent="."]
+material_override = ExtResource("50_trailmat")
+script = ExtResource("50_trail")
+
+[node name="TrailOff" type="MeshInstance3D" parent="."]
+material_override = ExtResource("50_trailmat")
+script = ExtResource("50_trail")
+
+[node name="Ghosts" type="Node3D" parent="." node_paths=PackedStringArray("mover")]
+script = ExtResource("50_ghost")
+mover = NodePath("..")
+material = ExtResource("50_ghostmat")
+teleport_fx = ExtResource("50_tele")
 
 [node name="Sync" type="MultiplayerSynchronizer" parent="."]
 root_path = NodePath("..")

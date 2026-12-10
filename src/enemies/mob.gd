@@ -11,8 +11,6 @@ signal died(mob: Mob3D)
 
 @export var data: MobData
 @export var damage_label_scene: PackedScene
-## Material del destello al recibir un golpe.
-@export var flash_material: Material
 ## Segundos que se queda el cuerpo antes de desaparecer.
 @export var corpse_time := 3.0
 ## Distancia a la que se aparta de otros bichos para no amontonarse (m).
@@ -38,6 +36,7 @@ var net_anim := "":
 			_apply_anim(value, old)
 
 var body: Avatar3D
+var _squash: Tween
 var _anim_counter := 0
 var _cooldown := 0.5
 var _attack_t := -1.0
@@ -47,7 +46,6 @@ var _stagger := 0.0
 var _knock := Vector3.ZERO
 var _dead := false
 var _dead_time := 0.0
-var _flash := 0.0
 ## En el aire por un golpe (lanzado): sin IA hasta que cae.
 var _airborne := false
 ## Segundos que le quedan flotando arriba.
@@ -77,7 +75,7 @@ func _ready() -> void:
 	if is_multiplayer_authority():
 		health = maxf(1.0, data.max_health * _level_factor(0.5))
 		hurtbox.hit_received.connect(_on_hit)
-		status.dot_damage.connect(func(amount: int) -> void: _take_damage(amount, false))
+		status.dot_damage.connect(func(amount: int) -> void: _take_damage(amount, false, null))
 		_play(data.idle_clip)
 	elif net_anim != "":
 		_apply_anim(net_anim, "")
@@ -94,10 +92,6 @@ func is_dead() -> bool:
 # --- IA (solo el host) ------------------------------------------------------
 
 func _physics_process(delta: float) -> void:
-	if _flash > 0.0:
-		_flash -= delta
-		if _flash <= 0.0:
-			_set_flash(false)
 	if not is_multiplayer_authority():
 		return
 	if _dead:
@@ -274,7 +268,7 @@ func _on_hit(hit: HitData) -> void:
 	if hit.amount <= 0:
 		return # golpes sin daño (atraer a los enemigos)
 	var amount := maxi(1, roundi(hit.amount * factor))
-	if not _take_damage(amount, hit.is_crit):
+	if not _take_damage(amount, hit.is_crit, hit):
 		return
 	if hit.amount >= data.stagger_damage or hit.launch > 0.0 or hit.stun > 0.0:
 		_stagger = 0.35
@@ -283,12 +277,23 @@ func _on_hit(hit: HitData) -> void:
 		_play(data.hit_clip, 1.4, true)
 
 
-## Resta vida y enseña el número. Devuelve false si ha muerto.
-func _take_damage(amount: int, is_crit: bool) -> bool:
+## Resta vida y enseña el número (y el golpe, si `hit` no es null). Devuelve false si ha muerto.
+func _take_damage(amount: int, is_crit: bool, hit: HitData) -> bool:
 	if _dead:
 		return false
 	health -= amount
-	_show_hit.rpc(amount, is_crit)
+	var flags := 0
+	var push := Vector2.ZERO
+	var source_peer := 0
+	if hit:
+		push = hit.knockback
+		flags |= HitFX.Flag.LAUNCH if hit.launch > 0.0 else 0
+		flags |= HitFX.Flag.HEAVY if hit.slam else 0
+		if hit.source and hit.source.is_inside_tree():
+			source_peer = hit.source.get_multiplayer_authority()
+	if health <= 0.0:
+		flags |= HitFX.Flag.LETHAL
+	_show_hit.rpc(amount, is_crit, push, flags, source_peer if hit else -1)
 	if health <= 0.0:
 		_die()
 		return false
@@ -307,23 +312,25 @@ func _die() -> void:
 	Events.mob_died.emit(self)
 
 
+## `source_peer` = quien dio el golpe (-1 = quemadura o sangrado: sin chispas).
 @rpc("authority", "call_local", "reliable")
-func _show_hit(amount: int, is_crit: bool) -> void:
-	_flash = 0.08
-	_set_flash(true)
+func _show_hit(amount: int, is_crit: bool, push: Vector2, flags: int, source_peer: int) -> void:
+	if source_peer >= 0:
+		var center := global_position + Vector3(0, 1.1 * data.body_scale.y, 0)
+		HitFX.show(get_parent(), center, push, is_crit, flags, source_peer, global_position)
+	# sin destello: solo se aplasta y estira un poco (muelle); en masa basta con eso y los estados
+	if _squash:
+		_squash.kill()
+	var base := data.body_scale
+	body_holder.scale = base * (Vector3(1.12, 0.88, 1.12) if is_crit else Vector3(1.06, 0.93, 1.06))
+	_squash = create_tween()
+	_squash.tween_property(body_holder, ^"scale", base, 0.28).set_trans(Tween.TRANS_ELASTIC).set_ease(Tween.EASE_OUT)
 	if damage_label_scene:
 		var label := damage_label_scene.instantiate() as DamageLabel3D
 		label.amount = amount
 		label.is_crit = is_crit
 		get_parent().add_child(label)
 		label.global_position = label_spawn.global_position + Vector3(randf_range(-0.4, 0.4), 0, 0)
-
-
-func _set_flash(on: bool) -> void:
-	if flash_material == null or body == null:
-		return
-	for node in body.find_children("*", "MeshInstance3D", true, false):
-		(node as MeshInstance3D).material_overlay = flash_material if on else null
 
 
 # --- Animación y aspecto ---------------------------------------------------

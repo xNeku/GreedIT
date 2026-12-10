@@ -3,9 +3,9 @@
 [ext_resource type="Script" path="res://src/equipment/attack_3d.gd" id="1_byku7"]
 [ext_resource type="PackedScene" path="res://src/combat/zones/arrow_rain.tscn" id="2_w3fq7"]
 [ext_resource type="PackedScene" path="res://src/combat/projectiles/heavy_arrow.tscn" id="3_ng13t"]
-[ext_resource type="Texture2D" path="res://assets/ui/icons/crossbow.png" id="4_lsr6v"]
+[ext_resource type="Texture2D" path="res://assets/ui/icons/longbow.png" id="4_lsr6v"]
 [ext_resource type="PackedScene" path="res://src/combat/projectiles/bolt.tscn" id="5_kb1jc"]
-[ext_resource type="PackedScene" path="res://assets/models/kaykit_adventurers/weapons/crossbow_2handed.gltf" id="6_2ys3h"]
+[ext_resource type="PackedScene" path="res://src/equipment/weapons/long_bow.tscn" id="6_2ys3h"]
 [ext_resource type="Script" path="res://src/equipment/weapon_3d_data.gd" id="7_aujm2"]
 [ext_resource type="Script" path="res://src/equipment/combo_sequence.gd" id="8_vr6lc"]
 
@@ -50,6 +50,7 @@ projectile_speed_scale = 1.3
 
 [resource]
 script = ExtResource("7_aujm2")
+trail_color = Color(0.6, 1, 0.6, 0.7)
 kind = 1
 moves_hint = "Clic: disparo rápido · Mantén (quieto): tensa; más carga = más fuerza y los lanza lejos · Der: flecha al cielo y lluvia de flechas en tu zona"
 base_damage = 16.0

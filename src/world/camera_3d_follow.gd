@@ -33,6 +33,10 @@ var snap_offset := Vector2.ZERO
 
 var _shake := 0.0
 var _shake_time := 0.0
+var _shake_length := 0.0
+## Zoom elegido con + / - (el `size` real lleva además el tirón de los golpes).
+var _zoom := 0.0
+var _punch := 0.0
 var _focus := Vector3.ZERO
 
 
@@ -41,16 +45,20 @@ func _ready() -> void:
 		target = player as Node3D
 		_focus = _target_position()
 		_update(1.0, 0.0))
+	_zoom = size
 	Events.camera_shake_requested.connect(func(strength: float, duration: float) -> void:
-		_shake = maxf(_shake, strength)
-		_shake_time = maxf(_shake_time, duration))
+		_shake = maxf(_shake * _shake_left(), strength)
+		_shake_time = maxf(_shake_time, duration)
+		_shake_length = _shake_time)
+	Events.camera_punch_requested.connect(func(amount: float) -> void:
+		_punch = clampf(maxf(_punch, amount), 0.0, 0.3))
 
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("zoom_in"):
-		size = clampf(size - zoom_step, zoom_min, zoom_max)
+		_zoom = clampf(_zoom - zoom_step, zoom_min, zoom_max)
 	elif event.is_action_pressed("zoom_out"):
-		size = clampf(size + zoom_step, zoom_min, zoom_max)
+		_zoom = clampf(_zoom + zoom_step, zoom_min, zoom_max)
 
 
 func _process(delta: float) -> void:
@@ -64,7 +72,16 @@ func _target_position() -> Vector3:
 	return target.get_global_transform_interpolated().origin
 
 
+func _shake_left() -> float:
+	return clampf(_shake_time / maxf(_shake_length, 0.001), 0.0, 1.0) if _shake_time > 0.0 else 0.0
+
+
 func _update(weight: float, delta: float) -> void:
+	# tirón de zoom: se acerca de golpe y vuelve suave
+	if _zoom <= 0.0:
+		_zoom = size
+	_punch = move_toward(_punch, 0.0, delta * maxf(_punch * 9.0, 0.08))
+	size = _zoom * (1.0 - _punch)
 	var yaw := deg_to_rad(yaw_degrees)
 	var pitch := deg_to_rad(pitch_degrees)
 	var lead := Vector3.ZERO
@@ -90,8 +107,10 @@ func _update(weight: float, delta: float) -> void:
 		snap_offset = Vector2(snapped.x - p.x, -(snapped.y - p.y)) / texel
 	if _shake_time > 0.0:
 		_shake_time -= delta
-		h_offset = randf_range(-1.0, 1.0) * _shake * 0.3
-		v_offset = randf_range(-1.0, 1.0) * _shake * 0.3
+		# se apaga al final (cuadrático): primero el golpe seco y luego se asienta
+		var k := _shake * 0.3 * _shake_left() * _shake_left()
+		h_offset = randf_range(-1.0, 1.0) * k
+		v_offset = randf_range(-1.0, 1.0) * k
 	else:
 		h_offset = 0.0
 		v_offset = 0.0

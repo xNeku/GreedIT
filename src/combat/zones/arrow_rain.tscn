@@ -2,31 +2,7 @@
 
 [ext_resource type="Script" path="res://src/combat/damage_zone_3d.gd" id="1_zone"]
 [ext_resource type="Script" path="res://src/equipment/attack_3d.gd" id="2_attack"]
-
-[sub_resource type="StandardMaterial3D" id="Mat_ring"]
-transparency = 1
-blend_mode = 1
-shading_mode = 0
-cull_mode = 2
-albedo_color = Color(1, 0.9, 0.6, 0.5)
-
-[sub_resource type="TorusMesh" id="Mesh_ring"]
-material = SubResource("Mat_ring")
-inner_radius = 3.88
-outer_radius = 4.00
-rings = 24
-ring_segments = 4
-
-[sub_resource type="StandardMaterial3D" id="Mat_arrow"]
-transparency = 1
-
-shading_mode = 0
-cull_mode = 2
-albedo_color = Color(0.9, 0.85, 0.7, 0.9)
-
-[sub_resource type="BoxMesh" id="Mesh_arrow"]
-material = SubResource("Mat_arrow")
-size = Vector3(0.04, 0.7, 0.04)
+[ext_resource type="Shader" path="res://src/combat/fx/shaders/fx_sprite_mix.gdshader" id="3_dysfd"]
 
 [sub_resource type="Resource" id="Attack_rain"]
 script = ExtResource("2_attack")
@@ -34,7 +10,38 @@ knockback_multiplier = 0.3
 launch = 5.0
 hang_time = 0.2
 
-[node name="ArrowRain" type="Node3D"]
+[sub_resource type="StandardMaterial3D" id="Mat_arrow"]
+transparency = 1
+cull_mode = 2
+shading_mode = 0
+albedo_color = Color(0.9, 0.85, 0.7, 0.9)
+
+[sub_resource type="BoxMesh" id="Mesh_arrow"]
+material = SubResource("Mat_arrow")
+size = Vector3(0.04, 0.7, 0.04)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_l34f4"]
+render_priority = 0
+shader = ExtResource("3_dysfd")
+shader_parameter/shape = 6
+shader_parameter/billboard = false
+shader_parameter/particles = false
+shader_parameter/life = null
+shader_parameter/hot_color = null
+shader_parameter/hot = 0.9
+shader_parameter/bands = null
+shader_parameter/rays = null
+shader_parameter/thickness = 0.12
+shader_parameter/energy = null
+shader_parameter/tint = Color(1, 0.45, 0.3, 1)
+shader_parameter/spin_speed = 0.3
+
+[sub_resource type="QuadMesh" id="QuadMesh_3m1va"]
+material = SubResource("ShaderMaterial_l34f4")
+size = Vector2(8, 8)
+orientation = 1
+
+[node name="ArrowRain" type="Node3D" unique_id=1109154450]
 script = ExtResource("1_zone")
 radius = 4.0
 duration = 2.4
@@ -43,15 +50,10 @@ damage_multiplier = 0.35
 random_hits = 3
 effects = SubResource("Attack_rain")
 
-[node name="Ring" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 0.15, 0, 0, 0, 1, 0, 0.08, 0)
-mesh = SubResource("Mesh_ring")
-
-[node name="Arrows" type="CPUParticles3D" parent="."]
+[node name="Arrows" type="CPUParticles3D" parent="." unique_id=173595949]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 9, 0)
 amount = 40
 lifetime = 0.5
-local_coords = false
 mesh = SubResource("Mesh_arrow")
 emission_shape = 1
 emission_sphere_radius = 4.0
@@ -60,3 +62,8 @@ spread = 4.0
 gravity = Vector3(0, -20, 0)
 initial_velocity_min = 14.0
 initial_velocity_max = 18.0
+
+[node name="Ring" type="MeshInstance3D" parent="." unique_id=1516702271]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.08, 0)
+cast_shadow = 0
+mesh = SubResource("QuadMesh_3m1va")

@@ -3,9 +3,9 @@
 [ext_resource type="PackedScene" path="res://src/combat/projectiles/piercing_bullet.tscn" id="1_wyr32"]
 [ext_resource type="Script" path="res://src/equipment/attack_3d.gd" id="2_5wm8k"]
 [ext_resource type="PackedScene" path="res://src/combat/projectiles/sticky_bullet.tscn" id="3_sxoro"]
-[ext_resource type="Texture2D" path="res://assets/ui/icons/crossbow.png" id="4_437gx"]
+[ext_resource type="Texture2D" path="res://assets/ui/icons/rifle.png" id="4_437gx"]
 [ext_resource type="PackedScene" path="res://src/combat/projectiles/bullet.tscn" id="5_ijtaj"]
-[ext_resource type="PackedScene" path="res://assets/models/kaykit_adventurers/weapons/crossbow_1handed.gltf" id="6_dkm4g"]
+[ext_resource type="PackedScene" path="res://src/equipment/weapons/rifle.tscn" id="6_dkm4g"]
 [ext_resource type="Script" path="res://src/equipment/weapon_3d_data.gd" id="7_8y376"]
 [ext_resource type="Script" path="res://src/equipment/combo_sequence.gd" id="8_6v70b"]
 
@@ -57,6 +57,7 @@ projectiles = 1
 
 [resource]
 script = ExtResource("7_8y376")
+trail_color = Color(1, 0.85, 0.5, 0.7)
 kind = 1
 moves_hint = "Clic: disparo de cadera (te empuja atrás; las balas lanzan) · cada 4 disparos: plancha hacia delante · Mantén: bala imantada que atrae y explota · Der: disparo apuntado (quieto, atraviesa, +50% crítico)"
 base_damage = 22.0

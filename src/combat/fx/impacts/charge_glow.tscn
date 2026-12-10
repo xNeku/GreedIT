@@ -1,0 +1,89 @@
+[gd_scene format=3]
+
+[ext_resource type="Shader" path="res://src/combat/fx/shaders/fx_streak.gdshader" id="1_mgeva"]
+[ext_resource type="Shader" path="res://src/combat/fx/shaders/fx_sprite_mix.gdshader" id="2_0ekqb"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_vpbo3"]
+render_priority = 0
+shader = ExtResource("1_mgeva")
+shader_parameter/width = 0.05
+shader_parameter/hot_color = null
+shader_parameter/hot_head = null
+shader_parameter/energy = null
+shader_parameter/tint = null
+shader_parameter/fade_along = null
+shader_parameter/core = null
+shader_parameter/flicker = null
+
+[sub_resource type="QuadMesh" id="QuadMesh_gtuus"]
+material = SubResource("ShaderMaterial_vpbo3")
+
+[sub_resource type="Curve" id="Curve_41qxp"]
+_data = [Vector2(0, 0.3), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Gradient" id="Gradient_hc8g1"]
+offsets = PackedFloat32Array(0, 0.3, 1)
+colors = PackedColorArray(1, 0.8, 0.35, 0, 1, 0.8, 0.35, 1, 1, 1, 0.92, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_58x4w"]
+render_priority = 0
+shader = ExtResource("2_0ekqb")
+shader_parameter/shape = 0
+shader_parameter/billboard = null
+shader_parameter/particles = null
+shader_parameter/life = null
+shader_parameter/hot_color = null
+shader_parameter/hot = 0.5
+shader_parameter/bands = null
+shader_parameter/rays = null
+shader_parameter/thickness = null
+shader_parameter/energy = null
+shader_parameter/tint = null
+shader_parameter/spin_speed = null
+
+[sub_resource type="QuadMesh" id="QuadMesh_y24ak"]
+material = SubResource("ShaderMaterial_58x4w")
+
+[sub_resource type="Gradient" id="Gradient_1rxsx"]
+offsets = PackedFloat32Array(0, 0.6, 1)
+colors = PackedColorArray(1, 0.78, 0.25, 1, 1, 0.78, 0.25, 1, 1, 0.78, 0.25, 0)
+
+[node name="ChargeGlow" type="Node3D" unique_id=1107295849]
+
+[node name="Gather" type="CPUParticles3D" parent="." unique_id=956124694]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+emitting = false
+amount = 14
+lifetime = 0.32
+mesh = SubResource("QuadMesh_gtuus")
+emission_shape = 2
+emission_sphere_radius = 1.4
+particle_flag_align_y = true
+gravity = Vector3(0, 0, 0)
+radial_accel_min = -60.0
+radial_accel_max = -40.0
+scale_amount_min = 0.3
+scale_amount_max = 0.5
+scale_amount_curve = SubResource("Curve_41qxp")
+color_ramp = SubResource("Gradient_hc8g1")
+
+[node name="Embers" type="CPUParticles3D" parent="." unique_id=413957857]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)
+emitting = false
+lifetime = 0.6
+mesh = SubResource("QuadMesh_y24ak")
+emission_shape = 6
+emission_ring_axis = Vector3(0, 1, 0)
+emission_ring_height = 0.0
+emission_ring_radius = 0.6
+emission_ring_inner_radius = 0.4
+emission_ring_cone_angle = 90.0
+direction = Vector3(0, 1, 0)
+spread = 10.0
+gravity = Vector3(0, 0, 0)
+initial_velocity_min = 1.5
+initial_velocity_max = 3.0
+scale_amount_min = 0.08
+scale_amount_max = 0.14
+color_ramp = SubResource("Gradient_1rxsx")

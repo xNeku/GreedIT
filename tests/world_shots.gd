@@ -40,7 +40,9 @@ func _run() -> void:
 	if "--noshadow" in OS.get_cmdline_user_args():
 		(_scene.find_child("Sun", true, false) as DirectionalLight3D).shadow_enabled = false
 	if _zoom > 0.0:
-		_scene.find_child("Camera", true, false).set(&"size", _zoom)
+		var cam := _scene.find_child("Camera", true, false)
+		cam.set(&"size", _zoom)
+		cam.set(&"_zoom", _zoom)
 	if _only == "" or _only == "base":
 		await _go(player, Vector3(4, 0, 6), "base")
 	var map := land.map

@@ -1,54 +1,68 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://src/combat/projectile_3d.gd" id="1_projectile"]
+[ext_resource type="Shader" path="res://src/combat/fx/shaders/fx_sprite_mix.gdshader" id="2_pot8g"]
+[ext_resource type="Shader" path="res://src/combat/fx/shaders/fx_streak.gdshader" id="3_h6ws8"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_s"]
 radius = 0.3
 
-[sub_resource type="StandardMaterial3D" id="Mat_core"]
-transparency = 1
-blend_mode = 1
-shading_mode = 0
-cull_mode = 2
-albedo_color = Color(0.4, 0.95, 1, 0.9)
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_54thk"]
+render_priority = 0
+shader = ExtResource("2_pot8g")
+shader_parameter/shape = 0
+shader_parameter/billboard = true
+shader_parameter/particles = false
+shader_parameter/life = null
+shader_parameter/hot_color = null
+shader_parameter/hot = 0.5
+shader_parameter/bands = null
+shader_parameter/rays = null
+shader_parameter/thickness = null
+shader_parameter/energy = null
+shader_parameter/tint = Color(0.3, 0.9, 1, 1)
+shader_parameter/spin_speed = null
 
-[sub_resource type="SphereMesh" id="Mesh_core"]
-material = SubResource("Mat_core")
-radius = 0.14
-height = 0.28
-radial_segments = 8
-rings = 4
+[sub_resource type="QuadMesh" id="QuadMesh_hbcov"]
+material = SubResource("ShaderMaterial_54thk")
+size = Vector2(0.5, 0.5)
 
-[sub_resource type="StandardMaterial3D" id="Mat_trail"]
-transparency = 1
-blend_mode = 1
-shading_mode = 0
-cull_mode = 2
-albedo_color = Color(0.3, 0.8, 1, 0.6)
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_u6tsl"]
+render_priority = 0
+shader = ExtResource("3_h6ws8")
+shader_parameter/width = 0.16
+shader_parameter/hot_color = null
+shader_parameter/hot_head = 0.2
+shader_parameter/energy = null
+shader_parameter/tint = Color(0.3, 0.9, 1, 1)
+shader_parameter/fade_along = null
+shader_parameter/core = 0.35
+shader_parameter/flicker = null
 
-[sub_resource type="BoxMesh" id="Mesh_trail"]
-material = SubResource("Mat_trail")
-size = Vector3(0.084, 0.084, 0.084)
+[sub_resource type="QuadMesh" id="QuadMesh_hckqx"]
+material = SubResource("ShaderMaterial_u6tsl")
 
-[node name="LaserBolt" type="Area3D"]
+[node name="LaserBolt" type="Area3D" unique_id=161040914]
 collision_layer = 8
 collision_mask = 17
 monitorable = false
 script = ExtResource("1_projectile")
 lifetime = 0.9
 knockback = 2.0
+pierce = false
+explosion_scene = null
+spin = 0.0
+stick_time = 0.0
+magnet_radius = 5.0
 
-[node name="Shape" type="CollisionShape3D" parent="."]
+[node name="Shape" type="CollisionShape3D" parent="." unique_id=478732930]
 shape = SubResource("SphereShape3D_s")
 
-[node name="Core" type="MeshInstance3D" parent="."]
-mesh = SubResource("Mesh_core")
+[node name="Core" type="MeshInstance3D" parent="." unique_id=1471146441]
+cast_shadow = 0
+mesh = SubResource("QuadMesh_hbcov")
 
-[node name="Trail" type="CPUParticles3D" parent="."]
-amount = 14
-lifetime = 0.2
-local_coords = false
-mesh = SubResource("Mesh_trail")
-gravity = Vector3(0, 0, 0)
-scale_amount_min = 0.5
-scale_amount_max = 1.0
+[node name="Tracer" type="MeshInstance3D" parent="." unique_id=440657334]
+transform = Transform3D(1, 0, 0, 0, -8.742278e-08, 2, 0, -1, -4.371139e-08, 0, 0, 1)
+cast_shadow = 0
+mesh = SubResource("QuadMesh_hckqx")

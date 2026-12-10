@@ -7,6 +7,8 @@ extends Node
 signal hit_landed(hit: HitData, target: Node)
 ## Petición de vibración de cámara.
 signal camera_shake_requested(strength: float, duration: float)
+## Tirón de zoom de la cámara (golpes fuertes, críticos, muertes): `amount` = parte del zoom que se acerca (0.05 = 5%).
+signal camera_punch_requested(amount: float)
 ## Petición de "hitstop" (congelar el juego unos milisegundos para dar peso al golpe).
 signal hitstop_requested(duration: float)
 ## El jugador que controla este ordenador ya está en el mundo (para enganchar HUD, cámara...).

@@ -25,6 +25,19 @@ signal fury_changed(fury: float)
 @export var shout_heal := 0.06
 ## Clic derecho con escudo (armas con `allows_shield` y un escudo en la otra mano): guardia y golpe de escudo.
 @export var shield_moves: Weapon3DData
+@export_group("Efectos")
+## Golpe al suelo (áreas, caídas, aterrizajes): onda, polvo, piedras y grieta.
+@export var slam_fx: PackedScene
+## Chispas al parar un golpe con la guardia.
+@export var block_fx: PackedScene
+## Destello al tener la carga completa.
+@export var charge_full_fx: PackedScene
+## Fogonazo al disparar (armas de proyectil, no hechizos).
+@export var muzzle_fx: PackedScene
+## Parte del ataque (0..1) antes del golpe en la que ya se ve la estela.
+@export var trail_lead := 0.3
+
+enum Juice { SLAM, BLOCK, CHARGE_FULL }
 
 var player: Player3D
 ## El arma puesta y el conjunto de ataques que se usa ahora (el arma o su postura).
@@ -401,6 +414,7 @@ func _tick_holds(delta: float) -> void:
 		if not _charge_full and _charge_time >= moves.max_charge_time:
 			_charge_full = true
 			Events.camera_shake_requested.emit(0.12, 0.1)
+			_juice.rpc(Juice.CHARGE_FULL, player.global_position + Vector3(0, 1.0, 0), 0.0, 1.0)
 
 
 ## Velocidad de movimiento (x la normal) según lo que esté haciendo.
@@ -720,8 +734,11 @@ func _can_recast() -> bool:
 func update(delta: float) -> void:
 	if not player.is_local():
 		_update_remote_pose(delta)
+		var windup := _remote_attack.windup if _remote_attack else 0.0
+		_update_juice(_remote_attack, (_remote_time - windup) / maxf(_remote_length - windup, 0.01), 1.0)
 	else:
 		_apply_pose(attack, _time / maxf(_length, 0.01) if attack else 0.0)
+		_update_juice(attack, -1.0 if _windup > 0.0 else _time / maxf(_length, 0.01), _bonus)
 	if attack == null:
 		return
 	var a := attack
@@ -791,6 +808,13 @@ func _strike(a: Attack3D, index: int) -> void:
 	if a.recoil > 0.0:
 		lunge = -player.forward() * a.recoil
 	if index == 0:
+		if _is_slam(a) and player.is_on_floor():
+			var at := player.global_position
+			if a.shape == Attack3D.Shape.FRONT:
+				at += player.forward() * minf(moves.reach * 0.6, 2.0)
+			var power := clampf(a.area_radius / 2.6, 0.7, 1.7) if a.shape == Attack3D.Shape.AREA else 0.8
+			_juice.rpc(Juice.SLAM, at, 0.0, power * (1.0 + (_bonus - 1.0) * 0.4))
+			Events.camera_punch_requested.emit(0.05 * power)
 		if a.zone_scene:
 			_spawn_zone.rpc(key, _zone_position(a))
 		if a.shake > 0.0:
@@ -964,6 +988,8 @@ func hit_target(target: Hurtbox3D) -> void:
 	var strong := hit.is_crit or _bonus > 1.3 or a.shape == Attack3D.Shape.AREA
 	Events.hitstop_requested.emit(0.06 if strong else 0.035)
 	Events.camera_shake_requested.emit(0.25 if strong else 0.12, 0.12)
+	if strong:
+		Events.camera_punch_requested.emit(0.03)
 
 
 ## Ha aterrizado (Player3D). Devuelve true si el ataque se encarga (golpe al caer).
@@ -1058,6 +1084,8 @@ func modify_incoming(hit: HitData) -> int:
 	var amount := float(hit.amount)
 	if _guarding:
 		amount *= 1.0 - _guard_moves.guard_reduction
+		var front := player.forward()
+		_juice.rpc(Juice.BLOCK, player.global_position + front * 0.7 + Vector3(0, 1.1, 0), atan2(front.x, front.z), 1.0)
 		if _guard_moves.fury_per_damage > 0.0:
 			fury = minf(1.0, fury + hit.amount * _guard_moves.fury_per_damage)
 			fury_changed.emit(fury)
@@ -1197,6 +1225,9 @@ func _fire(attack_key: String, origin: Vector3, fire_yaw: float, bonus: float, t
 	var drop := origin.y - (target.y + 1.0)
 	var pitch := atan2(drop, maxf(flat_distance, 2.0)) if drop > 0.8 else 0.0
 	var count := a.projectiles if yaws.is_empty() else yaws.size()
+	if not is_spell and not a.channel and muzzle_fx:
+		BurstFX.spawn(muzzle_fx, player.get_parent(), origin, Vector3(sin(fire_yaw), 0, cos(fire_yaw)),
+			clampf(a.projectile_scale, 0.7, 1.6))
 	var first := true
 	for i in count:
 		var spread := 0.0 if count == 1 else deg_to_rad(lerpf(-0.5, 0.5, float(i) / float(count - 1)) * a.spread_degrees)
@@ -1235,6 +1266,48 @@ func _moves_of(attack_key: String) -> Weapon3DData:
 	var sets := weapon.movesets()
 	var ms := attack_key.get_slice(":", 0).to_int()
 	return sets[ms] if ms >= 0 and ms < sets.size() else weapon
+
+
+## Golpe al suelo: áreas quietas, caídas en picado, aterrizajes y estampar.
+func _is_slam(a: Attack3D) -> bool:
+	if a.damage_multiplier <= 0.0 or a.projectiles > 0 or a.channel:
+		return false
+	return key.ends_with("/land") or a.plunge or a.slam \
+		or (a.shape == Attack3D.Shape.AREA and absf(a.spin_turns) < 0.5 and a.dash_distance <= 0.0)
+
+
+## Estela del arma y fantasmas según el ataque en curso (en todos los peers). `t` = avance del ataque (0..1;
+## negativo = aún cogiendo impulso).
+func _update_juice(a: Attack3D, t: float, bonus: float) -> void:
+	var trail_on := false
+	if a and weapon and moves and moves.trail_color.a > 0.0 and a.projectiles == 0 and a.damage_multiplier > 0.0 \
+			and a.shape != Attack3D.Shape.LINE and t >= 0.0:
+		trail_on = a.channel or (t >= a.hit_time - trail_lead and t <= a.hit_time + a.hit_window + 0.12)
+	if trail_on:
+		var c := moves.trail_color
+		if bonus > 1.3:
+			c = Color(c.lightened(0.25), 1.0)
+		player.trail_main.emit(c)
+		player.trail_off.emit(c)
+	else:
+		player.trail_main.stop()
+		player.trail_off.stop()
+	if a and t >= 0.0 and t <= 1.0 and (a.dash_distance > 0.0 or a.invulnerable or a.leap != Attack3D.Leap.NONE \
+			or absf(a.spin_turns) >= 1.0 or absf(a.flip_turns) >= 0.5 or a.hop > 4.0):
+		player.ghosts.burst(0.06)
+
+
+## Efectos sueltos del combate en todos los peers.
+@rpc("authority", "call_local", "unreliable")
+func _juice(kind: int, at: Vector3, yaw_dir: float, power: float) -> void:
+	var parent := player.get_parent()
+	match kind:
+		Juice.SLAM:
+			BurstFX.spawn(slam_fx, parent, at + Vector3(0, 0.05, 0), Vector3.ZERO, power)
+		Juice.BLOCK:
+			BurstFX.spawn(block_fx, parent, at, Vector3(sin(yaw_dir), 0.2, cos(yaw_dir)))
+		Juice.CHARGE_FULL:
+			BurstFX.spawn(charge_full_fx, parent, at)
 
 
 ## Efecto del ataque en todos los peers (solo visual).

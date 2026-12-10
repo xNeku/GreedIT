@@ -276,6 +276,7 @@ display_name = "Patadas"
 
 [resource]
 script = ExtResource("2_53o5i")
+trail_color = Color(0.35, 0.9, 1, 0.9)
 moves_hint = "1 Puños · 2 Palmas · 3 Patadas: quedarte en un estilo lo potencia; cambiar en mitad del combo da puntos de combo. Combos: puño puño palma patada, palma palma puño, patada puño patada, puño palma patada palma, patada patada palma, palma patada puño"
 base_damage = 6.0
 reach = 1.5

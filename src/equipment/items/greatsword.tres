@@ -125,6 +125,7 @@ land_attack = SubResource("Resource_ctggj")
 
 [resource]
 script = ExtResource("5_rchs1")
+trail_color = Color(1, 0.62, 0.28, 0.9)
 moves_hint = "Clic: lateral, por encima (lanza) y arriba-abajo (estampa) · Mantén: mortal atrás y golpe al suelo (aturde) · Der: guardia (50% menos daño, acumula furia) · Guardia + clic: barrido según la furia · Guardia + der: grito"
 base_damage = 20.0
 crit_multiplier = 2.2

@@ -1,12 +1,60 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://src/combat/projectile_3d.gd" id="1_projectile"]
+[ext_resource type="Shader" path="res://src/combat/fx/shaders/fx_sprite_mix.gdshader" id="3_3t35l"]
 [ext_resource type="PackedScene" path="res://assets/models/kaykit_adventurers/weapons/sword_1handed.gltf" id="3_sword"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_s"]
 radius = 0.6
 
-[node name="ThrownSword" type="Area3D"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_n2iku"]
+render_priority = 0
+shader = ExtResource("3_3t35l")
+shader_parameter/shape = 8
+shader_parameter/billboard = null
+shader_parameter/particles = null
+shader_parameter/life = null
+shader_parameter/hot_color = null
+shader_parameter/hot = 0.6
+shader_parameter/bands = null
+shader_parameter/rays = null
+shader_parameter/thickness = null
+shader_parameter/energy = null
+shader_parameter/tint = null
+shader_parameter/spin_speed = null
+
+[sub_resource type="QuadMesh" id="QuadMesh_mudnr"]
+material = SubResource("ShaderMaterial_n2iku")
+
+[sub_resource type="Curve" id="Curve_kn811"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Gradient" id="Gradient_80kwu"]
+offsets = PackedFloat32Array(0, 0.6, 1)
+colors = PackedColorArray(0.45, 0.8, 1, 1, 0.45, 0.8, 1, 1, 0.45, 0.8, 1, 0)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_s36dt"]
+render_priority = 0
+shader = ExtResource("3_3t35l")
+shader_parameter/shape = 2
+shader_parameter/billboard = true
+shader_parameter/particles = false
+shader_parameter/life = null
+shader_parameter/hot_color = null
+shader_parameter/hot = 0.85
+shader_parameter/bands = null
+shader_parameter/rays = null
+shader_parameter/thickness = 0.12
+shader_parameter/energy = null
+shader_parameter/tint = Color(0.45, 0.8, 1, 1)
+shader_parameter/spin_speed = null
+
+[sub_resource type="QuadMesh" id="QuadMesh_asw4q"]
+material = SubResource("ShaderMaterial_s36dt")
+size = Vector2(1.5, 1.5)
+
+[node name="ThrownSword" type="Area3D" unique_id=79988042]
 collision_layer = 8
 collision_mask = 17
 monitorable = false
@@ -14,10 +62,33 @@ script = ExtResource("1_projectile")
 lifetime = 0.6
 knockback = 4.0
 pierce = true
+explosion_scene = null
 spin = 3.0
+stick_time = 0.0
+magnet_radius = 5.0
 
-[node name="Shape" type="CollisionShape3D" parent="."]
+[node name="Shape" type="CollisionShape3D" parent="." unique_id=1907531768]
 shape = SubResource("SphereShape3D_s")
 
-[node name="Sword" parent="." instance=ExtResource("3_sword")]
+[node name="Sword" parent="." unique_id=950549983 instance=ExtResource("3_sword")]
 transform = Transform3D(1.2, 0, 0, 0, 0, -1.2, 0, 1.2, 0, 0, 0, -0.4)
+
+[node name="Sparkles" type="CPUParticles3D" parent="." unique_id=1889781547]
+amount = 14
+lifetime = 0.3
+mesh = SubResource("QuadMesh_mudnr")
+emission_shape = 1
+emission_sphere_radius = 0.12
+direction = Vector3(0, 1, 0)
+spread = 180.0
+gravity = Vector3(0, 0, 0)
+initial_velocity_min = 0.3
+initial_velocity_max = 1.0
+scale_amount_min = 0.144
+scale_amount_max = 0.24
+scale_amount_curve = SubResource("Curve_kn811")
+color_ramp = SubResource("Gradient_80kwu")
+
+[node name="Glow" type="MeshInstance3D" parent="." unique_id=1943304636]
+cast_shadow = 0
+mesh = SubResource("QuadMesh_asw4q")

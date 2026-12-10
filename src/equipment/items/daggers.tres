@@ -135,6 +135,7 @@ hop = 9.0
 
 [resource]
 script = ExtResource("6_dodpq")
+trail_color = Color(0.8, 0.35, 1, 0.9)
 offhand_scene = ExtResource("4_djkhs")
 moves_hint = "Clic: izquierda, derecha, giros que agrupan, giro que lanza y subida · Mantén der: torbellino (también en el aire) · Der: daga que marca · Der sobre el marcado: tras él, giro y dagas a todos los marcados"
 base_damage = 7.0

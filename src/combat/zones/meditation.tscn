@@ -2,20 +2,7 @@
 
 [ext_resource type="Script" path="res://src/combat/damage_zone_3d.gd" id="1_zone"]
 [ext_resource type="Script" path="res://src/equipment/attack_3d.gd" id="2_attack"]
-
-[sub_resource type="StandardMaterial3D" id="Mat_ring"]
-transparency = 1
-blend_mode = 1
-shading_mode = 0
-cull_mode = 2
-albedo_color = Color(0.6, 0.8, 1, 0.45)
-
-[sub_resource type="TorusMesh" id="Mesh_ring"]
-material = SubResource("Mat_ring")
-inner_radius = 4.88
-outer_radius = 5.00
-rings = 24
-ring_segments = 4
+[ext_resource type="Shader" path="res://src/combat/fx/shaders/fx_sprite_mix.gdshader" id="3_bujx4"]
 
 [sub_resource type="Resource" id="Attack_med"]
 script = ExtResource("2_attack")
@@ -24,7 +11,55 @@ stun = 0.05
 slow = 0.6
 mark = &"meditacion"
 
-[node name="Meditation" type="Node3D"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_s5xw8"]
+render_priority = 0
+shader = ExtResource("3_bujx4")
+shader_parameter/shape = 6
+shader_parameter/billboard = false
+shader_parameter/particles = false
+shader_parameter/life = null
+shader_parameter/hot_color = null
+shader_parameter/hot = 0.9
+shader_parameter/bands = null
+shader_parameter/rays = null
+shader_parameter/thickness = 0.12
+shader_parameter/energy = null
+shader_parameter/tint = Color(1, 0.8, 0.3, 1)
+shader_parameter/spin_speed = 0.5
+
+[sub_resource type="QuadMesh" id="QuadMesh_1oqou"]
+material = SubResource("ShaderMaterial_s5xw8")
+size = Vector2(10, 10)
+orientation = 1
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_h4y7k"]
+render_priority = 0
+shader = ExtResource("3_bujx4")
+shader_parameter/shape = 8
+shader_parameter/billboard = null
+shader_parameter/particles = null
+shader_parameter/life = null
+shader_parameter/hot_color = null
+shader_parameter/hot = 0.6
+shader_parameter/bands = null
+shader_parameter/rays = null
+shader_parameter/thickness = null
+shader_parameter/energy = null
+shader_parameter/tint = null
+shader_parameter/spin_speed = null
+
+[sub_resource type="QuadMesh" id="QuadMesh_mv4ad"]
+material = SubResource("ShaderMaterial_h4y7k")
+
+[sub_resource type="Curve" id="Curve_j3ow0"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.3, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="Gradient" id="Gradient_bdxke"]
+offsets = PackedFloat32Array(0, 0.6, 1)
+colors = PackedColorArray(1, 0.85, 0.4, 1, 1, 0.85, 0.4, 1, 1, 0.85, 0.4, 0)
+
+[node name="Meditation" type="Node3D" unique_id=33087220]
 script = ExtResource("1_zone")
 radius = 5.0
 duration = 4.0
@@ -35,7 +70,27 @@ burst_per_second = 0.5
 burst_mark = &"meditacion"
 follow_owner = true
 
-[node name="Ring" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 0.15, 0, 0, 0, 1, 0, 0.08, 0)
-mesh = SubResource("Mesh_ring")
+[node name="Ring" type="MeshInstance3D" parent="." unique_id=719111155]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.08, 0)
+cast_shadow = 0
+mesh = SubResource("QuadMesh_1oqou")
 
+[node name="Motes" type="CPUParticles3D" parent="." unique_id=1936209177]
+amount = 16
+lifetime = 1.2
+mesh = SubResource("QuadMesh_mv4ad")
+emission_shape = 6
+emission_ring_axis = Vector3(0, 1, 0)
+emission_ring_height = 0.0
+emission_ring_radius = 4.5
+emission_ring_inner_radius = 1.0
+emission_ring_cone_angle = 90.0
+direction = Vector3(0, 1, 0)
+spread = 5.0
+gravity = Vector3(0, 0, 0)
+initial_velocity_min = 1.0
+initial_velocity_max = 2.0
+scale_amount_min = 0.15
+scale_amount_max = 0.25
+scale_amount_curve = SubResource("Curve_j3ow0")
+color_ramp = SubResource("Gradient_bdxke")

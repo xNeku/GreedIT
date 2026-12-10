@@ -1,36 +1,78 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://src/combat/projectile_3d.gd" id="1_projectile"]
+[ext_resource type="Shader" path="res://src/combat/fx/shaders/fx_sprite_mix.gdshader" id="2_m7bis"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_s"]
 radius = 0.7
 
-[sub_resource type="StandardMaterial3D" id="Mat_core"]
-transparency = 1
-blend_mode = 1
-shading_mode = 0
-cull_mode = 2
-albedo_color = Color(0.5, 0.9, 1, 0.85)
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_d0te8"]
+render_priority = 0
+shader = ExtResource("2_m7bis")
+shader_parameter/shape = 0
+shader_parameter/billboard = true
+shader_parameter/particles = false
+shader_parameter/life = null
+shader_parameter/hot_color = null
+shader_parameter/hot = 0.45
+shader_parameter/bands = null
+shader_parameter/rays = null
+shader_parameter/thickness = null
+shader_parameter/energy = null
+shader_parameter/tint = Color(0.3, 0.9, 1, 1)
+shader_parameter/spin_speed = null
 
-[sub_resource type="SphereMesh" id="Mesh_core"]
-material = SubResource("Mat_core")
-radius = 0.45
-height = 0.9
-radial_segments = 8
-rings = 4
+[sub_resource type="QuadMesh" id="QuadMesh_ap7cu"]
+material = SubResource("ShaderMaterial_d0te8")
+size = Vector2(0.75, 0.75)
 
-[sub_resource type="StandardMaterial3D" id="Mat_trail"]
-transparency = 1
-blend_mode = 1
-shading_mode = 0
-cull_mode = 2
-albedo_color = Color(0.3, 0.7, 1, 0.6)
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_fm3fo"]
+render_priority = 0
+shader = ExtResource("2_m7bis")
+shader_parameter/shape = 6
+shader_parameter/billboard = true
+shader_parameter/particles = false
+shader_parameter/life = null
+shader_parameter/hot_color = null
+shader_parameter/hot = 0.8
+shader_parameter/bands = null
+shader_parameter/rays = null
+shader_parameter/thickness = 0.16
+shader_parameter/energy = null
+shader_parameter/tint = Color(0.3, 0.9, 1, 1)
+shader_parameter/spin_speed = 6.0
 
-[sub_resource type="BoxMesh" id="Mesh_trail"]
-material = SubResource("Mat_trail")
-size = Vector3(0.270, 0.270, 0.270)
+[sub_resource type="QuadMesh" id="QuadMesh_pv0mx"]
+material = SubResource("ShaderMaterial_fm3fo")
 
-[node name="LaserOrb" type="Area3D"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_l44x6"]
+render_priority = 0
+shader = ExtResource("2_m7bis")
+shader_parameter/shape = 8
+shader_parameter/billboard = null
+shader_parameter/particles = null
+shader_parameter/life = null
+shader_parameter/hot_color = null
+shader_parameter/hot = 0.6
+shader_parameter/bands = null
+shader_parameter/rays = null
+shader_parameter/thickness = null
+shader_parameter/energy = null
+shader_parameter/tint = null
+shader_parameter/spin_speed = null
+
+[sub_resource type="QuadMesh" id="QuadMesh_jxivr"]
+material = SubResource("ShaderMaterial_l44x6")
+
+[sub_resource type="Curve" id="Curve_kq2s4"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Gradient" id="Gradient_ouacm"]
+offsets = PackedFloat32Array(0, 0.6, 1)
+colors = PackedColorArray(0.3, 0.9, 1, 1, 0.3, 0.9, 1, 1, 0.3, 0.9, 1, 0)
+
+[node name="LaserOrb" type="Area3D" unique_id=1396132611]
 collision_layer = 8
 collision_mask = 17
 monitorable = false
@@ -38,18 +80,34 @@ script = ExtResource("1_projectile")
 lifetime = 1.4
 knockback = 4.0
 pierce = true
+explosion_scene = null
+spin = 0.0
+stick_time = 0.0
+magnet_radius = 5.0
 
-[node name="Shape" type="CollisionShape3D" parent="."]
+[node name="Shape" type="CollisionShape3D" parent="." unique_id=781730112]
 shape = SubResource("SphereShape3D_s")
 
-[node name="Core" type="MeshInstance3D" parent="."]
-mesh = SubResource("Mesh_core")
+[node name="Core" type="MeshInstance3D" parent="." unique_id=623120303]
+cast_shadow = 0
+mesh = SubResource("QuadMesh_ap7cu")
 
-[node name="Trail" type="CPUParticles3D" parent="."]
+[node name="Ring" type="MeshInstance3D" parent="." unique_id=1864177503]
+cast_shadow = 0
+mesh = SubResource("QuadMesh_pv0mx")
+
+[node name="Sparkles" type="CPUParticles3D" parent="." unique_id=1969930099]
 amount = 14
-lifetime = 0.2
-local_coords = false
-mesh = SubResource("Mesh_trail")
+lifetime = 0.3
+mesh = SubResource("QuadMesh_jxivr")
+emission_shape = 1
+emission_sphere_radius = 0.12
+direction = Vector3(0, 1, 0)
+spread = 180.0
 gravity = Vector3(0, 0, 0)
-scale_amount_min = 0.5
-scale_amount_max = 1.0
+initial_velocity_min = 0.3
+initial_velocity_max = 1.0
+scale_amount_min = 0.132
+scale_amount_max = 0.22
+scale_amount_curve = SubResource("Curve_kq2s4")
+color_ramp = SubResource("Gradient_ouacm")

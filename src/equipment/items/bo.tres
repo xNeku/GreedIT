@@ -67,6 +67,7 @@ lunge = 6.0
 
 [sub_resource type="Resource" id="Resource_evr7f"]
 script = ExtResource("4_2bnv8")
+trail_color = Color(1, 0.85, 0.4, 0.85)
 base_damage = 9.0
 crit_chance = 0.15
 reach = 2.6
@@ -152,6 +153,7 @@ zone_scene = ExtResource("6_emibg")
 
 [sub_resource type="Resource" id="Resource_0dtgd"]
 script = ExtResource("4_2bnv8")
+trail_color = Color(1, 0.4, 0.28, 0.9)
 base_damage = 13.0
 crit_chance = 0.08
 reach = 2.6
@@ -239,6 +241,7 @@ channel_accel = 0.5
 
 [sub_resource type="Resource" id="Resource_2af8a"]
 script = ExtResource("4_2bnv8")
+trail_color = Color(0.45, 1, 0.55, 0.85)
 base_damage = 7.0
 crit_chance = 0.15
 reach = 2.0
@@ -258,6 +261,7 @@ display_name = "Serpiente"
 
 [resource]
 script = ExtResource("4_2bnv8")
+trail_color = Color(1, 0.85, 0.4, 0.85)
 allows_shield = true
 moves_hint = "1 Mono (rápida, más alcance con cada golpe) · 2 Toro (control: lanza, tira detrás, salta; mantén: meditación) · 3 Serpiente (nunchaku; der marca y der otra vez vuelve) · 5 s entre posturas"
 base_damage = 9.0

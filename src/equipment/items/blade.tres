@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" path="res://src/equipment/attack_3d.gd" id="1_hlvjr"]
 [ext_resource type="PackedScene" path="res://src/combat/projectiles/thrown_sword.tscn" id="2_pmyan"]
-[ext_resource type="Texture2D" path="res://assets/ui/icons/sword.png" id="3_efftd"]
+[ext_resource type="Texture2D" path="res://assets/ui/icons/blade.png" id="3_efftd"]
 [ext_resource type="PackedScene" path="res://assets/models/kaykit_adventurers/weapons/sword_1handed.gltf" id="4_ut11n"]
 [ext_resource type="Script" path="res://src/equipment/weapon_3d_data.gd" id="5_xq4jc"]
 [ext_resource type="Script" path="res://src/equipment/combo_sequence.gd" id="6_61qjf"]
@@ -128,6 +128,7 @@ projectile_range = 9.0
 
 [resource]
 script = ExtResource("5_xq4jc")
+trail_color = Color(1, 0.32, 0.36, 0.9)
 moves_hint = "Clic: diagonal, diagonal, barrido, barrido, subida (lanza) y salto por encima con estocada · Mantén: lanza la espada y apareces en ella girando (te cura) · Der: baile del demonio (carrera con 4 golpes, sangra; en el aire voltereta invulnerable)"
 base_damage = 14.0
 crit_chance = 0.25

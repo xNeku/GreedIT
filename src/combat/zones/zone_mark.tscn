@@ -1,28 +1,36 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://src/combat/damage_zone_3d.gd" id="1_zone"]
+[ext_resource type="Shader" path="res://src/combat/fx/shaders/fx_sprite_mix.gdshader" id="2_p2gaw"]
 
-[sub_resource type="StandardMaterial3D" id="Mat_ring"]
-transparency = 1
-blend_mode = 1
-shading_mode = 0
-cull_mode = 2
-albedo_color = Color(0.8, 0.9, 1, 0.7)
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_xuy1c"]
+render_priority = 0
+shader = ExtResource("2_p2gaw")
+shader_parameter/shape = 6
+shader_parameter/billboard = false
+shader_parameter/particles = false
+shader_parameter/life = null
+shader_parameter/hot_color = null
+shader_parameter/hot = 0.9
+shader_parameter/bands = null
+shader_parameter/rays = null
+shader_parameter/thickness = 0.12
+shader_parameter/energy = null
+shader_parameter/tint = Color(0.4, 0.75, 1, 1)
+shader_parameter/spin_speed = 0.6
 
-[sub_resource type="TorusMesh" id="Mesh_ring"]
-material = SubResource("Mat_ring")
-inner_radius = 0.88
-outer_radius = 1.00
-rings = 24
-ring_segments = 4
+[sub_resource type="QuadMesh" id="QuadMesh_te2oa"]
+material = SubResource("ShaderMaterial_xuy1c")
+size = Vector2(2, 2)
+orientation = 1
 
-[node name="ZoneMark" type="Node3D"]
+[node name="ZoneMark" type="Node3D" unique_id=1475124862]
 script = ExtResource("1_zone")
 radius = 1.0
 duration = 6.0
 interval = 0.0
 
-[node name="Ring" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 0.15, 0, 0, 0, 1, 0, 0.08, 0)
-mesh = SubResource("Mesh_ring")
-
+[node name="Ring" type="MeshInstance3D" parent="." unique_id=311412330]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.08, 0)
+cast_shadow = 0
+mesh = SubResource("QuadMesh_te2oa")

@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="Weapon3DData" format=3]
 
 [ext_resource type="Script" path="res://src/equipment/attack_3d.gd" id="1_ut545"]
-[ext_resource type="Texture2D" path="res://assets/ui/icons/sword.png" id="2_6u00l"]
+[ext_resource type="Texture2D" path="res://assets/ui/icons/twin_blades.png" id="2_6u00l"]
 [ext_resource type="PackedScene" path="res://assets/models/kaykit_adventurers/weapons/sword_1handed.gltf" id="3_75rta"]
 [ext_resource type="Script" path="res://src/equipment/weapon_3d_data.gd" id="4_4o44t"]
 [ext_resource type="Script" path="res://src/equipment/combo_sequence.gd" id="5_1hh1f"]
@@ -71,6 +71,7 @@ lunge = 3.0
 
 [resource]
 script = ExtResource("4_4o44t")
+trail_color = Color(0.35, 0.6, 1, 0.9)
 offhand_scene = ExtResource("3_75rta")
 moves_hint = "Clic: golpes hacia delante, cada uno más rápido · Mantén: carrerilla (corres más y atacas sin frenar) · Der: baile del demonio"
 base_damage = 9.0

@@ -235,6 +235,13 @@ func equipped(slot: EquipmentData.Slot) -> EquipmentData:
 	return _slots[slot].item if _slots.has(slot) else null
 
 
+## El nodo de lo que hay en una ranura rígida (el arma de la mano, p. ej.) o null.
+func slot_node(slot: EquipmentData.Slot) -> Node3D:
+	if _slots.has(slot) and not _slots[slot].nodes.is_empty():
+		return _slots[slot].nodes[0] as Node3D
+	return null
+
+
 ## Enseña u oculta lo que hay en una ranura sin quitarlo (el escudo en las posturas que no lo usan).
 func set_slot_visible(slot: EquipmentData.Slot, value: bool) -> void:
 	if _slots.has(slot):

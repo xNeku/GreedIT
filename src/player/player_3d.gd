@@ -141,7 +141,8 @@ var charging := false:
 	set(value):
 		charging = value
 		if is_node_ready():
-			charge_particles.emitting = value
+			for node in charge_glow.get_children():
+				(node as CPUParticles3D).emitting = value
 ## Arma y mano izquierda puestas (ruta del recurso; viajan por Sync para que los demás las vean).
 var main_hand_path := "":
 	set(value):
@@ -228,7 +229,10 @@ var _jump_direction := Vector3.ZERO
 @onready var area_hitbox: Hitbox3D = $AreaHitbox
 @onready var area_shape: CollisionShape3D = $AreaHitbox/Shape
 @onready var hurtbox: Hurtbox3D = $Hurtbox
-@onready var charge_particles: CPUParticles3D = $AvatarHolder/ChargeParticles
+@onready var charge_glow: Node3D = $AvatarHolder/ChargeGlow
+@onready var trail_main: WeaponTrail3D = $TrailMain
+@onready var trail_off: WeaponTrail3D = $TrailOff
+@onready var ghosts: GhostTrail3D = $Ghosts
 @onready var dust: CPUParticles3D = $Dust
 @onready var combat: PlayerCombat3D = $Combat
 
@@ -268,6 +272,9 @@ func _ready() -> void:
 	add_to_group(&"players")
 	avatar = avatar_scene.instantiate() as Avatar3D
 	avatar_holder.add_child(avatar)
+	ghosts.source = avatar
+	trail_main.anchor = self
+	trail_off.anchor = self
 	_equip_weapon()
 	hitbox.hurtbox_entered.connect(_on_hitbox_hit)
 	area_hitbox.hurtbox_entered.connect(_on_hitbox_hit)
@@ -734,8 +741,46 @@ func _equip_weapon() -> void:
 	box.size = Vector3(current_weapon.width, 2.0, current_weapon.reach)
 	hitbox_shape.position = Vector3(0, 1.0, current_weapon.reach * 0.5 + 0.3)
 	combat.has_shield = off_hand != null and current_weapon.allows_shield and current_weapon.offhand_scene == null
+	_fit_trail(trail_main, avatar.slot_node(EquipmentData.Slot.MAIN_HAND))
+	_fit_trail(trail_off, avatar.slot_node(EquipmentData.Slot.OFF_HAND) if current_weapon.offhand_scene else null)
+	ghosts.set_color(current_weapon.trail_color)
 	combat.set_weapon(current_weapon)
 	weapon_changed.emit(current_weapon)
+
+
+## Pone la estela entre la base y la punta del arma (lo más largo de su modelo, desde donde la agarra la mano).
+func _fit_trail(trail: WeaponTrail3D, weapon_node: Node3D) -> void:
+	trail.stop()
+	if weapon_node == null:
+		trail.set_points(null, null)
+		return
+	var box := AABB()
+	var first := true
+	var to_local := weapon_node.global_transform.affine_inverse()
+	for node in weapon_node.find_children("*", "MeshInstance3D", true, false):
+		var mesh_instance := node as MeshInstance3D
+		var aabb := (to_local * mesh_instance.global_transform) * mesh_instance.get_aabb()
+		box = aabb if first else box.merge(aabb)
+		first = false
+	if first or box.get_longest_axis_size() < 0.3:
+		trail.set_points(null, null)
+		return
+	var axis := box.get_longest_axis_index()
+	var center := box.get_center()
+	var far_end := box.end[axis] if absf(box.end[axis]) > absf(box.position[axis]) else box.position[axis]
+	var tip_point := center
+	tip_point[axis] = far_end
+	var grip := center
+	grip[axis] = clampf(0.0, box.position[axis], box.end[axis])
+	var base := Marker3D.new()
+	base.name = &"TrailBase"
+	base.position = grip.lerp(tip_point, 0.5)
+	var tip := Marker3D.new()
+	tip.name = &"TrailTip"
+	tip.position = tip_point
+	weapon_node.add_child(base)
+	weapon_node.add_child(tip)
+	trail.set_points(base, tip)
 
 
 # --- Bolsa y equipo (solo en el ordenador del dueño; lo que se ve viaja por Sync) -----------------------

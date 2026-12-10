@@ -17,11 +17,8 @@ signal dot_damage(amount: int)
 @export var slow_factor := 0.45
 ## Cada cuánto hacen daño la quemadura y el sangrado (s).
 @export var dot_interval := 0.5
-## Colores de los iconos (provisionales).
-@export var colors: Dictionary[StringName, Color] = {
-	&"stun": Color(1, 0.95, 0.5), &"burn": Color(1, 0.5, 0.1), &"bleed": Color(0.85, 0.05, 0.1),
-	&"slow": Color(0.45, 0.7, 1), &"vulnerable": Color(0.8, 0.4, 1), &"mark": Color(1, 0.85, 0.2),
-}
+## Vueltas por segundo de las estrellas del aturdido.
+@export var stun_spin := 0.8
 
 var stun := 0.0
 var slow := 0.0
@@ -36,12 +33,18 @@ var marks: Dictionary[StringName, float] = {}
 var _dot_timer := 0.0
 var _shown := ""
 
-@onready var icons: Label3D = $Icons
+## Lo que se ve de cada estado (nodos de la escena): mallas que se enseñan o partículas que se encienden.
+@onready var visuals: Dictionary[StringName, Node3D] = {
+	&"stun": $Stun, &"burn": $Burn, &"bleed": $Bleed, &"slow": $Slow, &"vulnerable": $Vulnerable, &"mark": $Mark,
+}
+@onready var stun_node: Node3D = $Stun
+@onready var mark_node: Node3D = $Mark
+var _spin := 0.0
 
 
 func _ready() -> void:
-	icons.text = ""
 	set_physics_process(is_multiplayer_authority())
+	set_process(false)
 
 
 ## Aplica lo que trae un golpe (solo el host). Devuelve el multiplicador de daño que toca (vulnerable).
@@ -145,22 +148,28 @@ func _show(shown: String) -> void:
 	_shown = shown
 	if not is_multiplayer_authority():
 		marks.clear()
-	var dots := ""
+	var active: Dictionary[StringName, bool] = {}
 	for part in shown.split(",", false):
 		if part.begins_with("mark:"):
 			var mark_name := StringName(part.trim_prefix("mark:"))
 			owner_node.add_to_group(StringName("mark_" + mark_name))
 			if not is_multiplayer_authority():
 				marks[mark_name] = 1.0
-		dots += "●"
-	# un punto por estado, del color del primero (iconos provisionales hasta que el dueño elija)
-	icons.text = dots
-	icons.modulate = _first_color(shown)
+		active[&"mark" if part.begins_with("mark:") else StringName(part)] = true
+	for key in visuals:
+		var node := visuals[key]
+		if node is CPUParticles3D:
+			(node as CPUParticles3D).emitting = active.has(key)
+		else:
+			node.visible = active.has(key)
+	set_process(active.has(&"stun") or active.has(&"mark"))
 
 
-func _first_color(shown: String) -> Color:
-	var parts := shown.split(",", false)
-	if parts.is_empty():
-		return Color.WHITE
-	var key := StringName("mark" if parts[0].begins_with("mark:") else parts[0])
-	return colors.get(key, Color.WHITE)
+## Estrellas girando y runa latiendo (solo mientras se ven).
+func _process(delta: float) -> void:
+	_spin += delta
+	stun_node.rotation.y = _spin * TAU * stun_spin
+	for i in stun_node.get_child_count():
+		var star := stun_node.get_child(i) as Node3D
+		star.position.y = sin(_spin * 6.0 + i * 2.1) * 0.08
+	mark_node.scale = Vector3.ONE * (1.0 + sin(_spin * 5.0) * 0.08)

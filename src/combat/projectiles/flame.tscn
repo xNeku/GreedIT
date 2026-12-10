@@ -1,36 +1,36 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://src/combat/projectile_3d.gd" id="1_projectile"]
+[ext_resource type="Shader" path="res://src/combat/fx/shaders/fx_fire.gdshader" id="2_887kl"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_s"]
 radius = 0.6
 
-[sub_resource type="StandardMaterial3D" id="Mat_core"]
-transparency = 1
-blend_mode = 1
-shading_mode = 0
-cull_mode = 2
-albedo_color = Color(1, 0.5, 0.15, 0.5)
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_7y27k"]
+render_priority = 0
+shader = ExtResource("2_887kl")
+shader_parameter/core = null
+shader_parameter/mid = null
+shader_parameter/outer = null
+shader_parameter/ember = null
+shader_parameter/smoke = null
+shader_parameter/smoke_color = null
+shader_parameter/flicker = null
+shader_parameter/energy = null
 
-[sub_resource type="SphereMesh" id="Mesh_core"]
-material = SubResource("Mat_core")
-radius = 0.35
-height = 0.7
-radial_segments = 8
-rings = 4
+[sub_resource type="QuadMesh" id="QuadMesh_q623w"]
+material = SubResource("ShaderMaterial_7y27k")
 
-[sub_resource type="StandardMaterial3D" id="Mat_trail"]
-transparency = 1
-blend_mode = 1
-shading_mode = 0
-cull_mode = 2
-albedo_color = Color(1, 0.75, 0.3, 0.5)
+[sub_resource type="Curve" id="Curve_uowbs"]
+_limits = [0.0, 2.0, 0.0, 1.0]
+_data = [Vector2(0, 0.4), 0.0, 0.0, 0, 0, Vector2(0.4, 1), 0.0, 0.0, 0, 0, Vector2(1, 1.3), 0.0, 0.0, 0, 0]
+point_count = 3
 
-[sub_resource type="BoxMesh" id="Mesh_trail"]
-material = SubResource("Mat_trail")
-size = Vector3(0.210, 0.210, 0.210)
+[sub_resource type="Gradient" id="Gradient_4k77d"]
+offsets = PackedFloat32Array(0, 0.8, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0)
 
-[node name="Flame" type="Area3D"]
+[node name="Flame" type="Area3D" unique_id=514385154]
 collision_layer = 8
 collision_mask = 17
 monitorable = false
@@ -38,18 +38,25 @@ script = ExtResource("1_projectile")
 lifetime = 0.4
 knockback = 0.5
 pierce = true
+explosion_scene = null
+spin = 0.0
+stick_time = 0.0
+magnet_radius = 5.0
 
-[node name="Shape" type="CollisionShape3D" parent="."]
+[node name="Shape" type="CollisionShape3D" parent="." unique_id=140651262]
 shape = SubResource("SphereShape3D_s")
 
-[node name="Core" type="MeshInstance3D" parent="."]
-mesh = SubResource("Mesh_core")
-
-[node name="Trail" type="CPUParticles3D" parent="."]
-amount = 14
-lifetime = 0.2
-local_coords = false
-mesh = SubResource("Mesh_trail")
+[node name="Fire" type="CPUParticles3D" parent="." unique_id=675269400]
+amount = 12
+lifetime = 0.32
+mesh = SubResource("QuadMesh_q623w")
+emission_shape = 1
+emission_sphere_radius = 0.2
+direction = Vector3(0, 1, 0)
+spread = 30.0
 gravity = Vector3(0, 0, 0)
-scale_amount_min = 0.5
-scale_amount_max = 1.0
+initial_velocity_min = 0.5
+initial_velocity_max = 1.5
+scale_amount_min = 0.6
+scale_amount_curve = SubResource("Curve_uowbs")
+color_ramp = SubResource("Gradient_4k77d")

@@ -2,38 +2,46 @@
 
 [ext_resource type="Script" path="res://src/combat/projectile_3d.gd" id="1_projectile"]
 [ext_resource type="PackedScene" path="res://assets/models/kaykit_adventurers/weapons/arrow.gltf" id="3_arrowgltf"]
+[ext_resource type="Shader" path="res://src/combat/fx/shaders/fx_streak.gdshader" id="3_jqcah"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_s"]
 radius = 0.3
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_tm"]
-shading_mode = 0
-albedo_color = Color(1, 0.9, 0.7, 0.6)
-transparency = 1
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_4i0gp"]
+render_priority = 0
+shader = ExtResource("3_jqcah")
+shader_parameter/width = 0.05
+shader_parameter/hot_color = null
+shader_parameter/hot_head = null
+shader_parameter/energy = null
+shader_parameter/tint = Color(0.85, 1, 0.8, 1)
+shader_parameter/fade_along = null
+shader_parameter/core = null
+shader_parameter/flicker = null
 
-[sub_resource type="BoxMesh" id="BoxMesh_tmesh"]
-material = SubResource("StandardMaterial3D_tm")
-size = Vector3(0.05, 0.05, 0.05)
+[sub_resource type="QuadMesh" id="QuadMesh_wdoyy"]
+material = SubResource("ShaderMaterial_4i0gp")
 
-[node name="Bolt" type="Area3D"]
+[node name="Bolt" type="Area3D" unique_id=639922572]
 collision_layer = 8
 collision_mask = 17
 monitorable = false
 script = ExtResource("1_projectile")
 lifetime = 1.2
 knockback = 5.0
+pierce = false
+explosion_scene = null
+spin = 0.0
+stick_time = 0.0
+magnet_radius = 5.0
 
-[node name="Shape" type="CollisionShape3D" parent="."]
+[node name="Shape" type="CollisionShape3D" parent="." unique_id=28373654]
 shape = SubResource("SphereShape3D_s")
 
-[node name="Arrow" parent="." instance=ExtResource("3_arrowgltf")]
+[node name="Arrow" parent="." unique_id=1286007596 instance=ExtResource("3_arrowgltf")]
 transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, 0, 0, 0)
 
-[node name="Trail" type="CPUParticles3D" parent="."]
-amount = 16
-lifetime = 0.25
-local_coords = false
-mesh = SubResource("BoxMesh_tmesh")
-gravity = Vector3(0, 0, 0)
-scale_amount_min = 0.6
-scale_amount_max = 1.2
+[node name="Tracer" type="MeshInstance3D" parent="." unique_id=2082580244]
+transform = Transform3D(1, 0, 0, 0, -5.6824803e-08, 1.3, 0, -1, -4.371139e-08, 0, 0, 0.65)
+cast_shadow = 0
+mesh = SubResource("QuadMesh_wdoyy")

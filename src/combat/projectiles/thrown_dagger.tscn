@@ -2,20 +2,68 @@
 
 [ext_resource type="Script" path="res://src/combat/projectile_3d.gd" id="1_projectile"]
 [ext_resource type="PackedScene" path="res://assets/models/kaykit_adventurers/weapons/dagger.gltf" id="3_daggergltf"]
+[ext_resource type="Shader" path="res://src/combat/fx/shaders/fx_sprite_mix.gdshader" id="3_lgajv"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_s"]
 radius = 0.35
 
-[node name="ThrownDagger" type="Area3D"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_kgiei"]
+render_priority = 0
+shader = ExtResource("3_lgajv")
+shader_parameter/shape = 8
+shader_parameter/billboard = null
+shader_parameter/particles = null
+shader_parameter/life = null
+shader_parameter/hot_color = null
+shader_parameter/hot = 0.6
+shader_parameter/bands = null
+shader_parameter/rays = null
+shader_parameter/thickness = null
+shader_parameter/energy = null
+shader_parameter/tint = null
+shader_parameter/spin_speed = null
+
+[sub_resource type="QuadMesh" id="QuadMesh_f8s6w"]
+material = SubResource("ShaderMaterial_kgiei")
+
+[sub_resource type="Curve" id="Curve_14gwy"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Gradient" id="Gradient_7l4me"]
+offsets = PackedFloat32Array(0, 0.6, 1)
+colors = PackedColorArray(1, 0.85, 0.5, 1, 1, 0.85, 0.5, 1, 1, 0.85, 0.5, 0)
+
+[node name="ThrownDagger" type="Area3D" unique_id=801881199]
 collision_layer = 8
 collision_mask = 17
 monitorable = false
 script = ExtResource("1_projectile")
 lifetime = 0.9
 knockback = 3.0
+pierce = false
+explosion_scene = null
+spin = 0.0
+stick_time = 0.0
+magnet_radius = 5.0
 
-[node name="Shape" type="CollisionShape3D" parent="."]
+[node name="Shape" type="CollisionShape3D" parent="." unique_id=2103265735]
 shape = SubResource("SphereShape3D_s")
 
-[node name="Dagger" parent="." instance=ExtResource("3_daggergltf")]
+[node name="Dagger" parent="." unique_id=1618432714 instance=ExtResource("3_daggergltf")]
 transform = Transform3D(1.2, 0, 0, 0, 0, -1.2, 0, 1.2, 0, 0, 0, 0.2)
+
+[node name="Sparkles" type="CPUParticles3D" parent="." unique_id=1014481437]
+lifetime = 0.3
+mesh = SubResource("QuadMesh_f8s6w")
+emission_shape = 1
+emission_sphere_radius = 0.12
+direction = Vector3(0, 1, 0)
+spread = 180.0
+gravity = Vector3(0, 0, 0)
+initial_velocity_min = 0.3
+initial_velocity_max = 1.0
+scale_amount_min = 0.096
+scale_amount_max = 0.16
+scale_amount_curve = SubResource("Curve_14gwy")
+color_ramp = SubResource("Gradient_7l4me")

@@ -3,7 +3,7 @@
 [ext_resource type="Script" path="res://src/equipment/attack_3d.gd" id="1_0sos4"]
 [ext_resource type="Texture2D" path="res://assets/ui/icons/crossbow.png" id="2_a53mc"]
 [ext_resource type="PackedScene" path="res://src/combat/projectiles/bolt.tscn" id="3_8mqg5"]
-[ext_resource type="PackedScene" path="res://assets/models/kaykit_adventurers/weapons/crossbow_1handed.gltf" id="4_07mca"]
+[ext_resource type="PackedScene" path="res://src/equipment/weapons/short_bow.tscn" id="4_07mca"]
 [ext_resource type="Script" path="res://src/equipment/weapon_3d_data.gd" id="5_b5y42"]
 [ext_resource type="Script" path="res://src/equipment/combo_sequence.gd" id="6_15rx0"]
 
@@ -70,6 +70,7 @@ spread_degrees = 40.0
 
 [resource]
 script = ExtResource("5_b5y42")
+trail_color = Color(0.6, 1, 0.6, 0.7)
 kind = 1
 moves_hint = "Clic: disparas y te apartas hacia donde te mueves (kiteo) · Mantén: abanico de 4 flechas saltando adelante · Der: barrido, patada que lanza y mantén: disparos hacia arriba que los tienen en el aire"
 crit_chance = 0.2

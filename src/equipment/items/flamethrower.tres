@@ -3,9 +3,9 @@
 [ext_resource type="Script" path="res://src/equipment/attack_3d.gd" id="1_aviia"]
 [ext_resource type="PackedScene" path="res://src/combat/zones/fire_trail.tscn" id="2_tsho8"]
 [ext_resource type="PackedScene" path="res://src/combat/fx/fire_area_explosion.tscn" id="3_kvlqj"]
-[ext_resource type="Texture2D" path="res://assets/ui/icons/fireball.png" id="4_blcku"]
+[ext_resource type="Texture2D" path="res://assets/ui/icons/flamethrower.png" id="4_blcku"]
 [ext_resource type="PackedScene" path="res://src/combat/projectiles/flame.tscn" id="5_of4px"]
-[ext_resource type="PackedScene" path="res://assets/models/kaykit_adventurers/weapons/smokebomb.gltf" id="6_uimvb"]
+[ext_resource type="PackedScene" path="res://src/equipment/weapons/flamethrower.tscn" id="6_uimvb"]
 [ext_resource type="Script" path="res://src/equipment/weapon_3d_data.gd" id="7_07gtj"]
 [ext_resource type="Script" path="res://src/equipment/combo_sequence.gd" id="8_clc21"]
 
@@ -63,6 +63,7 @@ projectile_range = 6.0
 
 [resource]
 script = ExtResource("7_07gtj")
+trail_color = Color(1, 0.55, 0.2, 0.8)
 kind = 1
 moves_hint = "Mantén: fuego hacia delante (te frena; se sobrecalienta) · al soltar, explotan los que se queman · Der: carrera hacia el ratón dejando fuego en el suelo"
 base_damage = 6.0

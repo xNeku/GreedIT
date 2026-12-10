@@ -1,0 +1,135 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/combat/fx/burst_fx.gd" id="1_lemb2"]
+[ext_resource type="Shader" path="res://src/combat/fx/shaders/fx_sprite_top.gdshader" id="2_6pbp4"]
+[ext_resource type="Shader" path="res://src/combat/fx/shaders/fx_streak_top.gdshader" id="3_ejnoe"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_8xhem"]
+render_priority = 0
+shader = ExtResource("2_6pbp4")
+shader_parameter/shape = 1
+shader_parameter/billboard = null
+shader_parameter/particles = null
+shader_parameter/life = null
+shader_parameter/hot_color = null
+shader_parameter/hot = 0.5
+shader_parameter/bands = null
+shader_parameter/rays = 4
+shader_parameter/thickness = null
+shader_parameter/energy = null
+shader_parameter/tint = null
+shader_parameter/spin_speed = null
+
+[sub_resource type="QuadMesh" id="QuadMesh_vupa5"]
+material = SubResource("ShaderMaterial_8xhem")
+
+[sub_resource type="Curve" id="Curve_ncnkd"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.4, 0.8), 0.0, 0.0, 0, 0, Vector2(1, 0.2), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="Gradient" id="Gradient_4tftl"]
+offsets = PackedFloat32Array(0, 0.6, 1)
+colors = PackedColorArray(1, 0.86, 0.45, 1, 1, 0.86, 0.45, 1, 1, 0.86, 0.45, 0)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_3gxvr"]
+render_priority = 0
+shader = ExtResource("3_ejnoe")
+shader_parameter/width = 0.08
+shader_parameter/hot_color = null
+shader_parameter/hot_head = null
+shader_parameter/energy = null
+shader_parameter/tint = null
+shader_parameter/fade_along = null
+shader_parameter/core = null
+shader_parameter/flicker = null
+
+[sub_resource type="QuadMesh" id="QuadMesh_coqxg"]
+material = SubResource("ShaderMaterial_3gxvr")
+
+[sub_resource type="Curve" id="Curve_jcnlt"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.15), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Gradient" id="Gradient_f4p2y"]
+offsets = PackedFloat32Array(0, 0.25, 0.8, 1)
+colors = PackedColorArray(1, 1, 0.92, 1, 1, 0.78, 0.25, 1, 0.7, 0.54599994, 0.175, 1, 1, 0.78, 0.25, 0)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_v0tyk"]
+render_priority = 0
+shader = ExtResource("2_6pbp4")
+shader_parameter/shape = 2
+shader_parameter/billboard = true
+shader_parameter/particles = null
+shader_parameter/life = null
+shader_parameter/hot_color = null
+shader_parameter/hot = 0.75
+shader_parameter/bands = null
+shader_parameter/rays = null
+shader_parameter/thickness = 0.3
+shader_parameter/energy = null
+shader_parameter/tint = null
+shader_parameter/spin_speed = null
+
+[sub_resource type="QuadMesh" id="QuadMesh_cibb1"]
+material = SubResource("ShaderMaterial_v0tyk")
+
+[sub_resource type="Curve" id="Curve_2dd62"]
+_data = [Vector2(0, 0.2), 0.0, 0.0, 0, 0, Vector2(0.35, 0.8), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="Gradient" id="Gradient_2mdm5"]
+offsets = PackedFloat32Array(0, 0.6, 1)
+colors = PackedColorArray(1, 0.9, 0.6, 1, 1, 0.9, 0.6, 1, 1, 0.9, 0.6, 0)
+
+[node name="HitSpark" type="Node3D" unique_id=155331413]
+script = ExtResource("1_lemb2")
+lifetime = 0.5
+
+[node name="Flash" type="CPUParticles3D" parent="." unique_id=202486762]
+emitting = false
+amount = 1
+lifetime = 0.13
+one_shot = true
+explosiveness = 1.0
+mesh = SubResource("QuadMesh_vupa5")
+gravity = Vector3(0, 0, 0)
+angle_min = 45.0
+angle_max = 45.0
+scale_amount_min = 1.7
+scale_amount_max = 1.7
+scale_amount_curve = SubResource("Curve_ncnkd")
+color_ramp = SubResource("Gradient_4tftl")
+
+[node name="Sparks" type="CPUParticles3D" parent="." unique_id=808826616]
+emitting = false
+amount = 12
+lifetime = 0.28
+one_shot = true
+explosiveness = 1.0
+randomness = 0.3
+mesh = SubResource("QuadMesh_coqxg")
+particle_flag_align_y = true
+direction = Vector3(0, 0, -1)
+spread = 55.0
+gravity = Vector3(0, -9, 0)
+initial_velocity_min = 7.0
+initial_velocity_max = 13.0
+damping_min = 10.0
+damping_max = 22.0
+scale_amount_min = 0.48
+scale_amount_max = 0.8
+scale_amount_curve = SubResource("Curve_jcnlt")
+color_ramp = SubResource("Gradient_f4p2y")
+
+[node name="Ring" type="CPUParticles3D" parent="." unique_id=524773810]
+emitting = false
+amount = 1
+lifetime = 0.16
+one_shot = true
+explosiveness = 1.0
+mesh = SubResource("QuadMesh_cibb1")
+gravity = Vector3(0, 0, 0)
+scale_amount_min = 1.9
+scale_amount_max = 1.9
+scale_amount_curve = SubResource("Curve_2dd62")
+color_ramp = SubResource("Gradient_2mdm5")
