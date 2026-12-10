@@ -187,15 +187,20 @@ Leyenda: `[ ]` pendiente · `[~]` en curso (pon tu nombre) · `[x]` hecho
   por trozos de 32 m, montañas que no se suben, decoración por bioma (de prueba), recorte de lo que tapa al jugador,
   mapa de prueba con la M
 - [ ] Sitios en el mundo (entradas de dungeon, campamentos, bosses...): ahora solo salen en el mapa de la M
-- [ ] Caminos dibujados en el suelo (ahora solo en el mapa)
+- [x] Caminos dibujados en el suelo (los del mapa, suavizados y serpenteando)
 - [ ] Semilla elegida por el host al crear el mundo y mandada a los clientes (ahora va fija en la escena)
 - [x] **Suelos por bioma** (https://claude.ai/artifact/CfXXEhpv7dnYhTYm6WzKnr): suelo pixel art por código, montañas,
   árboles y agua/lava por bioma. Decisiones apuntadas en GDD §2 "Aspecto del mundo".
-- [ ] Pasar el suelo del laboratorio al generador: capas y rampas por bioma en `BiomeData`, horneado por trozo, las
-  versiones de cada bioma como subzonas que se mezclan; desierto e infierno sin caminos
-- [ ] Cordilleras de picos cubiertos del mismo suelo (sin pared de roca), con pasos para los caminos; infierno sin
-  montañas por ahora
-- [ ] Árboles y cactus por código con textura pixel art (robles, pinos, pinos nevados, árboles secos, cactus)
+- [x] Pasar el suelo del laboratorio al generador: `GroundVariant` por versión (paletas del laboratorio), suelo calculado
+  en el shader con máscaras por trozo, versiones de cada bioma como subzonas que se mezclan; desierto sin caminos
+- [x] Cordilleras de picos cubiertos del mismo suelo (sin pared de roca), con pared invisible para no subirlas
+- [x] Árboles y cactus por código con textura pixel art (robles, pinos, pinos nevados, árboles secos, cactus) y matas
+- [ ] Aspecto de la **jungla** y la **montaña**: ahora llevan paletas provisionales (el laboratorio no las tenía): que
+  las elija el dueño
+- [ ] Afinar con el dueño en el juego: densidad de árboles/matas/sueltos (la norma: pocos y bien hechos), altura de las
+  montañas (6 m), luz del suelo frente al personaje (`light_gain`, `sun_gain`, `tree_light_gain` de `Land`)
+- [ ] Bioma infierno (ceniza y lava) cuando haya mundo del infierno
+- [ ] Al acercarse a un árbol que tapa al jugador, el recorte deja ver el hueco de dentro: probar otra forma (fundido)
 - [ ] Ríos y lagos conectados: malla a lo largo de la curva + shader de agua / hielo / lava del laboratorio
   (el desierto no lleva agua)
 - [ ] Bocas de cueva hechas a mano que el generador pone al pie de las montañas

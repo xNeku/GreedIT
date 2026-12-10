@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="TreeData" format=3]
+
+[ext_resource type="Script" path="res://src/world/gen/tree_data.gd" id="1_tree"]
+
+[resource]
+script = ExtResource("1_tree")
+resource_name = "Roble (otoño)"
+kind = 0
+wood_ramp = PackedColorArray(0.1412, 0.0941, 0.0588, 1, 0.2118, 0.1451, 0.102, 1, 0.2902, 0.2039, 0.1412, 1, 0.3725, 0.2667, 0.1882, 1, 0.4627, 0.3412, 0.2431, 1)
+foliage_ramp = PackedColorArray(0.2902, 0.1137, 0.0627, 1, 0.4314, 0.1725, 0.0784, 1, 0.5804, 0.251, 0.102, 1, 0.7216, 0.3608, 0.1333, 1, 0.8392, 0.5098, 0.1804, 1)
+snow = false
+block_radius = 0.3
+weight = 3

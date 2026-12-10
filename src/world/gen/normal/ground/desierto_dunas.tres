@@ -1,0 +1,47 @@
+[gd_resource type="Resource" script_class="GroundVariant" format=3]
+
+[ext_resource type="Script" path="res://src/world/gen/ground_variant.gd" id="1_gv"]
+[ext_resource type="Texture2D" path="res://assets/world/ground/sand.png" id="p0"]
+[ext_resource type="Texture2D" path="res://assets/world/ground/gravel.png" id="p1"]
+[ext_resource type="Texture2D" path="res://assets/world/ground/clay_15.png" id="p2"]
+[ext_resource type="Texture2D" path="res://assets/world/ground/cobble_16.png" id="p3"]
+[ext_resource type="Script" path="res://src/world/gen/tree_data.gd" id="2_tree"]
+[ext_resource type="Resource" path="res://src/world/gen/normal/trees/saguaro.tres" id="t_saguaro"]
+[ext_resource type="Resource" path="res://src/world/gen/normal/trees/prickly_pear.tres" id="t_prickly_pear"]
+[ext_resource type="Resource" path="res://src/world/gen/normal/trees/barrel.tres" id="t_barrel"]
+
+[resource]
+script = ExtResource("1_gv")
+display_name = "Dunas (desierto)"
+weight = 1.5
+base_pattern = ExtResource("p0")
+base_ramp = PackedColorArray(0.6275, 0.4157, 0.2353, 1, 0.749, 0.5255, 0.3137, 1, 0.8392, 0.6275, 0.3961, 1, 0.902, 0.7255, 0.4863, 1, 0.949, 0.8235, 0.6039, 1)
+patch_2_pattern = ExtResource("p1")
+patch_2_ramp = PackedColorArray(0.4196, 0.2902, 0.1882, 1, 0.5529, 0.4078, 0.2706, 1, 0.6784, 0.5333, 0.3765, 1, 0.7922, 0.6549, 0.4902, 1)
+patch_1_pattern = ExtResource("p2")
+patch_1_ramp = PackedColorArray(0.4314, 0.2549, 0.1569, 1, 0.5412, 0.3294, 0.2039, 1, 0.6431, 0.4157, 0.2667, 1, 0.7333, 0.5059, 0.3412, 1, 0.8118, 0.6039, 0.4235, 1)
+path_pattern = ExtResource("p3")
+path_ramp = PackedColorArray(0.4784, 0.3529, 0.2431, 1, 0.6039, 0.4627, 0.3255, 1, 0.7216, 0.5804, 0.4157, 1, 0.8196, 0.6863, 0.5176, 1, 0.898, 0.7882, 0.6196, 1)
+patch_1_amount = 0.3
+patch_size = 4
+patch_2_amount = 0.2
+variation = 0.55
+path_width = 0
+path_fringe = 0.4
+joint = 2
+joint_amount = 0.6
+rough = 0.5
+dither = 0.45
+rim = 1
+layer_heights = Vector4(1, 0, 0, 0.5)
+loose = 2
+loose_ramp = PackedColorArray(0.5412, 0.4784, 0.3843, 1, 0.7882, 0.7333, 0.6275, 1, 0.9255, 0.8863, 0.8, 1)
+loose_amount = 0.06
+mountain_cover = 0
+tuft_layer = 0
+tuft_ramp = PackedColorArray(0.2392, 0.2078, 0.1255, 1, 0.3569, 0.3098, 0.1725, 1, 0.4824, 0.4235, 0.2314, 1, 0.6118, 0.5451, 0.302, 1, 0.7373, 0.6667, 0.4, 1)
+tuft_amount = 0.072
+trees = Array[ExtResource("2_tree")]([ExtResource("t_saguaro"), ExtResource("t_prickly_pear"), ExtResource("t_barrel")])
+tree_density = 0.007
+tree_spacing = 1.4
+tree_clumping = 0.4

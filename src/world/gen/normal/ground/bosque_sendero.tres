@@ -1,0 +1,48 @@
+[gd_resource type="Resource" script_class="GroundVariant" format=3]
+
+[ext_resource type="Script" path="res://src/world/gen/ground_variant.gd" id="1_gv"]
+[ext_resource type="Texture2D" path="res://assets/world/ground/dirt.png" id="p0"]
+[ext_resource type="Texture2D" path="res://assets/world/ground/gravel.png" id="p1"]
+[ext_resource type="Texture2D" path="res://assets/world/ground/grass.png" id="p2"]
+[ext_resource type="Texture2D" path="res://assets/world/ground/cobble_9.png" id="p3"]
+[ext_resource type="Script" path="res://src/world/gen/tree_data.gd" id="2_tree"]
+[ext_resource type="Resource" path="res://src/world/gen/normal/trees/oak_a.tres" id="t_oak_a"]
+[ext_resource type="Resource" path="res://src/world/gen/normal/trees/oak_b.tres" id="t_oak_b"]
+[ext_resource type="Resource" path="res://src/world/gen/normal/trees/pine.tres" id="t_pine"]
+
+[resource]
+script = ExtResource("1_gv")
+display_name = "Sendero de tierra (bosque)"
+weight = 1.0
+base_pattern = ExtResource("p0")
+base_ramp = PackedColorArray(0.2314, 0.1647, 0.1216, 1, 0.3373, 0.2392, 0.1647, 1, 0.4353, 0.3137, 0.2118, 1, 0.5412, 0.4, 0.2667, 1, 0.6392, 0.4902, 0.3333, 1)
+patch_2_pattern = ExtResource("p1")
+patch_2_ramp = PackedColorArray(0.2902, 0.2275, 0.1804, 1, 0.4196, 0.349, 0.2824, 1, 0.5451, 0.4784, 0.4, 1, 0.6706, 0.6039, 0.5176, 1)
+patch_1_pattern = ExtResource("p2")
+patch_1_ramp = PackedColorArray(0.1765, 0.1647, 0.0902, 1, 0.2471, 0.2314, 0.1137, 1, 0.3412, 0.3176, 0.1647, 1, 0.4353, 0.4157, 0.2118, 1, 0.5451, 0.5176, 0.2706, 1)
+path_pattern = ExtResource("p3")
+path_ramp = PackedColorArray(0.2392, 0.2078, 0.1882, 1, 0.3686, 0.3216, 0.2863, 1, 0.4902, 0.4353, 0.3843, 1, 0.6118, 0.5529, 0.4863, 1, 0.7255, 0.6706, 0.5961, 1)
+patch_1_amount = 0.25
+patch_size = 3.5
+patch_2_amount = 0.3
+variation = 0.6
+path_width = 2.6
+path_fringe = 0.5
+joint = 1
+joint_amount = 0.1
+rough = 0.55
+dither = 0.5
+rim = 1
+layer_heights = Vector4(0, 0, 1, 0.5)
+loose = 1
+loose_ramp = PackedColorArray(0.4196, 0.2275, 0.1098, 1, 0.6039, 0.3333, 0.149, 1, 0.7686, 0.4784, 0.2039, 1, 0.851, 0.6275, 0.2902, 1)
+loose_amount = 0.15
+mountain_cover = 2
+tuft_layer = 2
+tuft_ramp = PackedColorArray(0.1765, 0.1647, 0.0902, 1, 0.2471, 0.2314, 0.1137, 1, 0.3412, 0.3176, 0.1647, 1, 0.4353, 0.4157, 0.2118, 1, 0.5451, 0.5176, 0.2706, 1)
+tuft_amount = 0.21
+trees = Array[ExtResource("2_tree")]([ExtResource("t_oak_a"), ExtResource("t_oak_b"), ExtResource("t_pine")])
+tree_weights = PackedFloat32Array(2.55, 0.45, 1.4)
+tree_density = 0.011
+tree_spacing = 2.3
+tree_clumping = 0.38

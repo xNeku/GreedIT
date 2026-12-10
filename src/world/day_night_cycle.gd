@@ -55,6 +55,7 @@ var hour := 9.0
 
 var _timer := 0.0
 var _last_bands := -1.0
+var _last_daylight := -1.0
 var _last_torch := -1.0
 
 
@@ -96,6 +97,10 @@ func _apply() -> void:
 		env.ambient_light_energy = (ambient_energy.sample(t) if ambient_energy else 0.45) * ambient_mult * light_scale
 		env.ambient_light_color = ambient_colors.sample(t) if ambient_colors else Color.WHITE
 		env.background_color = sky_colors.sample(t) if sky_colors else Color.SKY_BLUE
+	var day_amount := snappedf(day, 0.01)
+	if day_amount != _last_daylight:
+		_last_daylight = day_amount
+		RenderingServer.global_shader_parameter_set(&"daylight", day_amount)
 	var bands := 0.0 if is_day else night_light_bands
 	if bands != _last_bands:
 		_last_bands = bands

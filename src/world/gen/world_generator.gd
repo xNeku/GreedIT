@@ -11,7 +11,7 @@ extends RefCounted
 ## Va en GDScript: los bucles sobre todas las celdas están escritos para ir rápido (sin crear listas por celda).
 
 ## Súbelo si cambia el algoritmo: los mapas guardados en disco con otra versión se vuelven a generar.
-const VERSION := 2
+const VERSION := 3
 ## Lado (en celdas) de las zonas en las que se agrupan los sitios para comprobar distancias rápido.
 const BUCKET := 16
 
@@ -67,7 +67,7 @@ func _run(settings: WorldSettings, seed: int) -> WorldMap:
 	_walk_distance(start)
 	_mark_near_wall()
 	_place_sites(Vector2i(sx, sy))
-	var road := _make_roads(Vector2i(sx, sy))
+	var road := _make_roads(Vector2i(sx, sy), map)
 	var tier := PackedByteArray()
 	tier.resize(total)
 	for i in total:
@@ -496,7 +496,7 @@ func _place_many(kind: String, count: int, min_d: float, same_d: float, prefer: 
 
 # --- 6. Caminos ----------------------------------------------------------------------------------------------
 
-func _make_roads(base: Vector2i) -> PackedByteArray:
+func _make_roads(base: Vector2i, map: WorldMap) -> PackedByteArray:
 	var n := _n
 	var road := PackedByteArray()
 	road.resize(n * n)
@@ -513,7 +513,11 @@ func _make_roads(base: Vector2i) -> PackedByteArray:
 	targets.sort_custom(func(a: Dictionary, b: Dictionary) -> bool:
 		return _dist[a.cell.y * n + a.cell.x] < _dist[b.cell.y * n + b.cell.x])
 	for site in targets:
+		var cells := PackedVector2Array()
 		for c in astar.get_id_path(base, site.cell):
 			road[c.y * n + c.x] = 1
 			astar.set_point_weight_scale(c, 0.35)
+			cells.append(Vector2(c))
+		if cells.size() > 1:
+			map.road_paths.append(cells)
 	return road

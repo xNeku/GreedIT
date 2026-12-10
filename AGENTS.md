@@ -39,7 +39,10 @@ assets/                 arte (solo datos, sin lógica)
     lowpoly_environment/ pack de entorno del dueño (árboles, rocas, arbustos, plantas, troncos, montañas)
     retarget/           mapas de huesos para compartir animaciones entre esqueletos (ver su README)
     pixel_look_import.gd  script de importación de todos los modelos (estilo del juego)
-  materials/            world_lit.gdshader: el material de todo el juego
+  materials/            world_lit.gdshader: el material de todo el juego; world_light.gdshaderinc: luz y recorte
+                        que comparte con el suelo, los árboles y las matas
+  world/ground/         dibujos del suelo, de los árboles y de las matas (grises = índice de tono): los GENERA
+                        tools/gen_ground.py (como el kit de la UI: se cambia el script y se vuelve a ejecutar)
   vfx/binbun/           efectos de BinbunVFX (CC0, de prueba): fuego, rayo y estados (ver assets/vfx/README.md)
   ui/icons/             iconos de objetos (bolsa, equipo, HUD)
   ui/kit/               arte de la interfaz (marcos, huecos, orbes, tubo, iconos de talentos y de ranuras): lo GENERA
@@ -58,13 +61,15 @@ src/
                         (rarities/*.tres), LootTable (tables/*.tres), fx/ (haz, anillo, chispas, subir de nivel)
   world/                Game3D (red + jugadores), game_3d.tscn (el mundo), DayNightCycle, FollowCamera3D, PixelView + filtro
     gen/                generador de mundo: WorldGenerator (mapa grande), WorldStreamer (trozos), WorldSettings,
-                        BiomeData, DecorationData; normal/ = reglas y biomas del mundo normal (.tres)
+                        BiomeData, GroundVariant (versión del suelo), TreeData + TreeBuilder (árboles por código),
+                        DecorationData; normal/ = reglas, biomas, ground/ (versiones del suelo) y trees/ (.tres)
+    ground/             shaders del suelo pixel art, de los árboles y de las matas
   ui/                   menú principal, menú de Esc, HUD (hud_3d), nombres del botín, lista de lo recogido, mapa (M)
     hud/                orbes de vida y maná, barras (estamina, combo), tubo de experiencia, shaders pixelados
     panels/             personaje y bolsa (C), árbol de Legado (T), huecos de objeto, ayudas (tooltips)
     theme/              greedit_theme.tres: el tema de TODA la interfaz (puesto en el proyecto)
-tools/                  scripts sueltos (gen_ui_kit.py)
-tests/                  test de humo y test de red (host + cliente)
+tools/                  scripts sueltos (gen_ui_kit.py, gen_ground.py)
+tests/                  test de humo, test de red (host + cliente) y capturas (ui_shots, loot_shots, world_shots)
 docs/                   GDD y backlog
 ```
 
@@ -152,18 +157,31 @@ jugadores (`_spawn_player` corre en todos los peers y pone el dueño). Un client
   - `WorldGenerator` saca de la **semilla** el mapa grande (`WorldMap`: celdas de ~35 m con bioma, montaña, camino,
     zona de dificultad y sitios), con las reglas de `WorldSettings` (`src/world/gen/normal/normal_world.tres`). Tarda
     menos de 1 s y se guarda en `user://worlds` (si cambias el algoritmo, sube `WorldGenerator.VERSION`).
-  - `WorldStreamer` (nodo `Land` de `game_3d.tscn`) monta el mundo por **trozos de 32 m** alrededor de los jugadores:
-    terreno facetado con el color de cada bioma (colores por vértice, `use_vertex_color` en world_lit), montañas con
-    laderas que no se pueden subir, colisión `HeightMapShape3D` y la decoración de cada bioma en MultiMesh.
-  - Todo lo que se ve se edita en los recursos: `BiomeData` (peso, clima, colores del suelo, decoración) y
-    `DecorationData` (modelo, densidad, manchas, escala, si bloquea el paso). La decoración de ahora es de prueba (el
-    pack del bosque) hasta que el dueño elija assets para desierto, nieve, jungla y montaña.
+  - `WorldStreamer` (nodo `Land` de `game_3d.tscn`) monta el mundo por **trozos de 32 m** alrededor de los jugadores.
+    Los datos de cada trozo (alturas, máscaras, árboles, matas) se calculan en hilos (`WorkerThreadPool`) y se montan
+    en el hilo principal; `is_ready_at(pos)` dice si ya está el suelo debajo.
+  - **Aspecto** (el del laboratorio de suelos, https://claude.ai/artifact/CfXXEhpv7dnYhTYm6WzKnr; GDD §2):
+    - **Suelo pixel art** calculado texel a texel en `src/world/ground/ground.gdshader` (24 texels/m): fondo, dos
+      manchas y camino, con bordes mordidos y punteados, relieve falso, juntas y sueltos (hojas, piedras). Cada trozo
+      le pasa dos texturas pequeñas de control (`ctrl_a`: máscaras cada 0,5 m; `ctrl_b`: versión del suelo).
+    - Cada bioma tiene varias **versiones del suelo** (`BiomeData.ground`: `GroundVariant`, paletas y valores del
+      laboratorio) que se mezclan por subzonas (`ground_zone_size`).
+    - **Caminos dibujados** en el suelo siguiendo los del mapa (suavizados y serpenteando, `road_wiggle`), salvo en
+      biomas con `has_roads = false` (desierto).
+    - **Cordilleras de picos** cubiertas con el mismo suelo (ladera pintada de lado). No se suben: la colisión lleva
+      una pared invisible donde hay bastante montaña (`wall_from`, `wall_height`).
+    - **Árboles y cactus por código** (`TreeData` + `TreeBuilder`: roble, pino, seco, saguaro, nopal, biznaga) con
+      dibujos proyectados como el suelo; **matas** de hierba en MultiMesh. Densidades en cada `GroundVariant`.
+      Norma del dueño: **pocos elementos y bien hechos**, mejor un suelo bonito que pantalla llena.
+    - **Color**: en el renderer Compatibility los colores se usan tal cual (sRGB, sin pasarlos a lineal), igual que
+      world_lit. El laboratorio tenía más luz que el juego: `light_gain`, `sun_gain` y `tree_light_gain` del
+      `WorldStreamer` lo calibran, solo de día (global `daylight`, lo pone `DayNightCycle`).
+    - Agua (ríos, lagos, hielo, lava) aún no está.
+  - `DecorationData` (modelos sueltos en MultiMesh) sigue disponible en `BiomeData.decorations`, ahora vacío.
+  - Capturas: `tests/world_shots.tscn` (con render; `--only=bosque`, `--hour=22`, `--zoom=`).
   - En red no se manda el mapa: todos los peers lo generan con la misma semilla (`Land.world_seed`).
   - El inicio (la base) está en el origen y llano (`base_radius`). Lo que tapa al jugador (montañas) se recorta
     alrededor de él (`occlusion_cutout` en world_lit; la cámara pone `occlusion_point`).
-  - **Aspecto decidido** en el laboratorio de suelos (https://claude.ai/artifact/CfXXEhpv7dnYhTYm6WzKnr), apuntado en
-    `docs/GDD.md` §2 "Aspecto del mundo": suelo pixel art por código, cordilleras cubiertas, árboles por código,
-    ríos y lagos con shader. Aún no está en Godot.
   - Tecla **M**: mapa de prueba con biomas, montañas, caminos, sitios y jugadores (`src/ui/world_map_view.gd`).
 - **Bichos** (de prueba, `src/enemies/`): `mob.tscn` (Mob3D) vale para todos; lo que cambia va en su `MobData`
   (`types/brute|runner|fatso|shooter.tres`: vida, daño, velocidad, distancia de ataque, animaciones, tamaño y tinte,

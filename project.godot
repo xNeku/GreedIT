@@ -148,3 +148,7 @@ light_bands={
 "type": "float",
 "value": 0.0
 }
+daylight={
+"type": "float",
+"value": 1.0
+}

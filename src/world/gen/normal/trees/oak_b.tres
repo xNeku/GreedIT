@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="TreeData" format=3]
+
+[ext_resource type="Script" path="res://src/world/gen/tree_data.gd" id="1_tree"]
+
+[resource]
+script = ExtResource("1_tree")
+resource_name = "Roble"
+kind = 0
+wood_ramp = PackedColorArray(0.1412, 0.0941, 0.0588, 1, 0.2118, 0.1451, 0.102, 1, 0.2902, 0.2039, 0.1412, 1, 0.3725, 0.2667, 0.1882, 1, 0.4627, 0.3412, 0.2431, 1)
+foliage_ramp = PackedColorArray(0.0941, 0.1882, 0.0784, 1, 0.1333, 0.2667, 0.102, 1, 0.1843, 0.3608, 0.1294, 1, 0.2471, 0.4549, 0.1569, 1, 0.3333, 0.5608, 0.2, 1)
+snow = false
+block_radius = 0.3
+weight = 3

@@ -25,7 +25,11 @@
 [ext_resource type="PackedScene" path="res://src/enemies/mob_body.tscn" id="102_mobbody"]
 [ext_resource type="Script" path="res://src/world/gen/world_streamer.gd" id="90_streamer"]
 [ext_resource type="Resource" path="res://src/world/gen/normal/normal_world.tres" id="91_normalworld"]
-[ext_resource type="Material" path="res://src/world/gen/terrain_material.tres" id="92_terrainmat"]
+[ext_resource type="Shader" path="res://src/world/ground/ground.gdshader" id="92_groundsh"]
+[ext_resource type="Shader" path="res://src/world/ground/tree.gdshader" id="92_treesh"]
+[ext_resource type="Shader" path="res://src/world/ground/tuft.gdshader" id="92_tuftsh"]
+[ext_resource type="Texture2D" path="res://assets/world/ground/tree_patterns.png" id="92_treepat"]
+[ext_resource type="Texture2D" path="res://assets/world/ground/tufts.png" id="92_tuftpat"]
 [ext_resource type="PackedScene" path="res://src/combat/projectiles/fire_bolt.tscn" id="70_firebolt"]
 [ext_resource type="PackedScene" path="res://src/combat/projectiles/lightning_ball.tscn" id="71_lightball"]
 [ext_resource type="PackedScene" path="res://src/combat/fx/fire_area_explosion.tscn" id="72_fireareaex"]
@@ -206,7 +210,11 @@ script = ExtResource("6_camera3dfo")
 unique_name_in_owner = true
 script = ExtResource("90_streamer")
 settings = ExtResource("91_normalworld")
-terrain_material = ExtResource("92_terrainmat")
+ground_shader = ExtResource("92_groundsh")
+tree_shader = ExtResource("92_treesh")
+tuft_shader = ExtResource("92_tuftsh")
+tree_patterns = ExtResource("92_treepat")
+tuft_patterns = ExtResource("92_tuftpat")
 
 [node name="Spawn" type="Node3D" parent="PixelView/World"]
 

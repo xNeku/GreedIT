@@ -1,7 +1,8 @@
 class_name BiomeData
 extends Resource
 ## Un bioma del generador de mundo: cuánto ocupa, dónde suele salir, su suelo y qué decoración lleva.
-## Se edita en el inspector (los colores y la decoración de ahora son de prueba hasta que el dueño elija assets).
+## Se edita en el inspector. El suelo, las matas y los árboles salen de sus versiones (GroundVariant), sacadas del
+## laboratorio de suelos; `decorations` es para modelos hechos a mano (aún ninguno).
 
 enum Climate { ANY, NORTH, MID, SOUTH }
 
@@ -14,8 +15,14 @@ enum Climate { ANY, NORTH, MID, SOUTH }
 ## Rocoso: salen picos sueltos que no se pueden cruzar.
 @export var rocky := false
 @export_group("Suelo")
-## Color del suelo y el de sus manchas (se mezclan con ruido). También es el color en el mapa.
+## Versiones del suelo: conviven como subzonas que se mezclan entre sí.
+@export var ground: Array[GroundVariant] = []
+## Tamaño de esas subzonas (m).
+@export_range(20.0, 400.0, 5.0) var ground_zone_size := 90.0
+## Lleva caminos (el desierto y el infierno no).
+@export var has_roads := true
+## Color del bioma en el mapa (M).
 @export var ground_color := Color(0.44, 0.57, 0.28)
-@export var ground_color_2 := Color(0.38, 0.52, 0.25)
 @export_group("Decoración")
+## Modelos hechos a mano (aún ninguno: los árboles salen de las versiones del suelo).
 @export var decorations: Array[DecorationData] = []

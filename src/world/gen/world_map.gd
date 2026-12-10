@@ -15,6 +15,8 @@ enum Wall { NONE, BARRIER, PEAK }
 @export var biome := PackedByteArray()
 @export var wall := PackedByteArray()
 @export var road := PackedByteArray()
+## Los caminos como listas de celdas (de la base a cada campamento o boss), para dibujarlos en el suelo.
+@export var road_paths: Array[PackedVector2Array] = []
 @export var tier := PackedByteArray()
 ## Metros andando desde el inicio (rodeando lo que haya; -1 = no se llega).
 @export var dist := PackedFloat32Array()

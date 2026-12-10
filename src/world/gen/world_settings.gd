@@ -34,13 +34,15 @@ extends Resource
 @export var bosses := 4
 @export var events := 50
 @export_group("Terreno")
-## Altura de las montañas (m). Ojo: con la cámara isométrica, más altas tapan más.
-@export var mountain_height := 10.0
+## Altura de los picos de las cordilleras (m). Ojo: con la cámara isométrica, más altas tapan más.
+@export var mountain_height := 6.0
+## Forma de los picos: 0 = suaves, 1 = cortados.
+@export_range(0.0, 1.0, 0.01) var mountain_steep := 0.5
+## Separación entre picos (m).
+@export var peak_size := 6.0
 ## Relieve del suelo llano (m): bajo = casi plano.
-@export var relief := 0.6
+@export var relief := 0.2
 ## Radio (m) alrededor del inicio que se deja llano y limpio.
 @export var base_radius := 22.0
-@export var rock_color := Color(0.5, 0.45, 0.38)
-@export var rock_color_2 := Color(0.6, 0.54, 0.45)
-## Lo que sale en las laderas de las montañas.
+## Modelos hechos a mano que salen en las laderas de las montañas (ahora ninguno).
 @export var mountain_decorations: Array[DecorationData] = []
