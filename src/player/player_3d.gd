@@ -10,7 +10,8 @@ extends CharacterBody3D
 ##   clic izq.: combo · mantener: ataque cargado o ráfaga · clic der.: especial · mantener: especial cargado
 ##   atacar en el aire: ataque aéreo (caída en picado) · clic rueda: bola de fuego (gasta maná)
 ## Movimiento: WASD (relativo a la cámara) · Espacio: salto hacia donde corres · Shift: esquiva.
-## Barra de 8 huecos (1-8 / rueda): el arma del hueco elegido; hueco vacío = puños (`unarmed`).
+## Equipo: solo se usa lo que llevas puesto (`main_hand`/`off_hand`); sin arma = puños (`unarmed`). Lo recogido va a
+## la bolsa (`inventory`) y se equipa desde el panel del personaje (C). Talentos (T): `talent_ranks` y `stat()`.
 
 signal weapon_changed(weapon: Weapon3DData)
 signal health_changed(health: float, max_health: float)
@@ -20,6 +21,20 @@ signal spell_changed(spell: Spell3DData)
 signal xp_changed(level: int, xp: int, needed: int)
 ## Ha recogido un objeto del suelo (solo en el ordenador de este jugador).
 signal item_received(item: ItemData, rarity: RarityData)
+## Cambió la bolsa o lo equipado (solo en el ordenador de este jugador).
+signal inventory_changed
+signal stamina_changed(stamina: float, max_stamina: float)
+## Intentó algo sin estamina suficiente (el HUD hace parpadear la barra).
+signal stamina_denied
+## Racha de golpes (barra de combo): golpes seguidos y tiempo que queda (0..1) antes de perderla.
+signal streak_changed(hits: int, time_left: float)
+## Cambiaron los talentos o las estadísticas que dependen de ellos.
+signal stats_changed
+
+## Ranuras de equipo (el panel del personaje tiene un hueco para cada una).
+const EQUIP_SLOTS: Array[StringName] = [&"head", &"neck", &"shoulders", &"chest", &"back", &"wrists", &"hands",
+	&"waist", &"legs", &"feet", &"ring_1", &"ring_2", &"talisman_1", &"talisman_2", &"potion_1", &"potion_2",
+	&"main_hand", &"spell", &"off_hand"]
 
 @export_group("Movimiento")
 @export var move_speed := 7.5
@@ -55,12 +70,16 @@ signal item_received(item: ItemData, rarity: RarityData)
 @export_group("Equipo")
 ## El personaje (escena con Avatar3D).
 @export var avatar_scene: PackedScene
-## Barra de objetos: 8 huecos (vacío = sin arma).
-@export var hotbar: Array[Weapon3DData] = [null, null, null, null, null, null, null, null]
-## Arma cuando el hueco elegido está vacío (los puños).
+## Arma con la que empiezas.
+@export var starting_main_hand: Weapon3DData
+## Mano izquierda con la que empiezas (escudo; solo se ve con armas que lo admiten, `allows_shield`).
+@export var starting_off_hand: EquipmentData
+## Lo que llevas en la bolsa al empezar (para probar armas desde el panel del personaje).
+@export var starting_bag: Array[ItemData] = []
+## Huecos de la bolsa.
+@export var bag_size := 40
+## Arma cuando no llevas ninguna (los puños).
 @export var unarmed: Weapon3DData
-## Escudo para armas de una mano que lo admiten (allows_shield).
-@export var shield_item: EquipmentData
 
 @export_group("Vida y magia")
 @export var max_health := 100.0
@@ -74,6 +93,25 @@ signal item_received(item: ItemData, rarity: RarityData)
 @export var dash_fx: PackedScene
 @export var max_mana := 100.0
 @export var mana_regen := 12.0
+@export var health_regen := 0.0
+
+@export_group("Estamina")
+@export var max_stamina := 100.0
+## Estamina por segundo que se recupera...
+@export var stamina_regen := 35.0
+## ...pasado este rato sin gastarla.
+@export var stamina_regen_delay := 0.6
+@export var dodge_stamina_cost := 25.0
+@export var jump_stamina_cost := 0.0
+
+@export_group("Racha de golpes (barra de combo)")
+## Segundos sin golpear hasta perder la racha.
+@export var streak_timeout := 3.0
+
+@export_group("Legado (talentos)")
+## Las 4 ramas del árbol de Legado (el panel de la T las enseña).
+@export var legacy_trees: Array[TalentTree] = []
+
 @export_group("Experiencia")
 ## Experiencia que pide pasar del nivel 1 al 2.
 @export var xp_base := 100
@@ -104,10 +142,15 @@ var charging := false:
 		charging = value
 		if is_node_ready():
 			charge_particles.emitting = value
-## Hueco elegido de la barra (0..7).
-var slot_index := 0:
+## Arma y mano izquierda puestas (ruta del recurso; viajan por Sync para que los demás las vean).
+var main_hand_path := "":
 	set(value):
-		slot_index = value
+		main_hand_path = value
+		if is_node_ready():
+			_equip_weapon()
+var off_hand_path := "":
+	set(value):
+		off_hand_path = value
 		if is_node_ready():
 			_equip_weapon()
 var health := 100.0
@@ -116,10 +159,20 @@ var level := 1
 
 # --- Estado local (solo en el ordenador de este jugador) ---
 var xp := 0
-## Puntos para el árbol de Legado (1 por nivel; el árbol aún no existe).
+## Puntos para el árbol de Legado (1 por nivel).
 var legacy_points := 0
-## Objetos recogidos: {"item": ItemData, "rarity": RarityData}. Aún no hay pantalla de inventario.
+## Bolsa: {"item": ItemData, "rarity": RarityData} en orden (el panel del personaje la enseña).
 var inventory: Array[Dictionary] = []
+## Lo equipado por ranura (`EQUIP_SLOTS`): {"item": ItemData, "rarity": RarityData}.
+var equipment: Dictionary[StringName, Dictionary] = {}
+## Puntos puestos en cada talento.
+var talent_ranks: Dictionary[TalentData, int] = {}
+var stamina := 100.0
+var streak_hits := 0
+var _streak_timer := 0.0
+var _stamina_delay := 0.0
+## Valores base (los de las @export) antes de sumar talentos.
+var _base := {}
 
 var mana := 100.0
 var _hurt_timer := 0.0
@@ -213,8 +266,14 @@ func is_dead() -> bool:
 
 
 func _ready() -> void:
+	for key in [&"max_health", &"max_mana", &"mana_regen", &"health_regen", &"move_speed", &"max_stamina",
+			&"stamina_regen"]:
+		_base[key] = get(key)
 	health = max_health
 	mana = max_mana
+	stamina = max_stamina
+	if is_local():
+		_setup_starting_gear()
 	_respawn_point = position
 	add_to_group(&"players")
 	avatar = avatar_scene.instantiate() as Avatar3D
@@ -254,11 +313,6 @@ func _unhandled_input(event: InputEvent) -> void:
 		next_spell(1)
 	elif event.is_action_pressed("spell_prev"):
 		next_spell(-1)
-	else:
-		for i in hotbar.size():
-			if event.is_action_pressed("hotbar_%d" % (i + 1)):
-				slot_index = i
-				break
 
 
 ## Clic izquierdo pulsado. Según el arma: combo al momento (o al soltar si se puede cargar).
@@ -313,11 +367,14 @@ func next_spell(step: int) -> void:
 
 ## Clic de la rueda: lanza el hechizo si hay maná.
 func cast_spell() -> void:
-	if spell == null or spell.cast == null or mana < spell.mana_cost or _spell_cooldown > 0.0 or _dodge_timer > 0.0:
+	if spell == null or spell.cast == null or _spell_cooldown > 0.0 or _dodge_timer > 0.0:
+		return
+	var cost := spell_cost(spell)
+	if mana < cost:
 		return
 	_cancel_charge()
 	_cancel_attack()
-	mana -= spell.mana_cost
+	mana -= cost
 	mana_changed.emit(mana, max_mana)
 	_spell_cooldown = spell.cooldown
 	_start_attack(spell.cast, "spell%d" % spell_index)
@@ -390,7 +447,11 @@ func _tick_death(delta: float) -> void:
 		_dead_timer = 0.0
 		health = max_health
 		mana = max_mana
+		stamina = max_stamina
+		streak_hits = 0
 		health_changed.emit(health, max_health)
+		mana_changed.emit(mana, max_mana)
+		stamina_changed.emit(stamina, max_stamina)
 		global_position = _respawn_point
 		velocity = Vector3.ZERO
 		reset_physics_interpolation()
@@ -408,6 +469,18 @@ func _tick_timers(delta: float) -> void:
 	if mana < max_mana:
 		mana = minf(max_mana, mana + mana_regen * delta)
 		mana_changed.emit(mana, max_mana)
+	if health_regen > 0.0 and health < max_health:
+		health = minf(max_health, health + health_regen * delta)
+		health_changed.emit(health, max_health)
+	_stamina_delay = maxf(0.0, _stamina_delay - delta)
+	if _stamina_delay <= 0.0 and stamina < max_stamina:
+		stamina = minf(max_stamina, stamina + stamina_regen * delta)
+		stamina_changed.emit(stamina, max_stamina)
+	if streak_hits > 0:
+		_streak_timer -= delta
+		if _streak_timer <= 0.0:
+			streak_hits = 0
+		streak_changed.emit(streak_hits, clampf(_streak_timer / streak_timeout, 0.0, 1.0))
 	if not is_attacking() and _combo_timer > 0.0:
 		_combo_timer -= delta
 		if _combo_timer <= 0.0:
@@ -455,6 +528,8 @@ func _move_input() -> Vector3:
 func jump() -> void:
 	if not is_on_floor() or is_attacking() or _jump_windup > 0.0 or _dodge_timer > 0.0:
 		return
+	if not spend_stamina(jump_stamina_cost):
+		return
 	_cancel_charge()
 	_jump_direction = _move_input().normalized()
 	_jump_windup = 0.06
@@ -472,6 +547,8 @@ func _launch_jump() -> void:
 
 func dodge() -> void:
 	if _dodge_cooldown_timer > 0.0 or not is_on_floor() or _leaping:
+		return
+	if not spend_stamina(dodge_stamina_cost * maxf(0.0, 1.0 + stat(&"dodge_cost_pct"))):
 		return
 	var dir := _move_input().normalized()
 	if dir == Vector3.ZERO:
@@ -580,6 +657,8 @@ func _start_attack(attack: Attack3D, key: String, bonus: float = 1.0, speed_scal
 		_face(get_aim_target())
 	var forward := Vector3(sin(yaw), 0, cos(yaw))
 	var speed := attack.speed * speed_scale
+	if not key.begins_with("spell"):
+		speed *= 1.0 + stat(&"attack_speed_pct")
 	if attack.leap != Attack3D.Leap.NONE:
 		_start_leap(attack)
 		if attack.clip != "" and attack.land_attack:
@@ -698,6 +777,7 @@ func _fire(key: String, origin: Vector3, fire_yaw: float, bonus: float, target: 
 	if scene == null:
 		return
 	var base := spell_data.base_damage if is_spell else current_weapon.base_damage
+	base *= 1.0 + stat(&"spell_damage_pct" if is_spell else &"damage_pct")
 	var count := attack.projectiles
 	# Disparando desde el aire, los proyectiles bajan hacia el objetivo (a la altura del pecho).
 	var flat_distance := Vector2(target.x - origin.x, target.z - origin.z).length()
@@ -710,7 +790,7 @@ func _fire(key: String, origin: Vector3, fire_yaw: float, bonus: float, target: 
 		projectile.direction = Vector3(sin(a) * cos(pitch), -sin(pitch), cos(a) * cos(pitch))
 		projectile.speed = spell_data.projectile_speed if is_spell else current_weapon.projectile_speed
 		projectile.damage = base * attack.damage_multiplier * bonus
-		projectile.crit_chance = spell_data.crit_chance if is_spell else current_weapon.crit_chance
+		projectile.crit_chance = (spell_data.crit_chance if is_spell else current_weapon.crit_chance) + stat(&"crit_chance")
 		projectile.crit_multiplier = spell_data.crit_multiplier if is_spell else current_weapon.crit_multiplier
 		projectile.shooter = self
 		projectile.visual_only = not is_local()
@@ -752,12 +832,15 @@ func _on_hitbox_hit(target: Hurtbox3D, source: Hitbox3D) -> void:
 	if not is_local() or current_weapon == null or _attack == null:
 		return
 	var w := current_weapon
-	var hit := HitData.roll(w.base_damage, _attack.damage_multiplier * _attack_bonus, w.crit_chance, w.crit_multiplier)
+	var hit := HitData.roll(w.base_damage * (1.0 + stat(&"damage_pct")), _attack.damage_multiplier * _attack_bonus,
+		w.crit_chance + stat(&"crit_chance"), w.crit_multiplier)
 	var push := target.global_position - global_position
-	hit.knockback = Vector2(push.x, push.z).normalized() * w.knockback * _attack.knockback_multiplier
+	hit.knockback = Vector2(push.x, push.z).normalized() * w.knockback * _attack.knockback_multiplier \
+		* (1.0 + stat(&"knockback_pct"))
 	hit.source = self
 	hit.attack_name = StringName(_attack_key)
 	target.receive_hit(hit)
+	register_hit()
 	var strong := hit.is_crit or _attack_bonus > 1.3 or _attack.area
 	Events.hitstop_requested.emit(0.06 if strong else 0.035)
 	Events.camera_shake_requested.emit(0.25 if strong else 0.12, 0.12)
@@ -871,22 +954,262 @@ func _equip_weapon() -> void:
 		return
 	_cancel_charge()
 	_cancel_attack()
-	var item: Weapon3DData = hotbar[slot_index] if slot_index < hotbar.size() else null
+	var item := _load_item(main_hand_path) as Weapon3DData
 	current_weapon = item if item else unarmed
 	avatar.equip(current_weapon)
 	avatar.unequip(EquipmentData.Slot.OFF_HAND)
+	var off_hand := _load_item(off_hand_path) as EquipmentData
 	if current_weapon.offhand_scene:
 		var offhand := EquipmentData.new()
 		offhand.slot = EquipmentData.Slot.OFF_HAND
 		offhand.scene = current_weapon.offhand_scene
 		avatar.equip(offhand)
-	elif shield_item and current_weapon.allows_shield:
-		avatar.equip(shield_item)
+	elif off_hand and current_weapon.allows_shield:
+		avatar.equip(off_hand)
 	var box := hitbox_shape.shape as BoxShape3D
 	box.size = Vector3(current_weapon.width, 2.0, current_weapon.reach)
 	hitbox_shape.position = Vector3(0, 1.0, current_weapon.reach * 0.5 + 0.3)
 	_combo_step = 0
 	weapon_changed.emit(current_weapon)
+
+
+# --- Bolsa y equipo (solo en el ordenador del dueño; lo que se ve viaja por Sync) -----------------------
+
+func _setup_starting_gear() -> void:
+	if starting_main_hand:
+		equipment[&"main_hand"] = {"item": starting_main_hand, "rarity": null}
+	if starting_off_hand:
+		equipment[&"off_hand"] = {"item": starting_off_hand, "rarity": null}
+	for item in starting_bag:
+		if item:
+			inventory.append({"item": item, "rarity": null})
+	_sync_hands()
+
+
+func _load_item(path: String) -> Resource:
+	if path.begins_with("res://") and ResourceLoader.exists(path):
+		return load(path)
+	return null
+
+
+## Pasa lo equipado en las manos a las variables que viajan por red (y cambia el arma).
+func _sync_hands() -> void:
+	var main: Dictionary = equipment.get(&"main_hand", {})
+	var off: Dictionary = equipment.get(&"off_hand", {})
+	main_hand_path = main.item.resource_path if main else ""
+	off_hand_path = off.item.resource_path if off else ""
+	inventory_changed.emit()
+
+
+## Ranura donde va un objeto (o &"" si no se puede equipar).
+static func slot_for(item: ItemData) -> StringName:
+	if item is Weapon3DData:
+		return &"main_hand"
+	if item is EquipmentData:
+		match (item as EquipmentData).slot:
+			EquipmentData.Slot.MAIN_HAND:
+				return &"main_hand"
+			EquipmentData.Slot.OFF_HAND:
+				return &"off_hand"
+			EquipmentData.Slot.HEAD:
+				return &"head"
+			EquipmentData.Slot.BACK:
+				return &"back"
+			EquipmentData.Slot.CHEST:
+				return &"chest"
+	return &""
+
+
+func can_equip(item: ItemData, slot: StringName) -> bool:
+	return item != null and slot != &"" and slot_for(item) == slot
+
+
+## Equipa el objeto `index` de la bolsa; lo que hubiera puesto vuelve a la bolsa en su sitio.
+func equip_from_bag(index: int) -> bool:
+	if index < 0 or index >= inventory.size():
+		return false
+	var entry: Dictionary = inventory[index]
+	var slot := slot_for(entry.item)
+	if slot == &"":
+		return false
+	var old: Dictionary = equipment.get(slot, {})
+	equipment[slot] = entry
+	if old:
+		inventory[index] = old
+	else:
+		inventory.remove_at(index)
+	_sync_hands()
+	return true
+
+
+## Quita lo de una ranura y lo mete en la bolsa (en `to_index` si se da).
+func unequip(slot: StringName, to_index: int = -1) -> bool:
+	if not equipment.has(slot) or inventory.size() >= bag_size:
+		return false
+	var entry: Dictionary = equipment[slot]
+	equipment.erase(slot)
+	if to_index >= 0 and to_index <= inventory.size():
+		inventory.insert(to_index, entry)
+	else:
+		inventory.append(entry)
+	_sync_hands()
+	return true
+
+
+## Mueve un objeto dentro de la bolsa (para ordenarla arrastrando).
+func move_in_bag(from: int, to: int) -> void:
+	if from < 0 or from >= inventory.size() or from == to:
+		return
+	var entry: Dictionary = inventory[from]
+	inventory.remove_at(from)
+	inventory.insert(clampi(to, 0, inventory.size()), entry)
+	inventory_changed.emit()
+
+
+## Equipa un arma directamente (pruebas y atajos). Si estaba en la bolsa la saca de ahí.
+func equip_weapon_item(item: Weapon3DData) -> void:
+	for i in inventory.size():
+		if inventory[i].item == item:
+			equip_from_bag(i)
+			return
+	if item == null:
+		unequip(&"main_hand")
+		return
+	var old: Dictionary = equipment.get(&"main_hand", {})
+	if old:
+		inventory.append(old)
+	equipment[&"main_hand"] = {"item": item, "rarity": null}
+	_sync_hands()
+
+
+# --- Estamina y racha de golpes (solo el dueño) ---------------------------------------------------------
+
+## Gasta estamina; si no hay bastante avisa al HUD y devuelve false.
+func spend_stamina(amount: float) -> bool:
+	if amount <= 0.0:
+		return true
+	if stamina < amount:
+		stamina_denied.emit()
+		return false
+	stamina -= amount
+	_stamina_delay = stamina_regen_delay
+	stamina_changed.emit(stamina, max_stamina)
+	return true
+
+
+## Un golpe nuestro ha dado: suma a la racha (barra de combo).
+func register_hit() -> void:
+	if not is_local():
+		return
+	streak_hits += 1
+	_streak_timer = streak_timeout
+	streak_changed.emit(streak_hits, 1.0)
+
+
+# --- Legado: talentos y estadísticas (solo el dueño) ----------------------------------------------------
+
+## Suma de una estadística de todos los talentos (ver `TalentData.STATS`).
+func stat(key: StringName) -> float:
+	var total := 0.0
+	for talent in talent_ranks:
+		total += float(talent.get(key)) * talent_ranks[talent]
+	return total
+
+
+func spell_cost(s: Spell3DData) -> float:
+	return s.mana_cost * maxf(0.0, 1.0 + stat(&"spell_cost_pct"))
+
+
+func talent_rank(talent: TalentData) -> int:
+	return talent_ranks.get(talent, 0)
+
+
+func tree_of(talent: TalentData) -> TalentTree:
+	for tree in legacy_trees:
+		if talent in tree.talents:
+			return tree
+	return null
+
+
+func tree_points(tree: TalentTree) -> int:
+	var total := 0
+	for talent in tree.talents:
+		total += talent_rank(talent)
+	return total
+
+
+func _tree_points_by_id(id: StringName) -> int:
+	for tree in legacy_trees:
+		if tree.id == id:
+			return tree_points(tree)
+	return 0
+
+
+## ¿Se cumplen los requisitos del talento (sin mirar si te quedan puntos)?
+func talent_unlocked(talent: TalentData) -> bool:
+	var tree := tree_of(talent)
+	if tree == null:
+		return false
+	# los puntos de esta rama que cuentan para abrir la fila no incluyen los del propio talento
+	if tree_points(tree) - talent_rank(talent) < talent.row * tree.points_per_row:
+		return false
+	for parent in talent.requires:
+		if talent_rank(parent) < parent.max_rank:
+			return false
+	for id in talent.other_tree_points:
+		if _tree_points_by_id(id) < talent.other_tree_points[id]:
+			return false
+	return true
+
+
+func can_learn(talent: TalentData) -> bool:
+	return legacy_points > 0 and talent_rank(talent) < talent.max_rank and talent_unlocked(talent)
+
+
+func learn_talent(talent: TalentData) -> bool:
+	if not can_learn(talent):
+		return false
+	talent_ranks[talent] = talent_rank(talent) + 1
+	legacy_points -= 1
+	_recalc_stats()
+	return true
+
+
+## Quita un punto (de momento gratis, para probar) si ningún otro talento depende de él.
+func unlearn_talent(talent: TalentData) -> bool:
+	var rank := talent_rank(talent)
+	if rank <= 0:
+		return false
+	talent_ranks[talent] = rank - 1
+	for other in talent_ranks:
+		if talent_ranks[other] > 0 and not talent_unlocked(other):
+			talent_ranks[talent] = rank
+			return false
+	if talent_ranks[talent] == 0:
+		talent_ranks.erase(talent)
+	legacy_points += 1
+	_recalc_stats()
+	return true
+
+
+## Vuelve a calcular vida, maná, estamina y velocidad con los talentos.
+func _recalc_stats() -> void:
+	var health_frac := health / maxf(max_health, 1.0)
+	var mana_frac := mana / maxf(max_mana, 1.0)
+	max_health = _base.max_health + stat(&"max_health")
+	max_mana = _base.max_mana + stat(&"max_mana")
+	mana_regen = _base.mana_regen + stat(&"mana_regen")
+	health_regen = _base.health_regen + stat(&"health_regen")
+	max_stamina = _base.max_stamina + stat(&"max_stamina")
+	stamina_regen = _base.stamina_regen * (1.0 + stat(&"stamina_regen_pct"))
+	move_speed = _base.move_speed * (1.0 + stat(&"move_speed_pct"))
+	health = max_health * health_frac
+	mana = max_mana * mana_frac
+	stamina = minf(stamina, max_stamina)
+	health_changed.emit(health, max_health)
+	mana_changed.emit(mana, max_mana)
+	stamina_changed.emit(stamina, max_stamina)
+	stats_changed.emit()
 
 
 # --- Experiencia y botín (los manda el host) ----------------------------------
@@ -912,6 +1235,7 @@ func gain_xp(amount: int) -> void:
 		xp = 0
 	if levels > 0:
 		_level_up_fx.rpc()
+		stats_changed.emit()
 	xp_changed.emit(level, xp, xp_to_next())
 
 
@@ -928,6 +1252,7 @@ func receive_item(item_path: String, rarity_path: String) -> void:
 		return
 	inventory.append({"item": item, "rarity": rarity})
 	item_received.emit(item, rarity)
+	inventory_changed.emit()
 
 
 @rpc("authority", "call_local", "reliable")

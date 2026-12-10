@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="TalentData" format=3]
+
+[ext_resource type="Script" path="res://src/progression/talent_data.gd" id="1_talent"]
+[ext_resource type="Texture2D" path="res://assets/ui/kit/icons/t_vida_tree.png" id="2_icon"]
+
+[resource]
+script = ExtResource("1_talent")
+id = &"corazon_de_roble"
+display_name = "Corazón de roble"
+description = "Late despacio, pero no se para."
+icon = ExtResource("2_icon")
+max_rank = 1
+capstone = true
+row = 2
+column = 1
+max_health = 40.0
+health_regen = 1.0

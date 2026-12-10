@@ -1,21 +1,23 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://src/ui/hud_3d.gd" id="1_hud3dgd"]
-[ext_resource type="Shader" path="res://src/ui/health_orb.gdshader" id="2_healthorbg"]
-[ext_resource type="PackedScene" path="res://src/ui/hotbar_slot_3d.tscn" id="4_hotbarslot"]
 [ext_resource type="Script" path="res://src/ui/world_map_view.gd" id="5_worldmap"]
 [ext_resource type="Script" path="res://src/ui/loot_labels.gd" id="6_lootlabels"]
 [ext_resource type="PackedScene" path="res://src/ui/loot_label.tscn" id="7_lootlabel"]
 [ext_resource type="Script" path="res://src/ui/pickup_feed.gd" id="8_feed"]
 [ext_resource type="PackedScene" path="res://src/ui/pickup_entry.tscn" id="9_entry"]
-[ext_resource type="PackedScene" path="res://src/ui/xp/xp_bar_long.tscn" id="10_xplong"]
+[ext_resource type="PackedScene" path="res://src/ui/hud/xp_tube.tscn" id="10_xp"]
+[ext_resource type="PackedScene" path="res://src/ui/hud/orb.tscn" id="11_orb"]
+[ext_resource type="PackedScene" path="res://src/ui/hud/hud_bar.tscn" id="12_bar"]
+[ext_resource type="PackedScene" path="res://src/ui/hud/hud_slot.tscn" id="13_slot"]
+[ext_resource type="Texture2D" path="res://assets/ui/kit/box_frame.png" id="14_box"]
+[ext_resource type="PackedScene" path="res://src/ui/panels/character_panel.tscn" id="15_char"]
+[ext_resource type="PackedScene" path="res://src/ui/panels/talent_panel.tscn" id="16_talent"]
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_orb"]
-shader = ExtResource("2_healthorbg")
-
-[node name="HUD" type="CanvasLayer"]
+[node name="HUD" type="CanvasLayer" node_paths=PackedStringArray("character_panel", "talent_panel")]
 script = ExtResource("1_hud3dgd")
-xp_bar_scene = ExtResource("10_xplong")
+character_panel = NodePath("Panels/CharacterPanel")
+talent_panel = NodePath("Panels/TalentPanel")
 
 [node name="LootLabels" type="Control" parent="."]
 unique_name_in_owner = true
@@ -29,8 +31,136 @@ mouse_filter = 2
 script = ExtResource("6_lootlabels")
 label_scene = ExtResource("7_lootlabel")
 
-[node name="XpHolder" type="Control" parent="."]
+[node name="PickupFeed" type="VBoxContainer" parent="."]
 unique_name_in_owner = true
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -220.0
+offset_top = -150.0
+offset_right = -10.0
+offset_bottom = -40.0
+grow_horizontal = 0
+grow_vertical = 0
+mouse_filter = 2
+theme_override_constants/separation = 0
+alignment = 2
+script = ExtResource("8_feed")
+entry_scene = ExtResource("9_entry")
+
+[node name="XpTube" parent="." instance=ExtResource("10_xp")]
+unique_name_in_owner = true
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 8.0
+offset_top = -136.0
+offset_right = 28.0
+offset_bottom = 152.0
+grow_vertical = 2
+
+[node name="Console" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -200.0
+offset_top = -100.0
+offset_right = 200.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+
+[node name="Bridge" type="NinePatchRect" parent="Console"]
+layout_mode = 0
+offset_left = 80.0
+offset_top = 52.0
+offset_right = 320.0
+offset_bottom = 98.0
+mouse_filter = 2
+texture = ExtResource("14_box")
+patch_margin_left = 8
+patch_margin_top = 8
+patch_margin_right = 8
+patch_margin_bottom = 8
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+
+[node name="ComboBar" parent="Console" instance=ExtResource("12_bar")]
+unique_name_in_owner = true
+offset_left = 98.0
+offset_top = 60.0
+offset_right = 302.0
+offset_bottom = 74.0
+ghost_speed = 100.0
+ghost_delay = 0.0
+ramp = Array[Color]([Color(0.165, 0.102, 0.012, 1), Color(0.369, 0.235, 0.031, 1), Color(0.651, 0.427, 0.059, 1), Color(0.878, 0.651, 0.153, 1), Color(0.984, 0.894, 0.541, 1)])
+segments = 10
+
+[node name="StaminaBar" parent="Console" instance=ExtResource("12_bar")]
+unique_name_in_owner = true
+offset_left = 98.0
+offset_top = 76.0
+offset_right = 302.0
+offset_bottom = 90.0
+
+[node name="ComboCount" type="Label" parent="Console"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 222.0
+offset_top = 30.0
+offset_right = 300.0
+offset_bottom = 54.0
+theme_type_variation = &"BigTitleLabel"
+theme_override_colors/font_color = Color(0.98, 0.82, 0.36, 1)
+text = "x2"
+horizontal_alignment = 2
+
+[node name="HealthOrb" parent="Console" instance=ExtResource("11_orb")]
+unique_name_in_owner = true
+offset_top = 4.0
+offset_bottom = 100.0
+
+[node name="ManaOrb" parent="Console" instance=ExtResource("11_orb")]
+unique_name_in_owner = true
+offset_left = 304.0
+offset_top = 4.0
+offset_right = 400.0
+offset_bottom = 100.0
+title = "Maná"
+ramp = Array[Color]([Color(0.02, 0.039, 0.141, 1), Color(0.055, 0.122, 0.361, 1), Color(0.122, 0.263, 0.627, 1), Color(0.227, 0.478, 0.839, 1), Color(0.612, 0.816, 0.961, 1)])
+gem_color = Color(0.35, 0.6, 1, 1)
+
+[node name="WeaponSlot" parent="Console" instance=ExtResource("13_slot")]
+unique_name_in_owner = true
+offset_left = -28.0
+offset_top = 74.0
+offset_right = -4.0
+offset_bottom = 98.0
+
+[node name="SpellSlot" parent="Console" instance=ExtResource("13_slot")]
+unique_name_in_owner = true
+offset_left = 404.0
+offset_top = 74.0
+offset_right = 428.0
+offset_bottom = 98.0
+
+[node name="SpellName" type="Label" parent="Console"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 336.0
+offset_top = 56.0
+offset_right = 496.0
+offset_bottom = 72.0
+theme_type_variation = &"TitleLabel"
+text = "Bola de fuego"
+horizontal_alignment = 1
+
+[node name="Panels" type="Control" parent="."]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -39,110 +169,11 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
-[node name="PickupFeed" type="VBoxContainer" parent="."]
-unique_name_in_owner = true
-anchors_preset = 6
-anchor_left = 1.0
-anchor_top = 0.5
-anchor_right = 1.0
-anchor_bottom = 0.5
-offset_left = -220.0
-offset_top = 20.0
-offset_right = -10.0
-offset_bottom = 140.0
-grow_horizontal = 0
-mouse_filter = 2
-theme_override_constants/separation = 0
-alignment = 2
-script = ExtResource("8_feed")
-entry_scene = ExtResource("9_entry")
+[node name="CharacterPanel" parent="Panels" instance=ExtResource("15_char")]
+layout_mode = 1
 
-[node name="HealthOrb" type="ColorRect" parent="."]
-unique_name_in_owner = true
-anchors_preset = 2
-anchor_top = 1.0
-anchor_bottom = 1.0
-offset_left = 12.0
-offset_top = -92.0
-offset_right = 92.0
-offset_bottom = -12.0
-grow_vertical = 0
-material = SubResource("ShaderMaterial_orb")
-
-[node name="Bottom" type="VBoxContainer" parent="."]
-anchors_preset = 7
-anchor_left = 0.5
-anchor_top = 1.0
-anchor_right = 0.5
-anchor_bottom = 1.0
-offset_left = -160.0
-offset_top = -82.0
-offset_right = 160.0
-offset_bottom = -12.0
-grow_horizontal = 2
-grow_vertical = 0
-theme_override_constants/separation = 4
-
-[node name="Spell" type="Label" parent="Bottom"]
-unique_name_in_owner = true
-layout_mode = 2
-horizontal_alignment = 1
-theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_constants/outline_size = 4
-
-[node name="Hotbar" type="HBoxContainer" parent="Bottom"]
-unique_name_in_owner = true
-layout_mode = 2
-alignment = 1
-theme_override_constants/separation = 4
-
-[node name="Slot1" parent="Bottom/Hotbar" instance=ExtResource("4_hotbarslot")]
-layout_mode = 2
-
-[node name="Key" parent="Bottom/Hotbar/Slot1"]
-text = "1"
-
-[node name="Slot2" parent="Bottom/Hotbar" instance=ExtResource("4_hotbarslot")]
-layout_mode = 2
-
-[node name="Key" parent="Bottom/Hotbar/Slot2"]
-text = "2"
-
-[node name="Slot3" parent="Bottom/Hotbar" instance=ExtResource("4_hotbarslot")]
-layout_mode = 2
-
-[node name="Key" parent="Bottom/Hotbar/Slot3"]
-text = "3"
-
-[node name="Slot4" parent="Bottom/Hotbar" instance=ExtResource("4_hotbarslot")]
-layout_mode = 2
-
-[node name="Key" parent="Bottom/Hotbar/Slot4"]
-text = "4"
-
-[node name="Slot5" parent="Bottom/Hotbar" instance=ExtResource("4_hotbarslot")]
-layout_mode = 2
-
-[node name="Key" parent="Bottom/Hotbar/Slot5"]
-text = "5"
-
-[node name="Slot6" parent="Bottom/Hotbar" instance=ExtResource("4_hotbarslot")]
-layout_mode = 2
-
-[node name="Key" parent="Bottom/Hotbar/Slot6"]
-text = "6"
-
-[node name="Slot7" parent="Bottom/Hotbar" instance=ExtResource("4_hotbarslot")]
-layout_mode = 2
-
-[node name="Key" parent="Bottom/Hotbar/Slot7"]
-text = "7"
-
-[node name="Slot8" parent="Bottom/Hotbar" instance=ExtResource("4_hotbarslot")]
-layout_mode = 2
-
-[node name="Key" parent="Bottom/Hotbar/Slot8"]
-text = "8"
+[node name="TalentPanel" parent="Panels" instance=ExtResource("16_talent")]
+layout_mode = 1
 
 [node name="WorldMap" type="Control" parent="."]
 unique_name_in_owner = true

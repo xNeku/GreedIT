@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="TalentData" format=3]
+
+[ext_resource type="Script" path="res://src/progression/talent_data.gd" id="1_talent"]
+[ext_resource type="Texture2D" path="res://assets/ui/kit/icons/t_magia_crystal.png" id="2_icon"]
+
+[resource]
+script = ExtResource("1_talent")
+id = &"mente_amplia"
+display_name = "Mente amplia"
+description = "Más espacio para la magia."
+icon = ExtResource("2_icon")
+max_rank = 5
+row = 0
+column = 0
+max_mana = 12.0

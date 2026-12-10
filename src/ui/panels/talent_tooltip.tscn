@@ -1,0 +1,54 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/ui/panels/talent_tooltip.gd" id="1_tip"]
+
+[node name="TalentTooltip" type="VBoxContainer"]
+custom_minimum_size = Vector2(140, 0)
+theme_override_constants/separation = 1
+script = ExtResource("1_tip")
+
+[node name="Name" type="Label" parent="."]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"TitleLabel"
+text = "Talento"
+
+[node name="Rank" type="Label" parent="."]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"MutedLabel"
+text = "Fuerza · rango 0 / 5"
+
+[node name="Sep" type="HSeparator" parent="."]
+layout_mode = 2
+
+[node name="Description" type="Label" parent="."]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+theme_type_variation = &"MutedLabel"
+autowrap_mode = 3
+text = "Texto"
+
+[node name="Now" type="Label" parent="."]
+unique_name_in_owner = true
+layout_mode = 2
+text = "+10 de vida"
+
+[node name="NextTitle" type="Label" parent="."]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"MutedLabel"
+text = "Siguiente punto:"
+
+[node name="Next" type="Label" parent="."]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.6, 0.85, 0.5, 1)
+text = "+10 de vida"
+
+[node name="Missing" type="Label" parent="."]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9, 0.35, 0.28, 1)
+text = "Pide 3 puntos en Fuerza"

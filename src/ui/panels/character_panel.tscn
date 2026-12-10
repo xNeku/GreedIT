@@ -1,0 +1,456 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/ui/panels/character_panel.gd" id="1_panel"]
+[ext_resource type="PackedScene" path="res://src/ui/panels/item_slot.tscn" id="2_slot"]
+[ext_resource type="PackedScene" path="res://src/ui/panels/close_button.tscn" id="3_close"]
+[ext_resource type="Texture2D" path="res://assets/ui/kit/slot.png" id="4_inset"]
+[ext_resource type="Texture2D" path="res://assets/ui/kit/icons/slot_back.png" id="g0"]
+[ext_resource type="Texture2D" path="res://assets/ui/kit/icons/slot_chest.png" id="g1"]
+[ext_resource type="Texture2D" path="res://assets/ui/kit/icons/slot_feet.png" id="g2"]
+[ext_resource type="Texture2D" path="res://assets/ui/kit/icons/slot_hands.png" id="g3"]
+[ext_resource type="Texture2D" path="res://assets/ui/kit/icons/slot_head.png" id="g4"]
+[ext_resource type="Texture2D" path="res://assets/ui/kit/icons/slot_legs.png" id="g5"]
+[ext_resource type="Texture2D" path="res://assets/ui/kit/icons/slot_main_hand.png" id="g6"]
+[ext_resource type="Texture2D" path="res://assets/ui/kit/icons/slot_neck.png" id="g7"]
+[ext_resource type="Texture2D" path="res://assets/ui/kit/icons/slot_off_hand.png" id="g8"]
+[ext_resource type="Texture2D" path="res://assets/ui/kit/icons/slot_potion.png" id="g9"]
+[ext_resource type="Texture2D" path="res://assets/ui/kit/icons/slot_ring.png" id="g10"]
+[ext_resource type="Texture2D" path="res://assets/ui/kit/icons/slot_shoulders.png" id="g11"]
+[ext_resource type="Texture2D" path="res://assets/ui/kit/icons/slot_spell.png" id="g12"]
+[ext_resource type="Texture2D" path="res://assets/ui/kit/icons/slot_talisman.png" id="g13"]
+[ext_resource type="Texture2D" path="res://assets/ui/kit/icons/slot_waist.png" id="g14"]
+[ext_resource type="Texture2D" path="res://assets/ui/kit/icons/slot_wrists.png" id="g15"]
+
+[sub_resource type="Environment" id="DollEnv"]
+background_mode = 1
+background_color = Color(0, 0, 0, 0)
+ambient_light_source = 2
+ambient_light_color = Color(0.55, 0.52, 0.5, 1)
+ambient_light_energy = 0.6
+
+[node name="CharacterPanel" type="Control"]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_panel")
+slot_scene = ExtResource("2_slot")
+
+[node name="Row" type="HBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -500.0
+offset_top = -170.0
+offset_right = -48.0
+offset_bottom = 120.0
+grow_horizontal = 0
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/separation = 4
+alignment = 2
+
+[node name="Equip" type="PanelContainer" parent="Row"]
+layout_mode = 2
+size_flags_vertical = 0
+
+[node name="VBox" type="VBoxContainer" parent="Row/Equip"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="Header" type="HBoxContainer" parent="Row/Equip/VBox"]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="Row/Equip/VBox/Header"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"TitleLabel"
+text = "Personaje"
+
+[node name="Close" parent="Row/Equip/VBox/Header" node_paths=PackedStringArray("target") instance=ExtResource("3_close")]
+layout_mode = 2
+target = NodePath("../../../../..")
+
+[node name="Sep" type="HSeparator" parent="Row/Equip/VBox"]
+layout_mode = 2
+
+[node name="Body" type="HBoxContainer" parent="Row/Equip/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="Left" type="VBoxContainer" parent="Row/Equip/VBox/Body"]
+layout_mode = 2
+theme_override_constants/separation = 2
+
+[node name="head" parent="Row/Equip/VBox/Body/Left" instance=ExtResource("2_slot")]
+layout_mode = 2
+slot_id = &"head"
+display_name = "Cabeza"
+ghost_icon = ExtResource("g4")
+
+[node name="neck" parent="Row/Equip/VBox/Body/Left" instance=ExtResource("2_slot")]
+layout_mode = 2
+slot_id = &"neck"
+display_name = "Cuello"
+ghost_icon = ExtResource("g7")
+
+[node name="shoulders" parent="Row/Equip/VBox/Body/Left" instance=ExtResource("2_slot")]
+layout_mode = 2
+slot_id = &"shoulders"
+display_name = "Hombros"
+ghost_icon = ExtResource("g11")
+
+[node name="chest" parent="Row/Equip/VBox/Body/Left" instance=ExtResource("2_slot")]
+layout_mode = 2
+slot_id = &"chest"
+display_name = "Pecho"
+ghost_icon = ExtResource("g1")
+
+[node name="back" parent="Row/Equip/VBox/Body/Left" instance=ExtResource("2_slot")]
+layout_mode = 2
+slot_id = &"back"
+display_name = "Capa"
+ghost_icon = ExtResource("g0")
+
+[node name="wrists" parent="Row/Equip/VBox/Body/Left" instance=ExtResource("2_slot")]
+layout_mode = 2
+slot_id = &"wrists"
+display_name = "Muñecas"
+ghost_icon = ExtResource("g15")
+
+[node name="hands" parent="Row/Equip/VBox/Body/Left" instance=ExtResource("2_slot")]
+layout_mode = 2
+slot_id = &"hands"
+display_name = "Manos"
+ghost_icon = ExtResource("g3")
+
+[node name="waist" parent="Row/Equip/VBox/Body/Left" instance=ExtResource("2_slot")]
+layout_mode = 2
+slot_id = &"waist"
+display_name = "Cintura"
+ghost_icon = ExtResource("g14")
+
+[node name="DollBox" type="Control" parent="Row/Equip/VBox/Body"]
+custom_minimum_size = Vector2(112, 206)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Inset" type="NinePatchRect" parent="Row/Equip/VBox/Body/DollBox"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+texture = ExtResource("4_inset")
+patch_margin_left = 6
+patch_margin_top = 6
+patch_margin_right = 6
+patch_margin_bottom = 6
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+
+[node name="DollView" type="SubViewportContainer" parent="Row/Equip/VBox/Body/DollBox"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 4.0
+offset_top = 4.0
+offset_right = -4.0
+offset_bottom = -4.0
+tooltip_text = "Arrastra para girar"
+stretch = true
+
+[node name="Viewport" type="SubViewport" parent="Row/Equip/VBox/Body/DollBox/DollView"]
+own_world_3d = true
+transparent_bg = true
+handle_input_locally = false
+size = Vector2i(104, 198)
+render_target_update_mode = 4
+
+[node name="Env" type="WorldEnvironment" parent="Row/Equip/VBox/Body/DollBox/DollView/Viewport"]
+environment = SubResource("DollEnv")
+
+[node name="Camera" type="Camera3D" parent="Row/Equip/VBox/Body/DollBox/DollView/Viewport"]
+transform = Transform3D(1, 0, 0, 0, 0.99, 0.14, 0, -0.14, 0.99, 0, 1.45, 4)
+projection = 1
+size = 2.3
+
+[node name="Sun" type="DirectionalLight3D" parent="Row/Equip/VBox/Body/DollBox/DollView/Viewport"]
+transform = Transform3D(0.82, -0.33, 0.47, 0, 0.82, 0.57, -0.57, -0.47, 0.67, 0, 3, 2)
+light_energy = 1.3
+
+[node name="DollRoot" type="Node3D" parent="Row/Equip/VBox/Body/DollBox/DollView/Viewport"]
+unique_name_in_owner = true
+transform = Transform3D(0.94, 0, -0.34, 0, 1, 0, 0.34, 0, 0.94, 0, 0, 0)
+
+[node name="Right" type="VBoxContainer" parent="Row/Equip/VBox/Body"]
+layout_mode = 2
+theme_override_constants/separation = 2
+
+[node name="legs" parent="Row/Equip/VBox/Body/Right" instance=ExtResource("2_slot")]
+layout_mode = 2
+slot_id = &"legs"
+display_name = "Piernas"
+ghost_icon = ExtResource("g5")
+
+[node name="feet" parent="Row/Equip/VBox/Body/Right" instance=ExtResource("2_slot")]
+layout_mode = 2
+slot_id = &"feet"
+display_name = "Pies"
+ghost_icon = ExtResource("g2")
+
+[node name="ring_1" parent="Row/Equip/VBox/Body/Right" instance=ExtResource("2_slot")]
+layout_mode = 2
+slot_id = &"ring_1"
+display_name = "Anillo"
+ghost_icon = ExtResource("g10")
+
+[node name="ring_2" parent="Row/Equip/VBox/Body/Right" instance=ExtResource("2_slot")]
+layout_mode = 2
+slot_id = &"ring_2"
+display_name = "Anillo"
+ghost_icon = ExtResource("g10")
+
+[node name="talisman_1" parent="Row/Equip/VBox/Body/Right" instance=ExtResource("2_slot")]
+layout_mode = 2
+slot_id = &"talisman_1"
+display_name = "Talismán"
+ghost_icon = ExtResource("g13")
+
+[node name="talisman_2" parent="Row/Equip/VBox/Body/Right" instance=ExtResource("2_slot")]
+layout_mode = 2
+slot_id = &"talisman_2"
+display_name = "Talismán"
+ghost_icon = ExtResource("g13")
+
+[node name="potion_1" parent="Row/Equip/VBox/Body/Right" instance=ExtResource("2_slot")]
+layout_mode = 2
+slot_id = &"potion_1"
+display_name = "Brebaje"
+ghost_icon = ExtResource("g9")
+
+[node name="potion_2" parent="Row/Equip/VBox/Body/Right" instance=ExtResource("2_slot")]
+layout_mode = 2
+slot_id = &"potion_2"
+display_name = "Brebaje"
+ghost_icon = ExtResource("g9")
+
+[node name="Bottom" type="HBoxContainer" parent="Row/Equip/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 6
+alignment = 1
+
+[node name="main_hand" parent="Row/Equip/VBox/Bottom" instance=ExtResource("2_slot")]
+layout_mode = 2
+slot_id = &"main_hand"
+display_name = "Mano derecha"
+ghost_icon = ExtResource("g6")
+
+[node name="spell" parent="Row/Equip/VBox/Bottom" instance=ExtResource("2_slot")]
+layout_mode = 2
+slot_id = &"spell"
+display_name = "Hechizo"
+ghost_icon = ExtResource("g12")
+read_only = true
+
+[node name="off_hand" parent="Row/Equip/VBox/Bottom" instance=ExtResource("2_slot")]
+layout_mode = 2
+slot_id = &"off_hand"
+display_name = "Mano izquierda"
+ghost_icon = ExtResource("g8")
+
+[node name="Bag" type="PanelContainer" parent="Row"]
+layout_mode = 2
+size_flags_vertical = 0
+
+[node name="VBox" type="VBoxContainer" parent="Row/Bag"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="Header" type="HBoxContainer" parent="Row/Bag/VBox"]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="Row/Bag/VBox/Header"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"TitleLabel"
+text = "Bolsa"
+
+[node name="BagCount" type="Label" parent="Row/Bag/VBox/Header"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"MutedLabel"
+text = "0 / 40"
+
+[node name="Sep" type="HSeparator" parent="Row/Bag/VBox"]
+layout_mode = 2
+
+[node name="BagGrid" type="GridContainer" parent="Row/Bag/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/h_separation = 2
+theme_override_constants/v_separation = 2
+columns = 8
+
+[node name="Sep2" type="HSeparator" parent="Row/Bag/VBox"]
+layout_mode = 2
+
+[node name="StatsTitle" type="Label" parent="Row/Bag/VBox"]
+layout_mode = 2
+theme_type_variation = &"TitleLabel"
+text = "Estadísticas"
+
+[node name="Stats" type="GridContainer" parent="Row/Bag/VBox"]
+layout_mode = 2
+theme_override_constants/h_separation = 6
+theme_override_constants/v_separation = 0
+columns = 4
+
+[node name="LevelValueName" type="Label" parent="Row/Bag/VBox/Stats"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"MutedLabel"
+text = "Nivel"
+
+[node name="LevelValue" type="Label" parent="Row/Bag/VBox/Stats"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(38, 0)
+layout_mode = 2
+
+text = "0"
+horizontal_alignment = 2
+
+[node name="XpValueName" type="Label" parent="Row/Bag/VBox/Stats"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"MutedLabel"
+text = "Experiencia"
+
+[node name="XpValue" type="Label" parent="Row/Bag/VBox/Stats"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(38, 0)
+layout_mode = 2
+
+text = "0"
+horizontal_alignment = 2
+
+[node name="HealthValueName" type="Label" parent="Row/Bag/VBox/Stats"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"MutedLabel"
+text = "Vida"
+
+[node name="HealthValue" type="Label" parent="Row/Bag/VBox/Stats"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(38, 0)
+layout_mode = 2
+
+text = "0"
+horizontal_alignment = 2
+
+[node name="ManaValueName" type="Label" parent="Row/Bag/VBox/Stats"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"MutedLabel"
+text = "Maná"
+
+[node name="ManaValue" type="Label" parent="Row/Bag/VBox/Stats"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(38, 0)
+layout_mode = 2
+
+text = "0"
+horizontal_alignment = 2
+
+[node name="StaminaValueName" type="Label" parent="Row/Bag/VBox/Stats"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"MutedLabel"
+text = "Estamina"
+
+[node name="StaminaValue" type="Label" parent="Row/Bag/VBox/Stats"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(38, 0)
+layout_mode = 2
+
+text = "0"
+horizontal_alignment = 2
+
+[node name="DamageValueName" type="Label" parent="Row/Bag/VBox/Stats"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"MutedLabel"
+text = "Daño"
+
+[node name="DamageValue" type="Label" parent="Row/Bag/VBox/Stats"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(38, 0)
+layout_mode = 2
+
+text = "0"
+horizontal_alignment = 2
+
+[node name="CritValueName" type="Label" parent="Row/Bag/VBox/Stats"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"MutedLabel"
+text = "Crítico"
+
+[node name="CritValue" type="Label" parent="Row/Bag/VBox/Stats"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(38, 0)
+layout_mode = 2
+
+text = "0"
+horizontal_alignment = 2
+
+[node name="AttackSpeedValueName" type="Label" parent="Row/Bag/VBox/Stats"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"MutedLabel"
+text = "Vel. de ataque"
+
+[node name="AttackSpeedValue" type="Label" parent="Row/Bag/VBox/Stats"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(38, 0)
+layout_mode = 2
+
+text = "0"
+horizontal_alignment = 2
+
+[node name="SpeedValueName" type="Label" parent="Row/Bag/VBox/Stats"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"MutedLabel"
+text = "Velocidad"
+
+[node name="SpeedValue" type="Label" parent="Row/Bag/VBox/Stats"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(38, 0)
+layout_mode = 2
+
+text = "0"
+horizontal_alignment = 2
+
+[node name="LegacyValueName" type="Label" parent="Row/Bag/VBox/Stats"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"MutedLabel"
+text = "Puntos de Legado"
+
+[node name="LegacyValue" type="Label" parent="Row/Bag/VBox/Stats"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(38, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.78, 0.4, 1)
+text = "0"
+horizontal_alignment = 2

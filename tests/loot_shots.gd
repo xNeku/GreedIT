@@ -1,8 +1,6 @@
 extends Node
-## Capturas del botín y de las opciones de barra de experiencia (necesita render, no --headless).
+## Capturas del botín y de la subida de nivel (necesita render, no --headless).
 ## Uso:   godot --path . res://tests/loot_shots.tscn -- --shots=/ruta/carpeta
-
-const XP_BARS := ["res://src/ui/xp/xp_bar_long.tscn", "res://src/ui/xp/xp_bar_hotbar.tscn", "res://src/ui/xp/xp_bar_ring.tscn"]
 
 var _dir := "user://loot_shots"
 var _scene: Game3D
@@ -45,15 +43,8 @@ func _run() -> void:
 		await _shot("loot_3_night")
 		cycle.call("set_hour", 13.0)
 		await _wait(0.3)
-	# opciones de barra de experiencia (a mitad de nivel 3)
-	player.gain_xp.rpc_id(1, player.xp_to_next())
-	player.gain_xp.rpc_id(1, player.xp_to_next())
 	player.gain_xp.rpc_id(1, int(player.xp_to_next() * 0.6))
-	await _wait(0.2)
-	for i in XP_BARS.size():
-		_scene.hud.set_xp_bar(load(XP_BARS[i]))
-		await _wait(1.6)
-		await _shot("xp_%d" % i)
+	await _wait(1.0)
 	# subir de nivel (efecto)
 	player.gain_xp.rpc_id(1, player.xp_to_next())
 	await _wait(0.3)

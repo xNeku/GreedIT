@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="TalentTree" format=3]
+
+[ext_resource type="Script" path="res://src/progression/talent_tree.gd" id="1_tree"]
+[ext_resource type="Script" path="res://src/progression/talent_data.gd" id="2_talent"]
+[ext_resource type="Texture2D" path="res://assets/ui/kit/tree_fuerza.png" id="3_bg"]
+[ext_resource type="Resource" path="res://src/progression/talents/brazo_de_hierro.tres" id="t0"]
+[ext_resource type="Resource" path="res://src/progression/talents/golpe_pesado.tres" id="t1"]
+[ext_resource type="Resource" path="res://src/progression/talents/rompehuesos.tres" id="t2"]
+[ext_resource type="Resource" path="res://src/progression/talents/coloso.tres" id="t3"]
+
+[resource]
+script = ExtResource("1_tree")
+id = &"fuerza"
+display_name = "Fuerza"
+color = Color(0.78, 0.22, 0.14, 1)
+background = ExtResource("3_bg")
+points_per_row = 3
+talents = Array[ExtResource("2_talent")]([ExtResource("t0"), ExtResource("t1"), ExtResource("t2"), ExtResource("t3")])

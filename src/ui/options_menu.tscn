@@ -2,13 +2,6 @@
 
 [ext_resource type="Script" path="res://src/ui/options_menu.gd" id="1_optionsmen"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bg"]
-bg_color = Color(0.07, 0.07, 0.09, 0.92)
-content_margin_left = 12.0
-content_margin_top = 10.0
-content_margin_right = 12.0
-content_margin_bottom = 10.0
-
 [node name="OptionsMenu" type="CanvasLayer"]
 layer = 5
 script = ExtResource("1_optionsmen")
@@ -18,7 +11,6 @@ anchors_preset = 9
 anchor_bottom = 1.0
 offset_right = 330.0
 grow_vertical = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_bg")
 
 [node name="Scroll" type="ScrollContainer" parent="Panel"]
 layout_mode = 2
@@ -32,7 +24,7 @@ theme_override_constants/separation = 4
 [node name="TitleTime" type="Label" parent="Panel/Scroll/List"]
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 0.8, 0.35, 1)
-theme_override_font_sizes/font_size = 12
+theme_type_variation = &"TitleLabel"
 text = "Hora del día"
 
 [node name="HourRow" type="HBoxContainer" parent="Panel/Scroll/List"]
@@ -41,7 +33,7 @@ layout_mode = 2
 [node name="Name" type="Label" parent="Panel/Scroll/List/HourRow"]
 layout_mode = 2
 custom_minimum_size = Vector2(120, 0)
-theme_override_font_sizes/font_size = 10
+theme_override_font_sizes/font_size = 9
 text = "Hora"
 
 [node name="Hour" type="HSlider" parent="Panel/Scroll/List/HourRow"]
@@ -57,7 +49,7 @@ step = 0.05
 layout_mode = 2
 custom_minimum_size = Vector2(44, 0)
 horizontal_alignment = 2
-theme_override_font_sizes/font_size = 10
+theme_override_font_sizes/font_size = 9
 text = "0"
 
 [node name="TimeButtons" type="HBoxContainer" parent="Panel/Scroll/List"]
@@ -67,34 +59,34 @@ layout_mode = 2
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_font_sizes/font_size = 10
+theme_override_font_sizes/font_size = 9
 text = "Amanecer"
 
 [node name="Noon" type="Button" parent="Panel/Scroll/List/TimeButtons"]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_font_sizes/font_size = 10
+theme_override_font_sizes/font_size = 9
 text = "Mediodía"
 
 [node name="Dusk" type="Button" parent="Panel/Scroll/List/TimeButtons"]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_font_sizes/font_size = 10
+theme_override_font_sizes/font_size = 9
 text = "Atardecer"
 
 [node name="Night" type="Button" parent="Panel/Scroll/List/TimeButtons"]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_font_sizes/font_size = 10
+theme_override_font_sizes/font_size = 9
 text = "Noche"
 
 [node name="Paused" type="CheckBox" parent="Panel/Scroll/List"]
 unique_name_in_owner = true
 layout_mode = 2
-theme_override_font_sizes/font_size = 10
+theme_override_font_sizes/font_size = 9
 text = "Parar el tiempo"
 
 [node name="DayMinutesRow" type="HBoxContainer" parent="Panel/Scroll/List"]
@@ -103,7 +95,7 @@ layout_mode = 2
 [node name="Name" type="Label" parent="Panel/Scroll/List/DayMinutesRow"]
 layout_mode = 2
 custom_minimum_size = Vector2(120, 0)
-theme_override_font_sizes/font_size = 10
+theme_override_font_sizes/font_size = 9
 text = "Duración del día"
 
 [node name="DayMinutes" type="HSlider" parent="Panel/Scroll/List/DayMinutesRow"]
@@ -119,13 +111,13 @@ step = 1.0
 layout_mode = 2
 custom_minimum_size = Vector2(44, 0)
 horizontal_alignment = 2
-theme_override_font_sizes/font_size = 10
+theme_override_font_sizes/font_size = 9
 text = "0"
 
 [node name="TitleLight" type="Label" parent="Panel/Scroll/List"]
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 0.8, 0.35, 1)
-theme_override_font_sizes/font_size = 12
+theme_type_variation = &"TitleLabel"
 text = "Luz"
 
 [node name="SunStrengthRow" type="HBoxContainer" parent="Panel/Scroll/List"]
@@ -134,7 +126,7 @@ layout_mode = 2
 [node name="Name" type="Label" parent="Panel/Scroll/List/SunStrengthRow"]
 layout_mode = 2
 custom_minimum_size = Vector2(120, 0)
-theme_override_font_sizes/font_size = 10
+theme_override_font_sizes/font_size = 9
 text = "Sol"
 
 [node name="SunStrength" type="HSlider" parent="Panel/Scroll/List/SunStrengthRow"]
@@ -150,7 +142,7 @@ step = 0.05
 layout_mode = 2
 custom_minimum_size = Vector2(44, 0)
 horizontal_alignment = 2
-theme_override_font_sizes/font_size = 10
+theme_override_font_sizes/font_size = 9
 text = "0"
 
 [node name="MoonStrengthRow" type="HBoxContainer" parent="Panel/Scroll/List"]
@@ -159,7 +151,7 @@ layout_mode = 2
 [node name="Name" type="Label" parent="Panel/Scroll/List/MoonStrengthRow"]
 layout_mode = 2
 custom_minimum_size = Vector2(120, 0)
-theme_override_font_sizes/font_size = 10
+theme_override_font_sizes/font_size = 9
 text = "Luna"
 
 [node name="MoonStrength" type="HSlider" parent="Panel/Scroll/List/MoonStrengthRow"]
@@ -175,7 +167,7 @@ step = 0.05
 layout_mode = 2
 custom_minimum_size = Vector2(44, 0)
 horizontal_alignment = 2
-theme_override_font_sizes/font_size = 10
+theme_override_font_sizes/font_size = 9
 text = "0"
 
 [node name="DayAmbientRow" type="HBoxContainer" parent="Panel/Scroll/List"]
@@ -184,7 +176,7 @@ layout_mode = 2
 [node name="Name" type="Label" parent="Panel/Scroll/List/DayAmbientRow"]
 layout_mode = 2
 custom_minimum_size = Vector2(120, 0)
-theme_override_font_sizes/font_size = 10
+theme_override_font_sizes/font_size = 9
 text = "Ambiente de día"
 
 [node name="DayAmbient" type="HSlider" parent="Panel/Scroll/List/DayAmbientRow"]
@@ -200,7 +192,7 @@ step = 0.05
 layout_mode = 2
 custom_minimum_size = Vector2(44, 0)
 horizontal_alignment = 2
-theme_override_font_sizes/font_size = 10
+theme_override_font_sizes/font_size = 9
 text = "0"
 
 [node name="NightAmbientRow" type="HBoxContainer" parent="Panel/Scroll/List"]
@@ -209,7 +201,7 @@ layout_mode = 2
 [node name="Name" type="Label" parent="Panel/Scroll/List/NightAmbientRow"]
 layout_mode = 2
 custom_minimum_size = Vector2(120, 0)
-theme_override_font_sizes/font_size = 10
+theme_override_font_sizes/font_size = 9
 text = "Ambiente de noche"
 
 [node name="NightAmbient" type="HSlider" parent="Panel/Scroll/List/NightAmbientRow"]
@@ -225,7 +217,7 @@ step = 0.05
 layout_mode = 2
 custom_minimum_size = Vector2(44, 0)
 horizontal_alignment = 2
-theme_override_font_sizes/font_size = 10
+theme_override_font_sizes/font_size = 9
 text = "0"
 
 [node name="TorchesRow" type="HBoxContainer" parent="Panel/Scroll/List"]
@@ -234,7 +226,7 @@ layout_mode = 2
 [node name="Name" type="Label" parent="Panel/Scroll/List/TorchesRow"]
 layout_mode = 2
 custom_minimum_size = Vector2(120, 0)
-theme_override_font_sizes/font_size = 10
+theme_override_font_sizes/font_size = 9
 text = "Antorchas"
 
 [node name="Torches" type="HSlider" parent="Panel/Scroll/List/TorchesRow"]
@@ -250,7 +242,7 @@ step = 0.1
 layout_mode = 2
 custom_minimum_size = Vector2(44, 0)
 horizontal_alignment = 2
-theme_override_font_sizes/font_size = 10
+theme_override_font_sizes/font_size = 9
 text = "0"
 
 [node name="NightBandsRow" type="HBoxContainer" parent="Panel/Scroll/List"]
@@ -259,7 +251,7 @@ layout_mode = 2
 [node name="Name" type="Label" parent="Panel/Scroll/List/NightBandsRow"]
 layout_mode = 2
 custom_minimum_size = Vector2(120, 0)
-theme_override_font_sizes/font_size = 10
+theme_override_font_sizes/font_size = 9
 text = "Bandas de noche (0 = suave)"
 
 [node name="NightBands" type="HSlider" parent="Panel/Scroll/List/NightBandsRow"]
@@ -275,13 +267,13 @@ step = 1.0
 layout_mode = 2
 custom_minimum_size = Vector2(44, 0)
 horizontal_alignment = 2
-theme_override_font_sizes/font_size = 10
+theme_override_font_sizes/font_size = 9
 text = "0"
 
 [node name="TitleImage" type="Label" parent="Panel/Scroll/List"]
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 0.8, 0.35, 1)
-theme_override_font_sizes/font_size = 12
+theme_type_variation = &"TitleLabel"
 text = "Imagen"
 
 [node name="ExposureRow" type="HBoxContainer" parent="Panel/Scroll/List"]
@@ -290,7 +282,7 @@ layout_mode = 2
 [node name="Name" type="Label" parent="Panel/Scroll/List/ExposureRow"]
 layout_mode = 2
 custom_minimum_size = Vector2(120, 0)
-theme_override_font_sizes/font_size = 10
+theme_override_font_sizes/font_size = 9
 text = "Brillo"
 
 [node name="Exposure" type="HSlider" parent="Panel/Scroll/List/ExposureRow"]
@@ -306,7 +298,7 @@ step = 0.05
 layout_mode = 2
 custom_minimum_size = Vector2(44, 0)
 horizontal_alignment = 2
-theme_override_font_sizes/font_size = 10
+theme_override_font_sizes/font_size = 9
 text = "0"
 
 [node name="ContrastRow" type="HBoxContainer" parent="Panel/Scroll/List"]
@@ -315,7 +307,7 @@ layout_mode = 2
 [node name="Name" type="Label" parent="Panel/Scroll/List/ContrastRow"]
 layout_mode = 2
 custom_minimum_size = Vector2(120, 0)
-theme_override_font_sizes/font_size = 10
+theme_override_font_sizes/font_size = 9
 text = "Contraste"
 
 [node name="Contrast" type="HSlider" parent="Panel/Scroll/List/ContrastRow"]
@@ -331,7 +323,7 @@ step = 0.02
 layout_mode = 2
 custom_minimum_size = Vector2(44, 0)
 horizontal_alignment = 2
-theme_override_font_sizes/font_size = 10
+theme_override_font_sizes/font_size = 9
 text = "0"
 
 [node name="SaturationRow" type="HBoxContainer" parent="Panel/Scroll/List"]
@@ -340,7 +332,7 @@ layout_mode = 2
 [node name="Name" type="Label" parent="Panel/Scroll/List/SaturationRow"]
 layout_mode = 2
 custom_minimum_size = Vector2(120, 0)
-theme_override_font_sizes/font_size = 10
+theme_override_font_sizes/font_size = 9
 text = "Saturación"
 
 [node name="Saturation" type="HSlider" parent="Panel/Scroll/List/SaturationRow"]
@@ -356,7 +348,7 @@ step = 0.02
 layout_mode = 2
 custom_minimum_size = Vector2(44, 0)
 horizontal_alignment = 2
-theme_override_font_sizes/font_size = 10
+theme_override_font_sizes/font_size = 9
 text = "0"
 
 [node name="TemperatureRow" type="HBoxContainer" parent="Panel/Scroll/List"]
@@ -365,7 +357,7 @@ layout_mode = 2
 [node name="Name" type="Label" parent="Panel/Scroll/List/TemperatureRow"]
 layout_mode = 2
 custom_minimum_size = Vector2(120, 0)
-theme_override_font_sizes/font_size = 10
+theme_override_font_sizes/font_size = 9
 text = "Temperatura"
 
 [node name="Temperature" type="HSlider" parent="Panel/Scroll/List/TemperatureRow"]
@@ -381,7 +373,7 @@ step = 0.05
 layout_mode = 2
 custom_minimum_size = Vector2(44, 0)
 horizontal_alignment = 2
-theme_override_font_sizes/font_size = 10
+theme_override_font_sizes/font_size = 9
 text = "0"
 
 [node name="VignetteRow" type="HBoxContainer" parent="Panel/Scroll/List"]
@@ -390,7 +382,7 @@ layout_mode = 2
 [node name="Name" type="Label" parent="Panel/Scroll/List/VignetteRow"]
 layout_mode = 2
 custom_minimum_size = Vector2(120, 0)
-theme_override_font_sizes/font_size = 10
+theme_override_font_sizes/font_size = 9
 text = "Viñeta"
 
 [node name="Vignette" type="HSlider" parent="Panel/Scroll/List/VignetteRow"]
@@ -406,7 +398,7 @@ step = 0.05
 layout_mode = 2
 custom_minimum_size = Vector2(44, 0)
 horizontal_alignment = 2
-theme_override_font_sizes/font_size = 10
+theme_override_font_sizes/font_size = 9
 text = "0"
 
 [node name="ShadowTintAmountRow" type="HBoxContainer" parent="Panel/Scroll/List"]
@@ -415,7 +407,7 @@ layout_mode = 2
 [node name="Name" type="Label" parent="Panel/Scroll/List/ShadowTintAmountRow"]
 layout_mode = 2
 custom_minimum_size = Vector2(120, 0)
-theme_override_font_sizes/font_size = 10
+theme_override_font_sizes/font_size = 9
 text = "Tinte de sombras"
 
 [node name="ShadowTintAmount" type="HSlider" parent="Panel/Scroll/List/ShadowTintAmountRow"]
@@ -431,7 +423,7 @@ step = 0.05
 layout_mode = 2
 custom_minimum_size = Vector2(44, 0)
 horizontal_alignment = 2
-theme_override_font_sizes/font_size = 10
+theme_override_font_sizes/font_size = 9
 text = "0"
 
 [node name="PixelSizeRow" type="HBoxContainer" parent="Panel/Scroll/List"]
@@ -440,7 +432,7 @@ layout_mode = 2
 [node name="Name" type="Label" parent="Panel/Scroll/List/PixelSizeRow"]
 layout_mode = 2
 custom_minimum_size = Vector2(120, 0)
-theme_override_font_sizes/font_size = 10
+theme_override_font_sizes/font_size = 9
 text = "Tamaño del píxel"
 
 [node name="PixelSize" type="HSlider" parent="Panel/Scroll/List/PixelSizeRow"]
@@ -456,26 +448,26 @@ step = 0.5
 layout_mode = 2
 custom_minimum_size = Vector2(44, 0)
 horizontal_alignment = 2
-theme_override_font_sizes/font_size = 10
+theme_override_font_sizes/font_size = 9
 text = "0"
 
 [node name="Copy" type="Button" parent="Panel/Scroll/List"]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_font_sizes/font_size = 10
+theme_override_font_sizes/font_size = 9
 text = "Copiar ajustes"
 
 [node name="Resume" type="Button" parent="Panel/Scroll/List"]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_font_sizes/font_size = 10
+theme_override_font_sizes/font_size = 9
 text = "Volver al juego"
 
 [node name="Leave" type="Button" parent="Panel/Scroll/List"]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_font_sizes/font_size = 10
+theme_override_font_sizes/font_size = 9
 text = "Salir al menú"

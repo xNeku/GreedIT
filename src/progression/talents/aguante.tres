@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="TalentData" format=3]
+
+[ext_resource type="Script" path="res://src/progression/talent_data.gd" id="1_talent"]
+[ext_resource type="Texture2D" path="res://assets/ui/kit/icons/t_vida_potion.png" id="2_icon"]
+
+[resource]
+script = ExtResource("1_talent")
+id = &"aguante"
+display_name = "Aguante"
+description = "Un aliento más que los demás."
+icon = ExtResource("2_icon")
+max_rank = 3
+row = 0
+column = 2
+max_stamina = 15.0

@@ -1,0 +1,64 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/ui/hud/hud_orb.gd" id="1_orb"]
+[ext_resource type="Shader" path="res://src/ui/hud/orb_liquid.gdshader" id="2_shader"]
+[ext_resource type="Texture2D" path="res://assets/ui/kit/orb_socket.png" id="3_socket"]
+[ext_resource type="Texture2D" path="res://assets/ui/kit/gem_setting.png" id="4_setting"]
+[ext_resource type="Texture2D" path="res://assets/ui/kit/gem.png" id="5_gem"]
+
+[sub_resource type="ShaderMaterial" id="Liquid"]
+shader = ExtResource("2_shader")
+shader_parameter/pixels = 70.0
+
+[node name="Orb" type="Control"]
+custom_minimum_size = Vector2(96, 96)
+layout_mode = 3
+anchors_preset = 0
+offset_right = 96.0
+offset_bottom = 96.0
+mouse_filter = 1
+script = ExtResource("1_orb")
+
+[node name="Liquid" type="ColorRect" parent="."]
+layout_mode = 0
+offset_left = 13.0
+offset_top = 13.0
+offset_right = 83.0
+offset_bottom = 83.0
+mouse_filter = 2
+material = SubResource("Liquid")
+
+[node name="Socket" type="TextureRect" parent="."]
+layout_mode = 0
+offset_right = 96.0
+offset_bottom = 96.0
+mouse_filter = 2
+texture = ExtResource("3_socket")
+
+[node name="GemSetting" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 41.0
+offset_top = -3.0
+offset_right = 56.0
+offset_bottom = 12.0
+mouse_filter = 2
+texture = ExtResource("4_setting")
+
+[node name="Gem" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 43.0
+offset_top = -1.0
+offset_right = 54.0
+offset_bottom = 10.0
+mouse_filter = 2
+texture = ExtResource("5_gem")
+
+[node name="Value" type="Label" parent="."]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = -40.0
+offset_top = -20.0
+offset_right = 136.0
+offset_bottom = -6.0
+horizontal_alignment = 1
+text = "Vida  100 / 100"

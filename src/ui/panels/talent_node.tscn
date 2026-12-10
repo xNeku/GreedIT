@@ -1,0 +1,62 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/ui/panels/talent_node.gd" id="1_node"]
+[ext_resource type="Texture2D" path="res://assets/ui/kit/node_frame.png" id="2_iron"]
+[ext_resource type="Texture2D" path="res://assets/ui/kit/node_frame_gold.png" id="3_gold"]
+[ext_resource type="Texture2D" path="res://assets/ui/kit/capstone_frame.png" id="4_capiron"]
+[ext_resource type="Texture2D" path="res://assets/ui/kit/capstone_frame_gold.png" id="5_capgold"]
+
+[sub_resource type="StyleBoxFlat" id="RankBack"]
+content_margin_left = 1.0
+content_margin_right = 1.0
+bg_color = Color(0.03, 0.025, 0.02, 0.9)
+
+[node name="TalentNode" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 26.0
+offset_bottom = 26.0
+script = ExtResource("1_node")
+frame_iron = ExtResource("2_iron")
+frame_gold = ExtResource("3_gold")
+capstone_iron = ExtResource("4_capiron")
+capstone_gold = ExtResource("5_capgold")
+
+[node name="Frame" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+texture = ExtResource("2_iron")
+
+[node name="Icon" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -8.0
+offset_top = -8.0
+offset_right = 8.0
+offset_bottom = 8.0
+mouse_filter = 2
+
+[node name="Rank" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -12.0
+offset_top = -6.0
+offset_right = 4.0
+offset_bottom = 6.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_styles/normal = SubResource("RankBack")
+text = "0/5"
+horizontal_alignment = 1
+vertical_alignment = 1

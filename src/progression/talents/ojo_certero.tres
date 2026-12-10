@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="TalentData" format=3]
+
+[ext_resource type="Script" path="res://src/progression/talent_data.gd" id="1_talent"]
+[ext_resource type="Texture2D" path="res://assets/ui/kit/icons/t_agilidad_eye.png" id="2_icon"]
+[ext_resource type="Resource" path="res://src/progression/talents/manos_rapidas.tres" id="3_req0"]
+
+[resource]
+script = ExtResource("1_talent")
+id = &"ojo_certero"
+display_name = "Ojo certero"
+description = "Ves el hueco en la guardia."
+icon = ExtResource("2_icon")
+max_rank = 5
+row = 1
+column = 1
+requires = Array[ExtResource("1_talent")]([ExtResource("3_req0")])
+crit_chance = 0.02

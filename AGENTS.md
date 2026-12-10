@@ -41,22 +41,29 @@ assets/                 arte (solo datos, sin lógica)
     pixel_look_import.gd  script de importación de todos los modelos (estilo del juego)
   materials/            world_lit.gdshader: el material de todo el juego
   vfx/binbun/           efectos de BinbunVFX (CC0, de prueba): fuego, rayo y estados (ver assets/vfx/README.md)
-  ui/icons/             iconos de objetos (barra de 8 huecos)
+  ui/icons/             iconos de objetos (bolsa, equipo, HUD)
+  ui/kit/               arte de la interfaz (marcos, huecos, orbes, tubo, iconos de talentos y de ranuras): lo GENERA
+                        tools/gen_ui_kit.py (no se pinta a mano; se cambia el script y se vuelve a ejecutar)
+  ui/fonts/             Jacquard 12 (títulos) y Jersey 10 (texto), OFL
 src/
   autoload/             Events (bus de señales), GameFeel (hitstop, pantalla completa), Net (solo / host / unirse)
   characters/           Avatar3D, hero/ (el personaje), base/ (materiales y shaders del cuerpo base)
   equipment/            ItemData, EquipmentData, Weapon3DData, Attack3D, Spell3DData; items/ (.tres) y weapons/ (bō)
   combat/               HitData, Hitbox3D, Hurtbox3D, Projectile3D, Explosion3D, DamageLabel3D, OneShotFX,
                         projectiles/, fx/
-  player/               Player3D
+  player/               Player3D (equipo, bolsa, estamina, racha de golpes, talentos)
+  progression/          TalentData y TalentTree: árbol de Legado (talents/*.tres, trees/*.tres)
   enemies/              Mob3D (mob.tscn) + MobData (types/*.tres), MobDirector (aparición), muñeco de entrenamiento
   loot/                 LootDirector (botín y experiencia al matar), LootDrop (objeto en el suelo), RarityData
                         (rarities/*.tres), LootTable (tables/*.tres), fx/ (haz, anillo, chispas, subir de nivel)
   world/                Game3D (red + jugadores), game_3d.tscn (el mundo), DayNightCycle, FollowCamera3D, PixelView + filtro
     gen/                generador de mundo: WorldGenerator (mapa grande), WorldStreamer (trozos), WorldSettings,
                         BiomeData, DecorationData; normal/ = reglas y biomas del mundo normal (.tres)
-  ui/                   menú principal, HUD (orbe de vida + barra de 8 huecos, nombres del botín, lista de lo
-                        recogido, barra de experiencia: xp/ con 3 opciones), mapa de prueba (M)
+  ui/                   menú principal, menú de Esc, HUD (hud_3d), nombres del botín, lista de lo recogido, mapa (M)
+    hud/                orbes de vida y maná, barras (estamina, combo), tubo de experiencia, shaders pixelados
+    panels/             personaje y bolsa (C), árbol de Legado (T), huecos de objeto, ayudas (tooltips)
+    theme/              greedit_theme.tres: el tema de TODA la interfaz (puesto en el proyecto)
+tools/                  scripts sueltos (gen_ui_kit.py)
 tests/                  test de humo y test de red (host + cliente)
 docs/                   GDD y backlog
 ```
@@ -129,6 +136,17 @@ jugadores (`_spawn_player` corre en todos los peers y pone el dueño). Un client
   - **Interpolación de física** activada en el proyecto: lo que se mueve en
     `_physics_process` se dibuja suave aunque la pantalla vaya a 120 Hz. La cámara lee
     `get_global_transform_interpolated()` y tiene la interpolación apagada (se mueve en `_process`).
+- **Interfaz** (encargada por el dueño con referencias de Diablo / Path of Exile; capturas: `tests/ui_shots.tscn`):
+  - Pixel art en la rejilla de la UI (960x540 ampliado x2): 1 unidad = 1 píxel del kit. Hierro ennegrecido con óxido y
+    algún toque de latón; rampas de 5 tonos con tramado, como el suelo. Todo el arte sale de `tools/gen_ui_kit.py`.
+  - Tema global `src/ui/theme/greedit_theme.tres`: paneles con el marco de hierro, botones, ayudas y las variantes
+    `TitleLabel` (Jacquard), `BigTitleLabel` (números grandes), `MutedLabel` y `BoxPanel`. Las fuentes pixel solo se ven
+    nítidas a su tamaño: texto a 9 y títulos a 10 (con `FontVariation` que los cuadra a la rejilla), grandes a 21.
+  - HUD: abajo los orbes de vida y maná (`HudOrb`, shader de líquido con remolino) unidos por un puente con la barra de
+    combo (amarilla, racha de golpes) y la de estamina (verde); a los lados el arma puesta y el hechizo. A la izquierda
+    el tubo de experiencia (`XpBar`). Lo que se toca con el ratón (orbes, tubo) enseña sus números al pasar por encima.
+  - Paneles: **C** = personaje (equipo alrededor del muñeco 3D, que gira arrastrando) + bolsa + estadísticas;
+    **T** = árbol de Legado. Esc los cierra antes que el menú. Los huecos se arrastran o se usan con clic derecho.
 - **Mundo generado** (diseño en `docs/GDD.md` §2; forma probada en el World Lab,
   https://claude.ai/artifact/N2H9aTAHKYeqoNqyyE3R6k):
   - `WorldGenerator` saca de la **semilla** el mapa grande (`WorldMap`: celdas de ~35 m con bioma, montaña, camino,
@@ -161,7 +179,7 @@ jugadores (`_spawn_player` corre en todos los peers y pone el dueño). Un client
   flotar, vibración y sonido. Los bichos de nivel alto suben las rarezas buenas (`luck_per_level`). El objeto
   (`LootDrop`) cae en un arco y se recoge pasando por encima; su nombre lo pinta el HUD (`LootLabels`, nítido y sin
   pisarse). Nivel: `Player3D.level` (sincronizado), `xp`, `xp_to_next()`, 1 punto de Legado por nivel
-  (`legacy_points`); lo recogido va a `Player3D.inventory` (aún sin pantalla). **Tecla L** (prueba, solo el host):
+  (`legacy_points`); lo recogido va a la bolsa (`Player3D.inventory`, panel C). **Tecla L** (prueba, solo el host):
   tira un objeto de cada rareza delante de ti. Capturas: `tests/loot_shots.tscn` (con render).
 - **Personaje** = `Avatar3D` (`src/characters/hero/hero.tscn`): la Universal Animation Library de Quaternius
   (`UAL1_Standard.glb`: esqueleto + animaciones; su maniquí va oculto) **retargeteada** al humanoide de Godot
@@ -173,8 +191,18 @@ jugadores (`_spawn_player` corre en todos los peers y pone el dueño). Un client
   en el editor). Cuando lleve ropa encima, el cuerpo debe usar `body_male_covered_material.tres` (solo dibuja cuello
   y cabeza) para que no asome por la ropa.
 - **Jugador** = `Player3D`: el dueño simula; por `Sync` viajan posición, `yaw`, `net_anim` ("clip#contador#velocidad"),
-  `charging`, el hueco elegido (`slot_index`) y la vida. Barra de 8 huecos (`hotbar`, teclas 1-8); hueco vacío =
-  `unarmed` (puños). Al morir reaparece en su punto de salida; tras un golpe es invulnerable un momento.
+  `charging`, las manos (`main_hand_path`, `off_hand_path`: ruta del recurso), el nivel y la vida. Al morir reaparece
+  en su punto de salida; tras un golpe es invulnerable un momento.
+  - **Equipo**: solo se usa lo que llevas puesto (no hay barra de objetos). `equipment` (ranuras de `EQUIP_SLOTS`) y la
+    bolsa `inventory` viven en su ordenador; `equip_from_bag`, `unequip`, `move_in_bag`, `slot_for(item)`. Sin arma =
+    `unarmed` (puños). Empieza con `starting_main_hand`, `starting_off_hand` y `starting_bag` (las armas de prueba).
+  - **Estamina** (`max_stamina`, `stamina_regen` tras `stamina_regen_delay`): la esquiva gasta `dodge_stamina_cost`
+    (`jump_stamina_cost` está a 0); sin bastante, `stamina_denied` hace parpadear la barra.
+  - **Racha de golpes** (barra de combo): `register_hit()` en cada golpe nuestro (cuerpo a cuerpo, proyectil o
+    explosión); se pierde a los `streak_timeout` s sin pegar. De momento solo se enseña (el diseño de qué da, pendiente).
+  - **Legado** (talentos, GDD §4): `legacy_trees` (4 `TalentTree`), `talent_ranks`, `learn_talent`/`unlearn_talent`,
+    `stat(clave)` suma lo de los talentos (`TalentData.STATS`: vida, maná, daño, velocidad...) y `_recalc_stats()` lo
+    aplica. Los talentos de ahora son **de ejemplo** (`src/progression/talents/`): el diseño de verdad es del dueño.
 - **Movimiento**: WASD relativo a la cámara. Salto estilo Conquer (se agacha y sale hacia donde corres; en lo alto
   esquivas golpes, `dodge_height`), aterrizaje con polvo. Shift = esquiva. Los ataques en el aire se hacen en el
   aire, sin caer en picado.
@@ -184,10 +212,10 @@ jugadores (`_spawn_player` corre en todos los peers y pone el dueño). Un client
   Cada `Attack3D` dice: animación y velocidad, momento del golpe (`hit_time`/`hit_window` en 0..1), daño, área,
   avance (`lunge`), salto (`leap` hacia el ratón o hacia atrás, con `land_attack` al aterrizar), caída en picado
   (`plunge`), proyectiles (cuántos, abanico, escena, tamaño) y efecto (`fx_scene`).
-  Para añadir un arma: duplica un `.tres` de `src/equipment/items/`, ponle icono (`assets/ui/icons/`) y métela en un
-  hueco de `hotbar` en `player_3d.tscn`. El bō es una escena propia (`src/equipment/weapons/bo_staff.tscn`).
+  Para añadir un arma: duplica un `.tres` de `src/equipment/items/`, ponle icono (`assets/ui/icons/`) y métela en
+  `starting_bag` de `player_3d.tscn` (o en una tabla de botín). El bō es una escena propia (`src/equipment/weapons/bo_staff.tscn`).
 - **Hechizos**: `Player3D.spells` (lista de `Spell3DData`); **girar la rueda** cambia de hechizo (`spell_index`, el HUD
-  lo enseña encima de la barra) y el **clic de la rueda** lo lanza. Cada `.tres` (`fireball`, `fire_bolt`, `lightning_ball`,
+  lo enseña junto al orbe de maná) y el **clic de la rueda** lo lanza. Cada `.tres` (`fireball`, `fire_bolt`, `lightning_ball`,
   `lightning_bolt`) dice maná, enfriamiento, daño y su `cast` (un Attack3D con el proyectil). Los proyectiles con
   `explosion_scene` explotan (`Explosion3D`: daño en área, solo en el dueño). Los de prueba usan los efectos de
   BinbunVFX (`assets/vfx/binbun`) metidos dentro de nuestras escenas (`src/combat/projectiles`, `src/combat/fx`).

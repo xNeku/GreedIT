@@ -1,70 +1,119 @@
 class_name HUD3D
 extends CanvasLayer
-## HUD: orbe de vida (abajo a la izquierda, estilo Diablo), la barra de 8 huecos (1-8) y, encima, el hechizo
-## elegido (rueda del ratón para cambiarlo); la barra de experiencia, los nombres de los objetos del suelo y la lista
-## de lo que vas recogiendo.
+## HUD estilo Diablo: abajo en el centro los orbes de vida y maná unidos por un puente con la barra de combo (racha
+## de golpes, amarilla) y la de estamina (verde); a los lados el arma que llevas y el hechizo elegido. A la izquierda
+## el tubo de la experiencia. También los nombres de los objetos del suelo, la lista de lo recogido y los paneles
+## (C = personaje y bolsa, T = árbol de Legado).
 
-## Barra de experiencia (hay varias opciones: `src/ui/xp/xp_bar_*.tscn`).
-@export var xp_bar_scene: PackedScene
 ## La vista del mundo (para poner los nombres de los objetos del suelo encima de ellos).
 @export var pixel_view: PixelView
+@export var character_panel: CharacterPanel
+@export var talent_panel: TalentPanel
+## Segundos que se ve el nombre del hechizo al cambiarlo con la rueda.
+@export var spell_name_time := 1.4
 
-@onready var health_orb: ColorRect = %HealthOrb
+@onready var health_orb: HudOrb = %HealthOrb
+@onready var mana_orb: HudOrb = %ManaOrb
+@onready var stamina_bar: HudBar = %StaminaBar
+@onready var combo_bar: HudBar = %ComboBar
+@onready var combo_count: Label = %ComboCount
+@onready var weapon_slot: HudSlot = %WeaponSlot
+@onready var spell_slot: HudSlot = %SpellSlot
+@onready var spell_name: Label = %SpellName
+@onready var xp_bar: XpBar = %XpTube
 ## Mapa de prueba del mundo (tecla M).
 @onready var world_map: WorldMapView = %WorldMap
-@onready var slots: Array[HotbarSlot3D] = []
 
 var player: Player3D
-var xp_bar: XpBar
+var _spell_tween: Tween
+var _combo_tween: Tween
+var _last_hits := 0
 
 
 func _ready() -> void:
-	for child in %Hotbar.get_children():
-		if child is HotbarSlot3D:
-			slots.append(child)
 	%LootLabels.pixel_view = pixel_view
-	set_xp_bar(xp_bar_scene)
-
-
-## Cambia la barra de experiencia por otra escena (para comparar opciones).
-func set_xp_bar(scene: PackedScene) -> void:
-	if xp_bar:
-		xp_bar.queue_free()
-		xp_bar = null
-	if scene:
-		xp_bar = scene.instantiate() as XpBar
-		%XpHolder.add_child(xp_bar)
-		if player:
-			xp_bar.set_xp(player.level, player.xp, player.xp_to_next())
+	spell_name.modulate.a = 0.0
+	combo_count.hide()
+	combo_bar.set_fraction(0.0, true)
 
 
 func set_player(new_player: Player3D) -> void:
 	player = new_player
-	player.weapon_changed.connect(func(_w: Weapon3DData) -> void: _refresh())
-	player.health_changed.connect(_set_health)
-	player.spell_changed.connect(_set_spell)
-	player.xp_changed.connect(func(lvl: int, xp: int, needed: int) -> void:
-		if xp_bar:
-			xp_bar.set_xp(lvl, xp, needed))
+	player.weapon_changed.connect(_set_weapon)
+	player.health_changed.connect(health_orb.set_value)
+	player.mana_changed.connect(mana_orb.set_value)
+	player.stamina_changed.connect(func(value: float, max_value: float) -> void:
+		stamina_bar.set_fraction(value / maxf(max_value, 1.0)))
+	player.stamina_denied.connect(stamina_bar.flash)
+	player.streak_changed.connect(_set_streak)
+	player.spell_changed.connect(_set_spell.bind(true))
+	player.xp_changed.connect(xp_bar.set_xp)
 	player.item_received.connect(%PickupFeed.add)
-	if xp_bar:
-		xp_bar.set_xp(player.level, player.xp, player.xp_to_next())
-	_set_spell(player.spell)
-	_set_health(player.health, player.max_health)
-	_refresh()
+	xp_bar.set_xp(player.level, player.xp, player.xp_to_next())
+	health_orb.set_value(player.health, player.max_health)
+	mana_orb.set_value(player.mana, player.max_mana)
+	stamina_bar.set_fraction(player.stamina / maxf(player.max_stamina, 1.0), true)
+	_set_spell(player.spell, false)
+	_set_weapon(player.current_weapon)
+	if character_panel:
+		character_panel.set_player(player)
+	if talent_panel:
+		talent_panel.set_player(player)
 
 
-func _refresh() -> void:
+## Abre o cierra los paneles (C, T) y los cierra con Esc antes que el menú de opciones.
+func _input(event: InputEvent) -> void:
 	if player == null:
 		return
-	for i in slots.size():
-		var item: Weapon3DData = player.hotbar[i] if i < player.hotbar.size() else null
-		slots[i].set_item(item, i == player.slot_index)
+	if event.is_action_pressed("leave_game"):
+		var closed := false
+		for panel: Control in [character_panel, talent_panel]:
+			if panel and panel.visible:
+				panel.hide()
+				closed = true
+		if closed:
+			get_viewport().set_input_as_handled()
+	elif event.is_action_pressed("toggle_character") and character_panel:
+		character_panel.visible = not character_panel.visible
+		get_viewport().set_input_as_handled()
+	elif event.is_action_pressed("toggle_talents") and talent_panel:
+		talent_panel.visible = not talent_panel.visible
+		get_viewport().set_input_as_handled()
 
 
-func _set_health(value: float, max_value: float) -> void:
-	(health_orb.material as ShaderMaterial).set_shader_parameter(&"fill", clampf(value / maxf(max_value, 1.0), 0.0, 1.0))
+func _set_weapon(weapon: Weapon3DData) -> void:
+	if weapon == null:
+		return
+	weapon_slot.set_icon(weapon.icon, "%s\nClic izquierdo y derecho" % weapon.display_name)
 
 
-func _set_spell(spell: Spell3DData) -> void:
-	%Spell.text = "Magia (rueda): %s" % spell.display_name if spell else ""
+func _set_spell(spell: Spell3DData, announce: bool) -> void:
+	if spell == null:
+		spell_slot.set_icon(null, "")
+		return
+	spell_slot.set_icon(spell.icon, "%s · %d de maná\nRueda: cambiar · clic de la rueda: lanzar" % [
+		spell.display_name, roundi(player.spell_cost(spell)) if player else roundi(spell.mana_cost)])
+	if not announce:
+		return
+	spell_name.text = spell.display_name
+	if _spell_tween:
+		_spell_tween.kill()
+	spell_name.modulate.a = 1.0
+	_spell_tween = create_tween()
+	_spell_tween.tween_interval(spell_name_time)
+	_spell_tween.tween_property(spell_name, ^"modulate:a", 0.0, 0.4)
+
+
+## Racha de golpes: la barra amarilla es el tiempo que queda y el número los golpes seguidos.
+func _set_streak(hits: int, time_left: float) -> void:
+	combo_bar.set_fraction(time_left, true)
+	combo_count.visible = hits > 1
+	if hits > _last_hits and hits > 1:
+		combo_count.text = "x%d" % hits
+		if _combo_tween:
+			_combo_tween.kill()
+		combo_count.pivot_offset = combo_count.size * Vector2(1.0, 0.5)
+		combo_count.scale = Vector2.ONE * 1.5
+		_combo_tween = create_tween()
+		_combo_tween.tween_property(combo_count, ^"scale", Vector2.ONE, 0.15)
+	_last_hits = hits

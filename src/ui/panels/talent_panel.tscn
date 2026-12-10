@@ -1,0 +1,99 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/ui/panels/talent_panel.gd" id="1_panel"]
+[ext_resource type="PackedScene" path="res://src/ui/panels/talent_column.tscn" id="2_col"]
+[ext_resource type="PackedScene" path="res://src/ui/panels/close_button.tscn" id="3_close"]
+[ext_resource type="Texture2D" path="res://assets/ui/kit/icons/legacy_point.png" id="4_gem"]
+[ext_resource type="Resource" path="res://src/progression/trees/fuerza.tres" id="t0"]
+[ext_resource type="Resource" path="res://src/progression/trees/agilidad.tres" id="t1"]
+[ext_resource type="Resource" path="res://src/progression/trees/vida.tres" id="t2"]
+[ext_resource type="Resource" path="res://src/progression/trees/magia.tres" id="t3"]
+
+[node name="TalentPanel" type="Control"]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_panel")
+
+[node name="Window" type="PanelContainer" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -262.0
+offset_top = -150.0
+offset_right = 262.0
+offset_bottom = 110.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBox" type="VBoxContainer" parent="Window"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="Header" type="HBoxContainer" parent="Window/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="Title" type="Label" parent="Window/VBox/Header"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"TitleLabel"
+text = "Árbol de Legado"
+
+[node name="Gem" type="TextureRect" parent="Window/VBox/Header"]
+layout_mode = 2
+size_flags_vertical = 4
+texture = ExtResource("4_gem")
+stretch_mode = 3
+
+[node name="Points" type="Label" parent="Window/VBox/Header"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Puntos: 0"
+
+[node name="Gap" type="Control" parent="Window/VBox/Header"]
+custom_minimum_size = Vector2(6, 0)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Close" parent="Window/VBox/Header" node_paths=PackedStringArray("target") instance=ExtResource("3_close")]
+layout_mode = 2
+target = NodePath("../../../..")
+
+[node name="Sep" type="HSeparator" parent="Window/VBox"]
+layout_mode = 2
+
+[node name="Columns" type="HBoxContainer" parent="Window/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="Fuerza" parent="Window/VBox/Columns" instance=ExtResource("2_col")]
+layout_mode = 2
+tree = ExtResource("t0")
+
+[node name="Agilidad" parent="Window/VBox/Columns" instance=ExtResource("2_col")]
+layout_mode = 2
+tree = ExtResource("t1")
+
+[node name="Vida" parent="Window/VBox/Columns" instance=ExtResource("2_col")]
+layout_mode = 2
+tree = ExtResource("t2")
+
+[node name="Magia" parent="Window/VBox/Columns" instance=ExtResource("2_col")]
+layout_mode = 2
+tree = ExtResource("t3")
+
+[node name="Footer" type="Label" parent="Window/VBox"]
+layout_mode = 2
+theme_type_variation = &"MutedLabel"
+text = "Clic: aprender · Clic derecho: quitar (de prueba) · Cada nivel da 1 punto de Legado"
+horizontal_alignment = 1

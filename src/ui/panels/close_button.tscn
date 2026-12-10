@@ -1,0 +1,11 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/ui/panels/close_button.gd" id="1_close"]
+[ext_resource type="Texture2D" path="res://assets/ui/kit/close_button.png" id="2_tex"]
+
+[node name="Close" type="TextureButton"]
+custom_minimum_size = Vector2(14, 14)
+size_flags_vertical = 4
+texture_normal = ExtResource("2_tex")
+tooltip_text = "Cerrar"
+script = ExtResource("1_close")

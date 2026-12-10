@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="TalentTree" format=3]
+
+[ext_resource type="Script" path="res://src/progression/talent_tree.gd" id="1_tree"]
+[ext_resource type="Script" path="res://src/progression/talent_data.gd" id="2_talent"]
+[ext_resource type="Texture2D" path="res://assets/ui/kit/tree_magia.png" id="3_bg"]
+[ext_resource type="Resource" path="res://src/progression/talents/mente_amplia.tres" id="t0"]
+[ext_resource type="Resource" path="res://src/progression/talents/flujo_arcano.tres" id="t1"]
+[ext_resource type="Resource" path="res://src/progression/talents/poder_arcano.tres" id="t2"]
+[ext_resource type="Resource" path="res://src/progression/talents/catalizador.tres" id="t3"]
+[ext_resource type="Resource" path="res://src/progression/talents/torrente.tres" id="t4"]
+
+[resource]
+script = ExtResource("1_tree")
+id = &"magia"
+display_name = "Magia"
+color = Color(0.3, 0.5, 0.92, 1)
+background = ExtResource("3_bg")
+points_per_row = 3
+talents = Array[ExtResource("2_talent")]([ExtResource("t0"), ExtResource("t1"), ExtResource("t2"), ExtResource("t3"), ExtResource("t4")])

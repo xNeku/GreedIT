@@ -91,7 +91,7 @@ func _run_client() -> void:
 		_fail("no veo al jugador del host")
 	else:
 		print("[cliente] veo al host (%s)" % (_world.players.get_node("1") as Player3D).avatar.name)
-	me.slot_index = 0 # espada y escudo
+	me.equip_weapon_item(load("res://src/equipment/items/sword.tres")) # espada y escudo
 	await _wait(0.3)
 
 	# 1) Espada: el host aplica el daño y nos devuelve los efectos.
@@ -109,7 +109,7 @@ func _run_client() -> void:
 
 	# 2) Ballesta: los virotes se crean en todos, pero solo el mío hace daño.
 	var before := dummy.total_hits
-	me.slot_index = 4 # ballesta
+	me.equip_weapon_item(load("res://src/equipment/items/crossbow.tres"))
 	await _wait(0.2)
 	me.global_position = dummy.global_position + Vector3(0, 0, 6)
 	me.primary_down(); me.primary_up()
@@ -137,15 +137,17 @@ func _run_client() -> void:
 		_fail("no veo caer el objeto que tira el host")
 	else:
 		var drop := drops.get_child(0) as LootDrop
+		var bag_before := me.inventory.size()
 		me.global_position = drop.global_position + Vector3(0, 0.3, 0)
 		me.velocity = Vector3.ZERO
-		if not await _wait_until(func() -> bool: return not me.inventory.is_empty(), 5.0):
+		if not await _wait_until(func() -> bool: return me.inventory.size() > bag_before, 5.0):
 			_fail("al pasar por encima no me llega el objeto")
 		else:
-			print("[cliente] recogido: %s (%s)" % [me.inventory[0].item.display_name, me.inventory[0].rarity.display_name])
+			var got: Dictionary = me.inventory[-1]
+			print("[cliente] recogido: %s (%s)" % [got.item.display_name, got.rarity.display_name])
 		if not await _wait_until(func() -> bool: return drops.get_child_count() == 0, 3.0):
 			_fail("el objeto recogido no desaparece")
-	me.slot_index = 0
+	me.equip_weapon_item(load("res://src/equipment/items/sword.tres"))
 	me.global_position = dummy.global_position + Vector3(0, 0, 1.6)
 	me.primary_down(); me.primary_up() # para que el host vea la animación de espada al final
 	await _wait(1.5)

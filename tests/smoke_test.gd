@@ -2,10 +2,12 @@ extends Node
 ## Test de humo del juego.
 ## - Aparece el jugador (personaje base con cuerpo, ojos, pelo y barba) y la cámara isométrica lo sigue.
 ## - Se mueve con WASD relativo a la cámara, salta hacia donde corre (esquivando golpes en lo alto) y esquiva.
-## - Cada arma de la barra (y los puños del hueco vacío) hace daño al muñeco con todos sus ataques:
+## - Cada arma (la equipada, las de la bolsa y los puños sin arma) hace daño al muñeco con todos sus ataques:
 ##   clic, mantener (carga o ráfaga), clic derecho, mantener clic derecho (salto aplastante) y en el aire.
 ## - Bola de fuego con maná.
-## - El HUD tiene la barra de vida y los 8 huecos, con el elegido resaltado.
+## - El HUD: orbes de vida y maná, estamina (la esquiva la gasta), combo (racha de golpes) y tubo de experiencia.
+## - Panel del personaje (C): equipo, bolsa y equiparse desde la bolsa. Árbol de Legado (T): aprender un talento sube
+##   las estadísticas.
 ## - Botín y experiencia: matar un bicho da experiencia; un objeto cae al suelo, se ve su nombre y se recoge pasando
 ##   por encima; al llenar la barra se sube de nivel (con un punto de Legado).
 ##
@@ -43,8 +45,13 @@ func _run() -> void:
 	await _shot("00_overview")
 
 	await _test_movement()
-	for i in _player.hotbar.size():
-		await _test_weapon(i)
+	var weapons: Array[Weapon3DData] = [_player.starting_main_hand]
+	for item in _player.starting_bag:
+		if item is Weapon3DData:
+			weapons.append(item)
+	weapons.append(null)
+	for i in weapons.size():
+		await _test_weapon(i, weapons[i])
 	await _test_hud()
 	await _test_fireball()
 	await _test_menu()
@@ -109,14 +116,12 @@ func _check(label: String, hits_before: int, at_least: int = 1) -> void:
 		print("  %s: %d golpe(s)" % [label, got])
 
 
-func _test_weapon(index: int) -> void:
-	_player.slot_index = index
+func _test_weapon(index: int, weapon: Weapon3DData) -> void:
+	_player.equip_weapon_item(weapon)
+	_player.stamina = _player.max_stamina
 	var w := _player.current_weapon
-	if _player.hotbar[index] == null:
-		if w != _player.unarmed:
-			_fail("el hueco vacío %d debería ser los puños" % (index + 1))
-		if index > 6:
-			return # los puños ya se probaron en el primer hueco vacío
+	if weapon == null and w != _player.unarmed:
+		_fail("sin arma deberían ser los puños")
 	var ranged := w.kind != Weapon3DData.Kind.MELEE
 	var near := 6.0 if ranged else w.reach * 0.5 + 0.7
 	print("%d %s" % [index + 1, w.display_name])
@@ -198,7 +203,7 @@ func _test_weapon(index: int) -> void:
 
 
 func _test_fireball() -> void:
-	_player.slot_index = 0
+	_player.equip_weapon_item(_player.starting_main_hand)
 	if _player.spells.size() < 2:
 		_fail("debería llevar varios hechizos para cambiar con la rueda")
 	# cada hechizo de la rueda hace daño
@@ -219,7 +224,8 @@ func _test_fireball() -> void:
 		await _wait(1.0)
 		await _check(_player.spell.display_name, hits)
 	_player.spell_index = 0
-	if _scene.hud.find_child("Spell", true, false).text.find(_player.spell.display_name) < 0:
+	await _wait(0.05)
+	if _scene.hud.spell_name.text != _player.spell.display_name or _scene.hud.spell_slot.tooltip_text.find(_player.spell.display_name) < 0:
 		_fail("el HUD no dice qué hechizo llevas")
 	_player.mana = 1.0
 	var before := _player.mana
@@ -335,10 +341,11 @@ func _test_loot() -> void:
 		_fail("no se ve el nombre del objeto del suelo")
 	await _shot("97_loot")
 	var got: Array = []
+	var bag_before := _player.inventory.size()
 	_player.item_received.connect(func(item: ItemData, _r: RarityData) -> void: got.append(item), CONNECT_ONE_SHOT)
 	_player.global_position = drop.global_position + Vector3(0, 0.3, 0)
 	await _wait(0.6)
-	if got.is_empty() or _player.inventory.is_empty():
+	if got.is_empty() or _player.inventory.size() <= bag_before:
 		_fail("pasar por encima no recoge el objeto")
 	if is_instance_valid(drop) and not drop.is_queued_for_deletion():
 		_fail("el objeto recogido sigue en el suelo")
@@ -358,18 +365,59 @@ func _test_loot() -> void:
 
 func _test_hud() -> void:
 	var hud := _scene.hud
-	if hud.slots.size() != 8:
-		_fail("el HUD debería tener 8 huecos (tiene %d)" % hud.slots.size())
-		return
-	_player.slot_index = 2
+	_player.equip_weapon_item(_player.starting_main_hand)
 	await _wait(0.1)
-	if hud.slots[2].get_theme_stylebox(&"panel") != hud.slots[2].selected_style:
-		_fail("el hueco elegido no se resalta")
-	if hud.slots[0].icon.texture == null:
-		_fail("el hueco 1 no tiene icono")
-	print("HUD: vida + 8 huecos OK")
-	await _shot("90_hud")
-
+	if hud.weapon_slot.icon_rect.texture != _player.current_weapon.icon:
+		_fail("el HUD no enseña el arma equipada")
+	# la esquiva gasta estamina y la barra lo enseña
+	_player.stamina = _player.max_stamina
+	_player.dodge()
+	await _wait(0.1)
+	if _player.stamina >= _player.max_stamina:
+		_fail("la esquiva no gasta estamina")
+	_player.stamina = 1.0
+	var denied := [false]
+	_player.stamina_denied.connect(func() -> void: denied[0] = true, CONNECT_ONE_SHOT)
+	await _wait(0.5)
+	_player.dodge()
+	if not denied[0]:
+		_fail("sin estamina se puede esquivar")
+	_player.stamina = _player.max_stamina
+	# racha de golpes (barra de combo)
+	_player.register_hit()
+	_player.register_hit()
+	await _wait(0.05)
+	if not hud.combo_count.visible or hud.combo_count.text != "x%d" % _player.streak_hits:
+		_fail("la barra de combo no cuenta los golpes")
+	# panel del personaje: equipo y bolsa
+	var panel := hud.character_panel
+	panel.show()
+	await _wait(0.2)
+	var bag_slots := panel.bag_grid.get_child_count()
+	if bag_slots != _player.bag_size:
+		_fail("la bolsa debería tener %d huecos (tiene %d)" % [_player.bag_size, bag_slots])
+	var first: Dictionary = _player.inventory[0]
+	var old_weapon := _player.current_weapon
+	_player.equip_from_bag(0)
+	await _wait(0.1)
+	if _player.current_weapon != first.item or _player.inventory[0].item != old_weapon:
+		_fail("equiparse desde la bolsa no cambia el arma")
+	await _shot("95_character")
+	_player.equip_from_bag(0)
+	panel.hide()
+	# árbol de Legado: un punto en Vigor da +10 de vida
+	var vigor := _player.legacy_trees[2].talents[0]
+	var health_before := _player.max_health
+	_player.legacy_points += 1
+	hud.talent_panel.show()
+	await _wait(0.1)
+	if not _player.learn_talent(vigor) or _player.max_health <= health_before:
+		_fail("aprender un talento no sube la vida")
+	await _shot("96_talents")
+	_player.unlearn_talent(vigor)
+	_player.legacy_points -= 1
+	hud.talent_panel.hide()
+	print("HUD: orbes, estamina, combo, panel del personaje y árbol de Legado OK")
 
 func _test_menu() -> void:
 	var menu := _scene.get_node("OptionsMenu") as OptionsMenu

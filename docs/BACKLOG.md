@@ -166,9 +166,12 @@ Leyenda: `[ ]` pendiente · `[~]` en curso (pon tu nombre) · `[x]` hecho
 - [x] Botín y experiencia al matar: el botín cae al suelo (estilo Diablo) con 5 rarezas de colores y animaciones
   (`src/loot/`), se recoge pasando por encima, nombre en el HUD y lista de lo recogido; experiencia repartida entre
   los jugadores cercanos, niveles (1 punto de Legado por nivel) con efecto al subir. Tecla L = tirar una de cada.
-- [ ] Elegir barra de experiencia (opciones en `src/ui/xp/`: larga abajo, bajo los huecos, aro del orbe) y borrar las otras
+- [x] Barra de experiencia: tubo vertical a la izquierda (`src/ui/hud/xp_tube.tscn`); las otras opciones, borradas
 - [ ] Sonidos de caída por rareza (`RarityData.land_sound`, ahora vacío)
-- [ ] Pantalla de inventario (lo recogido ya está en `Player3D.inventory`) y equiparse lo recogido
+- [x] Panel de personaje (C): equipo alrededor del muñeco 3D, bolsa de 40 huecos, estadísticas; arrastrar o clic
+  derecho para equiparse lo recogido
+- [ ] Objetos para los huecos vacíos (cabeza, pecho, anillos, talismanes, brebajes...): ahora solo hay armas y escudo
+- [ ] Guardar el personaje (equipo, bolsa, nivel, talentos) entre partidas
 - [ ] Que la rareza cambie el objeto (afijos de la forja, ver GDD §5); ahora solo es el aspecto
 - [ ] Botín propio por bicho (`MobData.loot`) cuando haya objetos de verdad (ahora todos usan `test_loot.tres`)
 - [ ] Cuerpos propios para los bichos (ahora el maniquí tintado)
@@ -221,7 +224,10 @@ Leyenda: `[ ]` pendiente · `[~]` en curso (pon tu nombre) · `[x]` hecho
 ## Sistemas de build (diseño pendiente)
 
 - [ ] Maestría por familia de arma (puntos al usarla)
-- [ ] Árbol de talentos (Vida / Destreza / Daño / Magia) + talentos clave
+- [x] Árbol de Legado (T): 4 columnas (Fuerza, Agilidad, Vida, Magia), rangos, requisitos por fila y por talento,
+  talento clave abajo; suma estadísticas al jugador (`src/progression/`)
+- [ ] Talentos de verdad (los de ahora son de ejemplo; el diseño es del dueño). Quitar desaprender gratis (clic derecho)
+- [ ] Qué da la racha de golpes (barra de combo amarilla; ahora solo cuenta)
 - [ ] Peso de armas vs fuerza (penalización suave)
 - [ ] Dual wield
 - [ ] Agarre a dos manos para armas pesadas (ahora todas van a una mano; la mano libre flota)
@@ -233,5 +239,7 @@ Leyenda: `[ ]` pendiente · `[~]` en curso (pon tu nombre) · `[x]` hecho
 - [ ] Paleta de piel/pelo intercambiable por shader (en vez de `self_modulate`)
 - [ ] Vistas de espalda y perfil del personaje (ahora solo hay frontal)
 - [ ] Sprites de armas definitivos y más armas (hacha, lanza, bastón)
-- [ ] Fuente pixel para la UI y los números de daño
+- [x] Fuente pixel para la UI (Jacquard 12 títulos, Jersey 10 texto) e interfaz pixel art generada (`tools/gen_ui_kit.py`)
+- [ ] Números de daño con la fuente pixel del HUD
+- [ ] Sonidos de la interfaz (abrir paneles, equipar, aprender talento)
 - [ ] Tileset de suelo y paredes de mazmorra

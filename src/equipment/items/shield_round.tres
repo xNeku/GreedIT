@@ -2,9 +2,11 @@
 
 [ext_resource type="Script" path="res://src/equipment/equipment_data.gd" id="1_equipmentd"]
 [ext_resource type="PackedScene" path="res://assets/models/kaykit_adventurers/weapons/shield_round.gltf" id="2_shieldroun"]
+[ext_resource type="Texture2D" path="res://assets/ui/icons/shield_round.png" id="90_icon"]
 
 [resource]
 script = ExtResource("1_equipmentd")
+icon = ExtResource("90_icon")
 id = &"shield_round"
 display_name = "Escudo redondo"
 slot = 1

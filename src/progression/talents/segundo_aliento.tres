@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="TalentData" format=3]
+
+[ext_resource type="Script" path="res://src/progression/talent_data.gd" id="1_talent"]
+[ext_resource type="Texture2D" path="res://assets/ui/kit/icons/t_vida_feather.png" id="2_icon"]
+[ext_resource type="Resource" path="res://src/progression/talents/aguante.tres" id="3_req0"]
+
+[resource]
+script = ExtResource("1_talent")
+id = &"segundo_aliento"
+display_name = "Segundo aliento"
+description = "Te recuperas mientras otros jadean."
+icon = ExtResource("2_icon")
+max_rank = 3
+row = 1
+column = 2
+requires = Array[ExtResource("1_talent")]([ExtResource("3_req0")])
+stamina_regen_pct = 0.15
+dodge_cost_pct = -0.05

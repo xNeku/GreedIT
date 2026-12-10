@@ -56,6 +56,8 @@ func _on_area_entered(area: Area3D) -> void:
 		hit.source = shooter
 		hit.attack_name = &"projectile"
 		hurtbox.receive_hit(hit)
+		if shooter is Player3D:
+			(shooter as Player3D).register_hit()
 	if not pierce:
 		_finish()
 
