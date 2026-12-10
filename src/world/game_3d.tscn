@@ -1,6 +1,19 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://src/enemies/mob_director.gd" id="93_mobdirector"]
+[ext_resource type="Script" path="res://src/loot/loot_director.gd" id="110_lootdirector"]
+[ext_resource type="PackedScene" path="res://src/loot/loot_drop.tscn" id="111_lootdrop"]
+[ext_resource type="Script" path="res://src/loot/rarity_data.gd" id="112_rarity"]
+[ext_resource type="Resource" path="res://src/loot/rarities/comun.tres" id="113_comun"]
+[ext_resource type="Resource" path="res://src/loot/rarities/poco_comun.tres" id="114_pococomun"]
+[ext_resource type="Resource" path="res://src/loot/rarities/raro.tres" id="115_raro"]
+[ext_resource type="Resource" path="res://src/loot/rarities/epico.tres" id="116_epico"]
+[ext_resource type="Resource" path="res://src/loot/rarities/legendario.tres" id="117_legendario"]
+[ext_resource type="Resource" path="res://src/loot/tables/test_loot.tres" id="118_testloot"]
+[ext_resource type="PackedScene" path="res://src/loot/fx/loot_burst.tscn" id="119_lootburst"]
+[ext_resource type="PackedScene" path="res://src/loot/fx/loot_beam.tscn" id="120_lootbeam"]
+[ext_resource type="PackedScene" path="res://src/loot/fx/loot_sparkles.tscn" id="121_lootsparkles"]
+[ext_resource type="PackedScene" path="res://src/loot/fx/level_up_fx.tscn" id="122_levelup"]
 [ext_resource type="PackedScene" path="res://src/enemies/mob.tscn" id="94_mob"]
 [ext_resource type="Resource" path="res://src/enemies/types/brute.tres" id="95_brute"]
 [ext_resource type="Resource" path="res://src/enemies/types/runner.tres" id="96_runner"]
@@ -327,7 +340,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3001, 7)
 
 [node name="ShaderWarmup" type="Node3D" parent="PixelView/World"]
 script = ExtResource("60_shaderwarm")
-scenes = Array[PackedScene]([ExtResource("61_fireballts"), ExtResource("62_fireballex"), ExtResource("65_bolttscn"), ExtResource("66_throwndagg"), ExtResource("67_damagelabe"), ExtResource("70_firebolt"), ExtResource("71_lightball"), ExtResource("72_fireareaex"), ExtResource("73_lightstrike"), ExtResource("74_fireground"), ExtResource("75_dashaura"), ExtResource("101_rock"), ExtResource("102_mobbody")])
+scenes = Array[PackedScene]([ExtResource("61_fireballts"), ExtResource("62_fireballex"), ExtResource("65_bolttscn"), ExtResource("66_throwndagg"), ExtResource("67_damagelabe"), ExtResource("70_firebolt"), ExtResource("71_lightball"), ExtResource("72_fireareaex"), ExtResource("73_lightstrike"), ExtResource("74_fireground"), ExtResource("75_dashaura"), ExtResource("101_rock"), ExtResource("102_mobbody"), ExtResource("119_lootburst"), ExtResource("120_lootbeam"), ExtResource("121_lootsparkles"), ExtResource("122_levelup")])
 
 [node name="Players" type="Node3D" parent="PixelView/World"]
 unique_name_in_owner = true
@@ -359,7 +372,24 @@ mob_scene = ExtResource("94_mob")
 types = Array[ExtResource("99_mobdata")]([ExtResource("95_brute"), ExtResource("96_runner"), ExtResource("97_fatso"), ExtResource("98_shooter")])
 weights = PackedFloat32Array(4, 2, 1.5, 2)
 
-[node name="HUD" parent="." instance=ExtResource("68_hud3dtscn")]
+[node name="Loot" type="Node3D" parent="PixelView/World"]
+unique_name_in_owner = true
+
+[node name="LootSpawner" type="MultiplayerSpawner" parent="PixelView/World"]
+unique_name_in_owner = true
+spawn_path = NodePath("../Loot")
+
+[node name="LootDirector" type="Node" parent="PixelView/World" node_paths=PackedStringArray("spawner", "land")]
+unique_name_in_owner = true
+script = ExtResource("110_lootdirector")
+spawner = NodePath("../LootSpawner")
+land = NodePath("../Land")
+drop_scene = ExtResource("111_lootdrop")
+rarities = Array[ExtResource("112_rarity")]([ExtResource("113_comun"), ExtResource("114_pococomun"), ExtResource("115_raro"), ExtResource("116_epico"), ExtResource("117_legendario")])
+default_table = ExtResource("118_testloot")
+
+[node name="HUD" parent="." node_paths=PackedStringArray("pixel_view") instance=ExtResource("68_hud3dtscn")]
+pixel_view = NodePath("../PixelView")
 
 [node name="OptionsMenu" parent="." node_paths=PackedStringArray("cycle", "pixel_view") instance=ExtResource("69_optionsmen")]
 cycle = NodePath("../PixelView/World/DayNight")

@@ -25,3 +25,4 @@ walk_anim_speed = 1.0
 attack_clip = "Zombie_Scratch"
 attack_anim_speed = 1.2
 attack_hit_time = 0.32
+xp = 20

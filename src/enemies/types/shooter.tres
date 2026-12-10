@@ -28,3 +28,4 @@ attack_anim_speed = 1.4
 attack_hit_time = 0.25
 projectile_scene = ExtResource("3_projectile")
 projectile_speed = 14
+xp = 10

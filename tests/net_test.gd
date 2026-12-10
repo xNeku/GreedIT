@@ -41,6 +41,9 @@ func _run_host() -> void:
 	# tiene que verlo y poder pegarle
 	var director := _world.find_child("MobDirector", true, false) as MobDirector
 	var mob_name := director.spawn_now(0, Vector3(45, 0, 0))
+	# un objeto en el suelo: el cliente lo tiene que ver caer y poder recogerlo
+	var loot := _world.find_child("LootDirector", true, false) as LootDirector
+	loot.drop(loot.default_table.items[0], 2, Vector3(3, 0, 3))
 	await _wait(0.3)
 	print("[host] cliente conectado: jugador '%s' con %s" % [client.name, client.avatar.name])
 	if client.avatar.equipped(EquipmentData.Slot.BODY) == null:
@@ -128,6 +131,20 @@ func _run_client() -> void:
 			_fail("mi golpe no le baja la vida al bicho (%d)" % mob.health)
 		else:
 			print("[cliente] veo el bicho %s y mi golpe le baja la vida a %d" % [mob.name, mob.health])
+	# 4) Botín: el objeto que tira el host cae aquí igual y al pasar por encima me lo da.
+	var drops := _world.find_child("Loot", true, false)
+	if not await _wait_until(func() -> bool: return drops.get_child_count() > 0 and (drops.get_child(0) as LootDrop).landed, 10.0):
+		_fail("no veo caer el objeto que tira el host")
+	else:
+		var drop := drops.get_child(0) as LootDrop
+		me.global_position = drop.global_position + Vector3(0, 0.3, 0)
+		me.velocity = Vector3.ZERO
+		if not await _wait_until(func() -> bool: return not me.inventory.is_empty(), 5.0):
+			_fail("al pasar por encima no me llega el objeto")
+		else:
+			print("[cliente] recogido: %s (%s)" % [me.inventory[0].item.display_name, me.inventory[0].rarity.display_name])
+		if not await _wait_until(func() -> bool: return drops.get_child_count() == 0, 3.0):
+			_fail("el objeto recogido no desaparece")
 	me.slot_index = 0
 	me.global_position = dummy.global_position + Vector3(0, 0, 1.6)
 	me.primary_down(); me.primary_up() # para que el host vea la animación de espada al final

@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="RarityData" format=3]
+
+[ext_resource type="Script" path="res://src/loot/rarity_data.gd" id="1_rarity"]
+
+[resource]
+script = ExtResource("1_rarity")
+display_name = "Poco común"
+color = Color(0.3, 0.9, 0.32, 1)
+weight = 27.0
+pop_height = 1.3
+pop_time = 0.45
+spin_turns = 1.5
+bounces = 1
+burst_amount = 10

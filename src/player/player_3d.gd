@@ -16,6 +16,10 @@ signal weapon_changed(weapon: Weapon3DData)
 signal health_changed(health: float, max_health: float)
 signal mana_changed(mana: float, max_mana: float)
 signal spell_changed(spell: Spell3DData)
+## Experiencia o nivel cambiados (solo en el ordenador de este jugador).
+signal xp_changed(level: int, xp: int, needed: int)
+## Ha recogido un objeto del suelo (solo en el ordenador de este jugador).
+signal item_received(item: ItemData, rarity: RarityData)
 
 @export_group("Movimiento")
 @export var move_speed := 7.5
@@ -70,6 +74,14 @@ signal spell_changed(spell: Spell3DData)
 @export var dash_fx: PackedScene
 @export var max_mana := 100.0
 @export var mana_regen := 12.0
+@export_group("Experiencia")
+## Experiencia que pide pasar del nivel 1 al 2.
+@export var xp_base := 100
+## Cuánto más pide cada nivel que el anterior (1.15 = un 15 % más).
+@export var xp_growth := 1.15
+@export var max_level := 100
+## Efecto que sale al subir de nivel (en todos los peers).
+@export var level_up_fx: PackedScene
 
 # --- Estado sincronizado (nodo Sync) ---
 var yaw := 0.0:
@@ -99,6 +111,15 @@ var slot_index := 0:
 		if is_node_ready():
 			_equip_weapon()
 var health := 100.0
+## Nivel del personaje (sincronizado para que los demás lo vean).
+var level := 1
+
+# --- Estado local (solo en el ordenador de este jugador) ---
+var xp := 0
+## Puntos para el árbol de Legado (1 por nivel; el árbol aún no existe).
+var legacy_points := 0
+## Objetos recogidos: {"item": ItemData, "rarity": RarityData}. Aún no hay pantalla de inventario.
+var inventory: Array[Dictionary] = []
 
 var mana := 100.0
 var _hurt_timer := 0.0
@@ -866,3 +887,51 @@ func _equip_weapon() -> void:
 	hitbox_shape.position = Vector3(0, 1.0, current_weapon.reach * 0.5 + 0.3)
 	_combo_step = 0
 	weapon_changed.emit(current_weapon)
+
+
+# --- Experiencia y botín (los manda el host) ----------------------------------
+
+## Experiencia que pide el nivel actual para subir.
+func xp_to_next() -> int:
+	return roundi(xp_base * pow(xp_growth, level - 1))
+
+
+## El host reparte experiencia al morir un bicho; se suma en el ordenador del dueño.
+@rpc("any_peer", "call_local", "reliable")
+func gain_xp(amount: int) -> void:
+	if not is_local() or multiplayer.get_remote_sender_id() != 1 or level >= max_level:
+		return
+	xp += amount
+	var levels := 0
+	while level < max_level and xp >= xp_to_next():
+		xp -= xp_to_next()
+		level += 1
+		legacy_points += 1
+		levels += 1
+	if level >= max_level:
+		xp = 0
+	if levels > 0:
+		_level_up_fx.rpc()
+	xp_changed.emit(level, xp, xp_to_next())
+
+
+## El host nos da un objeto que hemos recogido del suelo.
+@rpc("any_peer", "call_local", "reliable")
+func receive_item(item_path: String, rarity_path: String) -> void:
+	if not is_local() or multiplayer.get_remote_sender_id() != 1:
+		return
+	if not item_path.begins_with("res://") or not rarity_path.begins_with("res://"):
+		return
+	var item := load(item_path) as ItemData
+	var rarity := load(rarity_path) as RarityData
+	if item == null:
+		return
+	inventory.append({"item": item, "rarity": rarity})
+	item_received.emit(item, rarity)
+
+
+@rpc("authority", "call_local", "reliable")
+func _level_up_fx() -> void:
+	if level_up_fx:
+		add_child(level_up_fx.instantiate())
+

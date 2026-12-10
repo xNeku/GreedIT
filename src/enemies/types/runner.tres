@@ -25,3 +25,4 @@ walk_anim_speed = 1.0
 attack_clip = "Punch_Jab"
 attack_anim_speed = 1.4
 attack_hit_time = 0.2
+xp = 8

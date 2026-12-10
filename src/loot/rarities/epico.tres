@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="RarityData" format=3]
+
+[ext_resource type="Script" path="res://src/loot/rarity_data.gd" id="1_rarity"]
+
+[resource]
+script = ExtResource("1_rarity")
+display_name = "Épico"
+color = Color(0.72, 0.32, 1, 1)
+weight = 4.5
+pop_height = 2.6
+pop_time = 0.7
+spin_turns = 3.0
+bounces = 2
+trail = true
+hover = 0.35
+idle_spin = 0.25
+beam_height = 4.0
+ring_size = 1.6
+light_energy = 1.2
+sparkles = true
+burst_amount = 30
+shake = 0.12

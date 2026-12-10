@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="LootTable" format=3]
+
+[ext_resource type="Script" path="res://src/loot/loot_table.gd" id="1_table"]
+[ext_resource type="Script" path="res://src/equipment/item_data.gd" id="20_itemdata"]
+[ext_resource type="Resource" path="res://src/equipment/items/sword.tres" id="2_sword"]
+[ext_resource type="Resource" path="res://src/equipment/items/axe.tres" id="3_axe"]
+[ext_resource type="Resource" path="res://src/equipment/items/daggers.tres" id="4_daggers"]
+[ext_resource type="Resource" path="res://src/equipment/items/crossbow.tres" id="5_crossbow"]
+[ext_resource type="Resource" path="res://src/equipment/items/greatsword.tres" id="6_greatsword"]
+[ext_resource type="Resource" path="res://src/equipment/items/bo.tres" id="7_bo"]
+[ext_resource type="Resource" path="res://src/equipment/items/shield_round.tres" id="8_shield_round"]
+
+[resource]
+script = ExtResource("1_table")
+items = Array[ExtResource("20_itemdata")]([ExtResource("2_sword"), ExtResource("3_axe"), ExtResource("4_daggers"), ExtResource("5_crossbow"), ExtResource("6_greatsword"), ExtResource("7_bo"), ExtResource("8_shield_round")])
+drop_chance = 0.6

@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="RarityData" format=3]
+
+[ext_resource type="Script" path="res://src/loot/rarity_data.gd" id="1_rarity"]
+
+[resource]
+script = ExtResource("1_rarity")
+display_name = "Común"
+color = Color(0.86, 0.86, 0.84, 1)
+weight = 55.0
+pop_height = 1.0
+pop_time = 0.4
+spin_turns = 1.0
+bounces = 1

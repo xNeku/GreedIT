@@ -242,6 +242,7 @@ func _die() -> void:
 	hurtbox.set_deferred(&"monitorable", false)
 	_play(data.death_clip, 1.0, true)
 	died.emit(self)
+	Events.mob_died.emit(self)
 
 
 @rpc("authority", "call_local", "reliable")

@@ -25,3 +25,4 @@ walk_anim_speed = 0.75
 attack_clip = "Melee_Hook"
 attack_anim_speed = 1.0
 attack_hit_time = 0.53
+xp = 12

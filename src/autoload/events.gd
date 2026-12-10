@@ -11,3 +11,5 @@ signal camera_shake_requested(strength: float, duration: float)
 signal hitstop_requested(duration: float)
 ## El jugador que controla este ordenador ya está en el mundo (para enganchar HUD, cámara...).
 signal local_player_ready(player: Player3D)
+## Un bicho ha muerto (solo en el host, que es quien lo simula): botín y experiencia.
+signal mob_died(mob: Node)

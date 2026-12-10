@@ -50,10 +50,13 @@ src/
                         projectiles/, fx/
   player/               Player3D
   enemies/              Mob3D (mob.tscn) + MobData (types/*.tres), MobDirector (aparición), muñeco de entrenamiento
+  loot/                 LootDirector (botín y experiencia al matar), LootDrop (objeto en el suelo), RarityData
+                        (rarities/*.tres), LootTable (tables/*.tres), fx/ (haz, anillo, chispas, subir de nivel)
   world/                Game3D (red + jugadores), game_3d.tscn (el mundo), DayNightCycle, FollowCamera3D, PixelView + filtro
     gen/                generador de mundo: WorldGenerator (mapa grande), WorldStreamer (trozos), WorldSettings,
                         BiomeData, DecorationData; normal/ = reglas y biomas del mundo normal (.tres)
-  ui/                   menú principal, HUD (orbe de vida + barra de 8 huecos), mapa de prueba (M)
+  ui/                   menú principal, HUD (orbe de vida + barra de 8 huecos, nombres del botín, lista de lo
+                        recogido, barra de experiencia: xp/ con 3 opciones), mapa de prueba (M)
 tests/                  test de humo y test de red (host + cliente)
 docs/                   GDD y backlog
 ```
@@ -89,7 +92,10 @@ El juego está escrito como multijugador desde la base, aunque juegues solo (en 
    `MultiplayerSpawner` (`PlayerSpawner` en `game_3d.tscn`). Añade la escena a su lista y usa
    `add_child(nodo, true)` para que el nombre sea igual en todos. Proyectiles y efectos rápidos no van por spawner:
    cada peer crea su copia (las de los demás son solo visuales, `visual_only`).
-7. **Botín**: el host decide y se lo manda al dueño: `player.receive_item.rpc_id(player.get_multiplayer_authority(), ruta, n)`.
+7. **Botín**: el host decide. Los objetos caen al suelo con `LootDirector.drop()` (los replica `LootSpawner`); el
+   jugador que pasa por encima se lo pide al host, que se lo da:
+   `player.receive_item.rpc_id(player.get_multiplayer_authority(), ruta_objeto, ruta_rareza)`. La experiencia igual:
+   `player.gain_xp.rpc_id(...)` (solo se acepta si la manda el host).
 8. Lo local de cada jugador (inventario, maná, recolección, prompts, HUD, cámara) vive en su ordenador.
 
 Flujo: `main_menu` → `Net.play(modo)` → carga `game_3d.tscn` → `Game3D._ready()` llama a `Net.start()` y crea los
@@ -148,6 +154,15 @@ jugadores (`_spawn_player` corre en todos los peers y pone el dueño). Un client
   segura de la base (`safe_radius`, marcada en el suelo con `SafeZoneRing`), hasta un tope por jugador, con nivel
   según la zona de dificultad, y borra los que se quedan lejos. Solo el host simula y crea (MobSpawner); `Sync` reparte
   posición, giro, animación (`net_anim`) y vida. Su daño al jugador va por `player.hurtbox.receive_hit()`.
+- **Botín y experiencia** (`src/loot/`): al morir un bicho (`Events.mob_died`, solo en el host) `LootDirector`
+  reparte su experiencia (`MobData.xp`) entre los jugadores cercanos y tira su tabla (`MobData.loot` o
+  `default_table`). Cada objeto sale con una **rareza** (`RarityData`: común, poco común, raro, épico, legendario),
+  que dice su color, su peso y su espectáculo: arco, vueltas, botes, estela, haz de luz, anillo, luz, chispas,
+  flotar, vibración y sonido. Los bichos de nivel alto suben las rarezas buenas (`luck_per_level`). El objeto
+  (`LootDrop`) cae en un arco y se recoge pasando por encima; su nombre lo pinta el HUD (`LootLabels`, nítido y sin
+  pisarse). Nivel: `Player3D.level` (sincronizado), `xp`, `xp_to_next()`, 1 punto de Legado por nivel
+  (`legacy_points`); lo recogido va a `Player3D.inventory` (aún sin pantalla). **Tecla L** (prueba, solo el host):
+  tira un objeto de cada rareza delante de ti. Capturas: `tests/loot_shots.tscn` (con render).
 - **Personaje** = `Avatar3D` (`src/characters/hero/hero.tscn`): la Universal Animation Library de Quaternius
   (`UAL1_Standard.glb`: esqueleto + animaciones; su maniquí va oculto) **retargeteada** al humanoide de Godot
   (`assets/models/retarget/`). Lo que lleva puesto es equipo de serie (`default_items`): `BODY` (cuerpo en ropa

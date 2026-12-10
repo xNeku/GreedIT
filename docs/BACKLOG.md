@@ -163,11 +163,17 @@ Leyenda: `[ ]` pendiente · `[~]` en curso (pon tu nombre) · `[x]` hecho
   más fuertes según la zona, con daño en red; test de humo y de red los cubren
 - [x] Animaciones de la Universal Animation Library 2 (repo zombieresurrection) en armas y bichos
 - [ ] Ajustar números de los bichos jugando (vida, daño, velocidad, cuántos salen)
-- [ ] Botín y experiencia al matar
+- [x] Botín y experiencia al matar: el botín cae al suelo (estilo Diablo) con 5 rarezas de colores y animaciones
+  (`src/loot/`), se recoge pasando por encima, nombre en el HUD y lista de lo recogido; experiencia repartida entre
+  los jugadores cercanos, niveles (1 punto de Legado por nivel) con efecto al subir. Tecla L = tirar una de cada.
+- [ ] Elegir barra de experiencia (opciones en `src/ui/xp/`: larga abajo, bajo los huecos, aro del orbe) y borrar las otras
+- [ ] Sonidos de caída por rareza (`RarityData.land_sound`, ahora vacío)
+- [ ] Pantalla de inventario (lo recogido ya está en `Player3D.inventory`) y equiparse lo recogido
+- [ ] Que la rareza cambie el objeto (afijos de la forja, ver GDD §5); ahora solo es el aspecto
+- [ ] Botín propio por bicho (`MobData.loot`) cuando haya objetos de verdad (ahora todos usan `test_loot.tres`)
 - [ ] Cuerpos propios para los bichos (ahora el maniquí tintado)
 
 - [ ] Pathfinding (NavigationAgent3D) cuando haya obstáculos de verdad
-- [ ] XP y subida de nivel
 - [ ] Primer boss
 
 ## Hito 3: Mundo (diseño en GDD §2)

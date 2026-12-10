@@ -47,3 +47,8 @@ extends Resource
 ## Proyectil que lanza (vacío = cuerpo a cuerpo).
 @export var projectile_scene: PackedScene
 @export var projectile_speed := 14.0
+@export_group("Botín")
+## Experiencia que da al morir (nivel 1; sube con su nivel).
+@export var xp := 10
+## Lo que suelta (vacío = la tabla por defecto de LootDirector).
+@export var loot: LootTable

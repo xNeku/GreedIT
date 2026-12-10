@@ -1,0 +1,50 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/loot/loot_drop.gd" id="1_drop"]
+[ext_resource type="PackedScene" path="res://src/loot/fx/loot_beam.tscn" id="2_beam"]
+[ext_resource type="PackedScene" path="res://src/loot/fx/loot_sparkles.tscn" id="3_sparkles"]
+[ext_resource type="PackedScene" path="res://src/loot/fx/loot_burst.tscn" id="4_burst"]
+[ext_resource type="Material" path="res://src/loot/fx/loot_particle.tres" id="5_particlemat"]
+
+[sub_resource type="QuadMesh" id="QuadMesh_trail"]
+material = ExtResource("5_particlemat")
+size = Vector2(0.1, 0.1)
+
+[sub_resource type="Gradient" id="Gradient_trail"]
+offsets = PackedFloat32Array(0, 1)
+colors = PackedColorArray(1.4, 1.4, 1.4, 1, 1, 1, 1, 0)
+
+[node name="LootDrop" type="Node3D"]
+script = ExtResource("1_drop")
+beam_scene = ExtResource("2_beam")
+sparkles_scene = ExtResource("3_sparkles")
+burst_scene = ExtResource("4_burst")
+
+[node name="Pivot" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.08, 0)
+
+[node name="Model" type="Node3D" parent="Pivot"]
+
+[node name="Glow" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
+visible = false
+omni_range = 3.0
+
+[node name="Trail" type="CPUParticles3D" parent="."]
+emitting = false
+amount = 40
+lifetime = 0.45
+local_coords = false
+mesh = SubResource("QuadMesh_trail")
+emission_shape = 1
+emission_sphere_radius = 0.12
+direction = Vector3(0, 1, 0)
+spread = 180.0
+gravity = Vector3(0, 0, 0)
+initial_velocity_min = 0.1
+initial_velocity_max = 0.4
+scale_amount_min = 0.5
+scale_amount_max = 1.2
+color_ramp = SubResource("Gradient_trail")
+
+[node name="Sound" type="AudioStreamPlayer3D" parent="."]

@@ -6,6 +6,8 @@ extends Node
 ##   clic, mantener (carga o ráfaga), clic derecho, mantener clic derecho (salto aplastante) y en el aire.
 ## - Bola de fuego con maná.
 ## - El HUD tiene la barra de vida y los 8 huecos, con el elegido resaltado.
+## - Botín y experiencia: matar un bicho da experiencia; un objeto cae al suelo, se ve su nombre y se recoge pasando
+##   por encima; al llenar la barra se sube de nivel (con un punto de Legado).
 ##
 ## Uso:   godot --headless --path . res://tests/smoke_test.tscn
 ## Con capturas (necesita render, no --headless):
@@ -47,6 +49,7 @@ func _run() -> void:
 	await _test_fireball()
 	await _test_menu()
 	await _test_mobs()
+	await _test_loot()
 	_finish()
 
 
@@ -290,6 +293,67 @@ func _test_mobs() -> void:
 	if spawned > 0:
 		_fail("dentro de la zona segura no deberían salir bichos (%d)" % spawned)
 	print("bichos: perseguir, pegar, disparar, morir y zona segura OK (%d cuerpos)" % before)
+
+
+func _test_loot() -> void:
+	var loot := _scene.find_child("LootDirector", true, false) as LootDirector
+	var director := _scene.find_child("MobDirector", true, false) as MobDirector
+	director.enabled = false
+	_player.global_position = Vector3(0, 0.5, 4)
+	_player.velocity = Vector3.ZERO
+	_player.health = _player.max_health
+	await _wait(0.3)
+	# experiencia al matar un bicho
+	var xp_before := _player.xp + _player.level * 100000
+	var mob_name := director.spawn_now(0, _player.global_position + Vector3(3, 0, 0))
+	await _wait(0.1)
+	var mob := _scene.find_child("Mobs", true, false).get_node_or_null(mob_name) as Mob3D
+	if mob:
+		var hit := HitData.new()
+		hit.amount = 9999
+		mob.hurtbox.receive_hit(hit)
+	await _wait(0.2)
+	if _player.xp + _player.level * 100000 <= xp_before:
+		_fail("matar un bicho no da experiencia")
+	# un objeto legendario cae, se ve su nombre y se recoge al pasar por encima
+	for node in get_tree().get_nodes_in_group(&"loot_drops"):
+		node.queue_free()
+	await _wait(0.1)
+	var drop_name := loot.drop(loot.default_table.items[0], loot.rarities.size() - 1, _player.global_position + Vector3(0, 0, -3))
+	var drop := _scene.find_child("Loot", true, false).get_node_or_null(drop_name) as LootDrop
+	if drop == null:
+		_fail("no aparece el objeto en el suelo")
+		return
+	_player.global_position += Vector3(6, 0, 0)
+	await _wait(drop.rarity.pop_time * 3.0 + 0.3)
+	if not drop.landed:
+		_fail("el objeto no llega al suelo")
+	if drop.get_node_or_null(^"LootBeam") == null:
+		_fail("el objeto legendario no tiene haz de luz")
+	var labels := _scene.hud.get_node("%LootLabels")
+	if labels.get_child_count() == 0:
+		_fail("no se ve el nombre del objeto del suelo")
+	await _shot("97_loot")
+	var got: Array = []
+	_player.item_received.connect(func(item: ItemData, _r: RarityData) -> void: got.append(item), CONNECT_ONE_SHOT)
+	_player.global_position = drop.global_position + Vector3(0, 0.3, 0)
+	await _wait(0.6)
+	if got.is_empty() or _player.inventory.is_empty():
+		_fail("pasar por encima no recoge el objeto")
+	if is_instance_valid(drop) and not drop.is_queued_for_deletion():
+		_fail("el objeto recogido sigue en el suelo")
+	if _scene.hud.get_node("%PickupFeed").get_child_count() == 0:
+		_fail("no sale el aviso de lo recogido")
+	# subir de nivel
+	var level := _player.level
+	var points := _player.legacy_points
+	_player.gain_xp.rpc_id(1, _player.xp_to_next())
+	await _wait(0.1)
+	if _player.level != level + 1 or _player.legacy_points != points + 1:
+		_fail("llenar la barra no sube de nivel (nivel %d)" % _player.level)
+	if _player.find_child("LevelUpFX", false, false) == null:
+		_fail("no sale el efecto de subir de nivel")
+	print("botín y experiencia: xp al matar, caída, nombre, recoger y subir de nivel OK")
 
 
 func _test_hud() -> void:

@@ -1,0 +1,38 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/loot/loot_beam.gd" id="1_beam"]
+[ext_resource type="Shader" path="res://src/loot/fx/loot_beam.gdshader" id="2_beamshader"]
+[ext_resource type="Shader" path="res://src/loot/fx/loot_ring.gdshader" id="3_ringshader"]
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_beam"]
+top_radius = 0.18
+bottom_radius = 0.3
+height = 1.0
+radial_segments = 10
+rings = 1
+cap_top = false
+cap_bottom = false
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_beam"]
+render_priority = 1
+shader = ExtResource("2_beamshader")
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_ring"]
+size = Vector2(1, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ring"]
+shader = ExtResource("3_ringshader")
+
+[node name="LootBeam" type="Node3D"]
+script = ExtResource("1_beam")
+
+[node name="Beam" type="MeshInstance3D" parent="."]
+cast_shadow = 0
+mesh = SubResource("CylinderMesh_beam")
+material_override = SubResource("ShaderMaterial_beam")
+
+[node name="Ring" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, 0)
+cast_shadow = 0
+mesh = SubResource("PlaneMesh_ring")
+material_override = SubResource("ShaderMaterial_ring")

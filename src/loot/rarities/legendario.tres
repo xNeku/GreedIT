@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="RarityData" format=3]
+
+[ext_resource type="Script" path="res://src/loot/rarity_data.gd" id="1_rarity"]
+
+[resource]
+script = ExtResource("1_rarity")
+display_name = "Legendario"
+color = Color(1, 0.55, 0.1, 1)
+weight = 1.5
+pop_height = 3.6
+pop_time = 0.9
+spin_turns = 4.0
+bounces = 3
+trail = true
+hover = 0.5
+idle_spin = 0.35
+beam_height = 9.0
+ring_size = 2.2
+light_energy = 2.0
+sparkles = true
+label_pulse = true
+burst_amount = 60
+shake = 0.35

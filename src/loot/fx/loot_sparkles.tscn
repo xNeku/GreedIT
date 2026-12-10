@@ -1,0 +1,32 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://src/loot/fx/loot_particle.tres" id="1_particlemat"]
+
+[sub_resource type="QuadMesh" id="QuadMesh_spark"]
+material = ExtResource("1_particlemat")
+size = Vector2(0.07, 0.07)
+
+[sub_resource type="Gradient" id="Gradient_twinkle"]
+offsets = PackedFloat32Array(0, 0.2, 0.7, 1)
+colors = PackedColorArray(1, 1, 1, 0, 1.5, 1.5, 1.5, 1, 1, 1, 1, 0.8, 1, 1, 1, 0)
+
+[node name="LootSparkles" type="Node3D"]
+
+[node name="Sparks" type="CPUParticles3D" parent="."]
+amount = 14
+lifetime = 1.4
+mesh = SubResource("QuadMesh_spark")
+emission_shape = 6
+emission_ring_axis = Vector3(0, 1, 0)
+emission_ring_height = 0.1
+emission_ring_radius = 0.55
+emission_ring_inner_radius = 0.35
+emission_ring_cone_angle = 90.0
+direction = Vector3(0, 1, 0)
+spread = 10.0
+gravity = Vector3(0, 0.6, 0)
+initial_velocity_min = 0.3
+initial_velocity_max = 0.8
+scale_amount_min = 0.6
+scale_amount_max = 1.2
+color_ramp = SubResource("Gradient_twinkle")
