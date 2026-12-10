@@ -34,11 +34,46 @@ Pilares:
 3. **Sitios** colocados con reglas de distancia: entradas de dungeon, minas, cuevas, portales, campamentos
    neutrales, eventos, élites, guaridas de boss. La dificultad sube al alejarse del inicio.
 4. **Detalle**: relieve suave (sin montañitas por todas partes), vegetación por bioma y **estructuras hechas a mano**
-   (escenas que diseña el dueño) que el generador coloca. Suelo sencillo pero bonito: buscar recursos de hierba,
-   arena, caminos... para Godot.
+   (escenas que diseña el dueño) que el generador coloca. El suelo se hace por código (ver "Aspecto del mundo").
 5. El mismo generador vale para el infierno y el cielo, con sus propios biomas y reglas.
 - Técnica: cada jugador genera el mismo mundo a partir de la semilla; por red solo va lo que cambia (bichos, botín,
   cofres, vetas picadas). Prototipo de la forma del mapa en el **World Lab** (artefacto).
+
+### Aspecto del mundo (decidido en el laboratorio de suelos)
+Probado en el artefacto **Suelos por bioma** (https://claude.ai/artifact/CfXXEhpv7dnYhTYm6WzKnr), con la cámara y la
+resolución del juego. Estilo pixel art en 3D con un toque de Diablo 2, hecho por código y coherente entre biomas.
+
+- **Suelo pixel art por código**: un texel del suelo es más o menos un píxel de pantalla (24 texels por metro). El
+  suelo de cada trozo se compone por capas (fondo, mancha 2, mancha 1, camino), cada una con su dibujo (tierra, hierba,
+  grava, nieve, hielo, arena, adoquín, barro cuarteado...) y su **rampa de color de 5 tonos** por bioma. Bordes
+  pixelados (mordidos y punteados), relieve falso en las manchas (franja oscura hacia la cámara y canto claro detrás)
+  y cosas sueltas (hojas, piedras, brasas). Nada de texturas suaves ni props low poly que no casen.
+- **Versiones dentro de un bioma**: no se elige una; **conviven** como subzonas del mismo bioma que se mezclan entre sí.
+  - **Bosque**: sendero de tierra (cálido, adoquín), bosque verde (hierba, losas grises), hojarasca (umbrío, musgo, otoño).
+  - **Nieve**: nieve fresca (blanca, hielo, losas), tundra (gris, roca, escarcha).
+  - **Desierto**: dunas (arena con ondas, barro cuarteado), cañón rojo (arena roja y roca).
+  - **Infierno**: ceniza y lava, azufre.
+- **Bosque**: camino de piedra con musgo, hierba, grava y hojas. Robles y pinos.
+- **Nieve**: nieve, placas de hielo, losas con nieve entre las piedras. Pinos nevados y árboles secos.
+- **Desierto**: **totalmente desierto, que se sienta pesado y duro**: sin caminos y sin agua. Arena, barro cuarteado,
+  piedrecitas y huesos. Solo cactus (saguaro, chumbera, barril), enemigos y lo que se vaya metiendo.
+- **Infierno**: suelo de ceniza sencillo (con escoria y brasas), **sin caminos de ladrillo** ni manchas de basalto con
+  grietas de lava. Por ahora **sin volcanes ni relieve**. Sin árboles. Lava en ríos y lagos.
+- **Montañas**: poco relieve en el juego. Solo sirven para **separar zonas de forma natural y poner puertas a cuevas**.
+  Forma elegida: **cordillera de picos cubiertos del mismo suelo** (nieve, arena o hierba), **sin pared de roca a la
+  vista**, con pasos donde va el camino. Las bocas de cueva serán escenas hechas a mano que el generador pone al pie.
+- **Árboles por código**: low poly con textura pixel art (misma rampa de colores que el suelo). Bosque: robles y
+  pinos; nieve: pinos nevados y árboles secos; desierto: cactus; infierno: nada.
+- **Agua y lava**: ríos y lagos **conectados** (un río entra fino, se abre en un lago y sale ancho). Shader con
+  coordenadas propias del río (a lo largo y de lado), así lo que se mueve sigue sus curvas: en el juego cada río será
+  una **malla a lo largo de su curva con esas coordenadas en la UV**. Animado a saltos (10 cambios por segundo).
+  Las montañas se abren en barranco donde pasa el agua; árboles y matas no salen en el agua.
+  - Agua (bosque): bandas de profundidad, vetas que siguen la corriente, ondas que llegan a la orilla, espuma que
+    respira, brillos sueltos; orilla de grava mojada. El río fino corre más que el ancho; el lago, casi quieto.
+  - Nieve: agua fría con placas de hielo pegadas a la orilla y témpanos que bajan; lago casi helado.
+  - Infierno: lava con placas de costra que bajan despacio y juntas que brillan; más caliente en el centro y con
+    resplandor rojo en el suelo de la orilla.
+  - Desierto: sin agua.
 
 ### Dungeons, minas y cuevas
 - Repartidas por el mapa; hay que **explorar** para encontrarlas. Al entrar hay **pantalla de carga**.

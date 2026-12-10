@@ -137,6 +137,9 @@ jugadores (`_spawn_player` corre en todos los peers y pone el dueño). Un client
   - En red no se manda el mapa: todos los peers lo generan con la misma semilla (`Land.world_seed`).
   - El inicio (la base) está en el origen y llano (`base_radius`). Lo que tapa al jugador (montañas) se recorta
     alrededor de él (`occlusion_cutout` en world_lit; la cámara pone `occlusion_point`).
+  - **Aspecto decidido** en el laboratorio de suelos (https://claude.ai/artifact/CfXXEhpv7dnYhTYm6WzKnr), apuntado en
+    `docs/GDD.md` §2 "Aspecto del mundo": suelo pixel art por código, cordilleras cubiertas, árboles por código,
+    ríos y lagos con shader. Aún no está en Godot.
   - Tecla **M**: mapa de prueba con biomas, montañas, caminos, sitios y jugadores (`src/ui/world_map_view.gd`).
 - **Bichos** (de prueba, `src/enemies/`): `mob.tscn` (Mob3D) vale para todos; lo que cambia va en su `MobData`
   (`types/brute|runner|fatso|shooter.tres`: vida, daño, velocidad, distancia de ataque, animaciones, tamaño y tinte,

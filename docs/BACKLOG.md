@@ -180,7 +180,16 @@ Leyenda: `[ ]` pendiente · `[~]` en curso (pon tu nombre) · `[x]` hecho
 - [ ] Sitios en el mundo (entradas de dungeon, campamentos, bosses...): ahora solo salen en el mapa de la M
 - [ ] Caminos dibujados en el suelo (ahora solo en el mapa)
 - [ ] Semilla elegida por el host al crear el mundo y mandada a los clientes (ahora va fija en la escena)
-- [ ] Suelos por bioma (hierba, arena, caminos...): buscar recursos para Godot y que el dueño elija
+- [x] **Suelos por bioma** (https://claude.ai/artifact/CfXXEhpv7dnYhTYm6WzKnr): suelo pixel art por código, montañas,
+  árboles y agua/lava por bioma. Decisiones apuntadas en GDD §2 "Aspecto del mundo".
+- [ ] Pasar el suelo del laboratorio al generador: capas y rampas por bioma en `BiomeData`, horneado por trozo, las
+  versiones de cada bioma como subzonas que se mezclan; desierto e infierno sin caminos
+- [ ] Cordilleras de picos cubiertos del mismo suelo (sin pared de roca), con pasos para los caminos; infierno sin
+  montañas por ahora
+- [ ] Árboles y cactus por código con textura pixel art (robles, pinos, pinos nevados, árboles secos, cactus)
+- [ ] Ríos y lagos conectados: malla a lo largo de la curva + shader de agua / hielo / lava del laboratorio
+  (el desierto no lleva agua)
+- [ ] Bocas de cueva hechas a mano que el generador pone al pie de las montañas
 - [ ] Estructuras hechas a mano (escenas) que coloca el generador
 - [ ] Dungeons por pisos con salas hechas a mano, pantalla de carga al entrar, se regeneran al cambiar de dificultad
 - [ ] Guardado del mundo (persistente) y de lo que cambia (cofres, vetas, bosses muertos)
