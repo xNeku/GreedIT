@@ -144,7 +144,7 @@ jugadores (`_spawn_player` corre en todos los peers y pone el dueño). Un client
     nítidas a su tamaño: texto a 9 y títulos a 10 (con `FontVariation` que los cuadra a la rejilla), grandes a 21.
   - HUD: abajo los orbes de vida y maná (`HudOrb`, shader de líquido con remolino) unidos por un puente con la barra de
     combo (amarilla, racha de golpes) y la de estamina (verde); a los lados el arma puesta y el hechizo. A la izquierda
-    el tubo de experiencia (`XpBar`). Lo que se toca con el ratón (orbes, tubo) enseña sus números al pasar por encima.
+    el tubo de experiencia (`XpBar`), todo el alto y pegado al borde. Lo que se toca con el ratón (orbes, tubo) enseña sus números al pasar por encima.
   - Paneles: **C** = personaje (equipo alrededor del muñeco 3D, que gira arrastrando) + bolsa + estadísticas;
     **T** = árbol de Legado. Esc los cierra antes que el menú. Los huecos se arrastran o se usan con clic derecho.
 - **Mundo generado** (diseño en `docs/GDD.md` §2; forma probada en el World Lab,

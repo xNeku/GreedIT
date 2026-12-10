@@ -52,13 +52,9 @@ entry_scene = ExtResource("9_entry")
 
 [node name="XpTube" parent="." instance=ExtResource("10_xp")]
 unique_name_in_owner = true
-anchors_preset = 4
-anchor_top = 0.5
-anchor_bottom = 0.5
-offset_left = 8.0
-offset_top = -136.0
-offset_right = 28.0
-offset_bottom = 152.0
+anchors_preset = 9
+anchor_bottom = 1.0
+offset_right = 20.0
 grow_vertical = 2
 
 [node name="Console" type="Control" parent="."]

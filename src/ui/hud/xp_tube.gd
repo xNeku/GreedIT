@@ -1,7 +1,7 @@
 class_name XpBar
 extends Control
 ## Tubo de la experiencia (a la izquierda de la pantalla): se llena desde abajo; al subir de nivel destella y se
-## vacía. El nivel va encima y "xp / necesaria" al pasar el ratón.
+## vacía. Ocupa todo el alto, pegado al borde; el nivel va a su lado arriba y "xp / necesaria" al pasar el ratón.
 
 @export var fill_speed := 0.8
 
@@ -16,10 +16,15 @@ var _flash := 0.0
 
 
 func _ready() -> void:
-	(liquid.material as ShaderMaterial).set_shader_parameter(&"size", liquid.size)
+	_update_size()
+	liquid.resized.connect(_update_size)
 	value_label.hide()
 	mouse_entered.connect(value_label.show)
 	mouse_exited.connect(value_label.hide)
+
+
+func _update_size() -> void:
+	(liquid.material as ShaderMaterial).set_shader_parameter(&"size", liquid.size)
 
 
 func set_xp(level: int, xp: int, needed: int) -> void:
