@@ -53,6 +53,20 @@
 [ext_resource type="PackedScene" path="res://src/ui/hud_3d.tscn" id="68_hud3dtscn"]
 [ext_resource type="PackedScene" path="res://src/ui/options_menu.tscn" id="69_optionsmen"]
 
+[ext_resource type="PackedScene" path="res://src/combat/projectiles/marking_dagger.tscn" id="130_marking_dagger"]
+[ext_resource type="PackedScene" path="res://src/combat/projectiles/thrown_sword.tscn" id="130_thrown_sword"]
+[ext_resource type="PackedScene" path="res://src/combat/projectiles/laser_bolt.tscn" id="130_laser_bolt"]
+[ext_resource type="PackedScene" path="res://src/combat/projectiles/laser_orb.tscn" id="130_laser_orb"]
+[ext_resource type="PackedScene" path="res://src/combat/projectiles/bullet.tscn" id="130_bullet"]
+[ext_resource type="PackedScene" path="res://src/combat/projectiles/piercing_bullet.tscn" id="130_piercing_bullet"]
+[ext_resource type="PackedScene" path="res://src/combat/projectiles/sticky_bullet.tscn" id="130_sticky_bullet"]
+[ext_resource type="PackedScene" path="res://src/combat/projectiles/flame.tscn" id="130_flame"]
+[ext_resource type="PackedScene" path="res://src/combat/projectiles/heavy_arrow.tscn" id="130_heavy_arrow"]
+[ext_resource type="PackedScene" path="res://src/combat/zones/zone_mark.tscn" id="130_zone_mark"]
+[ext_resource type="PackedScene" path="res://src/combat/zones/arrow_rain.tscn" id="130_arrow_rain"]
+[ext_resource type="PackedScene" path="res://src/combat/zones/meditation.tscn" id="130_meditation"]
+[ext_resource type="PackedScene" path="res://src/combat/zones/fire_trail.tscn" id="130_fire_trail"]
+[ext_resource type="PackedScene" path="res://src/combat/fx/laser_beam.tscn" id="130_laser_beam"]
 [sub_resource type="Environment" id="Environment_env"]
 background_mode = 1
 background_color = Color(0.56, 0.74, 0.9, 1)
@@ -348,7 +362,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3001, 7)
 
 [node name="ShaderWarmup" type="Node3D" parent="PixelView/World"]
 script = ExtResource("60_shaderwarm")
-scenes = Array[PackedScene]([ExtResource("61_fireballts"), ExtResource("62_fireballex"), ExtResource("65_bolttscn"), ExtResource("66_throwndagg"), ExtResource("67_damagelabe"), ExtResource("70_firebolt"), ExtResource("71_lightball"), ExtResource("72_fireareaex"), ExtResource("73_lightstrike"), ExtResource("74_fireground"), ExtResource("75_dashaura"), ExtResource("101_rock"), ExtResource("102_mobbody"), ExtResource("119_lootburst"), ExtResource("120_lootbeam"), ExtResource("121_lootsparkles"), ExtResource("122_levelup")])
+scenes = Array[PackedScene]([ExtResource("61_fireballts"), ExtResource("62_fireballex"), ExtResource("65_bolttscn"), ExtResource("66_throwndagg"), ExtResource("67_damagelabe"), ExtResource("70_firebolt"), ExtResource("71_lightball"), ExtResource("72_fireareaex"), ExtResource("73_lightstrike"), ExtResource("74_fireground"), ExtResource("75_dashaura"), ExtResource("101_rock"), ExtResource("102_mobbody"), ExtResource("119_lootburst"), ExtResource("120_lootbeam"), ExtResource("121_lootsparkles"), ExtResource("122_levelup"), ExtResource("130_marking_dagger"), ExtResource("130_thrown_sword"), ExtResource("130_laser_bolt"), ExtResource("130_laser_orb"), ExtResource("130_bullet"), ExtResource("130_piercing_bullet"), ExtResource("130_sticky_bullet"), ExtResource("130_flame"), ExtResource("130_heavy_arrow"), ExtResource("130_zone_mark"), ExtResource("130_arrow_rain"), ExtResource("130_meditation"), ExtResource("130_fire_trail"), ExtResource("130_laser_beam")])
 
 [node name="Players" type="Node3D" parent="PixelView/World"]
 unique_name_in_owner = true

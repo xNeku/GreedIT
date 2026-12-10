@@ -23,7 +23,7 @@ extends StaticBody3D
 @export var knockup := 2.4
 @export var knockup_gravity := 22.0
 ## Altura máxima del saltito.
-@export var max_knockup_height := 0.6
+@export var max_knockup_height := 0.9
 @export_group("DPS")
 ## Ventana (s) para calcular el DPS.
 @export var dps_window := 4.0
@@ -49,17 +49,27 @@ var _label_timer := 0.0
 @onready var straw: CPUParticles3D = $Pivot/Straw
 @onready var label_spawn: Marker3D = $Pivot/LabelSpawn
 @onready var stats_label: Label3D = $StatsLabel
+@onready var status: CombatStatus3D = $Status
 
 
 func _ready() -> void:
 	_rest_y = pivot.position.y
-	hurtbox.hit_received.connect(func(hit: HitData) -> void: _show_hit.rpc(hit.amount, hit.is_crit, hit.knockback))
+	hurtbox.hit_received.connect(_on_hit)
+	status.dot_damage.connect(func(amount: int) -> void: _show_hit.rpc(amount, false, Vector2.ZERO, 0.0))
 	_update_label()
 	_sleep()
 
 
+## Golpe recibido (host): estados (marcas, aturdido...) y que lo vean todos.
+func _on_hit(hit: HitData) -> void:
+	var factor := status.apply(hit)
+	if hit.amount <= 0:
+		return # golpes sin daño (atraer a los enemigos)
+	_show_hit.rpc(maxi(1, roundi(hit.amount * factor)), hit.is_crit, hit.knockback, hit.launch)
+
+
 @rpc("authority", "call_local", "reliable")
-func _show_hit(amount: int, is_crit: bool, knockback: Vector2) -> void:
+func _show_hit(amount: int, is_crit: bool, knockback: Vector2, launch: float) -> void:
 	var now := _now()
 	_hits.append(Vector2(now, amount))
 	_total += amount
@@ -69,7 +79,8 @@ func _show_hit(amount: int, is_crit: bool, knockback: Vector2) -> void:
 	_tilt_velocity += knockback.normalized() * knockback_to_wobble * (8.0 if is_crit else 5.0)
 	_flash = 1.0
 	_set_overlay(true)
-	_height_velocity = maxf(_height_velocity, 0.0) + knockup * (1.5 if is_crit else 1.0)
+	# los golpes que lanzan al aire le dan un salto mayor (el muñeco está clavado al suelo)
+	_height_velocity = maxf(_height_velocity, 0.0) + knockup * (1.5 if is_crit else 1.0) + launch * 0.5
 	straw.restart()
 	if damage_label_scene:
 		var label := damage_label_scene.instantiate() as DamageLabel3D

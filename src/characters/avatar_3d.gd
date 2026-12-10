@@ -164,13 +164,16 @@ func _global_rest(target: Skeleton3D, bone: int) -> Quaternion:
 
 # --- Animación ------------------------------------------------------------
 
-func play(clip: String, speed: float = 1.0, restart: bool = false) -> void:
+## `from` = segundo del clip por el que empieza (ataques que usan solo un trozo de una animación).
+func play(clip: String, speed: float = 1.0, restart: bool = false, from: float = 0.0) -> void:
 	clip = clip_aliases.get(clip, clip)
 	if not animation_player.has_animation(clip):
 		return
 	if restart and animation_player.current_animation == clip:
 		animation_player.stop(true)
 	animation_player.play(clip, blend_time, speed)
+	if from > 0.0:
+		animation_player.seek(from, true)
 
 
 ## Cambia la velocidad de la animación en curso sin reiniciarla.
@@ -230,6 +233,14 @@ func unequip(slot: EquipmentData.Slot) -> void:
 
 func equipped(slot: EquipmentData.Slot) -> EquipmentData:
 	return _slots[slot].item if _slots.has(slot) else null
+
+
+## Enseña u oculta lo que hay en una ranura sin quitarlo (el escudo en las posturas que no lo usan).
+func set_slot_visible(slot: EquipmentData.Slot, value: bool) -> void:
+	if _slots.has(slot):
+		for node: Node in _slots[slot].nodes:
+			if node is Node3D:
+				(node as Node3D).visible = value
 
 
 ## Viste una pieza con esqueleto propio (mismo esqueleto que el personaje) sobre nuestro esqueleto: sus mallas

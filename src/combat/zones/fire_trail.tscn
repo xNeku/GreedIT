@@ -1,0 +1,40 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/combat/damage_zone_3d.gd" id="1_zone"]
+[ext_resource type="Script" path="res://src/equipment/attack_3d.gd" id="2_attack"]
+[ext_resource type="PackedScene" path="res://assets/vfx/binbun/ElementalMagicFX/effects/area/vfx_fire_area_01.tscn" id="3_fire"]
+
+[sub_resource type="StandardMaterial3D" id="Mat_ring"]
+transparency = 1
+blend_mode = 1
+shading_mode = 0
+cull_mode = 2
+albedo_color = Color(1, 0.5, 0.15, 0.35)
+
+[sub_resource type="TorusMesh" id="Mesh_ring"]
+material = SubResource("Mat_ring")
+inner_radius = 1.08
+outer_radius = 1.20
+rings = 24
+ring_segments = 4
+
+[sub_resource type="Resource" id="Attack_fire"]
+script = ExtResource("2_attack")
+knockback_multiplier = 0.0
+burn = 4.0
+dot_time = 2.0
+
+[node name="FireTrail" type="Node3D"]
+script = ExtResource("1_zone")
+radius = 1.4
+duration = 2.5
+interval = 0.4
+damage_multiplier = 0.15
+effects = SubResource("Attack_fire")
+
+[node name="Ring" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.15, 0, 0, 0, 1, 0, 0.08, 0)
+mesh = SubResource("Mesh_ring")
+
+[node name="Visual" parent="." instance=ExtResource("3_fire")]
+transform = Transform3D(0.45, 0, 0, 0, 0.45, 0, 0, 0, 0.45, 0, 0, 0)

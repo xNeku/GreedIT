@@ -1,61 +1,291 @@
 [gd_resource type="Resource" script_class="Weapon3DData" format=3]
 
-[ext_resource type="Script" path="res://src/equipment/attack_3d.gd" id="1_attack3dgd"]
-[ext_resource type="Script" path="res://src/equipment/weapon_3d_data.gd" id="2_weapon3dda"]
+[ext_resource type="Script" path="res://src/equipment/attack_3d.gd" id="1_tveqe"]
+[ext_resource type="Script" path="res://src/equipment/weapon_3d_data.gd" id="2_53o5i"]
+[ext_resource type="Script" path="res://src/equipment/combo_sequence.gd" id="3_4mq1e"]
 
-[sub_resource type="Resource" id="Resource_7"]
-script = ExtResource("1_attack3dgd")
+[sub_resource type="Resource" id="Resource_0yeae"]
+script = ExtResource("1_tveqe")
 clip = "Unarmed_Melee_Attack_Kick"
-speed = 2.0
+speed = 1.3
+flip_turns = -1.0
+damage_multiplier = 3.0
+shake = 0.4
+launch = 12.0
+hang_time = 1.0
+hop = 8.0
 
-[sub_resource type="Resource" id="Resource_6"]
-script = ExtResource("1_attack3dgd")
+[sub_resource type="Resource" id="Resource_0r3fc"]
+script = ExtResource("3_4mq1e")
+display_name = "Dragón ascendente"
+inputs = PackedInt32Array(1, 1, 2, 3)
+finisher = SubResource("Resource_0yeae")
+
+[sub_resource type="Resource" id="Resource_juv2r"]
+script = ExtResource("1_tveqe")
+clip = "Punch_Cross"
+speed = 1.2
+shape = 2
+reach_scale = 2.5
+damage_multiplier = 2.5
+knockback_multiplier = 4.0
+shake = 0.4
+stun = 1.0
+
+[sub_resource type="Resource" id="Resource_d6p7o"]
+script = ExtResource("3_4mq1e")
+display_name = "Golpe del vacío"
+inputs = PackedInt32Array(2, 2, 1)
+finisher = SubResource("Resource_juv2r")
+
+[sub_resource type="Resource" id="Resource_wmi0m"]
+script = ExtResource("1_tveqe")
 clip = "Unarmed_Melee_Attack_Kick"
+speed = 1.0
+hit_time = 0.2
+hit_window = 0.6
+hits = 3
+spin_turns = 2.0
+shape = 1
+damage_multiplier = 1.2
+shake = 0.3
+
+[sub_resource type="Resource" id="Resource_0j3l3"]
+script = ExtResource("3_4mq1e")
+display_name = "Torbellino"
+inputs = PackedInt32Array(3, 1, 3)
+finisher = SubResource("Resource_wmi0m")
+
+[sub_resource type="Resource" id="Resource_y1umd"]
+script = ExtResource("1_tveqe")
+clip = "Punch_Jab"
+speed = 1.0
+hit_time = 0.1
+hit_window = 0.8
+hits = 6
+damage_multiplier = 0.7
+shake = 0.2
+lunge = 4.0
+
+[sub_resource type="Resource" id="Resource_mic0x"]
+script = ExtResource("3_4mq1e")
+display_name = "Cien manos"
+inputs = PackedInt32Array(1, 2, 3, 2)
+finisher = SubResource("Resource_y1umd")
+
+[sub_resource type="Resource" id="Resource_epc18"]
+script = ExtResource("1_tveqe")
+clip = "Spellcast_Shoot"
+speed = 1.2
+shape = 1
+area_radius = 3.0
+damage_multiplier = 1.8
+knockback_multiplier = 3.0
+shake = 0.3
+slow = 3.0
+
+[sub_resource type="Resource" id="Resource_8lqgd"]
+script = ExtResource("3_4mq1e")
+display_name = "Grulla"
+inputs = PackedInt32Array(3, 3, 2)
+finisher = SubResource("Resource_epc18")
+
+[sub_resource type="Resource" id="Resource_ky314"]
+script = ExtResource("1_tveqe")
+clip = "Unarmed_Melee_Attack_Punch_B"
+speed = 1.3
+hit_time = 0.45
+damage_multiplier = 2.6
+shake = 0.45
+stun = 1.2
+slam = true
+
+[sub_resource type="Resource" id="Resource_nyadd"]
+script = ExtResource("3_4mq1e")
+display_name = "Martillo"
+inputs = PackedInt32Array(2, 3, 1)
+finisher = SubResource("Resource_ky314")
+
+[sub_resource type="Resource" id="Resource_6jpq8"]
+script = ExtResource("1_tveqe")
+clip = "Unarmed_Melee_Attack_Punch_A"
+hit_time = 0.45
+damage_multiplier = 1.1
+launch = 9.0
+hang_time = 0.6
+
+[sub_resource type="Resource" id="Resource_5p8h3"]
+script = ExtResource("1_tveqe")
+clip = "Punch_Jab"
 speed = 1.8
-damage_multiplier = 1.5
-knockback_multiplier = 2.5
 lunge = 3.0
 
-[sub_resource type="Resource" id="Resource_3"]
-script = ExtResource("1_attack3dgd")
-clip = "Melee_Hook"
-recovery_clip = "Melee_Hook_Rec"
-speed = 1.1
-hit_time = 0.53
+[sub_resource type="Resource" id="Resource_34euu"]
+script = ExtResource("1_tveqe")
+clip = "Punch_Cross"
+lunge = 3.0
+
+[sub_resource type="Resource" id="Resource_ledsu"]
+script = ExtResource("1_tveqe")
+clip = "Unarmed_Melee_Attack_Punch_A"
+speed = 1.8
+hit_time = 0.45
+damage_multiplier = 1.2
 lunge = 4.0
 
-[sub_resource type="Resource" id="Resource_4"]
-script = ExtResource("1_attack3dgd")
-clip = "Punch_Jab"
-speed = 1.4
-hit_time = 0.2
-lunge = 4.0
+[sub_resource type="Resource" id="Resource_37l7m"]
+script = ExtResource("1_tveqe")
+clip = "Unarmed_Melee_Attack_Punch_B"
+speed = 1.3
+hit_time = 0.45
+damage_multiplier = 1.6
+knockback_multiplier = 3.0
+shake = 0.25
+lunge = 6.0
 
-[sub_resource type="Resource" id="Resource_5"]
-script = ExtResource("1_attack3dgd")
-clip = "Melee_Hook"
-recovery_clip = "Melee_Hook_Rec"
-speed = 0.8
-hit_time = 0.53
-knockback_multiplier = 2.0
-shake = 0.3
-lunge = 10.0
-
-[resource]
-script = ExtResource("2_weapon3dda")
-moves_hint = "Clic: puñetazos · Mantén: puñetazo cargado · Der: patada · En el aire: golpe aéreo"
+[sub_resource type="Resource" id="Resource_c83x1"]
+script = ExtResource("2_53o5i")
 base_damage = 6.0
 crit_chance = 0.15
 reach = 1.5
 width = 1.5
 knockback = 4.0
-combo = Array[ExtResource("1_attack3dgd")]([SubResource("Resource_3"), SubResource("Resource_4")])
-heavy = SubResource("Resource_5")
+combo = Array[ExtResource("1_tveqe")]([SubResource("Resource_5p8h3"), SubResource("Resource_34euu"), SubResource("Resource_ledsu")])
+combo_window = 0.8
+heavy = SubResource("Resource_37l7m")
 max_charge_multiplier = 3.0
-alt = SubResource("Resource_6")
-alt_cooldown = 0.4
-air = SubResource("Resource_7")
+alt = SubResource("Resource_6jpq8")
+alt_cooldown = 0.5
+mesh_names = PackedStringArray()
+hides_body_parts = PackedStringArray()
+display_name = "Puños"
+
+[sub_resource type="Resource" id="Resource_fgq65"]
+script = ExtResource("1_tveqe")
+clip = "Spell_Simple_Shoot"
+speed = 1.2
+hit_time = 0.35
+shape = 1
+damage_multiplier = 0.6
+knockback_multiplier = 2.5
+stun = 0.5
+
+[sub_resource type="Resource" id="Resource_idpb0"]
+script = ExtResource("1_tveqe")
+clip = "Spell_Simple_Shoot"
+speed = 1.3
+hit_time = 0.35
+stun = 0.25
+lunge = 3.0
+
+[sub_resource type="Resource" id="Resource_bbue6"]
+script = ExtResource("1_tveqe")
+clip = "Spellcast_Shoot"
+hit_time = 0.35
+vulnerable = 2.0
+lunge = 3.0
+
+[sub_resource type="Resource" id="Resource_s1y31"]
+script = ExtResource("1_tveqe")
+clip = "Block_Attack"
+knockback_multiplier = 1.8
+stun = 0.4
+lunge = 4.0
+
+[sub_resource type="Resource" id="Resource_vbls0"]
+script = ExtResource("1_tveqe")
+clip = "Spellcast_Shoot"
+speed = 1.2
+shape = 2
+reach_scale = 2.0
+damage_multiplier = 1.3
+knockback_multiplier = 3.0
+shake = 0.25
+stun = 0.8
+
+[sub_resource type="Resource" id="Resource_f6rmv"]
+script = ExtResource("2_53o5i")
+base_damage = 5.0
+reach = 1.6
+knockback = 7.0
+combo = Array[ExtResource("1_tveqe")]([SubResource("Resource_idpb0"), SubResource("Resource_bbue6"), SubResource("Resource_s1y31")])
+combo_window = 0.8
+heavy = SubResource("Resource_vbls0")
+alt = SubResource("Resource_fgq65")
+alt_cooldown = 0.8
+mesh_names = PackedStringArray()
+hides_body_parts = PackedStringArray()
+display_name = "Palmas"
+
+[sub_resource type="Resource" id="Resource_csbnw"]
+script = ExtResource("1_tveqe")
+clip = "Unarmed_Melee_Attack_Kick"
+spin_turns = 1.0
+shape = 1
+area_radius = 2.4
+damage_multiplier = 0.8
+launch = 4.0
+
+[sub_resource type="Resource" id="Resource_u2pdg"]
+script = ExtResource("1_tveqe")
+clip = "Unarmed_Melee_Attack_Kick"
+speed = 1.7
+lunge = 3.0
+
+[sub_resource type="Resource" id="Resource_g1u70"]
+script = ExtResource("1_tveqe")
+clip = "Unarmed_Melee_Attack_Kick"
+speed = 1.5
+hit_time = 0.45
+spin_turns = 1.0
+shape = 1
+area_radius = 2.2
+
+[sub_resource type="Resource" id="Resource_h2wal"]
+script = ExtResource("1_tveqe")
+clip = "Unarmed_Melee_Attack_Kick"
+speed = 1.4
+damage_multiplier = 1.3
+launch = 8.0
+hang_time = 0.6
+hop = 5.0
+
+[sub_resource type="Resource" id="Resource_8i4lj"]
+script = ExtResource("1_tveqe")
+clip = "Unarmed_Melee_Attack_Kick"
+speed = 1.2
+hit_time = 0.45
+damage_multiplier = 1.8
+knockback_multiplier = 3.5
+shake = 0.3
+lunge = 7.0
+
+[sub_resource type="Resource" id="Resource_08m7r"]
+script = ExtResource("2_53o5i")
+base_damage = 7.0
+crit_chance = 0.12
+reach = 1.9
+width = 1.9
+combo = Array[ExtResource("1_tveqe")]([SubResource("Resource_u2pdg"), SubResource("Resource_g1u70"), SubResource("Resource_h2wal")])
+combo_window = 0.8
+heavy = SubResource("Resource_8i4lj")
+alt = SubResource("Resource_csbnw")
+mesh_names = PackedStringArray()
+hides_body_parts = PackedStringArray()
+display_name = "Patadas"
+
+[resource]
+script = ExtResource("2_53o5i")
+moves_hint = "1 Puños · 2 Palmas · 3 Patadas: quedarte en un estilo lo potencia; cambiar en mitad del combo da puntos de combo. Combos: puño puño palma patada, palma palma puño, patada puño patada, puño palma patada palma, patada patada palma, palma patada puño"
+base_damage = 6.0
+reach = 1.5
+width = 1.5
+stances = Array[ExtResource("2_53o5i")]([SubResource("Resource_c83x1"), SubResource("Resource_f6rmv"), SubResource("Resource_08m7r")])
+stance_cooldown = 0.25
+sequences = Array[ExtResource("3_4mq1e")]([SubResource("Resource_0r3fc"), SubResource("Resource_d6p7o"), SubResource("Resource_0j3l3"), SubResource("Resource_mic0x"), SubResource("Resource_8lqgd"), SubResource("Resource_nyadd")])
+same_stance_bonus = 0.05
+same_stance_max = 0.4
 mesh_names = PackedStringArray()
 hides_body_parts = PackedStringArray()
 id = &"fists"
-display_name = "Puños"
+display_name = "Artista marcial"

@@ -134,6 +134,19 @@ Leyenda: `[ ]` pendiente · `[~]` en curso (pon tu nombre) · `[x]` hecho
 
 ## Siguiente
 
+- [x] **Armas del Notion** (página "Armas" del dueño): motor de combate `PlayerCombat3D` (posturas con 1/2/3, guardia
+  y furia, canalizar, carrerilla, marcas y teletransportes, zonas, giros y volteretas procedurales, estados en los
+  enemigos) y 13 armas en la bolsa: daga, dagas gemelas, espada de estilo, espada, espadas del berserk, espadón,
+  vara (mono/toro/serpiente), arco corto, arco largo, pistola láser, rifle, lanzallamas, artista marcial (sin arma:
+  puños/palmas/patadas + 6 secuencias). Escudo: guardia y golpe de escudo (`shield_moves.tres`).
+- [ ] Armas: modelos propios de arco, rifle, pistola láser y lanzallamas (ahora ballestas, varita y bomba de humo) e
+  iconos propios (ahora se repiten)
+- [ ] Armas: animaciones que faltan (mortal atrás, patadas variadas, palmas, arco, nunchaku): ahora se usan las que
+  hay + giros y volteretas procedurales (`spin_turns`, `flip_turns`)
+- [ ] Armas: iconos de estados en los enemigos (ahora puntos de color) y en el HUD la postura, la furia y el calor
+- [ ] Armas: lo que el Notion deja abierto (ver la lista de dudas que se le pasó al dueño): explosión de la meditación
+  por umbral de vida, perder progreso de artista marcial al usar otras armas, maza y escudo (páginas vacías)
+- [ ] Equilibrar daños, costes y tiempos de las armas nuevas jugando
 - [ ] Pantalla de créditos en el juego (el pack de entorno es CC BY 4.0: hay que citar a k0rveen)
 - [ ] Reloj o indicador de la hora (si el dueño lo quiere)
 - [~] (Claude) Ajustar el agarre de cada arma, la mano cerrada y el moveset desde el Weapon Lab
@@ -153,7 +166,6 @@ Leyenda: `[ ]` pendiente · `[~]` en curso (pon tu nombre) · `[x]` hecho
 - [ ] Enemigos 3D (la IA del 2D está en el historial: enemy.gd)
 - [ ] Recolección 3D (minería, herboristería, pesca) e inventario
 - [ ] Armas a la espalda cuando no se usan
-- [ ] Giros de área que golpeen varias veces (ahora una vez por ataque)
 - [ ] Estelas de arma y sonidos
 - [ ] Mando: apuntado con stick (ya existe `Player3D.aim_target_override`)
 

@@ -1,0 +1,96 @@
+[gd_resource type="Resource" script_class="Weapon3DData" format=3]
+
+[ext_resource type="Script" path="res://src/equipment/attack_3d.gd" id="1_ut545"]
+[ext_resource type="Texture2D" path="res://assets/ui/icons/sword.png" id="2_6u00l"]
+[ext_resource type="PackedScene" path="res://assets/models/kaykit_adventurers/weapons/sword_1handed.gltf" id="3_75rta"]
+[ext_resource type="Script" path="res://src/equipment/weapon_3d_data.gd" id="4_4o44t"]
+[ext_resource type="Script" path="res://src/equipment/combo_sequence.gd" id="5_1hh1f"]
+
+[sub_resource type="Resource" id="Resource_ag6qy"]
+script = ExtResource("1_ut545")
+clip = "Dualwield_Melee_Attack_Stab"
+speed = 2.0
+hit_time = 0.35
+
+[sub_resource type="Resource" id="Resource_xt845"]
+script = ExtResource("1_ut545")
+clip = "Sword_Dash"
+speed = 2.4
+hit_time = 0.1
+hit_window = 0.5
+hits = 4
+move_multiplier = 0.0
+shape = 2
+reach_scale = 1.4
+damage_multiplier = 0.4
+bleed = 1.0
+dot_time = 2.0
+dash_distance = 5.0
+stamina_cost = 12.0
+
+[sub_resource type="Resource" id="Resource_er3iu"]
+script = ExtResource("1_ut545")
+clip = "Sword_Dash"
+speed = 2.4
+hit_time = 0.1
+hit_window = 0.5
+hits = 4
+move_multiplier = 0.0
+flip_turns = 1.0
+shape = 2
+reach_scale = 1.4
+damage_multiplier = 0.4
+bleed = 1.0
+dot_time = 2.0
+dash_distance = 5.0
+invulnerable = true
+stamina_cost = 12.0
+
+[sub_resource type="Resource" id="Resource_crnuu"]
+script = ExtResource("1_ut545")
+clip = "Dualwield_Melee_Attack_Slice"
+speed = 1.8
+hit_time = 0.35
+move_multiplier = 0.3
+lunge = 3.0
+
+[sub_resource type="Resource" id="Resource_4w5mw"]
+script = ExtResource("1_ut545")
+clip = "Dualwield_Melee_Attack_Chop"
+speed = 1.8
+move_multiplier = 0.3
+lunge = 3.0
+
+[sub_resource type="Resource" id="Resource_33emy"]
+script = ExtResource("1_ut545")
+clip = "Dualwield_Melee_Attack_Stab"
+speed = 2.2
+hit_time = 0.35
+move_multiplier = 0.3
+lunge = 3.0
+
+[resource]
+script = ExtResource("4_4o44t")
+offhand_scene = ExtResource("3_75rta")
+moves_hint = "Clic: golpes hacia delante, cada uno más rápido · Mantén: carrerilla (corres más y atacas sin frenar) · Der: baile del demonio"
+base_damage = 9.0
+crit_chance = 0.2
+reach = 2.0
+knockback = 3.0
+combo = Array[ExtResource("1_ut545")]([SubResource("Resource_crnuu"), SubResource("Resource_4w5mw"), SubResource("Resource_33emy")])
+combo_window = 0.9
+hold_mode = 4
+hold_threshold = 0.25
+alt = SubResource("Resource_xt845")
+alt_cooldown = 0.3
+alt_air = SubResource("Resource_er3iu")
+air = SubResource("Resource_ag6qy")
+speed_per_hit = 0.08
+speed_max = 1.2
+sprint_speed = 1.45
+scene = ExtResource("3_75rta")
+mesh_names = PackedStringArray()
+hides_body_parts = PackedStringArray()
+id = &"twin_blades"
+display_name = "Espadas del berserk"
+icon = ExtResource("2_6u00l")

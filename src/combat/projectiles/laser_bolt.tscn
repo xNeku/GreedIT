@@ -1,0 +1,54 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/combat/projectile_3d.gd" id="1_projectile"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_s"]
+radius = 0.3
+
+[sub_resource type="StandardMaterial3D" id="Mat_core"]
+transparency = 1
+blend_mode = 1
+shading_mode = 0
+cull_mode = 2
+albedo_color = Color(0.4, 0.95, 1, 0.9)
+
+[sub_resource type="SphereMesh" id="Mesh_core"]
+material = SubResource("Mat_core")
+radius = 0.14
+height = 0.28
+radial_segments = 8
+rings = 4
+
+[sub_resource type="StandardMaterial3D" id="Mat_trail"]
+transparency = 1
+blend_mode = 1
+shading_mode = 0
+cull_mode = 2
+albedo_color = Color(0.3, 0.8, 1, 0.6)
+
+[sub_resource type="BoxMesh" id="Mesh_trail"]
+material = SubResource("Mat_trail")
+size = Vector3(0.084, 0.084, 0.084)
+
+[node name="LaserBolt" type="Area3D"]
+collision_layer = 8
+collision_mask = 17
+monitorable = false
+script = ExtResource("1_projectile")
+lifetime = 0.9
+knockback = 2.0
+
+[node name="Shape" type="CollisionShape3D" parent="."]
+shape = SubResource("SphereShape3D_s")
+
+[node name="Core" type="MeshInstance3D" parent="."]
+mesh = SubResource("Mesh_core")
+
+[node name="Trail" type="CPUParticles3D" parent="."]
+amount = 14
+lifetime = 0.2
+local_coords = false
+mesh = SubResource("Mesh_trail")
+gravity = Vector3(0, 0, 0)
+scale_amount_min = 0.5
+scale_amount_max = 1.0

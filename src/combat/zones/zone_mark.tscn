@@ -1,0 +1,28 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/combat/damage_zone_3d.gd" id="1_zone"]
+
+[sub_resource type="StandardMaterial3D" id="Mat_ring"]
+transparency = 1
+blend_mode = 1
+shading_mode = 0
+cull_mode = 2
+albedo_color = Color(0.8, 0.9, 1, 0.7)
+
+[sub_resource type="TorusMesh" id="Mesh_ring"]
+material = SubResource("Mat_ring")
+inner_radius = 0.88
+outer_radius = 1.00
+rings = 24
+ring_segments = 4
+
+[node name="ZoneMark" type="Node3D"]
+script = ExtResource("1_zone")
+radius = 1.0
+duration = 6.0
+interval = 0.0
+
+[node name="Ring" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.15, 0, 0, 0, 1, 0, 0.08, 0)
+mesh = SubResource("Mesh_ring")
+

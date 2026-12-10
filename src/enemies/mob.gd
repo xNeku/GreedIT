@@ -48,12 +48,22 @@ var _knock := Vector3.ZERO
 var _dead := false
 var _dead_time := 0.0
 var _flash := 0.0
+## En el aire por un golpe (lanzado): sin IA hasta que cae.
+var _airborne := false
+## Segundos que le quedan flotando arriba.
+var _hang := 0.0
+## Cayendo estampado: al tocar el suelo se queda aturdido.
+var _slamming := false
+## Atraído hacia un punto (agrupar): velocidad y segundos.
+var _pull := Vector3.ZERO
+var _pull_time := 0.0
 
 static var _tinted := {} # [tinte, material] -> material tintado (compartido entre bichos del mismo tipo)
 
 @onready var body_holder: Node3D = $BodyHolder
 @onready var hurtbox: Hurtbox3D = $Hurtbox
 @onready var label_spawn: Marker3D = $LabelSpawn
+@onready var status: CombatStatus3D = $Status
 
 
 func _ready() -> void:
@@ -67,6 +77,7 @@ func _ready() -> void:
 	if is_multiplayer_authority():
 		health = maxf(1.0, data.max_health * _level_factor(0.5))
 		hurtbox.hit_received.connect(_on_hit)
+		status.dot_damage.connect(func(amount: int) -> void: _take_damage(amount, false))
 		_play(data.idle_clip)
 	elif net_anim != "":
 		_apply_anim(net_anim, "")
@@ -100,7 +111,10 @@ func _physics_process(delta: float) -> void:
 	_stagger -= delta
 	var target := _nearest_player()
 	var wish := Vector3.ZERO
-	if _attack_t >= 0.0:
+	var helpless := _airborne or status.is_stunned()
+	if helpless:
+		_attack_t = -1.0
+	elif _attack_t >= 0.0:
 		_attack_t += delta
 		if not _hit_done and _attack_t >= data.attack_hit_time * _attack_length:
 			_hit_done = true
@@ -119,11 +133,30 @@ func _physics_process(delta: float) -> void:
 			wish = -to.normalized()
 		elif dist > data.attack_range * 0.85:
 			wish = to.normalized()
-	wish += _separation()
-	var flat := wish.limit_length(1.0) * data.move_speed
+	if not _airborne:
+		wish += _separation()
+	var flat := wish.limit_length(1.0) * data.move_speed * status.speed_factor()
 	_knock = _knock.move_toward(Vector3.ZERO, 30.0 * delta)
-	velocity = Vector3(flat.x + _knock.x, velocity.y - gravity * delta if not is_on_floor() else -1.0, flat.z + _knock.z)
+	if _pull_time > 0.0:
+		_pull_time -= delta
+		flat = _pull
+	# en el aire: cae despacio mientras flota (golpes que lo dejan colgado)
+	var g := gravity
+	if _airborne and _hang > 0.0 and velocity.y < 1.5:
+		_hang -= delta
+		g *= 0.06
+		velocity.y = maxf(velocity.y, -0.8)
+	var on_floor := is_on_floor() and not (_airborne and velocity.y > 0.0)
+	velocity = Vector3(flat.x + _knock.x, velocity.y - g * delta if not on_floor else -1.0, flat.z + _knock.z)
 	move_and_slide()
+	if _airborne and is_on_floor() and velocity.y <= 0.0:
+		_airborne = false
+		_hang = 0.0
+		if _slamming:
+			_slamming = false
+			status.stun = maxf(status.stun, 0.8)
+	if helpless:
+		return
 	if _attack_t < 0.0 and _stagger <= 0.0:
 		if flat.length() > 0.5:
 			_play(data.walk_clip, data.walk_anim_speed)
@@ -222,19 +255,48 @@ func _throw(origin: Vector3, direction: Vector3, damage: float) -> void:
 func _on_hit(hit: HitData) -> void:
 	if _dead:
 		return
-	health -= hit.amount
+	var factor := status.apply(hit)
 	_knock = Vector3(hit.knockback.x, 0, hit.knockback.y) * data.knockback_taken
-	_show_hit.rpc(hit.amount, hit.is_crit)
-	if health <= 0.0:
-		_die()
-	elif hit.amount >= data.stagger_damage:
+	if hit.pull_to != Vector3.INF:
+		var to := hit.pull_to - global_position
+		to.y = 0.0
+		_pull_time = 0.2
+		_pull = to / _pull_time
+		_knock = Vector3.ZERO
+	if hit.launch > 0.0:
+		velocity.y = maxf(velocity.y, hit.launch * data.knockback_taken)
+		_airborne = true
+		_hang = maxf(_hang, hit.hang)
+	if hit.slam and (_airborne or not is_on_floor()):
+		velocity.y = -26.0
+		_slamming = true
+		_hang = 0.0
+	if hit.amount <= 0:
+		return # golpes sin daño (atraer a los enemigos)
+	var amount := maxi(1, roundi(hit.amount * factor))
+	if not _take_damage(amount, hit.is_crit):
+		return
+	if hit.amount >= data.stagger_damage or hit.launch > 0.0 or hit.stun > 0.0:
 		_stagger = 0.35
 		_attack_t = -1.0
 		_cooldown = maxf(_cooldown, 0.3)
 		_play(data.hit_clip, 1.4, true)
 
 
+## Resta vida y enseña el número. Devuelve false si ha muerto.
+func _take_damage(amount: int, is_crit: bool) -> bool:
+	if _dead:
+		return false
+	health -= amount
+	_show_hit.rpc(amount, is_crit)
+	if health <= 0.0:
+		_die()
+		return false
+	return true
+
+
 func _die() -> void:
+	status.clear()
 	_dead = true
 	_attack_t = -1.0
 	collision_layer = 0

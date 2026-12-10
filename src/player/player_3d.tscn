@@ -25,6 +25,15 @@
 [ext_resource type="PackedScene" path="res://src/loot/fx/level_up_fx.tscn" id="13_levelup"]
 [ext_resource type="Script" path="res://src/combat/hitbox_3d.gd" id="15_hitbox3dgd"]
 [ext_resource type="Script" path="res://src/combat/hurtbox_3d.gd" id="22_hurtbox3dg"]
+[ext_resource type="Script" path="res://src/player/player_combat_3d.gd" id="23_combat"]
+[ext_resource type="Resource" path="res://src/equipment/items/dagger.tres" id="40_dagger"]
+[ext_resource type="Resource" path="res://src/equipment/items/blade.tres" id="40_blade"]
+[ext_resource type="Resource" path="res://src/equipment/items/twin_blades.tres" id="40_twin_blades"]
+[ext_resource type="Resource" path="res://src/equipment/items/longbow.tres" id="40_longbow"]
+[ext_resource type="Resource" path="res://src/equipment/items/laser.tres" id="40_laser"]
+[ext_resource type="Resource" path="res://src/equipment/items/rifle.tres" id="40_rifle"]
+[ext_resource type="Resource" path="res://src/equipment/items/flamethrower.tres" id="40_flamethrower"]
+[ext_resource type="Resource" path="res://src/equipment/shield_moves.tres" id="41_shield"]
 
 [sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_player"]
 properties/0/path = NodePath(".:position")
@@ -51,6 +60,12 @@ properties/6/replication_mode = 2
 properties/7/path = NodePath(".:off_hand_path")
 properties/7/spawn = true
 properties/7/replication_mode = 2
+properties/8/path = NodePath(".:stance_index")
+properties/8/spawn = true
+properties/8/replication_mode = 2
+properties/9/path = NodePath(".:net_move")
+properties/9/spawn = true
+properties/9/replication_mode = 2
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_body"]
 radius = 0.4
@@ -95,7 +110,7 @@ script = ExtResource("8_player3dgd")
 avatar_scene = ExtResource("9_herotscn")
 starting_main_hand = ExtResource("2_swordtres")
 starting_off_hand = ExtResource("12_shieldroun")
-starting_bag = Array[ExtResource("10_itemdata")]([ExtResource("3_greatsword"), ExtResource("4_axetres"), ExtResource("5_daggerstre"), ExtResource("6_crossbowtr"), ExtResource("7_botres")])
+starting_bag = Array[ExtResource("10_itemdata")]([ExtResource("40_dagger"), ExtResource("5_daggerstre"), ExtResource("40_blade"), ExtResource("40_twin_blades"), ExtResource("3_greatsword"), ExtResource("7_botres"), ExtResource("6_crossbowtr"), ExtResource("40_longbow"), ExtResource("40_laser"), ExtResource("40_rifle"), ExtResource("40_flamethrower"), ExtResource("4_axetres")])
 unarmed = ExtResource("11_fiststres")
 spells = Array[ExtResource("13_spelldata")]([ExtResource("13_fireballtr"), ExtResource("13_firebolt"), ExtResource("13_lightball"), ExtResource("13_lightbolt")])
 dash_fx = ExtResource("13_dashaura")
@@ -178,6 +193,10 @@ script = ExtResource("22_hurtbox3dg")
 [node name="Shape" type="CollisionShape3D" parent="Hurtbox"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.95, 0)
 shape = SubResource("CapsuleShape3D_hurt")
+
+[node name="Combat" type="Node" parent="."]
+script = ExtResource("23_combat")
+shield_moves = ExtResource("41_shield")
 
 [node name="Sync" type="MultiplayerSynchronizer" parent="."]
 root_path = NodePath("..")

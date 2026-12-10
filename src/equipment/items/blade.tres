@@ -1,0 +1,152 @@
+[gd_resource type="Resource" script_class="Weapon3DData" format=3]
+
+[ext_resource type="Script" path="res://src/equipment/attack_3d.gd" id="1_hlvjr"]
+[ext_resource type="PackedScene" path="res://src/combat/projectiles/thrown_sword.tscn" id="2_pmyan"]
+[ext_resource type="Texture2D" path="res://assets/ui/icons/sword.png" id="3_efftd"]
+[ext_resource type="PackedScene" path="res://assets/models/kaykit_adventurers/weapons/sword_1handed.gltf" id="4_ut11n"]
+[ext_resource type="Script" path="res://src/equipment/weapon_3d_data.gd" id="5_xq4jc"]
+[ext_resource type="Script" path="res://src/equipment/combo_sequence.gd" id="6_61qjf"]
+
+[sub_resource type="Resource" id="Resource_3gl2t"]
+script = ExtResource("1_hlvjr")
+clip = "Sword_Attack"
+speed = 2.0
+hit_time = 0.35
+
+[sub_resource type="Resource" id="Resource_bvlm0"]
+script = ExtResource("1_hlvjr")
+clip = "Sword_Dash"
+speed = 2.4
+hit_time = 0.1
+hit_window = 0.5
+hits = 4
+move_multiplier = 0.0
+shape = 2
+reach_scale = 1.4
+damage_multiplier = 0.4
+bleed = 1.0
+dot_time = 2.0
+dash_distance = 5.0
+stamina_cost = 12.0
+
+[sub_resource type="Resource" id="Resource_2fovl"]
+script = ExtResource("1_hlvjr")
+clip = "Sword_Dash"
+speed = 2.4
+hit_time = 0.1
+hit_window = 0.5
+hits = 4
+move_multiplier = 0.0
+flip_turns = 1.0
+shape = 2
+reach_scale = 1.4
+damage_multiplier = 0.4
+bleed = 1.0
+dot_time = 2.0
+dash_distance = 5.0
+invulnerable = true
+stamina_cost = 12.0
+
+[sub_resource type="Resource" id="Resource_escx0"]
+script = ExtResource("1_hlvjr")
+clip = "1H_Melee_Attack_Slice_Diagonal"
+speed = 1.8
+lunge = 5.0
+
+[sub_resource type="Resource" id="Resource_ik26g"]
+script = ExtResource("1_hlvjr")
+clip = "1H_Melee_Attack_Chop"
+speed = 1.8
+lunge = 5.0
+
+[sub_resource type="Resource" id="Resource_d2gko"]
+script = ExtResource("1_hlvjr")
+clip = "1H_Melee_Attack_Slice_Horizontal"
+speed = 1.8
+lunge = 4.0
+
+[sub_resource type="Resource" id="Resource_ubrjf"]
+script = ExtResource("1_hlvjr")
+clip = "Sword_Regular_A"
+speed = 1.0
+hit_time = 0.55
+lunge = 4.0
+
+[sub_resource type="Resource" id="Resource_efg8t"]
+script = ExtResource("1_hlvjr")
+clip = "Sword_Attack"
+speed = 1.5
+hit_time = 0.45
+launch = 9.0
+hang_time = 1.0
+
+[sub_resource type="Resource" id="Resource_eoj7g"]
+script = ExtResource("1_hlvjr")
+hit_time = 0.0
+hit_window = 0.2
+shape = 1
+damage_multiplier = 1.8
+shake = 0.4
+stun = 0.5
+slam = true
+
+[sub_resource type="Resource" id="Resource_g1osi"]
+script = ExtResource("1_hlvjr")
+clip = "1H_Melee_Attack_Chop"
+speed = 1.0
+hit_time = 0.6
+flip_turns = 1.0
+leap = 1
+leap_distance = 4.5
+leap_time = 0.5
+land_attack = SubResource("Resource_eoj7g")
+
+[sub_resource type="Resource" id="Resource_nhwg3"]
+script = ExtResource("1_hlvjr")
+clip = "2H_Melee_Attack_Spinning"
+speed = 1.0
+hit_time = 0.1
+hit_window = 0.7
+hits = 3
+spin_turns = 2.0
+shape = 1
+damage_multiplier = 0.7
+shake = 0.2
+lifesteal = 0.4
+
+[sub_resource type="Resource" id="Resource_vf1rt"]
+script = ExtResource("1_hlvjr")
+clip = "OverhandThrow"
+speed = 1.8
+hit_time = 0.3
+damage_multiplier = 1.2
+land_attack = SubResource("Resource_nhwg3")
+teleport = 3
+projectiles = 1
+projectile_scene = ExtResource("2_pmyan")
+projectile_range = 9.0
+
+[resource]
+script = ExtResource("5_xq4jc")
+moves_hint = "Clic: diagonal, diagonal, barrido, barrido, subida (lanza) y salto por encima con estocada · Mantén: lanza la espada y apareces en ella girando (te cura) · Der: baile del demonio (carrera con 4 golpes, sangra; en el aire voltereta invulnerable)"
+base_damage = 14.0
+crit_chance = 0.25
+crit_multiplier = 2.5
+reach = 2.0
+width = 2.2
+combo = Array[ExtResource("1_hlvjr")]([SubResource("Resource_escx0"), SubResource("Resource_ik26g"), SubResource("Resource_d2gko"), SubResource("Resource_ubrjf"), SubResource("Resource_efg8t"), SubResource("Resource_g1osi")])
+combo_window = 0.7
+heavy = SubResource("Resource_vf1rt")
+max_charge_time = 0.5
+max_charge_multiplier = 1.5
+alt = SubResource("Resource_bvlm0")
+alt_cooldown = 0.3
+alt_air = SubResource("Resource_2fovl")
+air = SubResource("Resource_3gl2t")
+projectile_speed = 22.0
+scene = ExtResource("4_ut11n")
+mesh_names = PackedStringArray()
+hides_body_parts = PackedStringArray()
+id = &"blade"
+display_name = "Espada"
+icon = ExtResource("3_efftd")

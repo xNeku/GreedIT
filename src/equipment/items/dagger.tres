@@ -1,0 +1,143 @@
+[gd_resource type="Resource" script_class="Weapon3DData" format=3]
+
+[ext_resource type="Script" path="res://src/equipment/attack_3d.gd" id="1_0c3n2"]
+[ext_resource type="PackedScene" path="res://src/combat/projectiles/marking_dagger.tscn" id="2_02d8q"]
+[ext_resource type="PackedScene" path="res://src/combat/fx/dash_aura.tscn" id="3_uch4f"]
+[ext_resource type="Texture2D" path="res://assets/ui/icons/daggers.png" id="4_o4y83"]
+[ext_resource type="PackedScene" path="res://assets/models/kaykit_adventurers/weapons/dagger.gltf" id="5_jxp88"]
+[ext_resource type="Script" path="res://src/equipment/weapon_3d_data.gd" id="6_mu2s3"]
+[ext_resource type="Script" path="res://src/equipment/combo_sequence.gd" id="7_cm1tj"]
+
+[sub_resource type="Resource" id="Resource_7j233"]
+script = ExtResource("1_0c3n2")
+hit_time = 0.0
+hit_window = 0.2
+shape = 1
+area_radius = 2.0
+damage_multiplier = 1.2
+
+[sub_resource type="Resource" id="Resource_n8ixo"]
+script = ExtResource("1_0c3n2")
+clip = "1H_Melee_Attack_Chop"
+speed = 1.8
+hit_time = 0.3
+plunge = true
+land_attack = SubResource("Resource_7j233")
+
+[sub_resource type="Resource" id="Resource_bmp3y"]
+script = ExtResource("1_0c3n2")
+clip = "OverhandThrow"
+speed = 2.2
+hit_time = 0.3
+move_multiplier = 0.6
+damage_multiplier = 0.8
+mark = &"daga"
+projectiles = 1
+projectile_scene = ExtResource("2_02d8q")
+
+[sub_resource type="Resource" id="Resource_d1cle"]
+script = ExtResource("1_0c3n2")
+clip = "1H_Melee_Attack_Stab"
+speed = 2.2
+hit_time = 0.3
+reach_scale = 1.3
+damage_multiplier = 2.2
+shake = 0.25
+crit_on_mark = &"daga"
+teleport = 1
+needs_mark = &"daga"
+
+[sub_resource type="Resource" id="Resource_1lgg4"]
+script = ExtResource("1_0c3n2")
+clip = "1H_Melee_Attack_Stab"
+speed = 2.4
+hit_time = 0.35
+lunge = 6.0
+
+[sub_resource type="Resource" id="Resource_8v3ng"]
+script = ExtResource("1_0c3n2")
+clip = "1H_Melee_Attack_Slice_Diagonal"
+speed = 1.9
+lunge = 5.0
+
+[sub_resource type="Resource" id="Resource_jwppw"]
+script = ExtResource("1_0c3n2")
+clip = "1H_Melee_Attack_Chop"
+speed = 1.9
+lunge = 5.0
+
+[sub_resource type="Resource" id="Resource_ft3qr"]
+script = ExtResource("1_0c3n2")
+clip = "1H_Melee_Attack_Slice_Diagonal"
+speed = 1.3
+hit_time = 0.25
+hit_window = 0.2
+move_multiplier = 0.0
+flip_turns = -1.0
+damage_multiplier = 1.2
+launch = 10.0
+hang_time = 0.9
+dash_distance = 2.0
+dash_direction = 2
+hop = 6.0
+
+[sub_resource type="Resource" id="Resource_rn1nf"]
+script = ExtResource("1_0c3n2")
+clip = "Sword_Dash"
+speed = 2.2
+hit_time = 0.15
+hit_window = 0.45
+hits = 3
+move_multiplier = 0.0
+shape = 2
+damage_multiplier = 1.6
+shake = 0.2
+dash_distance = 6.5
+dash_time = 0.22
+invulnerable = true
+fx_scene = ExtResource("3_uch4f")
+fx_attached = true
+
+[sub_resource type="Resource" id="Resource_1lmb7"]
+script = ExtResource("1_0c3n2")
+clip = "1H_Melee_Attack_Stab"
+speed = 3.2
+move_multiplier = 0.25
+shape = 3
+area_radius = 2.8
+cone_degrees = 80.0
+damage_multiplier = 0.35
+knockback_multiplier = 0.2
+launch = 2.5
+hang_time = 0.1
+channel = true
+channel_interval = 0.09
+channel_stamina = 22.0
+fx_scene = ExtResource("3_uch4f")
+fx_attached = true
+
+[resource]
+script = ExtResource("6_mu2s3")
+moves_hint = "Clic: estocada, diagonales, subida con mortal atrás y carrera fantasma · Mantén tras el 1º: ráfaga · Der: daga que marca · Der sobre el marcado: tras él y puñalada (crítico)"
+base_damage = 9.0
+crit_chance = 0.3
+crit_multiplier = 2.5
+reach = 1.7
+width = 1.6
+knockback = 3.0
+combo = Array[ExtResource("1_0c3n2")]([SubResource("Resource_1lgg4"), SubResource("Resource_8v3ng"), SubResource("Resource_jwppw"), SubResource("Resource_ft3qr"), SubResource("Resource_rn1nf")])
+combo_window = 0.7
+hold_mode = 3
+hold_threshold = 0.25
+heavy = SubResource("Resource_1lmb7")
+alt = SubResource("Resource_bmp3y")
+alt_cooldown = 0.5
+alt_recast = SubResource("Resource_d1cle")
+air = SubResource("Resource_n8ixo")
+projectile_speed = 26.0
+scene = ExtResource("5_jxp88")
+mesh_names = PackedStringArray()
+hides_body_parts = PackedStringArray()
+id = &"dagger"
+display_name = "Daga"
+icon = ExtResource("4_o4y83")

@@ -180,8 +180,8 @@ jugadores (`_spawn_player` corre en todos los peers y pone el dueño). Un client
   - `DecorationData` (modelos sueltos en MultiMesh) sigue disponible en `BiomeData.decorations`, ahora vacío.
   - Capturas: `tests/world_shots.tscn` (con render; `--only=bosque`, `--hour=22`, `--zoom=`).
   - En red no se manda el mapa: todos los peers lo generan con la misma semilla (`Land.world_seed`).
-  - El inicio (la base) está en el origen y llano (`base_radius`). Lo que tapa al jugador (montañas) se recorta
-    alrededor de él (`occlusion_cutout` en world_lit; la cámara pone `occlusion_point`).
+  - El inicio (la base) está en el origen y llano (`base_radius`). **No se recorta lo que tapa al jugador** (el dueño
+    no lo quiere en ningún sitio; en cuevas se quitará el techo entero). `occlusion_cutout` sigue en el shader, apagado.
   - Tecla **M**: mapa de prueba con biomas, montañas, caminos, sitios y jugadores (`src/ui/world_map_view.gd`).
 - **Bichos** (de prueba, `src/enemies/`): `mob.tscn` (Mob3D) vale para todos; lo que cambia va en su `MobData`
   (`types/brute|runner|fatso|shooter.tres`: vida, daño, velocidad, distancia de ataque, animaciones, tamaño y tinte,
@@ -224,14 +224,36 @@ jugadores (`_spawn_player` corre en todos los peers y pone el dueño). Un client
 - **Movimiento**: WASD relativo a la cámara. Salto estilo Conquer (se agacha y sale hacia donde corres; en lo alto
   esquivas golpes, `dodge_height`), aterrizaje con polvo. Shift = esquiva. Los ataques en el aire se hacen en el
   aire, sin caer en picado.
-- **Armas** = `Weapon3DData` (.tres) con sus **ataques** (`Attack3D`, sub-recursos editables en el inspector):
-  `combo` (clic), `heavy` (mantener: `hold_mode` CHARGE carga hasta `max_charge_multiplier`; REPEAT = ráfaga del
-  combo), `alt` (clic derecho), `alt_hold` (mantener clic derecho) y `air` (atacar en el aire).
-  Cada `Attack3D` dice: animación y velocidad, momento del golpe (`hit_time`/`hit_window` en 0..1), daño, área,
-  avance (`lunge`), salto (`leap` hacia el ratón o hacia atrás, con `land_attack` al aterrizar), caída en picado
-  (`plunge`), proyectiles (cuántos, abanico, escena, tamaño) y efecto (`fx_scene`).
-  Para añadir un arma: duplica un `.tres` de `src/equipment/items/`, ponle icono (`assets/ui/icons/`) y métela en
-  `starting_bag` de `player_3d.tscn` (o en una tabla de botín). El bō es una escena propia (`src/equipment/weapons/bo_staff.tscn`).
+- **Armas** (diseño del dueño en Notion, página "Armas") = `Weapon3DData` (.tres) con sus **ataques** (`Attack3D`,
+  sub-recursos editables en el inspector). Los ejecuta el nodo **`Combat`** del jugador (`PlayerCombat3D`,
+  `src/player/player_combat_3d.gd`); `Player3D` solo le pasa los clics, el movimiento y el daño recibido.
+  - **Clic izquierdo**: `combo` (cadena; `combo_window`), mantener según `hold_mode`: CHARGE (carga `heavy` hasta
+    `max_charge_multiplier`), REPEAT (ráfaga del combo), CHANNEL (`heavy` canalizado mientras mantienes: ráfaga de la
+    daga, lanzallamas, meditación) o SPRINT (carrerilla que corre más y ataca sin frenar). `nth_every`/`nth_attack`:
+    cada tantos clics sale otro ataque (la plancha del rifle).
+  - **Clic derecho**: `alt` (o la cadena `alt_combo`), `alt_hold` (mantener: carga o canalizado), `alt_counter` (justo
+    tras un clic izquierdo), `alt_recast` (segundo clic: a la espalda del enemigo marcado o de vuelta al sitio marcado),
+    `alt_air` (en el aire) o **guardia** (`guard` + `guard_release`/`guard_full_release` con clic izquierdo y
+    `guard_shout` con el derecho; la furia sube con el daño recibido). Con escudo (`allows_shield` y algo en la mano
+    izquierda) el clic derecho es el del escudo: `Combat.shield_moves` = `src/equipment/shield_moves.tres`.
+  - **Posturas** (teclas 1, 2, 3; acciones `stance_1..3`): `stances` = otros `Weapon3DData` con sus ataques (vara:
+    mono/toro/serpiente; artista marcial: puños/palmas/patadas), con `stance_cooldown`. `sequences` (`ComboSequence`):
+    golpes de varias posturas seguidos que acaban en un remate. `same_stance_bonus` potencia quedarte en una postura.
+  - **Mecánicas del arma**: velocidad o alcance que suben con cada golpe, resistencias por control (toro), golpes que se
+    repiten y lanzan (serpiente), calor y sobrecalentamiento (lanzallamas).
+  - Cada `Attack3D` dice: animación (`clip`, trozo `clip_start`/`clip_end`, velocidad, `windup`), golpes (`hit_time`,
+    `hit_window`, `hits`), forma (`shape`: FRONT caja, AREA círculo, LINE línea, CONE cono), daño, qué le hace al
+    enemigo (`launch`/`hang_time` lanzar y dejar colgado, `stun`, `slam` estampar, `pull_to` arrastrar, `bleed`, `burn`,
+    `vulnerable`, `slow`, `mark` marcar, `crit_on_mark`, `detonate`), movimiento (`lunge`, `dash_*`, `hop`, `hover`,
+    `leap` + `land_attack`, `plunge`, `teleport`, `invulnerable`, `recoil`), giros y volteretas procedurales
+    (`spin_turns`, `flip_turns`), coste (estamina, maná), canalizar (`channel_*`, `release_attack`), proyectiles y
+    zonas (`zone_scene`: `DamageZone3D` en `src/combat/zones/`, p. ej. lluvia de flechas, meditación, fuego).
+  - Los **estados** de los enemigos (aturdido, lento, vulnerable, quemado, sangrando, marcas) los lleva su nodo
+    `Status` (`CombatStatus3D`, `src/combat/combat_status.tscn`), dentro de `mob.tscn` y del muñeco. Los iconos son de
+    prueba (puntos de color).
+  - Para añadir un arma: duplica un `.tres` de `src/equipment/items/`, ponle icono (`assets/ui/icons/`) y métela en
+    `starting_bag` de `player_3d.tscn` (o en una tabla de botín). El bō es una escena propia (`src/equipment/weapons/bo_staff.tscn`).
+    Arcos, armas de fuego y algunos iconos usan **modelos de prueba** (ballestas, varita, bomba de humo): faltan los suyos.
 - **Hechizos**: `Player3D.spells` (lista de `Spell3DData`); **girar la rueda** cambia de hechizo (`spell_index`, el HUD
   lo enseña junto al orbe de maná) y el **clic de la rueda** lo lanza. Cada `.tres` (`fireball`, `fire_bolt`, `lightning_ball`,
   `lightning_bolt`) dice maná, enfriamiento, daño y su `cast` (un Attack3D con el proyectil). Los proyectiles con
@@ -239,8 +261,10 @@ jugadores (`_spawn_player` corre en todos los peers y pone el dueño). Un client
   BinbunVFX (`assets/vfx/binbun`) metidos dentro de nuestras escenas (`src/combat/projectiles`, `src/combat/fx`).
 - **Aura de la esquiva**: `Player3D.dash_fx` (`src/combat/fx/dash_aura.tscn`, un `AuraFX`: efecto encima + tinte del
   cuerpo un rato). Sale en todos los peers por la RPC `_spawn_dash_fx`.
-- En red, los ataques se identifican por clave (`combo0`, `heavy`, `alt`, `alt_hold`, `air`, `spell0`..`spellN`, `.../land`):
-  `Player3D._fire` (proyectiles) y `_spawn_fx` (efectos) son RPC; `charging` va por `Sync`.
+- En red, los ataques se identifican por clave `"<conjunto>:<hueco>"` (`0:combo2`, `1:alt`, `2:heavy/rel`, `0:seq3`,
+  `S:release` = escudo, `spell0`..`spellN`, `.../land`); conjunto 0 = el arma, 1.. = sus posturas. `PlayerCombat3D._fire`
+  (proyectiles), `_spawn_fx` (efectos) y `_spawn_zone` (zonas) son RPC; por `Sync` van `charging`, `stance_index` y
+  `net_move` (el ataque en curso, para que las copias hagan los mismos giros y volteretas).
 
 ### Equipo y modelos propios (Blender)
 

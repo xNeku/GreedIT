@@ -118,13 +118,48 @@ func _check(label: String, hits_before: int, at_least: int = 1) -> void:
 
 func _test_weapon(index: int, weapon: Weapon3DData) -> void:
 	_player.equip_weapon_item(weapon)
-	_player.stamina = _player.max_stamina
 	var w := _player.current_weapon
 	if weapon == null and w != _player.unarmed:
-		_fail("sin arma deberían ser los puños")
-	var ranged := w.kind != Weapon3DData.Kind.MELEE
-	var near := 6.0 if ranged else w.reach * 0.5 + 0.7
+		_fail("sin arma debería ser el artista marcial")
 	print("%d %s" % [index + 1, w.display_name])
+	if w.allows_shield and _player.equipment.has(&"off_hand") and _player.avatar.equipped(EquipmentData.Slot.OFF_HAND) == null:
+		_fail("%s debería llevar escudo" % w.display_name)
+	if w.offhand_scene and _player.avatar.equipped(EquipmentData.Slot.OFF_HAND) == null:
+		_fail("%s debería llevar arma en la otra mano" % w.display_name)
+	var combat := _player.combat
+	if w.stances.is_empty():
+		await _test_moves("w%d_%s" % [index + 1, w.id], w)
+	else:
+		for s in w.stances.size():
+			combat._stance_cooldown = 0.0
+			combat.set_stance(s)
+			if combat.moves != w.stances[s] or _player.stance_index != s:
+				_fail("%s: la tecla %d no cambia a la postura %s" % [w.display_name, s + 1, w.stances[s].display_name])
+			print(" postura %d: %s" % [s + 1, combat.moves.display_name])
+			await _test_moves("w%d_%s_%d" % [index + 1, w.id, s + 1], combat.moves)
+		combat._stance_cooldown = 0.0
+		combat.set_stance(0)
+	if not w.sequences.is_empty():
+		await _test_sequence(w)
+	# con escudo, el clic derecho es la guardia del escudo; sin él, lo del arma
+	if w.allows_shield and _player.equipment.has(&"off_hand"):
+		await _test_guard("escudo", combat.shield_moves)
+		var off: Dictionary = _player.equipment[&"off_hand"]
+		_player.unequip(&"off_hand")
+		if combat.has_shield:
+			_fail("sin escudo, el clic derecho debería ser el del arma")
+		await _test_right("w%d_%s_noshield" % [index + 1, w.id], combat.moves)
+		_player.equipment[&"off_hand"] = off
+		_player.inventory.erase(off)
+		_player._sync_hands()
+	_player.aim_target_override = null
+
+
+## Ataques de un conjunto (el arma o una postura).
+func _test_moves(tag: String, m: Weapon3DData) -> void:
+	var ranged := _player.current_weapon.kind != Weapon3DData.Kind.MELEE
+	var near := 6.0 if ranged else m.reach * 0.5 + 0.7
+	_refill()
 	# Pulsar = combo
 	await _place(near)
 	var hits := _dummy.total_hits
@@ -132,58 +167,40 @@ func _test_weapon(index: int, weapon: Weapon3DData) -> void:
 	await _wait(0.05)
 	_player.primary_up()
 	await _wait(0.4)
-	await _shot("w%d_%s_combo" % [index + 1, w.id])
+	await _shot(tag + "_combo")
 	await _wait(0.6)
 	await _check("clic", hits)
-	# Mantener = carga o ráfaga
-	if w.hold_mode == Weapon3DData.HoldMode.CHARGE and w.heavy:
-		await _place(2.0 if w.heavy.area else near)
-		hits = _dummy.total_hits
-		_player.primary_down()
-		await _wait(w.max_charge_time + 0.3)
-		if not _player.charging:
-			_fail("%s: al mantener no carga" % w.display_name)
-		await _shot("w%d_%s_charge" % [index + 1, w.id])
-		_player.primary_up()
-		await _wait(0.45)
-		await _shot("w%d_%s_heavy" % [index + 1, w.id])
-		await _wait(1.0)
-		await _check("cargado", hits)
-	elif w.hold_mode == Weapon3DData.HoldMode.REPEAT:
-		await _place(near)
-		hits = _dummy.total_hits
-		_player.primary_down()
-		await _wait(1.6)
-		_player.primary_up()
-		await _wait(0.6)
-		await _check("ráfaga", hits, 2)
-	# Clic derecho
-	if w.alt:
-		var alt_near := 2.0 if w.alt.area else (4.0 if w.alt.leap == Attack3D.Leap.BACKWARD else near)
-		await _place(alt_near)
-		hits = _dummy.total_hits
-		_player.secondary_down()
-		await _wait(0.05)
-		_player.secondary_up()
-		await _wait(0.45)
-		await _shot("w%d_%s_alt" % [index + 1, w.id])
-		await _wait(1.2)
-		await _check("clic derecho", hits)
-	# Mantener clic derecho (salto aplastante)
-	if w.alt_hold:
-		await _place(6.0)
-		hits = _dummy.total_hits
-		_player.secondary_down()
-		await _wait(0.5)
-		_player.secondary_up()
-		await _wait(0.3)
-		await _shot("w%d_%s_leap" % [index + 1, w.id])
-		await _wait(1.3)
-		await _check("salto aplastante", hits)
-		if _player.global_position.distance_to(_dummy.global_position) > 2.5:
-			_fail("el salto aplastante no te lleva hacia el ratón")
+	# Mantener
+	_refill()
+	match m.hold_mode:
+		Weapon3DData.HoldMode.CHARGE when m.heavy:
+			await _place(2.0 if m.heavy.shape == Attack3D.Shape.AREA else near)
+			hits = _dummy.total_hits
+			_player.primary_down()
+			await _wait(m.max_charge_time + 0.3)
+			if not _player.charging:
+				_fail("%s: al mantener no carga" % m.display_name)
+			await _shot(tag + "_charge")
+			_player.primary_up()
+			await _wait(0.45)
+			await _shot(tag + "_heavy")
+			await _wait(1.4)
+			await _check("cargado", hits)
+		Weapon3DData.HoldMode.REPEAT, Weapon3DData.HoldMode.SPRINT, Weapon3DData.HoldMode.CHANNEL:
+			await _place(2.0 if ranged and m.hold_mode == Weapon3DData.HoldMode.CHANNEL and m.heavy.projectiles > 0 \
+				and m.heavy.projectile_range < 7.0 else near)
+			hits = _dummy.total_hits
+			_player.primary_down()
+			await _wait(1.0)
+			await _shot(tag + "_hold")
+			await _wait(0.6)
+			_player.primary_up()
+			await _wait(0.8)
+			await _check(Weapon3DData.HoldMode.keys()[m.hold_mode].to_lower(), hits, 2)
+	await _test_right(tag, m)
 	# En el aire
-	if w.air:
+	if m.air:
+		_refill()
 		await _place(1.6 if not ranged else 6.0)
 		hits = _dummy.total_hits
 		_player.jump()
@@ -192,14 +209,146 @@ func _test_weapon(index: int, weapon: Weapon3DData) -> void:
 		await _wait(0.05)
 		_player.primary_up()
 		await _wait(0.25)
-		await _shot("w%d_%s_air" % [index + 1, w.id])
+		await _shot(tag + "_air")
 		await _wait(1.2)
 		await _check("en el aire", hits)
-	_player.aim_target_override = null
-	if w.allows_shield and _player.avatar.equipped(EquipmentData.Slot.OFF_HAND) == null:
-		_fail("%s debería llevar escudo" % w.display_name)
-	if w.offhand_scene and _player.avatar.equipped(EquipmentData.Slot.OFF_HAND) == null:
-		_fail("%s debería llevar arma en la otra mano" % w.display_name)
+
+
+## Clic derecho: guardia, contraataque, ataque y segundo clic (volver a la marca), mantener.
+func _test_right(tag: String, m: Weapon3DData) -> void:
+	var combat := _player.combat
+	var ranged := _player.current_weapon.kind != Weapon3DData.Kind.MELEE
+	var near := 6.0 if ranged else m.reach * 0.5 + 0.7
+	if combat._shield_active():
+		await _test_guard("escudo", combat.shield_moves)
+		return
+	if m.guard:
+		await _test_guard("guardia", m)
+		return
+	var hits := 0
+	if m.alt_counter:
+		_refill()
+		await _place(near)
+		hits = _dummy.total_hits
+		_player.primary_down()
+		await _wait(0.05)
+		_player.primary_up()
+		await _wait(0.1)
+		_player.secondary_down()
+		await _wait(0.05)
+		_player.secondary_up()
+		if combat.key.get_slice(":", 1) != "counter":
+			_fail("%s: clic derecho tras un clic debería ser el contraataque" % m.display_name)
+		await _wait(1.4)
+		await _check("contraataque", hits, 3)
+	var alt := m.alt if m.alt else (m.alt_combo[0] if not m.alt_combo.is_empty() else null)
+	if alt:
+		_refill()
+		var self_zone := alt.zone_scene and alt.zone_at == Attack3D.ZoneAt.SELF and alt.damage_multiplier > 0.0
+		var alt_near := 2.0 if alt.shape == Attack3D.Shape.AREA or (alt.zone_scene and alt.zone_at == Attack3D.ZoneAt.SELF) \
+			else (4.0 if alt.leap == Attack3D.Leap.BACKWARD else (near if alt.projectiles > 0 or alt.zone_scene \
+			else m.reach * 0.5 + 0.7))
+		if alt.zone_scene and alt.damage_multiplier <= 0.0 and m.alt_recast == null:
+			alt_near = 2.0
+		await _place(alt_near)
+		hits = _dummy.total_hits
+		_player.secondary_down()
+		await _wait(0.05)
+		_player.secondary_up()
+		await _wait(0.45)
+		await _shot(tag + "_alt")
+		await _wait(1.4)
+		if alt.damage_multiplier > 0.0 or (alt.zone_scene and m.alt_recast == null) or self_zone:
+			await _check("clic derecho", hits)
+		# segundo clic: a la espalda del marcado o de vuelta al sitio marcado
+		if m.alt_recast:
+			_refill()
+			if m.alt_recast.teleport == Attack3D.Teleport.ZONE_MARK:
+				# te alejas y vuelves al sitio marcado con un barrido
+				_player.global_position += Vector3(6, 0, 0)
+				_player.reset_physics_interpolation()
+				await _wait(0.2)
+			elif not _player.combat._can_recast():
+				_fail("%s: el enemigo debería quedar marcado" % m.display_name)
+			hits = _dummy.total_hits
+			_player.secondary_down()
+			await _wait(0.05)
+			_player.secondary_up()
+			if combat.key.get_slice(":", 1) != "recast":
+				_fail("%s: el segundo clic derecho debería volver (%s)" % [m.display_name, combat.key])
+			await _wait(1.2)
+			await _check("segundo clic derecho", hits)
+			if _player.global_position.distance_to(_dummy.global_position) > 3.0:
+				_fail("%s: el segundo clic derecho no te lleva junto al enemigo" % m.display_name)
+	if m.alt_hold:
+		_refill()
+		var channel := m.alt_hold.channel
+		await _place(2.0 if channel else 6.0)
+		hits = _dummy.total_hits
+		_player.secondary_down()
+		await _wait(1.0 if channel else 0.5)
+		_player.secondary_up()
+		await _wait(0.3)
+		await _shot(tag + "_alt_hold")
+		await _wait(1.3)
+		await _check("mantener clic derecho", hits, 2 if channel else 1)
+		if not channel and _player.global_position.distance_to(_dummy.global_position) > 2.5:
+			_fail("el salto aplastante no te lleva hacia el ratón")
+
+
+## Guardia: clic derecho la sube (menos daño); clic izquierdo sale con un golpe.
+func _test_guard(label: String, g: Weapon3DData) -> void:
+	_refill()
+	await _place(_player.current_weapon.reach * 0.5 + 0.7)
+	var hits := _dummy.total_hits
+	_player.secondary_down()
+	await _wait(0.3)
+	if not _player.combat.is_guarding():
+		_fail("%s: el clic derecho no sube la guardia" % label)
+	var hit := HitData.new()
+	hit.amount = 20
+	if _player.combat.modify_incoming(hit) >= 20:
+		_fail("%s: la guardia no quita daño" % label)
+	_player.secondary_up()
+	_player.primary_down()
+	await _wait(0.05)
+	_player.primary_up()
+	await _wait(1.2)
+	await _check(label + " y golpe al salir", hits)
+	_player.combat.fury = 0.0
+
+
+## Artista marcial: cambiar de estilo siguiendo una secuencia saca el remate.
+func _test_sequence(w: Weapon3DData) -> void:
+	var seq := w.sequences[0]
+	var combat := _player.combat
+	_refill()
+	await _place(w.reach * 0.5 + 0.7)
+	var hits := _dummy.total_hits
+	for stance_number in seq.inputs:
+		combat._stance_cooldown = 0.0
+		combat.set_stance(stance_number - 1)
+		_player.primary_down()
+		await _wait(0.05)
+		_player.primary_up()
+		var waited := 0.0
+		while _player.is_attacking() and not combat.key.contains("seq") and waited < 2.0:
+			await _wait(0.05)
+			waited += 0.05
+	if not combat.key.contains("seq"):
+		_fail("%s: la secuencia %s no saca su remate (%s)" % [w.display_name, seq.display_name, combat.key])
+	await _wait(1.2)
+	await _check("secuencia %s" % seq.display_name, hits, seq.inputs.size())
+	combat._stance_cooldown = 0.0
+	combat.set_stance(0)
+
+
+func _refill() -> void:
+	_player.stamina = _player.max_stamina
+	_player.mana = _player.max_mana
+	_player.combat._alt_cooldown = 0.0
+	_player.combat.heat = 0.0
+	_player.combat._overheated = 0.0
 
 
 func _test_fireball() -> void:
