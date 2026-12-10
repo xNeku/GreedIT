@@ -7,7 +7,8 @@ global uniform float light_bands;
 global uniform float daylight;
 // Dónde está el jugador local (lo pone la cámara): lo que lo tape (montañas) se recorta alrededor de él.
 global uniform vec3 occlusion_point;
-// Recortar este material cuando tapa al jugador (terreno y montañas).
+// Recortar este material cuando tapa al jugador. Apagado en todo: al dueño no le gusta ver al jugador atravesado
+// (en cuevas se quitará el techo entero). Se queda por si hace falta en otro sitio.
 uniform bool occlusion_cutout = false;
 // Radio (m) del recorte alrededor del jugador, visto desde la cámara.
 uniform float occlusion_radius = 4.5;

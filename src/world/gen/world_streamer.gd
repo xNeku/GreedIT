@@ -296,7 +296,6 @@ func _setup_ground() -> void:
 	_ground_material.set_shader_parameter(&"v_height", heights)
 	_ground_material.set_shader_parameter(&"v_more", more)
 	_ground_material.set_shader_parameter(&"density", texel_density)
-	_ground_material.set_shader_parameter(&"occlusion_cutout", true)
 	_light(_ground_material)
 	_tuft_material = ShaderMaterial.new()
 	_tuft_material.shader = tuft_shader
@@ -334,9 +333,6 @@ func _setup_trees() -> void:
 	_tree_material.set_shader_parameter(&"patterns", ImageTexture.create_from_image(_r8(tree_patterns, false)))
 	_tree_material.set_shader_parameter(&"palettes", ImageTexture.create_from_image(palettes))
 	_tree_material.set_shader_parameter(&"density", texel_density)
-	_tree_material.set_shader_parameter(&"occlusion_cutout", true)
-	# solo lo justo para ver al jugador: con el radio de las montañas se cortaban árboles que no lo tapan
-	_tree_material.set_shader_parameter(&"occlusion_radius", 2.0)
 	_light(_tree_material, tree_light_gain)
 
 
