@@ -147,6 +147,12 @@ Leyenda: `[ ]` pendiente · `[~]` en curso (pon tu nombre) · `[x]` hecho
 - [ ] Armas: lo que el Notion deja abierto (ver la lista de dudas que se le pasó al dueño): explosión de la meditación
   por umbral de vida, perder progreso de artista marcial al usar otras armas, maza y escudo (páginas vacías)
 - [ ] Equilibrar daños, costes y tiempos de las armas nuevas jugando
+- [ ] **Magia** (Notion: página Greedit, "Magia (novedades)", y subpágina "magias"; esperando a que el dueño acabe
+  "magias"). Decidido: con arma, un elemento y sus dos hechizos de apoyo (bufo e imbuición) en **Q y E**, los clics
+  siguen siendo del arma; los magos (talento +1 elemento, sin armas) lanzan con los clics, un elemento por mano, y
+  tienen modos en 1, 2, 3. Pergaminos que caen y se ligan con clic derecho en la bolsa; maestría por uso de cada
+  elemento; rayo, fuego, hielo y luz (luz cura y bufa; mucha luz desbloquea oscuridad). El dial para elegir el
+  elemento de cada mano: provisional con los huecos del panel C, el aspecto lo decide el dueño después.
 - [ ] Pantalla de créditos en el juego (el pack de entorno es CC BY 4.0: hay que citar a k0rveen)
 - [ ] Reloj o indicador de la hora (si el dueño lo quiere)
 - [~] (Claude) Ajustar el agarre de cada arma, la mano cerrada y el moveset desde el Weapon Lab
