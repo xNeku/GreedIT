@@ -270,9 +270,11 @@ Leyenda: `[ ]` pendiente · `[~]` en curso (pon tu nombre) · `[x]` hecho
   - [x] Fase 1: inventario (`art_upgrade/inventory.md`) y capturas de referencia (`art_upgrade/reference/`,
     `tests/mob_shots.tscn`)
   - [x] Fase 2: guía de estilo (`art_upgrade/STYLE.md`) y láminas (`art_upgrade/tools/make_refs.py`)
-  - [ ] Esperando al dueño: decidir cómo se pintan los bichos (STYLE.md §8). Ya tienen cuerpos de Fantasy Races:
-    lo que se repinte serán sus texturas (`assets/models/quaternius/Fantasy Races[Standard]/`)
-  - [ ] Fase 3: manifest de generación · Fase 4: postproceso y revisión · Fase 5: tecla F9 y `compare.html`
+  - [x] Bichos: opción A (repintar las texturas de los orcos y elfos de Fantasy Races, STYLE.md §8)
+  - [x] Fase 3: manifest de generación (`art_upgrade/manifest.md`, 42 entradas; lo escribe
+    `tools/build_manifest.py` desde `tools/manifest_data.py`; estados en `status.json`; instrucciones `GEMINI.md`)
+  - [ ] Esperando a Gemini: que deje las imágenes en `art_upgrade/incoming/`
+  - [ ] Fase 4: postproceso (`tools/postprocess.py`) y revisión · Fase 5: tecla F9 y `compare.html`
 - [ ] Magia del Notion (en pausa por el arte v2): `src/magic/` empezado (solo `MagicSpell`)
 - [ ] Paleta de piel/pelo intercambiable por shader (en vez de `self_modulate`)
 - [ ] Vistas de espalda y perfil del personaje (ahora solo hay frontal)

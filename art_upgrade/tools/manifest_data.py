@@ -58,11 +58,12 @@ def pixel(w: int, h: int, k: int) -> str:
             "look." % (w, h, k, k))
 
 
-def grid(n: int, cols: int, rows: int, w: int, h: int) -> str:
-    return ("A %d-frame animation laid out as a %d-column x %d-row grid of equal cells, read left to right, top to "
+def grid(n: int, cols: int, rows: int, w: int, h: int, variants: bool = False) -> str:
+    what = "%d separate variants (not an animation)" % n if variants else "A %d-frame animation" % n
+    return (what + " laid out as a %d-column x %d-row grid of equal cells, read left to right, top to "
             "bottom. Each cell is %dx%d art pixels. The effect stays centered on the same point in every cell and "
             "never crosses into a neighbouring cell. Leave the magenta background between cells (draw no grid "
-            "lines)." % (n, cols, rows, w, h))
+            "lines)." % (cols, rows, w, h))
 
 
 REFS_UI = ["reference/style_board.png", "reference/palette.png", "reference/screens/ui/hud_console_crop.png"]
@@ -73,7 +74,7 @@ REFS_ICON = ["reference/style_board.png", "reference/palette.png", "reference/up
 ANCHOR_UI = "incoming/hud_orb_socket_v2.png"
 ANCHOR_ICON = "incoming/icon_dagger_v2.png"
 ANCHOR_FX = "incoming/fx_star4_v2.png"
-ANCHOR_MOB = "incoming/mob_brute_skin_v2.png"
+ANCHOR_MOB = "incoming/mob_brute_skin_v2.png"  # A4
 
 ACCEPT_PIXEL = "Rejilla de píxeles limpia: al reducirla no quedan píxeles a medias ni bordes suavizados"
 ACCEPT_BG = "Fondo magenta plano (se quita entero con la llave de color, sin halo rosa)"
@@ -102,7 +103,7 @@ def ui(id_, file, name, batch, original, size, k, aspect, body, accept, nine=Non
 
 
 def fx(id_, file, name, batch, original, size, k, aspect, body, why, accept, frames=None, anchor=False,
-       key_ref=None, topdown=False, extra_refs=()):
+       key_ref=None, topdown=False, extra_refs=(), variants=False):
     w, h = size
     parts = [GAME, body]
     if topdown:
@@ -110,7 +111,7 @@ def fx(id_, file, name, batch, original, size, k, aspect, body, why, accept, fra
     post = {"size": [w, h], "mode": "index", "fit": "fit"}
     if frames:
         n, cols, rows = frames
-        parts.append(grid(n, cols, rows, w, h))
+        parts.append(grid(n, cols, rows, w, h, variants))
         parts.append(pixel(w * cols, h * rows, k))
         post.update({"size": [w * n, h], "grid": [cols, rows], "frames": n, "frame": [w, h]})
     else:
@@ -192,33 +193,52 @@ ENTRIES.append(fx(
     ["Simétrica en los 4 ejes", "Las puntas acaban en 1 px", "El centro es #fafafa y los extremos #323232"],
     anchor=True, extra_refs=["reference/fx/sword_2.2.png"]))
 
-ENTRIES.append({
-    "id": "A4", "file": "mob_brute_skin_v2.png", "name": "Piel del Bruto (ancla de bichos)", "batch": 0,
-    "anchor": True,
-    "original": "assets/models/quaternius/Universal Base Characters[Standard]/Base Characters/Godot - UE/"
-                "T_Superhero_Male_Dark.png",
-    "dest": "models/mobs/brute_skin.png",
-    "ask": "lienzo 1:1 (1024x1024), repintando la plantilla adjunta",
-    "post": {"size": [256, 256], "mode": "skin", "fit": "stretch", "colors": 32},
-    "prompt": " ".join([GAME,
-        "Repaint the attached character body texture (a UV texture atlas of a male body: face in the top-left, "
-        "torso, arms, hands and legs unwrapped flat) as the skin of a BRUTE, a hulking orc-like raider. Keep "
-        "EVERY body part in exactly the same place, size and shape as in the attached texture (the image is wrapped "
-        "onto a 3D model, so nothing may move). Grey-green leathery skin with darker green shadows, scars, crude "
-        "red war paint stripes on chest and face, a heavy brow, small tusks painted on the lower face, dirty "
-        "brown leather wraps on forearms and shins, ragged dark trousers where the original has black shorts. "
-        "Painted like hand-made pixel-art texture: flat areas of color, 4-5 tones per material, simple shapes, "
-        "no photographic detail, no tiny noise (it is seen at 60 pixels tall in the game).",
-        "Background: keep the same layout; areas outside the body parts can be flat #FF00FF magenta.",
-        "No text, no labels, no watermark."]),
-    "refs": ["assets/models/quaternius/Universal Base Characters[Standard]/Base Characters/Godot - UE/"
-             "T_Superhero_Male_Dark.png", "reference/screens/mobs/mobs_closeup.png", "reference/style_board.png"],
-    "accept": ["Las piezas (cara, torso, brazos, manos, piernas) están en el mismo sitio que en la plantilla "
-               "(se comprueba superponiendo ambas al 50 %)", "Puesta en el modelo, no hay costuras raras en "
-               "hombros, cuello ni cintura", "En el juego, a ~60 px, se distingue del héroe y de los otros bichos",
-               "Colores planos de pocos tonos (tras reducir a 32 colores no se pierde nada importante)"],
-    "blocked": "Falta tu decisión sobre los bichos (STYLE.md §8): esta entrada es la opción A, la recomendada.",
-})
+RACES = "assets/models/quaternius/Fantasy Races[Standard]/"
+
+SKIN_RULES = ("This image is a UV texture atlas: it is wrapped onto a 3D character model, so EVERY island (head, "
+              "torso, arms, hands, legs, feet) must stay in exactly the same place, size and outline as in the "
+              "attached template. Do not move, rotate, resize or redraw the layout; only repaint the surface "
+              "inside each island. The dark empty gaps between islands stay dark. Keep the face features (eyes, "
+              "nose, mouth, ears) exactly where they are in the template. Paint it like a hand-made low-resolution "
+              "game texture: large flat areas of color, 4-5 tones per material, simple bold shapes, crisp edges "
+              "between materials (skin, cloth, leather, metal), no photographic detail, no fine noise, no "
+              "lettering. It is seen about 60 pixels tall in the game, so details must be big. Clothing is painted "
+              "ON the body (there is no separate cloth mesh): cover the template's plain underwear areas with the "
+              "outfit described.")
+
+
+def skin(id_, file, name, batch, mob, template, look, anchor=False):
+    refs = ["reference/templates/%s_skin_template.png" % mob, "reference/screens/mobs/mobs_closeup.png",
+            "reference/style_board.png"]
+    parts = [GAME, "Repaint the attached template texture as the skin of %s." % look, SKIN_RULES,
+             "Output: the full square texture, same framing as the template, no background, no text, no labels, "
+             "no watermark."]
+    acc = ["Las islas (cara, torso, brazos, manos, piernas) están donde en la plantilla (se comprueba "
+           "superponiendo las dos al 50 %)", "Puesta en el modelo no hay costuras raras en hombros, cuello ni "
+           "cintura (captura en el juego)", "A ~60 px de alto se distingue de los otros bichos y del héroe",
+           "Colores planos de pocos tonos (al reducir a 32 colores no se pierde nada importante)"]
+    if not anchor:
+        refs.append(ANCHOR_MOB)
+        parts.append("Paint it in exactly the same way as the attached approved Brute skin (same texture style, "
+                     "same amount of detail, same shading).")
+        acc.append("Mismo estilo de pintura que la piel del Bruto (A4)")
+    return {
+        "id": id_, "file": file, "name": name, "batch": batch, "anchor": anchor, "original": RACES + template,
+        "dest": "models/quaternius/Fantasy Races[Standard]/Textures/%s_skin_v2.png" % mob,
+        "ask": "lienzo 1:1 (1024x1024), repintando la plantilla adjunta (misma composición)",
+        "post": {"size": [512, 512], "mode": "skin", "fit": "stretch", "colors": 32},
+        "why": "Opción A de STYLE.md §8 (elegida): se repinta la textura del modelo 3D y le valen todas las "
+               "animaciones; los bichos siguen siendo 3D.",
+        "prompt": " ".join(parts), "refs": refs, "accept": acc,
+    }
+
+
+ENTRIES.append(skin(
+    "A4", "mob_brute_skin_v2.png", "Piel del Bruto: orco (ancla de bichos)", 0, "brute", "Orc_Male_T_Orc_Male_BaseColor_1.png",
+    "a BRUTE, a hulking orc raider: keep the green orc skin of the template but give it darker green shadows "
+    "and lighter highlights on the muscles, a few pale scars, crude red war paint (a stripe across the eyes and "
+    "a hand print on the chest), dark leather bracers on the forearms, a wide studded leather belt, ragged brown "
+    "fur-trimmed trousers over the legs and wrapped leather boots", anchor=True))
 
 # Lote 1: HUD ---------------------------------------------------------------------------------------------------
 
@@ -249,7 +269,7 @@ ENTRIES.append(ui(
 
 ENTRIES.append(ui(
     "H04", "hud_tube_frame_v2.png", "Tubo de la experiencia (vertical, a la izquierda de la pantalla)", 1,
-    "assets/ui/kit/tube_frame.png", (20, 64), 13, "9:16 (768x1344)",
+    "assets/ui/kit/tube_frame.png", (20, 64), 20, "9:16 (768x1344)",
     "Draw a tall vertical glass-tube holder made of iron, like a reliquary or a spear shaft: two thin iron side "
     "rails (4 art pixels wide each) running top to bottom with small rivets, a forged cap at the top and at the "
     "bottom (the top 18 and bottom 18 art pixels) ending in a spear-like point, and the space between the rails "
@@ -293,7 +313,7 @@ WHY_SPRITE = ("Sprite suelto en grises: lo usan las CPUParticles3D actuales (cua
 ENTRIES.append(fx(
     "P01", "fx_spark_v2.png", "Chispa alargada (sale volando del golpe)", 2,
     "forma de src/combat/fx/shaders/fx_streak*.gdshader (chispas de hit_spark, hit_crit, block_spark…)",
-    (8, 32), 24, "9:16 (768x1344)",
+    (8, 32), 40, "9:16 (768x1344)",
     "Draw a single elongated spark streak pointing straight UP: a bright white-hot head at the top (2-3 art "
     "pixels wide) and a tail that gets thinner and darker downward to a 1-pixel tip. Vertical and symmetric left "
     "to right.", WHY_SPRITE + " Se estira en la dirección de la velocidad.",
@@ -322,7 +342,7 @@ ENTRIES.append(fx(
     "of puff (not an animation), placed in a 2x2 grid of equal 32x32 cells.",
     WHY_SPRITE + " Cuatro variantes para que el humo no se vea repetido; cada partícula coge una al azar.",
     ["Cuatro nubes distintas, del mismo estilo y tamaño parecido", "Bordes redondeados en escalera, sin "
-     "suavizar"], frames=(4, 2, 2)))
+     "suavizar"], frames=(4, 2, 2), variants=True))
 
 ENTRIES.append(fx(
     "P05", "fx_shard_v2.png", "Esquirlas y piedras (4 variantes)", 2,
@@ -330,7 +350,7 @@ ENTRIES.append(fx(
     "Draw FOUR different small sharp shards (broken crystal / rock chips), each an irregular angular polygon "
     "with one bright facet and one darker facet, in a 2x2 grid of equal 16x16 cells. Variants, not an animation.",
     WHY_SPRITE + " Giran en el aire con angular_velocity.", ["Cuatro formas angulosas distintas"],
-    frames=(4, 2, 2)))
+    frames=(4, 2, 2), variants=True))
 
 ENTRIES.append(fx(
     "P06", "fx_drop_v2.png", "Gota (sangrado, líquidos)", 2, "forma DROP (estado sangrando)", (16, 16), 56,
@@ -353,7 +373,7 @@ ENTRIES.append(fx(
     "pixels). Round and symmetric.", WHY_SPRITE, ["Redonda y simétrica", "Anillos tramados, no degradado"]))
 
 ENTRIES.append(fx(
-    "P09", "fx_slash_v2.png", "Tajo en media luna (golpes de espada)", 2, "forma SLASH", (64, 32), 14,
+    "P09", "fx_slash_v2.png", "Tajo en media luna (golpes de espada)", 2, "forma SLASH", (64, 32), 20,
     "16:9 (1344x768)",
     "Draw a single crescent-shaped sword slash arc, opening downward, like the trail of a blade swung from left "
     "to right: thick and white-hot in the middle of the arc (5-6 art pixels), tapering to sharp 1-pixel points at "
@@ -391,42 +411,27 @@ WHY_SHEET = ("Tira de fotogramas: en los momentos grandes compensa una animació
              "fotograma clave y luego la tira con él de referencia; se reproduce sobre un cuadrado que mira a la "
              "cámara y se colorea con la rampa del efecto.")
 
-for key, sheet, name, orig, size, kk, ks, body_key, body_sheet, frames, acc in [
-    ("E01k", "E01", "Impacto de golpe", "hit_spark / hit_crit (estrella + chispas + anillo)", (64, 64), 14, 7,
-     "Draw the single brightest moment of a melee weapon IMPACT: a jagged starburst of 6-8 sharp uneven spikes "
-     "radiating from a white-hot core, with a broken shockwave ring around it and 4-6 loose sparks flying out.",
-     "Draw a 4-frame IMPACT animation based on the attached keyframe: frame 1 a small bright core flash, frame 2 "
-     "the full starburst (the keyframe), frame 3 the spikes breaking into sparks and the ring expanding, frame 4 "
-     "only a few dim sparks and ring fragments.", (4, 2, 2), "Se lee como un golpe seco y rápido"),
-    ("E02k", "E02", "Muerte del enemigo (humo y almas)", "hit_kill (humo, almas, chispas)", (64, 64), 14, 7,
-     "Draw the peak moment of an enemy DEATH burst: a round puff of dark smoke with a bright six-pointed flash "
-     "in the center and three or four small wisp-like souls rising out of it.",
-     "Draw a 6-frame DEATH animation based on the attached keyframe: flash, smoke expands, smoke billows up and "
-     "the souls rise, smoke breaks into small puffs, puffs fade, last frame only a couple of tiny wisps.",
-     (6, 3, 2), "Se distingue de un golpe normal (más grande y con humo)"),
-    ("E03k", "E03", "Explosión (bola de fuego, explosiones de magia)", "fireball_explosion.tscn, "
-     "fire_area_explosion.tscn", (96, 96), 10, 5,
-     "Draw the peak moment of a magical EXPLOSION: a big round fireball blast with bulging lumpy edges, a "
-     "white-hot center, a ring of debris and short flames shooting outward.",
-     "Draw a 6-frame EXPLOSION animation based on the attached keyframe: tiny bright core, rapid swelling, full "
-     "blast (the keyframe), blast breaking into lumps of smoke, smoke dissipating, a few last embers.",
-     (6, 3, 2), "Llena la celda en el pico sin cortarse"),
-    ("E04k", "E04", "Polvo al caer y al esquivar", "Dust (player_3d.tscn), launch_burst, slam", (64, 64), 14, 7,
-     "Draw the peak moment of a DUST CLOUD kicked up when a character lands: a wide low cloud spreading "
-     "sideways along the ground, lumpy top, flat bottom, a few pebbles flying.",
-     "Draw a 4-frame DUST animation based on the attached keyframe: a small burst at the feet, the wide low "
-     "cloud (the keyframe), the cloud thinning and drifting outward, a few last specks.",
-     (4, 2, 2), "Ancho y bajo (pegado al suelo)"),
-]:
-    ENTRIES.append(fx(
-        key, "fx_%s_key_v2.png" % name.split(" ")[0].lower().replace("ó", "o").replace("í", "i"),
-        name + ": fotograma clave", 3, orig, size, kk, "1:1 (1024x1024)", body_key,
-        "Fotograma clave primero (la tira sale coherente si se dibuja a partir de él).", [acc]))
-ENTRIES[-1]["file"] = "fx_dust_key_v2.png"
-for e, f in zip(ENTRIES[-4:], ["fx_impact_key_v2.png", "fx_death_key_v2.png", "fx_explosion_key_v2.png",
-                               "fx_dust_key_v2.png"]):
-    e["file"] = f
-    e["dest"] = "fx/" + f.replace("_v2", "")
+KEYS = [
+    ("E01k", "fx_impact_key_v2.png", "Impacto de golpe", "hit_spark / hit_crit (estrella + chispas + anillo)",
+     (64, 64), 14, "Draw the single brightest moment of a melee weapon IMPACT: a jagged starburst of 6-8 sharp "
+     "uneven spikes radiating from a white-hot core, with a broken shockwave ring around it and 4-6 loose sparks "
+     "flying out.", "Se lee como un golpe seco y rápido"),
+    ("E02k", "fx_death_key_v2.png", "Muerte del enemigo (humo y almas)", "hit_kill (humo, almas, chispas)",
+     (64, 64), 14, "Draw the peak moment of an enemy DEATH burst: a round puff of dark smoke with a bright "
+     "six-pointed flash in the center and three or four small wisp-like souls rising out of it.",
+     "Se distingue de un golpe normal (más grande y con humo)"),
+    ("E03k", "fx_explosion_key_v2.png", "Explosión (bola de fuego, magias)",
+     "fireball_explosion.tscn, fire_area_explosion.tscn", (96, 96), 10, "Draw the peak moment of a magical "
+     "EXPLOSION: a big round fireball blast with bulging lumpy edges, a white-hot center, a ring of debris and "
+     "short flames shooting outward.", "Llena la celda en el pico sin cortarse"),
+    ("E04k", "fx_dust_key_v2.png", "Polvo al caer y al esquivar", "Dust (player_3d.tscn), launch_burst, slam",
+     (64, 64), 14, "Draw the peak moment of a DUST CLOUD kicked up when a character lands: a wide low cloud "
+     "spreading sideways along the ground, lumpy top, flat bottom, a few pebbles flying.",
+     "Ancho y bajo (pegado al suelo)"),
+]
+for key, file, name, orig, size, k, body, acc in KEYS:
+    ENTRIES.append(fx(key, file, name + ": fotograma clave", 3, orig, size, k, "1:1 (1024x1024)", body,
+                      "Fotograma clave primero (la tira sale coherente si se dibuja a partir de él).", [acc]))
 
 for sheet, file, key_file, name, orig, size, k, body, frames, aspect in [
     ("E01", "fx_impact_v2.png", "fx_impact_key_v2.png", "Impacto de golpe (4 fotogramas)", "hit_spark / hit_crit",
@@ -476,7 +481,7 @@ ENTRIES.append(fx(
 
 ENTRIES.append(fx(
     "E07", "fx_trail_v2.png", "Textura de la estela del arma", 3, "src/combat/fx/shaders/fx_trail.gdshader",
-    (128, 16), 9, "21:9 (1536x658)",
+    (128, 16), 11, "21:9 (1536x658)",
     "Draw a horizontal texture strip for a weapon swing trail: the RIGHT end is the newest part (white-hot, full "
     "height of 16 art pixels), and toward the LEFT it thins, darkens and breaks into separate streaks and loose "
     "pixels until it vanishes at the left end. The top edge (the blade tip side) is brighter than the bottom.",
@@ -484,7 +489,7 @@ ENTRIES.append(fx(
     ["Derecha clara y llena, izquierda rota y oscura", "Se lee bien estirada x4 en horizontal"]))
 
 ENTRIES.append(fx(
-    "E08", "fx_loot_beam_v2.png", "Haz de luz del botín", 3, "src/loot/fx/loot_beam.gdshader", (16, 128), 9,
+    "E08", "fx_loot_beam_v2.png", "Haz de luz del botín", 3, "src/loot/fx/loot_beam.gdshader", (16, 128), 10,
     "9:16 (768x1344)",
     "Draw a vertical pillar of light for dropped loot: bright and full at the BOTTOM (where it touches the ground, "
     "14 art pixels wide) and narrowing and breaking into dashes and specks toward the top, a white-hot center line "
@@ -506,11 +511,11 @@ ENTRIES.append({
     "id": "N01", "file": "dmg_digits_v2.png", "name": "Números de daño (golpe normal y curación)", "batch": 4,
     "anchor": False, "original": "src/combat/damage_label_3d.tscn (fuente por defecto de Godot)",
     "dest": "ui/fonts/dmg_digits.png",
-    "ask": "lienzo 4:3 (1365x1024); rejilla 4x3 de celdas de 12x16 píxeles a bloques de 24",
+    "ask": "lienzo 1:1 (1024x1024); rejilla 4x3 de celdas de 12x16 píxeles a bloques de 21",
     "post": {"size": [12 * 12, 16], "mode": "digits", "fit": "fit", "grid": [4, 3], "frames": 12,
              "frame": [12, 16]},
     "prompt": " ".join([GAME, DIGITS_BODY, "Each cell is 12x16 art pixels (glyph about 9x13 including the "
-                        "outline, centered on the baseline).", pixel(48, 48, 24), BG]),
+                        "outline, centered on the baseline).", pixel(48, 48, 21), BG]),
     "refs": REFS_UI + [ANCHOR_UI, "reference/fx/greatsword_3.4.png"],
     "accept": [ACCEPT_PIXEL, ACCEPT_BG, "Los 12 signos en el orden pedido, misma altura y línea base",
                "Se leen a 1x sobre la hierba (captura de prueba en el juego)", "Contorno oscuro de 2 px cerrado"],
@@ -520,13 +525,13 @@ ENTRIES.append({
     "id": "N02", "file": "dmg_digits_crit_v2.png", "name": "Números de daño de crítico (más grandes)", "batch": 4,
     "anchor": False, "original": "src/combat/damage_label_3d.tscn (crítico: x1,4 y '!')",
     "dest": "ui/fonts/dmg_digits_crit.png",
-    "ask": "lienzo 4:3 (1365x1024); rejilla 4x3 de celdas de 16x20 píxeles a bloques de 20",
+    "ask": "lienzo 1:1 (1024x1024); rejilla 4x3 de celdas de 16x20 píxeles a bloques de 16",
     "post": {"size": [16 * 12, 20], "mode": "digits", "fit": "fit", "grid": [4, 3], "frames": 12,
              "frame": [16, 20]},
     "prompt": " ".join([GAME, DIGITS_BODY, "These are the CRITICAL HIT version: bigger and more aggressive, with "
                         "slightly slanted strokes and a small sharp notch on each glyph, like the attached normal "
                         "set but more dramatic. Each cell is 16x20 art pixels (glyph about 13x17 including the "
-                        "outline).", pixel(64, 60, 20), BG]),
+                        "outline).", pixel(64, 60, 16), BG]),
     "refs": REFS_UI + ["incoming/dmg_digits_v2.png"],
     "accept": [ACCEPT_PIXEL, ACCEPT_BG, "Misma familia que N01 pero más grande y agresiva",
                "Los 12 signos en el orden pedido"],
@@ -566,34 +571,26 @@ ENTRIES.append({
                "colores)", "Formas sencillas que se puedan modelar con pocos polígonos"],
 })
 
-# Lote 6: bichos de prueba (opción A de STYLE.md §8; esperan a tu decisión) ------------------------------------
+# Lote 6: el resto de bichos (opción A, con la piel del Bruto de referencia) ---------------------------------
 
-for id_, file, name, look in [
-    ("M01", "mob_runner_skin_v2.png", "Piel del Corredor", "a RUNNER, a lean feral goblin-like scout: "
-     "yellow-green skin, pointed ears painted on the head, a hooded dark-green rag cloak painted on the "
-     "shoulders and back, bare wiry arms, leather strip skirt where the original has black shorts, bandaged feet"),
-    ("M02", "mob_fatso_skin_v2.png", "Piel del Gordo", "a FATSO, a bloated plague brute: sickly purple-grey "
-     "skin with darker blotches, stitched scars across the belly, a dirty leather apron over the belly and "
-     "thighs, iron rings in the ears, swollen knuckles"),
-    ("M03", "mob_shooter_skin_v2.png", "Piel del Tirador", "a SHOOTER, a bandit slinger: tanned human skin "
-     "with blue tribal tattoos, a blue cloth mask over the lower face, a leather vest with a strap for stones on "
-     "the chest, blue cloth trousers where the original has black shorts, leather bracers"),
-]:
-    ENTRIES.append({
-        "id": id_, "file": file, "name": name, "batch": 6, "anchor": False,
-        "original": ENTRIES[3]["original"], "dest": "models/mobs/" + file.replace("_v2", ""),
-        "ask": "lienzo 1:1 (1024x1024), repintando la plantilla adjunta",
-        "post": {"size": [256, 256], "mode": "skin", "fit": "stretch", "colors": 32},
-        "prompt": " ".join([GAME,
-            "Repaint the attached character body texture (a UV texture atlas: face in the top-left, torso, arms, "
-            "hands and legs unwrapped flat) as the skin of %s. Keep EVERY body part in exactly the same place, "
-            "size and shape as in the attached template (it wraps onto a 3D model). Paint it in exactly the same "
-            "way as the attached approved Brute skin: same flat hand-made pixel-art texture look, 4-5 tones per "
-            "material, simple shapes, no photographic detail." % look,
-            "Areas outside the body parts can be flat #FF00FF magenta. No text, no labels, no watermark."]),
-        "refs": [ENTRIES[3]["original"], ANCHOR_MOB, "reference/screens/mobs/mobs_closeup.png"],
-        "accept": list(ENTRIES[3]["accept"]) + ["Mismo estilo de pintura que la piel del Bruto (A4)"],
-        "blocked": ENTRIES[3]["blocked"],
-    })
+ENTRIES.append(skin(
+    "M01", "mob_fatso_skin_v2.png", "Piel del Gordo: orca roja", 6, "fatso", "Textures/T_Orc_Female_BaseColor_2.png",
+    "a FATSO, a huge orc matriarch and butcher: keep the red-brown orc skin of the template, with darker "
+    "blotches, iron rings in the ears, a heavy stained leather apron over the chest and belly down to the knees, "
+    "a thick rope belt with hanging bones, dark cloth leggings and bare dirty feet"))
+
+ENTRIES.append(skin(
+    "M02", "mob_runner_skin_v2.png", "Piel del Corredor: elfa oscura", 6, "runner",
+    "Textures/T_Elf_Female_BaseColor_3.png",
+    "a RUNNER, a fast dark-elf scout: keep the ash-grey skin of the template, with pale white tattoo lines on "
+    "the arms and face, a tight dark purple leather bodice with silver buckles, a short layered leather skirt, "
+    "black wrapped arm guards, dark leggings and soft boots"))
+
+ENTRIES.append(skin(
+    "M03", "mob_shooter_skin_v2.png", "Piel del Tirador: elfo morado", 6, "shooter",
+    "Textures/T_Elf_Male_BaseColor_2.png",
+    "a SHOOTER, an elf slinger and archer: keep the lilac skin of the template, with a dark blue cloth mask over "
+    "the lower face, a sleeveless green-brown hunting jerkin with a leather strap across the chest, leather "
+    "bracers, dark green trousers and laced boots"))
 
 STATES = ["pendiente", "generado", "aprobado", "repetir"]

@@ -106,9 +106,9 @@ def make_board():
             im = im.crop(box)
             board.paste(im, (x, 540))
             x += im.width + 16
-    label(16, 830, "Bichos actuales (x2)")
+    label(16, 830, "Bichos actuales: orcos y elfos de Fantasy Races")
     mobs = Image.open(os.path.join(REF, "screens/mobs/mobs_closeup.png")).convert("RGB")
-    board.paste(mobs.resize((660, 420), Image.NEAREST), (16, 860))
+    board.paste(mobs.resize((612, 420), Image.NEAREST), (16, 860))
     pal = Image.open(os.path.join(REF, "palette.png")).convert("RGB")
     k = min(1.0, 520 / pal.height)
     pal = pal.resize((int(pal.width * k), int(pal.height * k)), Image.NEAREST)
@@ -171,8 +171,26 @@ def make_grey_index():
     print("grey_index.png")
 
 
+# Plantillas de las pieles de los bichos: la textura que lleva cada uno en el juego, a 1024 para Gemini.
+RACES = "assets/models/quaternius/Fantasy Races[Standard]/"
+SKINS = {"brute": RACES + "Orc_Male_T_Orc_Male_BaseColor_1.png",
+         "fatso": RACES + "Textures/T_Orc_Female_BaseColor_2.png",
+         "runner": RACES + "Textures/T_Elf_Female_BaseColor_3.png",
+         "shooter": RACES + "Textures/T_Elf_Male_BaseColor_2.png"}
+
+
+def make_templates():
+    out = os.path.join(REF, "templates")
+    os.makedirs(out, exist_ok=True)
+    for name, rel in SKINS.items():
+        im = Image.open(os.path.join(ROOT, rel)).convert("RGB")
+        im.resize((1024, 1024), Image.LANCZOS).save(os.path.join(out, "%s_skin_template.png" % name))
+    print("templates:", len(SKINS))
+
+
 if __name__ == "__main__":
     make_palette()
     make_board()
     make_upscaled()
     make_grey_index()
+    make_templates()

@@ -120,20 +120,15 @@ Como el juego es 3D, el flujo "spritesheet 2D" solo encaja con parte del arte:
 | **Efectos grandes** (explosión, humo de muerte, fuego, grieta del suelo) | partículas + shader | ✅ **tira de 4-6 fotogramas**, un fotograma clave primero y luego las variaciones con él de referencia | aquí sí compensa la animación dibujada; de una en una sale más coherente |
 | **Números de daño** | fuente por defecto de Godot | ✅ **hoja de dígitos bitmap** 0-9, "!" y "+" (normal, crítico y cura) → `FontFile` de imagen | es lo que más desentona hoy |
 | **Dagas** | modelo 3D KayKit + iconos 48x48 | ✅ **iconos 48x48 nuevos** (daga y dagas gemelas). El modelo 3D no lo puede hacer Gemini: le pido una **lámina de diseño** (vistas de frente y perfil) y yo hago el modelo low poly por código con esos colores | Gemini no hace 3D |
-| **Enemigos de prueba** | maniquí amarillo tintado | ⚠️ **decisión tuya** (abajo) | |
+| **Enemigos de prueba** | orcos y elfos de Fantasy Races (Quaternius) | ✅ **opción A: repintar la textura** de cada modelo 3D manteniendo el atlas UV | mismo esqueleto y animaciones; los bichos siguen siendo 3D |
 | Personaje, armas, suelo, árboles, fuentes | | ⏸ fuera de este lote | lo pediste así |
 
-**Decisión que necesito para los enemigos** (no la tomo yo, es de arte):
-
-- **A. Pieles nuevas sobre el cuerpo base (recomendada).** El cuerpo de Universal Base Characters tiene una textura
-  con su plantilla UV (`T_Superhero_Male_Dark.png`). Le paso esa plantilla a Gemini y le pido "repinta esta textura
-  manteniendo exactamente la distribución": orco, esqueleto, zombi, bandido… Se queda el mismo esqueleto y todas las
-  animaciones; cada bicho se ve distinto. Riesgo: que Gemini mueva las piezas de la plantilla (se revisa).
-- **B. Sprites 2D (billboards).** Dibujos planos en 4-8 direcciones con sus animaciones. Encaja con el flujo de
-  Gemini pero es muchísimo trabajo, sale inconsistente y choca con el héroe en 3D.
-- **C. Solo diseño.** Gemini hace láminas de concepto de cada bicho y luego se modelan (en Blender o por código).
-
-¿Cuántos enemigos de prueba? Propongo **4** (uno por tipo actual: Bruto, Corredor, Gordo, Tirador).
+**Enemigos (decidido: opción A, diciembre 2026).** Los 4 bichos de prueba usan los modelos de Fantasy Races:
+Bruto = orco, Gordo = orca, Corredor = elfa oscura, Tirador = elfo morado (`src/enemies/bodies/`). A Gemini se le
+pasa la textura que lleva cada uno (`reference/templates/<bicho>_skin_template.png`) y la repinta sin mover las islas
+del UV: piel con más carácter y la ropa pintada encima (la versión gratis del pack va en ropa interior). Riesgo: que
+mueva las piezas de la plantilla (se revisa superponiéndolas). Se descartaron B (sprites 2D: mucho trabajo y choca
+con el héroe en 3D) y C (solo láminas de concepto).
 
 ## 9. Qué mejorar sin perder la identidad
 
