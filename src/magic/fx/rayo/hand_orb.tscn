@@ -1,0 +1,20 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/magic/fx/magic_sprite_3d.gd" id="1_sprite"]
+[ext_resource type="Material" path="res://src/magic/fx/rayo/hand_orb_material.tres" id="2_mat"]
+
+[sub_resource type="QuadMesh" id="QuadMesh_orb"]
+size = Vector2(0.8, 0.8)
+
+[node name="HandOrb" type="MeshInstance3D"]
+cast_shadow = 0
+material_override = ExtResource("2_mat")
+mesh = SubResource("QuadMesh_orb")
+script = ExtResource("1_sprite")
+frames = 4
+fps = 14.0
+loop = true
+random_start = true
+fade_time = 0.1
+start_flash = 1.0
+free_when_done = true

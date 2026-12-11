@@ -54,6 +54,7 @@ func _run() -> void:
 		await _test_weapon(i, weapons[i])
 	await _test_hud()
 	await _test_fireball()
+	await _test_effects()
 	await _test_menu()
 	await _test_mobs()
 	await _test_loot()
@@ -616,3 +617,45 @@ func _shot(shot_name: String) -> void:
 	await RenderingServer.frame_post_draw
 	var img := get_viewport().get_texture().get_image()
 	img.save_png(_shots_dir.path_join(shot_name + ".png"))
+
+
+## Q y E: Lord of Thunder (más velocidad, aura en todos) y Queen of Thunder (los golpes rebotan a otros enemigos).
+func _test_effects() -> void:
+	_player.equip_weapon_item(_player.starting_main_hand)
+	_refill()
+	var speed := _player.move_speed
+	if not _player.cast_effect(&"buff"):
+		_fail("Q no enciende Lord of Thunder")
+	await _wait(0.1)
+	if _player.move_speed <= speed or not _player.auras.contains("buff") or _player.find_children("*", "MagicAura3D", true, false).is_empty():
+		_fail("Lord of Thunder: no sube la velocidad o no sale el aura")
+	if _player.cast_effect(&"buff"):
+		_fail("Lord of Thunder no tiene enfriamiento")
+	_refill()
+	if not _player.cast_effect(&"imbue"):
+		_fail("E no imbuye el arma")
+	await _wait(0.5)
+	# rebotes: hace falta otro muñeco cerca del primero
+	var dummies := _dummy.get_parent().get_children().filter(func(n: Node) -> bool: return n is TrainingDummy3D)
+	var near := dummies.filter(func(n: Node) -> bool:
+		return n != _dummy and (n as Node3D).global_position.distance_to(_dummy.global_position) < _player.imbue_spell.bounce_range)
+	await _place(_player.current_weapon.reach * 0.5 + 0.7)
+	var before := 0
+	for d in near:
+		before += (d as TrainingDummy3D).total_hits
+	_player.primary_down()
+	await _wait(0.05)
+	_player.primary_up()
+	await _wait(1.0)
+	var after := 0
+	for d in near:
+		after += (d as TrainingDummy3D).total_hits
+	if not near.is_empty() and after <= before:
+		_fail("Queen of Thunder: el golpe no rebota a los muñecos de al lado")
+	print("  bufos: Lord y Queen of Thunder (%d muñeco(s) cerca para rebotar)" % near.size())
+	# se apagan solos
+	_player._effects[&"buff"] = 0.01
+	_player._effects[&"imbue"] = 0.01
+	await _wait(0.2)
+	if _player.auras != "" or not is_equal_approx(_player.move_speed, speed):
+		_fail("los bufos no se apagan al acabar")

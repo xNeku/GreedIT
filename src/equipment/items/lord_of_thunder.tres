@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="Spell3DData" format=3]
+
+[ext_resource type="Script" path="res://src/equipment/attack_3d.gd" id="1_attack"]
+[ext_resource type="PackedScene" path="res://src/magic/fx/rayo/hand_orb.tscn" id="4_orb"]
+[ext_resource type="Script" path="res://src/equipment/spell_3d_data.gd" id="6_spell"]
+[ext_resource type="Texture2D" path="res://assets/ui/icons/spells/lightning_lord_thunder.png" id="7_icon"]
+[ext_resource type="PackedScene" path="res://src/magic/fx/rayo/aura_lord.tscn" id="8_aura"]
+
+[sub_resource type="Resource" id="Resource_cast"]
+script = ExtResource("1_attack")
+clip = "Spellcast_Raise"
+speed = 2.4
+hit_time = 0.3
+hit_window = 0.0
+move_multiplier = 0.6
+damage_multiplier = 0.0
+hand_fx = ExtResource("4_orb")
+
+[resource]
+script = ExtResource("6_spell")
+icon = ExtResource("7_icon")
+id = &"lord_of_thunder"
+display_name = "Lord of Thunder"
+description = "Te rodean los rayos: más velocidad de movimiento y de ataque y más críticos. Cada crítico alarga el bufo."
+mana_cost = 25.0
+cooldown = 12.0
+cast = SubResource("Resource_cast")
+aura_scene = ExtResource("8_aura")
+duration = 8.0
+crit_extends = 0.5
+max_duration = 16.0
+buff_move_speed_pct = 0.25
+buff_attack_speed_pct = 0.3
+buff_crit_chance = 0.1

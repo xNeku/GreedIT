@@ -42,4 +42,4 @@ func _apply_damage() -> void:
 		hit.attack_name = &"explosion"
 		hurtbox.receive_hit(hit)
 		if shooter is Player3D:
-			(shooter as Player3D).register_hit()
+			(shooter as Player3D).register_hit(hit.is_crit)

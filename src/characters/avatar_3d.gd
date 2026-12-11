@@ -192,6 +192,15 @@ func is_playing(clip: String) -> bool:
 	return animation_player.is_playing() and animation_player.current_animation == clip_aliases.get(clip, clip)
 
 
+## Dónde agarra la mano (derecha o izquierda): ahí salen los rayos y las bolas de las manos de mago.
+func hand(left: bool) -> Node3D:
+	var slot := EquipmentData.Slot.OFF_HAND if left else EquipmentData.Slot.MAIN_HAND
+	var holder: Node3D = get_node_or_null(slot_attachments[slot]) if slot_attachments.has(slot) else null
+	if holder == null and skeleton:
+		holder = _bone_attachment(slot_bones.get(slot, "RightHand"))
+	return holder if holder else self
+
+
 # --- Equipo ---------------------------------------------------------------
 
 ## Pone una pieza en su ranura (quita la anterior). null no hace nada: usa unequip().

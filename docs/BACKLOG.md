@@ -282,11 +282,19 @@ Leyenda: `[ ]` pendiente · `[~]` en curso (pon tu nombre) · `[x]` hecho
     grieta y onda del suelo (E05, E06), estela (E07) y haz del botín (E08): cada uno necesita su textura en su shader
   - [x] Lote 7, magia de rayo (23 entradas: concepto R00, tramos de rayo que empalman, rayo del cielo, calcos, Wang,
     Voltaje, bola en la mano, auras del héroe y del enemigo electrocutado, contacto, estela e iconos I01-I06); guía
-    `art_upgrade/RAYO.md` y láminas en `reference/rayo/` (`tools/make_magic_refs.py`). Esperando a que el dueño elija color con R00
+    `art_upgrade/RAYO.md` y láminas en `reference/rayo/` (`tools/make_magic_refs.py`). Recibido (azul) y montado en el juego
   - [x] Lotes 8 (fuego, 21 entradas) y 9 (hielo, 19 entradas): guías `FUEGO.md` y `HIELO.md`, láminas en `reference/fuego|hielo/`.
     Esperando a Gemini (conceptos F00 y G00 primero)
-- [ ] Magia del Notion: `src/magic/` empezado (solo `MagicSpell`). Rayo primero, montado con el arte del lote 7 (cadena por
-  caminos quebrados con los tramos R01/R02, rayo del cielo, Wang, Voltaje, bufo e imbuición)
+- [x] (Claude) Magia de rayo con el arte del lote 7 (`assets/vfx/rayo/`, `src/magic/fx/`): Manos de rayo (cadena al clic
+  y canalizada, rayo del cielo y tormenta), Wang y Voltaje en la rueda, Lord of Thunder (Q) y Queen of Thunder (E), enemigo
+  electrocutado. Capturas: `tests/magic_shots.tscn`
+  - [ ] Equilibrar jugando (daños, maná, probabilidad de aturdir). Queen of Thunder rebota con el 5 % del daño, como dice el
+    Notion: sale un "1"; ¿es eso o era otra cosa?
+  - [ ] HUD de Q y E (icono y tiempo que queda): de momento solo se ve el aura. El aspecto lo decide el dueño
+  - [ ] Estela del arma imbuida con el dibujo R12 (ahora solo cambia el color a morado) y chispazos R06 en el arma
+  - [ ] Voltaje y el sello de Wang van a 2x píxeles (el dibujo a 1:1 se queda pequeño para el alcance): ¿dibujarlos más grandes?
+  - [ ] Pergaminos, elementos por mano, maestría (diseño del Notion) y los otros elementos (fuego y hielo cuando llegue su arte)
+- [ ] `src/magic/magic_spell.gd` (MagicSpell) se ha quedado sin usar: la magia va con Spell3DData y Weapon3DData
 - [ ] Paleta de piel/pelo intercambiable por shader (en vez de `self_modulate`)
 - [ ] Vistas de espalda y perfil del personaje (ahora solo hay frontal)
 - [ ] Sprites de armas definitivos y más armas (hacha, lanza, bastón)

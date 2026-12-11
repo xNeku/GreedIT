@@ -1,0 +1,43 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/magic/fx/magic_aura_3d.gd" id="1_aura"]
+[ext_resource type="Material" path="res://src/magic/fx/rayo/queen_crackle_material.tres" id="2_crackle"]
+[ext_resource type="Script" path="res://src/magic/fx/lightning_arc_3d.gd" id="3_arc"]
+[ext_resource type="Material" path="res://src/magic/fx/rayo/queen_arc_material.tres" id="4_arc"]
+
+[sub_resource type="QuadMesh" id="QuadMesh_crackle"]
+size = Vector2(0.4, 0.4)
+
+[node name="AuraQueen" type="Node3D"]
+top_level = true
+script = ExtResource("1_aura")
+follow_hand = true
+
+[node name="Crackles" type="CPUParticles3D" parent="."]
+cast_shadow = 0
+material_override = ExtResource("2_crackle")
+amount = 4
+lifetime = 0.12
+mesh = SubResource("QuadMesh_crackle")
+emission_shape = 3
+emission_box_extents = Vector3(0.3, 0.3, 0.3)
+direction = Vector3(0, 1, 0)
+spread = 180.0
+gravity = Vector3(0, 0, 0)
+initial_velocity_min = 0.2
+initial_velocity_max = 0.8
+angle_min = -180.0
+angle_max = 180.0
+
+[node name="HandArcs" type="MeshInstance3D" parent="."]
+cast_shadow = 0
+material_override = ExtResource("4_arc")
+script = ExtResource("3_arc")
+swap_time = 0.08
+lifetime = 0.0
+kink_every = 0.3
+jitter = 0.06
+body_radius = 0.28
+body_height = Vector2(-0.3, 0.4)
+body_arcs = 1
+body_duty = 0.5

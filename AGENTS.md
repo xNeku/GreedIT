@@ -50,6 +50,7 @@ assets/                 arte (solo datos, sin lógica)
   world/ground/         dibujos del suelo, de los árboles y de las matas (grises = índice de tono): los GENERA
                         tools/gen_ground.py (como el kit de la UI: se cambia el script y se vuelve a ejecutar)
   vfx/binbun/           efectos de BinbunVFX (CC0, de prueba): fuego, rayo y estados (ver assets/vfx/README.md)
+  vfx/rayo/             dibujos de la magia de rayo en 5 grises (Gemini, lote 7): los colorea el juego con la rampa
   ui/icons/             iconos de objetos (bolsa, equipo, HUD)
   ui/kit/               arte de la interfaz (marcos, huecos, orbes, tubo, iconos de talentos y de ranuras): lo GENERA
                         tools/gen_ui_kit.py (no se pinta a mano; se cambia el script y se vuelve a ejecutar)
@@ -62,6 +63,8 @@ src/
   combat/               HitData, Hitbox3D, Hurtbox3D, Projectile3D, Explosion3D, DamageLabel3D, OneShotFX,
                         projectiles/, fx/
   player/               Player3D (equipo, bolsa, estamina, racha de golpes, talentos)
+  magic/fx/             efectos de magia: MagicSprite3D (dibujo en 5 grises animado), LightningArc3D (rayo entre puntos),
+                        MagicAura3D (auras de bufos), shaders/ (magic_sprite: rampa de 5 colores) y rayo/ (escenas)
   progression/          TalentData y TalentTree: árbol de Legado (talents/*.tres, trees/*.tres)
   enemies/              Mob3D (mob.tscn) + MobData (types/*.tres), MobDirector (aparición), muñeco de entrenamiento
   loot/                 LootDirector (botín y experiencia al matar), LootDrop (objeto en el suelo), RarityData
@@ -271,6 +274,27 @@ jugadores (`_spawn_player` corre en todos los peers y pone el dueño). Un client
   `lightning_bolt`) dice maná, enfriamiento, daño y su `cast` (un Attack3D con el proyectil). Los proyectiles con
   `explosion_scene` explotan (`Explosion3D`: daño en área, solo en el dueño). Los de prueba usan los efectos de
   BinbunVFX (`assets/vfx/binbun`) metidos dentro de nuestras escenas (`src/combat/projectiles`, `src/combat/fx`).
+- **Magia de rayo** (diseño del dueño en Notion, página «magias»; arte del lote 7 de Gemini en `assets/vfx/rayo/`):
+  - **Manos de rayo** (`lightning_hands.tres`, arma MAGIC): clic = rayo en cadena (`Attack3D.chain_targets`: el primero,
+    el enemigo más cercano al ratón; salta al más cercano que no haya tocado, `chain_falloff` de daño por salto; sale una vez
+    de cada mano), mantener = cadena canalizada (gasta maná), derecho = rayo del cielo en el ratón (zona `sky_strike.tscn`),
+    derecho mantenido = tormenta (`zone_each_hit` + `zone_scatter`). `stun_chance` = aturde a veces; `shock` = aura de
+    electrocutado (nodo `Shock` de `combat_status.tscn`, a los pies). `hand_fx` = bola en las dos manos mientras dura.
+  - Hechizos de la rueda: **Wang** (zona `wang.tscn`: el sello se revela 1,5 s, aturde al entrar y revienta al acabar con
+    `burst_effects`) y **Voltaje** (cono de 160° con el barrido). Los hechizos con forma o zona usan el daño del hechizo.
+  - **Q = bufo, E = imbuir** (`Player3D.buff_spell`, `imbue_spell`: Spell3DData con `duration`). Lord of Thunder: más
+    velocidad de movimiento y de ataque y crítico mientras dura (`stat()` los suma), cada crítico lo alarga. Queen of
+    Thunder: cada golpe del arma rebota a `bounces` enemigos (`PlayerCombat3D.on_hit_landed`) y la estela se pone morada.
+    Las auras se ven en todos por `Player3D.auras` (Sync).
+  - En red: la cadena y los rebotes son la RPC `_spawn_chain` (solo visual; el daño lo pone el dueño con `receive_hit`).
+    Al cortar un canalizado, `net_move` se vacía para que las copias quiten la bola de las manos.
+  - Dibujos en 5 grises: los colorea `magic_sprite.gdshader` con la rampa del material (azul del rayo; morado de la reina).
+    Lo que cambia por copia (fotograma, revelado, destello, fundido) son **parámetros de instancia** (`instance uniform`,
+    funcionan en Compatibility): un material vale para todas. 40 px = 1 m; el pivote con `QuadMesh.center_offset`. Los
+    calcos del suelo se revelan por tonos (el blanco primero). `LightningArc3D` mide la cinta en píxeles de pantalla.
+  - Las texturas de `assets/vfx/` llevan `detect_3d/compress_to=0` en su .import (si no, Godot las comprime y se estropean
+    los grises).
+  - Capturas: `tests/magic_shots.tscn` (`--zoom=`, `--hour=`).
 - **Efectos y juice** (`src/combat/fx/`, los genera `tools/gen_fx.gd`): pixel art de colores sólidos (mezcla normal,
   no aditiva: lo aditivo se quema a blanco sobre la hierba) con bordes tramados (Bayer) a la rejilla de 960x540.
   - Shaders en `fx/shaders/`: `fx_sprite_*` (formas: brillo, estrella, anillo, humo, gota, esquirla, runa, tajo, cruz;

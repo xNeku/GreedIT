@@ -1,0 +1,37 @@
+[gd_resource type="Resource" script_class="Spell3DData" format=3]
+
+[ext_resource type="Script" path="res://src/equipment/attack_3d.gd" id="1_attack"]
+[ext_resource type="PackedScene" path="res://src/magic/fx/rayo/hand_orb.tscn" id="4_orb"]
+[ext_resource type="Script" path="res://src/equipment/spell_3d_data.gd" id="6_spell"]
+[ext_resource type="Texture2D" path="res://assets/ui/icons/spells/lightning_queen_thunder.png" id="7_icon"]
+[ext_resource type="PackedScene" path="res://src/magic/fx/rayo/aura_queen.tscn" id="8_aura"]
+[ext_resource type="PackedScene" path="res://src/magic/fx/rayo/queen_arc.tscn" id="9_arc"]
+[ext_resource type="PackedScene" path="res://src/magic/fx/rayo/queen_zap.tscn" id="10_zap"]
+
+[sub_resource type="Resource" id="Resource_cast"]
+script = ExtResource("1_attack")
+clip = "Spellcast_Raise"
+speed = 2.4
+hit_time = 0.3
+hit_window = 0.0
+move_multiplier = 0.6
+damage_multiplier = 0.0
+hand_fx = ExtResource("4_orb")
+
+[resource]
+script = ExtResource("6_spell")
+icon = ExtResource("7_icon")
+id = &"queen_of_thunder"
+display_name = "Queen of Thunder"
+description = "El arma absorbe el rayo: cada golpe rebota a otros enemigos con una parte del daño."
+mana_cost = 25.0
+cooldown = 12.0
+cast = SubResource("Resource_cast")
+aura_scene = ExtResource("8_aura")
+duration = 10.0
+bounces = 3
+bounce_damage_pct = 0.05
+bounce_range = 6.0
+bounce_arc = ExtResource("9_arc")
+bounce_impact = ExtResource("10_zap")
+trail_color = Color(0.75, 0.35, 1, 0.9)

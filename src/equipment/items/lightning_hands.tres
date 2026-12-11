@@ -1,0 +1,93 @@
+[gd_resource type="Resource" script_class="Weapon3DData" format=3]
+
+[ext_resource type="Script" path="res://src/equipment/attack_3d.gd" id="1_attack"]
+[ext_resource type="PackedScene" path="res://src/magic/fx/rayo/bolt_arc.tscn" id="2_bolt"]
+[ext_resource type="PackedScene" path="res://src/magic/fx/rayo/zap.tscn" id="3_zap"]
+[ext_resource type="PackedScene" path="res://src/magic/fx/rayo/hand_orb.tscn" id="4_orb"]
+[ext_resource type="PackedScene" path="res://src/magic/fx/rayo/sky_strike.tscn" id="5_strike"]
+[ext_resource type="Script" path="res://src/equipment/weapon_3d_data.gd" id="6_weapon"]
+[ext_resource type="Texture2D" path="res://assets/ui/icons/spells/lightning_chain.png" id="7_icon"]
+
+[sub_resource type="Resource" id="Resource_tap"]
+script = ExtResource("1_attack")
+clip = "Spell_Simple_Shoot"
+speed = 2.2
+hit_time = 0.3
+hit_window = 0.0
+move_multiplier = 0.6
+stun = 0.1
+stun_chance = 0.25
+shock = 0.35
+mana_cost = 4.0
+chain_targets = 3
+chain_arc = ExtResource("2_bolt")
+chain_impact = ExtResource("3_zap")
+hand_fx = ExtResource("4_orb")
+
+[sub_resource type="Resource" id="Resource_channel"]
+script = ExtResource("1_attack")
+clip = "Spellcasting"
+speed = 1.2
+move_multiplier = 0.45
+damage_multiplier = 0.55
+stun = 0.1
+stun_chance = 0.2
+shock = 0.35
+channel = true
+channel_interval = 0.16
+channel_mana = 14.0
+chain_targets = 4
+chain_arc = ExtResource("2_bolt")
+chain_impact = ExtResource("3_zap")
+hand_fx = ExtResource("4_orb")
+
+[sub_resource type="Resource" id="Resource_strike"]
+script = ExtResource("1_attack")
+clip = "Spellcast_Raise"
+speed = 2.0
+hit_time = 0.3
+hit_window = 0.0
+move_multiplier = 0.4
+damage_multiplier = 0.0
+shake = 0.2
+mana_cost = 10.0
+zone_scene = ExtResource("5_strike")
+zone_at = 1
+hand_fx = ExtResource("4_orb")
+
+[sub_resource type="Resource" id="Resource_storm"]
+script = ExtResource("1_attack")
+clip = "Spellcasting"
+speed = 0.9
+move_multiplier = 0.35
+damage_multiplier = 0.0
+channel = true
+channel_interval = 0.28
+channel_mana = 18.0
+zone_scene = ExtResource("5_strike")
+zone_at = 1
+zone_each_hit = true
+zone_scatter = 2.2
+hand_fx = ExtResource("4_orb")
+
+[resource]
+script = ExtResource("6_weapon")
+kind = 2
+trail_color = Color(0.56, 0.82, 0.96, 0)
+moves_hint = "Clic: rayo en cadena (salta a 3 enemigos) · Mantén: rayos en cadena sin parar (gasta maná; pueden aturdir) · Der: rayo del cielo en el ratón · Mantén der: tormenta de rayos alrededor del ratón"
+base_damage = 9.0
+crit_chance = 0.2
+knockback = 1.5
+combo = Array[ExtResource("1_attack")]([SubResource("Resource_tap")])
+combo_window = 0.5
+hold_mode = 3
+hold_threshold = 0.18
+heavy = SubResource("Resource_channel")
+alt = SubResource("Resource_strike")
+alt_hold = SubResource("Resource_storm")
+alt_cooldown = 0.35
+mesh_names = PackedStringArray()
+hides_body_parts = PackedStringArray()
+id = &"lightning_hands"
+display_name = "Manos de rayo"
+icon = ExtResource("7_icon")

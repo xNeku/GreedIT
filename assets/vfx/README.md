@@ -10,3 +10,7 @@
   - `shared/`: scripts comunes y escenas de demo.
   Están **de prueba**: el dueño decide cuáles se usan. Su luz (OmniLight) sale el doble de fuerte que la nuestra
   (ver `DayNightCycle.light_scale`): al usarlos, bajarla a la mitad.
+
+- `rayo/`: la magia de rayo, de Gemini (lote 7 del arte v2, `art_upgrade/RAYO.md`): dibujos en 5 grises sobre transparente,
+  en su rejilla (tramos de rayo 128x24 en 4 filas, rayo del cielo 4x 48x192, calcos del suelo, auras 4x 48x84...). Los
+  colorea el juego (`src/magic/fx/shaders/magic_sprite.gdshader`). Los originales de Gemini están en `art_upgrade/incoming/`.

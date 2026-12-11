@@ -1,0 +1,17 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/magic/fx/magic_sprite_3d.gd" id="1_sprite"]
+[ext_resource type="Material" path="res://src/magic/fx/rayo/queen_zap_material.tres" id="2_mat"]
+
+[sub_resource type="QuadMesh" id="QuadMesh_zap"]
+size = Vector2(0.8, 0.8)
+
+[node name="Zap" type="MeshInstance3D"]
+cast_shadow = 0
+material_override = ExtResource("2_mat")
+mesh = SubResource("QuadMesh_zap")
+script = ExtResource("1_sprite")
+frames = 4
+frame_ms = PackedFloat32Array(45, 75, 65, 65)
+start_flash = 1.0
+free_when_done = true

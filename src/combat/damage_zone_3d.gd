@@ -19,6 +19,10 @@ extends Node3D
 ## (la meditación del toro explota al terminar). 0 = nada.
 @export var burst_per_second := 0.0
 @export var burst_mark: StringName = &""
+## Lo que le hace el golpe final (vacío = lo mismo que `effects`). Wang: aturde al entrar y al detonar levanta.
+@export var burst_effects: Attack3D
+## Segundos que sigue viéndose al acabar (sin hacer daño): el fundido de sus efectos.
+@export var linger := 0.0
 ## Sigue al personaje (giros, auras) en vez de quedarse quieta.
 @export var follow_owner := false
 
@@ -31,20 +35,23 @@ var visual_only := false
 var _time := 0.0
 var _tick := 0.0
 var _inside_time: Dictionary[Hurtbox3D, float] = {}
+var _ended := false
 
 
 func _physics_process(delta: float) -> void:
 	_time += delta
 	if follow_owner and is_instance_valid(shooter):
 		global_position = shooter.global_position
-	if not visual_only and interval > 0.0:
+	if not visual_only and interval > 0.0 and not _ended:
 		_tick -= delta
 		if _tick <= 0.0:
 			_tick = interval
 			_pulse()
-	if _time >= duration:
+	if _time >= duration and not _ended:
+		_ended = true
 		if not visual_only and burst_per_second > 0.0:
 			_burst()
+	if _time >= duration + linger:
 		queue_free()
 
 
@@ -55,7 +62,7 @@ func _pulse() -> void:
 		targets = targets.slice(0, random_hits)
 	for hurtbox in targets:
 		_inside_time[hurtbox] = _inside_time.get(hurtbox, 0.0) + interval
-		_hit(hurtbox, damage_multiplier)
+		_hit(hurtbox, damage_multiplier, &"", effects)
 
 
 func _burst() -> void:
@@ -63,19 +70,20 @@ func _burst() -> void:
 		var status := hurtbox.get_parent().get_node_or_null(^"Status") as CombatStatus3D
 		if burst_mark != &"" and (status == null or not status.has_mark(burst_mark)):
 			continue
-		_hit(hurtbox, burst_per_second * maxf(_inside_time.get(hurtbox, 0.0), 0.5), burst_mark)
+		_hit(hurtbox, burst_per_second * maxf(_inside_time.get(hurtbox, 0.0), 0.5), burst_mark,
+			burst_effects if burst_effects else effects)
 
 
-func _hit(hurtbox: Hurtbox3D, multiplier: float, consume: StringName = &"") -> void:
-	var hit := HitData.roll(damage, multiplier, crit_chance, crit_multiplier).apply_attack(effects)
+func _hit(hurtbox: Hurtbox3D, multiplier: float, consume: StringName = &"", fx: Attack3D = null) -> void:
+	var hit := HitData.roll(damage, multiplier, crit_chance, crit_multiplier).apply_attack(fx)
 	var push := hurtbox.global_position - global_position
-	hit.knockback = Vector2(push.x, push.z).normalized() * (effects.knockback_multiplier if effects else 1.0)
+	hit.knockback = Vector2(push.x, push.z).normalized() * (fx.knockback_multiplier if fx else 1.0)
 	hit.source = shooter
 	hit.attack_name = &"zone"
 	hit.consume_mark = consume
 	hurtbox.receive_hit(hit)
 	if shooter is Player3D:
-		(shooter as Player3D).register_hit()
+		(shooter as Player3D).register_hit(hit.is_crit)
 
 
 ## Hurtboxes de enemigos (capa 5) dentro de una esfera.

@@ -23,6 +23,8 @@ signal dot_damage(amount: int)
 var stun := 0.0
 var slow := 0.0
 var vulnerable := 0.0
+## Electrocutado (rayo): solo se ve.
+var shock := 0.0
 var burn_dps := 0.0
 var burn_time := 0.0
 var bleed_dps := 0.0
@@ -36,6 +38,7 @@ var _shown := ""
 ## Lo que se ve de cada estado (nodos de la escena): mallas que se enseñan o partículas que se encienden.
 @onready var visuals: Dictionary[StringName, Node3D] = {
 	&"stun": $Stun, &"burn": $Burn, &"bleed": $Bleed, &"slow": $Slow, &"vulnerable": $Vulnerable, &"mark": $Mark,
+	&"shock": $Shock,
 }
 @onready var stun_node: Node3D = $Stun
 @onready var mark_node: Node3D = $Mark
@@ -43,6 +46,8 @@ var _spin := 0.0
 
 
 func _ready() -> void:
+	# el aura de electrocutado va a los pies (este nodo está encima de la cabeza)
+	($Shock as Node3D).position = Vector3(0, -position.y, 0)
 	set_physics_process(is_multiplayer_authority())
 	set_process(false)
 
@@ -53,6 +58,7 @@ func apply(hit: HitData) -> float:
 	stun = maxf(stun, hit.stun)
 	slow = maxf(slow, hit.slow)
 	vulnerable = maxf(vulnerable, hit.vulnerable)
+	shock = maxf(shock, hit.shock)
 	if hit.burn > 0.0:
 		burn_dps = maxf(burn_dps if burn_time > 0.0 else 0.0, hit.burn)
 		burn_time = maxf(burn_time, maxf(hit.dot_time, 1.0))
@@ -95,6 +101,7 @@ func clear() -> void:
 	stun = 0.0
 	slow = 0.0
 	vulnerable = 0.0
+	shock = 0.0
 	burn_time = 0.0
 	bleed_time = 0.0
 	marks.clear()
@@ -105,6 +112,7 @@ func _physics_process(delta: float) -> void:
 	stun = maxf(0.0, stun - delta)
 	slow = maxf(0.0, slow - delta)
 	vulnerable = maxf(0.0, vulnerable - delta)
+	shock = maxf(0.0, shock - delta)
 	burn_time = maxf(0.0, burn_time - delta)
 	bleed_time = maxf(0.0, bleed_time - delta)
 	for mark_name in marks.keys():
@@ -118,14 +126,14 @@ func _physics_process(delta: float) -> void:
 			var amount := (burn_dps if burn_time > 0.0 else 0.0) + (bleed_dps if bleed_time > 0.0 else 0.0)
 			dot_damage.emit(maxi(1, roundi(amount * dot_interval)))
 	_refresh()
-	if stun <= 0.0 and slow <= 0.0 and vulnerable <= 0.0 and burn_time <= 0.0 and bleed_time <= 0.0 and marks.is_empty():
+	if stun <= 0.0 and slow <= 0.0 and vulnerable <= 0.0 and shock <= 0.0 and burn_time <= 0.0 and bleed_time <= 0.0 and marks.is_empty():
 		set_physics_process(false) # sin estados no gasta nada
 
 
 ## Avisa a todos si ha cambiado lo que se ve.
 func _refresh() -> void:
 	var parts := PackedStringArray()
-	for key in [&"stun", &"slow", &"vulnerable"]:
+	for key in [&"stun", &"slow", &"vulnerable", &"shock"]:
 		if get(key) > 0.0:
 			parts.append(key)
 	if burn_time > 0.0:

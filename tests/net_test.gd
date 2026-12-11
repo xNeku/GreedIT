@@ -71,6 +71,11 @@ func _run_host() -> void:
 		_fail("la posición del cliente no se sincroniza (%s)" % client.global_position)
 	else:
 		print("[host] el cliente está junto al muñeco: posición sincronizada")
+	if not await _wait_until(func() -> bool: return client.auras.contains("buff") \
+			and not client.find_children("*", "MagicAura3D", true, false).is_empty(), 25.0):
+		_fail("no veo el aura de Lord of Thunder del cliente")
+	else:
+		print("[host] veo el aura de Lord of Thunder del cliente")
 	await _wait_until(func() -> bool: return _world.players.get_child_count() < 2, 40.0)
 	print("[host] el cliente se ha ido")
 	var mob := _world.find_child("Mobs", true, false).get_node_or_null(mob_name) as Mob3D
@@ -117,6 +122,23 @@ func _run_client() -> void:
 		_fail("mis virotes no llegan al muñeco")
 	else:
 		print("[cliente] virote en el muñeco: %d golpe(s) más" % (dummy.total_hits - before))
+	# 2b) Manos de rayo: la cadena la calcula el cliente y el daño se aplica en el host; el bufo se ve allí.
+	before = dummy.total_hits
+	me.equip_weapon_item(load("res://src/equipment/items/lightning_hands.tres"))
+	await _wait(0.2)
+	me.mana = me.max_mana
+	me.global_position = dummy.global_position + Vector3(0, 0, 5)
+	me.velocity = Vector3.ZERO
+	me.primary_down(); me.primary_up()
+	if not await _wait_until(func() -> bool: return dummy.total_hits > before, 4.0):
+		_fail("mi rayo en cadena no llega al muñeco")
+	else:
+		print("[cliente] rayo en cadena en el muñeco")
+	await _wait(0.6)
+	me.mana = me.max_mana
+	if not me.cast_effect(&"buff"):
+		_fail("no puedo encender Lord of Thunder")
+	await _wait(0.8)
 	# 3) Bichos: los crea el host y salen aquí con el mismo nombre; mis golpes le llegan al host.
 	var mobs := _world.find_child("Mobs", true, false)
 	if not await _wait_until(func() -> bool: return mobs.get_child_count() > 0, 10.0):

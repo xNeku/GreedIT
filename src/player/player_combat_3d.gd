@@ -118,6 +118,11 @@ var _avatar_base_set := false
 var _remote_attack: Attack3D
 var _remote_time := 0.0
 var _remote_length := 1.0
+## Bola de las manos (Attack3D.hand_fx) en todos los peers.
+var _hand_scene: PackedScene
+var _hand_nodes: Array[Node3D] = []
+## La cadena sale una vez de cada mano.
+var _left_hand_next := false
 
 
 func _ready() -> void:
@@ -785,7 +790,7 @@ func _tick_hits(a: Attack3D, t: float) -> void:
 		_strike(a, _hit_index)
 		_hit_index += 1
 	if a.shape in [Attack3D.Shape.FRONT, Attack3D.Shape.AREA] and a.projectiles == 0 and not airborne \
-			and a.damage_multiplier > 0.0:
+			and a.damage_multiplier > 0.0 and a.chain_targets == 0:
 		var box := player.area_hitbox if a.shape == Attack3D.Shape.AREA else player.hitbox
 		box.active = t >= a.hit_time and t <= window_end
 	if a.dash_distance > 0.0 and not _dash_done and t >= a.hit_time:
@@ -799,7 +804,9 @@ func _strike(a: Attack3D, index: int) -> void:
 	var box := player.area_hitbox if a.shape == Attack3D.Shape.AREA else player.hitbox
 	if index > 0:
 		box.active = false # vuelve a golpear a todos
-	if (a.shape == Attack3D.Shape.LINE or a.shape == Attack3D.Shape.CONE) and a.damage_multiplier > 0.0:
+	if a.chain_targets > 0:
+		_chain(a)
+	elif (a.shape == Attack3D.Shape.LINE or a.shape == Attack3D.Shape.CONE) and a.damage_multiplier > 0.0:
 		_pulse(a)
 	if a.projectiles > 0:
 		_fire.rpc(key, player.muzzle.global_position, player.yaw, _bonus, player.get_aim_target())
@@ -815,12 +822,16 @@ func _strike(a: Attack3D, index: int) -> void:
 			var power := clampf(a.area_radius / 2.6, 0.7, 1.7) if a.shape == Attack3D.Shape.AREA else 0.8
 			_juice.rpc(Juice.SLAM, at, 0.0, power * (1.0 + (_bonus - 1.0) * 0.4))
 			Events.camera_punch_requested.emit(0.05 * power)
-		if a.zone_scene:
-			_spawn_zone.rpc(key, _zone_position(a))
 		if a.shake > 0.0:
 			Events.camera_shake_requested.emit(a.shake, 0.15)
 		if a.fx_scene and a.fx_on_hit:
 			_spawn_fx.rpc(key)
+	if a.zone_scene and (index == 0 or a.zone_each_hit):
+		var at := _zone_position(a)
+		if a.zone_scatter > 0.0:
+			var angle := randf() * TAU
+			at += Vector3(cos(angle), 0.0, sin(angle)) * a.zone_scatter * sqrt(randf())
+		_spawn_zone.rpc(key, at)
 
 
 func _zone_position(a: Attack3D) -> Vector3:
@@ -871,7 +882,8 @@ func _update_channel(delta: float) -> void:
 			heat_changed.emit(heat, true)
 			_stop_channel()
 			return
-	var accel := 1.0 + a.channel_accel * _channel_time
+	# acelera solo (`channel_accel`) y con la velocidad de ataque (Lord of Thunder, talentos)
+	var accel := (1.0 + a.channel_accel * _channel_time) * maxf(0.2, 1.0 + player.stat(&"attack_speed_pct"))
 	_channel_tick -= delta * accel
 	if _channel_tick <= 0.0:
 		_channel_tick = a.channel_interval
@@ -881,7 +893,8 @@ func _update_channel(delta: float) -> void:
 		_hit_index += 1
 		if a.fx_scene and a.fx_on_hit:
 			_spawn_fx.rpc(key) # efecto continuo (rayo láser, llamas): uno corto en cada golpe
-		if a.shape in [Attack3D.Shape.FRONT, Attack3D.Shape.AREA] and a.projectiles == 0 and a.damage_multiplier > 0.0:
+		if a.shape in [Attack3D.Shape.FRONT, Attack3D.Shape.AREA] and a.projectiles == 0 and a.damage_multiplier > 0.0 \
+				and a.chain_targets == 0:
 			box.active = true
 	# la animación en bucle (cada vez más rápida si acelera)
 	if a.clip != "" and _time >= _length / accel:
@@ -941,8 +954,142 @@ func _detonate(a: Attack3D) -> void:
 		hit_target(hurtbox)
 
 
-## Aplica el ataque en curso a un objetivo (lo llama la zona de golpe o una consulta).
-func hit_target(target: Hurtbox3D) -> void:
+## Cadena de rayos (`chain_targets`): el primer enemigo es el más cercano al ratón (a `chain_reach` m de ti como
+## mucho) y el rayo salta al más cercano que aún no haya tocado; cada salto hace `chain_falloff` veces el daño.
+## Sin nadie a tiro, el rayo cae al suelo hacia el ratón. Sale una vez de cada mano. Se ve en todos (`_spawn_chain`).
+func _chain(a: Attack3D) -> void:
+	var aim := player.get_aim_target()
+	var me := player.global_position
+	var hand := 2 if _left_hand_next else 1
+	_left_hand_next = not _left_hand_next
+	var target: Hurtbox3D = null
+	var best := INF
+	for hurtbox in DamageZone3D.query_sphere(player, me, a.chain_reach):
+		var d := Vector2(hurtbox.global_position.x - aim.x, hurtbox.global_position.z - aim.z).length()
+		if d < best and hurtbox.monitorable:
+			best = d
+			target = hurtbox
+	var points := PackedVector3Array()
+	if target == null:
+		var to := aim - me
+		to.y = 0.0
+		points.append(me + to.limit_length(a.chain_reach) + Vector3(0, 0.05, 0))
+		_spawn_chain.rpc(key, points, hand)
+		return
+	var done: Array[Hurtbox3D] = []
+	var scale := 1.0
+	while target and done.size() < a.chain_targets:
+		var at := body_point(target)
+		done.append(target)
+		points.append(at)
+		var next := nearest_hurtbox(at, a.chain_range, done)
+		hit_target(target, scale, done.size() == 1)
+		scale *= a.chain_falloff
+		target = next
+	_spawn_chain.rpc(key, points, hand)
+
+
+## Un golpe nuestro ha entrado (cuerpo a cuerpo, cadena o proyectil del arma): con el arma imbuida (Queen of
+## Thunder) rebota a otros enemigos con una parte del daño.
+func on_hit_landed(target: Hurtbox3D, hit: HitData) -> void:
+	var s := player.imbue_spell
+	if s == null or s.bounces <= 0 or not player.effect_active(&"imbue") or hit.amount <= 0 \
+			or hit.attack_name == &"imbue" or not is_instance_valid(target):
+		return
+	var done: Array[Hurtbox3D] = [target]
+	var points := PackedVector3Array([body_point(target)])
+	for i in s.bounces:
+		var next := nearest_hurtbox(points[points.size() - 1], s.bounce_range, done)
+		if next == null:
+			break
+		var bounce := HitData.new()
+		bounce.amount = maxi(1, roundi(hit.amount * s.bounce_damage_pct))
+		bounce.shock = 0.3
+		bounce.source = player
+		bounce.attack_name = &"imbue"
+		done.append(next)
+		points.append(body_point(next))
+		next.receive_hit(bounce)
+	if points.size() > 1:
+		_spawn_chain.rpc("imbue", points, 0)
+
+
+## El centro del cuerpo de quien recibe (su forma de golpe).
+static func body_point(hurtbox: Hurtbox3D) -> Vector3:
+	var shape := hurtbox.get_node_or_null(^"Shape") as Node3D
+	return shape.global_position if shape else hurtbox.global_position + Vector3(0, 1.0, 0)
+
+
+## El enemigo más cercano a `from` (a `radius` m como mucho) que no esté en `skip`.
+func nearest_hurtbox(from: Vector3, radius: float, skip: Array[Hurtbox3D]) -> Hurtbox3D:
+	var best: Hurtbox3D = null
+	var best_distance := INF
+	for hurtbox in DamageZone3D.query_sphere(player, from - Vector3(0, 1.0, 0), radius):
+		if skip.has(hurtbox) or not hurtbox.monitorable:
+			continue
+		var d := from.distance_to(body_point(hurtbox))
+		if d < best_distance:
+			best_distance = d
+			best = hurtbox
+	return best
+
+
+## Los rayos de una cadena o de un rebote en todos los peers (solo visual): de la mano (`hand`: 1 derecha,
+## 2 izquierda; 0 = desde el primer punto) por todos los puntos, con el contacto en cada enemigo.
+@rpc("authority", "call_local", "unreliable_ordered")
+func _spawn_chain(source_key: String, points: PackedVector3Array, hand: int) -> void:
+	var arc_scene: PackedScene = null
+	var impact_scene: PackedScene = null
+	if source_key == "imbue":
+		if player.imbue_spell:
+			arc_scene = player.imbue_spell.bounce_arc
+			impact_scene = player.imbue_spell.bounce_impact
+	else:
+		var a := attack_by_key(source_key)
+		if a:
+			arc_scene = a.chain_arc
+			impact_scene = a.chain_impact
+	if arc_scene == null or points.is_empty():
+		return
+	var path := points
+	if hand > 0 and player.avatar:
+		path = PackedVector3Array([player.avatar.hand(hand == 2).global_position]) + points
+	var parent := player.get_parent()
+	var arc := arc_scene.instantiate() as LightningArc3D
+	arc.points = path
+	parent.add_child(arc)
+	if impact_scene:
+		for i in range(1 if hand == 0 else 0, points.size()):
+			BurstFX.spawn(impact_scene, parent, points[i])
+
+
+## La bola de las manos (`Attack3D.hand_fx`) mientras dura el ataque, en todos los peers. Va suelta en el mundo y
+## sigue a las manos (así no le afecta la escala de los huesos).
+func _update_hand_fx(a: Attack3D) -> void:
+	var want: PackedScene = a.hand_fx if a else null
+	if want != _hand_scene:
+		for node in _hand_nodes:
+			if is_instance_valid(node):
+				if node is MagicSprite3D:
+					(node as MagicSprite3D).stop()
+				else:
+					node.queue_free()
+		_hand_nodes.clear()
+		_hand_scene = want
+		if want and player.avatar:
+			for i in 2:
+				var node := want.instantiate() as Node3D
+				node.top_level = true
+				player.add_child(node)
+				_hand_nodes.append(node)
+	for i in _hand_nodes.size():
+		if is_instance_valid(_hand_nodes[i]):
+			_hand_nodes[i].global_position = player.avatar.hand(i == 1).global_position
+
+
+## Aplica el ataque en curso a un objetivo (lo llama la zona de golpe o una consulta). `scale` multiplica el daño
+## (saltos de la cadena); sin `juice`, sin parón ni temblor (los saltos de una cadena).
+func hit_target(target: Hurtbox3D, scale: float = 1.0, juice: bool = true) -> void:
 	if attack == null or weapon == null:
 		return
 	var a := attack
@@ -951,8 +1098,14 @@ func hit_target(target: Hurtbox3D) -> void:
 	if w.crit_multiplier_max > crit_mult:
 		crit_mult = randf_range(crit_mult, w.crit_multiplier_max)
 	var damage := w.base_damage * (1.0 + player.stat(&"damage_pct"))
-	var hit := HitData.roll(damage, a.damage_multiplier * _bonus, w.crit_chance + player.stat(&"crit_chance") + a.crit_bonus,
-		crit_mult).apply_attack(a)
+	var crit_chance := w.crit_chance
+	var spell_data := player.spell_by_key(key) if key.begins_with("spell") else null
+	if spell_data: # hechizos con forma (Voltaje): su daño, no el del arma
+		damage = spell_data.base_damage * (1.0 + player.stat(&"spell_damage_pct"))
+		crit_chance = spell_data.crit_chance
+		crit_mult = spell_data.crit_multiplier
+	var hit := HitData.roll(damage, a.damage_multiplier * _bonus * scale,
+		crit_chance + player.stat(&"crit_chance") + a.crit_bonus, crit_mult).apply_attack(a)
 	var status := target.get_parent().get_node_or_null(^"Status") as CombatStatus3D
 	if a.crit_on_mark != &"" and status and status.has_mark(a.crit_on_mark):
 		if not hit.is_crit:
@@ -979,12 +1132,15 @@ func hit_target(target: Hurtbox3D) -> void:
 	target.receive_hit(hit)
 	if repeat:
 		target.receive_hit(hit)
-	player.register_hit()
+	player.register_hit(hit.is_crit)
+	on_hit_landed(target, hit)
 	if a.lifesteal > 0.0:
 		player.heal(hit.amount * a.lifesteal)
 	if w.resist_per_cc > 0.0 and (a.launch > 0.0 or a.stun > 0.0 or a.slam):
 		_resist_stacks += 1
 		_resist_timer = w.resist_time
+	if not juice:
+		return
 	var strong := hit.is_crit or _bonus > 1.3 or a.shape == Attack3D.Shape.AREA
 	Events.hitstop_requested.emit(0.06 if strong else 0.035)
 	Events.camera_shake_requested.emit(0.25 if strong else 0.12, 0.12)
@@ -1023,6 +1179,8 @@ func _on_projectile_finished(at: Vector3) -> void:
 func cancel() -> void:
 	if attack and attack.channel and _channel_button != 0:
 		_channel_button = 0
+	if attack and attack.channel and player:
+		player.net_move = "" # las copias no saben cuánto dura: se lo decimos
 	attack = null
 	_queued = false
 	_queued_alt = false
@@ -1147,7 +1305,7 @@ func _update_remote_pose(delta: float) -> void:
 	_remote_time += delta
 	var windup := _remote_attack.windup
 	_apply_pose(_remote_attack, (_remote_time - windup) / maxf(_remote_length - windup, 0.01))
-	if _remote_time >= _remote_length:
+	if _remote_time >= _remote_length and not _remote_attack.channel: # el canalizado dura hasta que acaba
 		_remote_attack = null
 		_apply_pose(null, 0.0)
 
@@ -1161,6 +1319,9 @@ func attack_by_key(attack_key: String) -> Attack3D:
 	var head := parts[0]
 	if head.begins_with("spell"):
 		var s := player.spell_by_key(head)
+		a = s.cast if s else null
+	elif head == "buff" or head == "imbue":
+		var s := player.effect_spell(StringName(head))
 		a = s.cast if s else null
 	elif weapon:
 		var sets := weapon.movesets()
@@ -1279,12 +1440,16 @@ func _is_slam(a: Attack3D) -> bool:
 ## Estela del arma y fantasmas según el ataque en curso (en todos los peers). `t` = avance del ataque (0..1;
 ## negativo = aún cogiendo impulso).
 func _update_juice(a: Attack3D, t: float, bonus: float) -> void:
+	_update_hand_fx(a)
 	var trail_on := false
 	if a and weapon and moves and moves.trail_color.a > 0.0 and a.projectiles == 0 and a.damage_multiplier > 0.0 \
 			and a.shape != Attack3D.Shape.LINE and t >= 0.0:
 		trail_on = a.channel or (t >= a.hit_time - trail_lead and t <= a.hit_time + a.hit_window + 0.12)
 	if trail_on:
 		var c := moves.trail_color
+		var imbued := player.trail_override()
+		if imbued.a > 0.0:
+			c = imbued
 		if bonus > 1.3:
 			c = Color(c.lightened(0.25), 1.0)
 		player.trail_main.emit(c)
@@ -1332,9 +1497,14 @@ func _spawn_zone(attack_key: String, at: Vector3) -> void:
 		return
 	var zone := a.zone_scene.instantiate() as DamageZone3D
 	var m := _moves_of(attack_key)
+	var spell_data := player.spell_by_key(attack_key.get_slice("/", 0)) if attack_key.begins_with("spell") else null
 	zone.damage = (m.base_damage if m else 10.0) * (1.0 + player.stat(&"damage_pct"))
 	zone.crit_chance = (m.crit_chance if m else 0.1) + player.stat(&"crit_chance")
 	zone.crit_multiplier = m.crit_multiplier if m else 2.0
+	if spell_data: # Wang: su daño, no el del arma
+		zone.damage = spell_data.base_damage * (1.0 + player.stat(&"spell_damage_pct"))
+		zone.crit_chance = spell_data.crit_chance + player.stat(&"crit_chance")
+		zone.crit_multiplier = spell_data.crit_multiplier
 	zone.shooter = player
 	zone.visual_only = not player.is_local()
 	player.get_parent().add_child(zone)

@@ -3,6 +3,8 @@
 [ext_resource type="Script" path="res://src/combat/combat_status_3d.gd" id="1_664lk"]
 [ext_resource type="Shader" path="res://src/combat/fx/shaders/fx_sprite_mix.gdshader" id="2_tn1nh"]
 [ext_resource type="Shader" path="res://src/combat/fx/shaders/fx_fire.gdshader" id="3_exai0"]
+[ext_resource type="Script" path="res://src/magic/fx/magic_sprite_3d.gd" id="10_shock"]
+[ext_resource type="Material" path="res://src/magic/fx/rayo/aura_shocked_material.tres" id="11_shockmat"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_vpdb1"]
 render_priority = 0
@@ -180,6 +182,10 @@ shader_parameter/spin_speed = 1.6
 material = SubResource("ShaderMaterial_wsf2m")
 size = Vector2(0.8, 0.8)
 
+[sub_resource type="QuadMesh" id="QuadMesh_shock"]
+size = Vector2(1.2, 2.1)
+center_offset = Vector3(0, 0.95, 0)
+
 [node name="Status" type="Node3D" unique_id=660552499]
 script = ExtResource("1_664lk")
 
@@ -282,3 +288,16 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.15, 0)
 visible = false
 cast_shadow = 0
 mesh = SubResource("QuadMesh_u8xb4")
+
+[node name="Shock" type="MeshInstance3D" parent="."]
+visible = false
+cast_shadow = 0
+material_override = ExtResource("11_shockmat")
+mesh = SubResource("QuadMesh_shock")
+script = ExtResource("10_shock")
+frames = 4
+fps = 16.0
+loop = true
+random_start = true
+autoplay = false
+start_flash = 1.0

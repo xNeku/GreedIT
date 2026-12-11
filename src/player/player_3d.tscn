@@ -45,6 +45,11 @@
 [ext_resource type="PackedScene" path="res://src/combat/fx/impacts/block_spark.tscn" id="50_block"]
 [ext_resource type="PackedScene" path="res://src/combat/fx/impacts/charge_full.tscn" id="50_chargefull"]
 [ext_resource type="PackedScene" path="res://src/combat/fx/impacts/muzzle_flash.tscn" id="50_muzzle"]
+[ext_resource type="Resource" path="res://src/equipment/items/lightning_hands.tres" id="60_lhands"]
+[ext_resource type="Resource" path="res://src/equipment/items/wang.tres" id="60_wang"]
+[ext_resource type="Resource" path="res://src/equipment/items/voltaje.tres" id="60_voltaje"]
+[ext_resource type="Resource" path="res://src/equipment/items/lord_of_thunder.tres" id="60_lord"]
+[ext_resource type="Resource" path="res://src/equipment/items/queen_of_thunder.tres" id="60_queen"]
 
 [sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_player"]
 properties/0/path = NodePath(".:position")
@@ -77,6 +82,9 @@ properties/8/replication_mode = 2
 properties/9/path = NodePath(".:net_move")
 properties/9/spawn = true
 properties/9/replication_mode = 2
+properties/10/path = NodePath(".:auras")
+properties/10/spawn = true
+properties/10/replication_mode = 2
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_body"]
 radius = 0.4
@@ -117,9 +125,11 @@ script = ExtResource("8_player3dgd")
 avatar_scene = ExtResource("9_herotscn")
 starting_main_hand = ExtResource("2_swordtres")
 starting_off_hand = ExtResource("12_shieldroun")
-starting_bag = Array[ExtResource("10_itemdata")]([ExtResource("40_dagger"), ExtResource("5_daggerstre"), ExtResource("40_blade"), ExtResource("40_twin_blades"), ExtResource("3_greatsword"), ExtResource("7_botres"), ExtResource("6_crossbowtr"), ExtResource("40_longbow"), ExtResource("40_laser"), ExtResource("40_rifle"), ExtResource("40_flamethrower"), ExtResource("4_axetres")])
+starting_bag = Array[ExtResource("10_itemdata")]([ExtResource("60_lhands"), ExtResource("40_dagger"), ExtResource("5_daggerstre"), ExtResource("40_blade"), ExtResource("40_twin_blades"), ExtResource("3_greatsword"), ExtResource("7_botres"), ExtResource("6_crossbowtr"), ExtResource("40_longbow"), ExtResource("40_laser"), ExtResource("40_rifle"), ExtResource("40_flamethrower"), ExtResource("4_axetres")])
 unarmed = ExtResource("11_fiststres")
-spells = Array[ExtResource("13_spelldata")]([ExtResource("13_fireballtr"), ExtResource("13_firebolt"), ExtResource("13_lightball"), ExtResource("13_lightbolt")])
+spells = Array[ExtResource("13_spelldata")]([ExtResource("13_fireballtr"), ExtResource("13_firebolt"), ExtResource("13_lightball"), ExtResource("13_lightbolt"), ExtResource("60_wang"), ExtResource("60_voltaje")])
+buff_spell = ExtResource("60_lord")
+imbue_spell = ExtResource("60_queen")
 dash_fx = ExtResource("13_dashaura")
 legacy_trees = Array[ExtResource("30_tree")]([ExtResource("31_fuerza"), ExtResource("32_agilidad"), ExtResource("33_vida"), ExtResource("34_magia")])
 level_up_fx = ExtResource("13_levelup")

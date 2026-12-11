@@ -1,0 +1,109 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/combat/damage_zone_3d.gd" id="1_zone"]
+[ext_resource type="Script" path="res://src/equipment/attack_3d.gd" id="2_attack"]
+[ext_resource type="Script" path="res://src/magic/fx/magic_sprite_3d.gd" id="3_sprite"]
+[ext_resource type="Material" path="res://src/magic/fx/rayo/wang_sigil_material.tres" id="4_sigil"]
+[ext_resource type="Material" path="res://src/magic/fx/rayo/strike_material.tres" id="5_strike"]
+[ext_resource type="Script" path="res://src/magic/fx/lightning_arc_3d.gd" id="6_arc"]
+[ext_resource type="Material" path="res://src/magic/fx/rayo/bolt_material.tres" id="7_bolt"]
+[ext_resource type="PackedScene" path="res://src/magic/fx/rayo/zap.tscn" id="8_zap"]
+
+[sub_resource type="Resource" id="Resource_stun"]
+script = ExtResource("2_attack")
+knockback_multiplier = 0.0
+stun = 1.5
+shock = 1.5
+
+[sub_resource type="Resource" id="Resource_burst"]
+script = ExtResource("2_attack")
+knockback_multiplier = 1.5
+launch = 4.0
+shock = 0.5
+
+[sub_resource type="QuadMesh" id="QuadMesh_sigil"]
+size = Vector2(6.4, 6.4)
+
+[sub_resource type="QuadMesh" id="QuadMesh_bolt"]
+size = Vector2(1.2, 4.8)
+center_offset = Vector3(0, 2.125, 0)
+
+[sub_resource type="Animation" id="Animation_flash"]
+resource_name = "play"
+length = 1.8
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Flash:light_energy")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1.48, 1.52, 1.8),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.0, 4.0, 0.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_flash"]
+_data = {
+&"play": SubResource("Animation_flash")
+}
+
+[node name="Wang" type="Node3D"]
+script = ExtResource("1_zone")
+radius = 3.0
+duration = 1.5
+interval = 2.0
+damage_multiplier = 0.15
+effects = SubResource("Resource_stun")
+burst_per_second = 1.5
+burst_effects = SubResource("Resource_burst")
+linger = 0.6
+
+[node name="Sigil" type="MeshInstance3D" parent="."]
+transform = Transform3D(-1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0.04, 0)
+cast_shadow = 0
+material_override = ExtResource("4_sigil")
+mesh = SubResource("QuadMesh_sigil")
+script = ExtResource("3_sprite")
+reveal_time = 1.5
+hold = 0.06
+fade_time = 0.35
+end_flash = 2.0
+
+[node name="Rim" type="MeshInstance3D" parent="."]
+cast_shadow = 0
+material_override = ExtResource("7_bolt")
+script = ExtResource("6_arc")
+lifetime = 1.5
+fade_time = 0.1
+jitter = 0.12
+circle_radius = 3.0
+circle_points = 18
+
+[node name="Strike" type="MeshInstance3D" parent="."]
+cast_shadow = 0
+material_override = ExtResource("5_strike")
+mesh = SubResource("QuadMesh_bolt")
+script = ExtResource("3_sprite")
+frames = 4
+frame_ms = PackedFloat32Array(55, 110, 70, 85)
+delay = 1.45
+start_flash = 1.0
+
+[node name="Zap" parent="." instance=ExtResource("8_zap")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0.5, 0)
+delay = 1.5
+
+[node name="Flash" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0, 0)
+light_color = Color(0.56, 0.82, 0.96, 1)
+light_energy = 0.0
+omni_range = 6.0
+shadow_enabled = false
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_flash")
+}
+autoplay = &"play"

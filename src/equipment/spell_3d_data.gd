@@ -16,3 +16,26 @@ extends ItemData
 @export_group("Lanzamiento")
 @export var cast: Attack3D
 @export var projectile_speed := 16.0
+
+@export_group("Bufo o imbuir (Q, E)")
+## Segundos que dura el bufo o el arma imbuida (solo los de Q y E; los de la rueda no lo usan).
+@export var duration := 0.0
+## Cada crítico tuyo lo alarga tantos segundos (Lord of Thunder), hasta `max_duration`.
+@export var crit_extends := 0.0
+@export var max_duration := 20.0
+## Mientras dura: más velocidad de movimiento y de ataque (0,2 = un 20 %) y más probabilidad de crítico.
+@export var buff_move_speed_pct := 0.0
+@export var buff_attack_speed_pct := 0.0
+@export var buff_crit_chance := 0.0
+## Imbuir (Queen of Thunder): cada golpe del arma rebota a tantos enemigos más (a `bounce_range` m uno de otro)
+## con este daño (x el del golpe).
+@export var bounces := 0
+@export var bounce_damage_pct := 0.05
+@export var bounce_range := 6.0
+## El rayo de cada rebote (LightningArc3D) y el contacto en cada enemigo.
+@export var bounce_arc: PackedScene
+@export var bounce_impact: PackedScene
+## Efecto pegado al personaje mientras dura (MagicAura3D, en todos los peers).
+@export var aura_scene: PackedScene
+## Color de la estela del arma mientras dura (transparente = la del arma).
+@export var trail_color := Color(0, 0, 0, 0)

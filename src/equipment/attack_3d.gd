@@ -89,6 +89,10 @@ enum ZoneAt {
 @export var hang_time := 0.0
 ## Segundos aturdido.
 @export var stun := 0.0
+## Probabilidad de que aturda (1 = siempre; el rayo aturde a veces).
+@export_range(0.0, 1.0) var stun_chance := 1.0
+## Segundos electrocutado: solo se ve (el aura de rayo de `combat_status.tscn`).
+@export var shock := 0.0
 ## Si está en el aire lo estampa contra el suelo (y se queda aturdido).
 @export var slam := false
 ## Atrae a los enemigos tocados hasta este punto delante de ti (m; 0 = no). Para agruparlos.
@@ -177,6 +181,22 @@ enum ZoneAt {
 @export var zone_at: ZoneAt = ZoneAt.SELF
 ## Deja zonas por el camino mientras se mueve (rastro de fuego); cada cuántos metros.
 @export var trail_every := 0.0
+## Deja una zona en cada golpe (canalizado: en cada tic), no solo en el primero (tormenta de rayos).
+@export var zone_each_hit := false
+## Desvío al azar (m) del sitio de cada zona.
+@export var zone_scatter := 0.0
+
+@export_group("Cadena de rayos")
+## Enemigos que toca la cadena (0 = no es cadena). El primero es el más cercano al ratón (a `chain_reach` m de ti
+## como mucho) y salta al más cercano que no haya tocado (a `chain_range` m), hasta este número.
+@export var chain_targets := 0
+@export var chain_reach := 11.0
+@export var chain_range := 5.5
+## Daño de cada salto (x el del anterior).
+@export var chain_falloff := 0.85
+## El rayo entre puntos (LightningArc3D) y el contacto en cada enemigo.
+@export var chain_arc: PackedScene
+@export var chain_impact: PackedScene
 
 @export_group("Efecto")
 ## Efecto visual (onda, remolino, polvo...).
@@ -185,6 +205,8 @@ enum ZoneAt {
 @export var fx_on_hit := false
 ## Va pegado al personaje (remolinos) o se queda en el suelo (ondas, aterrizajes).
 @export var fx_attached := false
+## Efecto en las dos manos mientras dura el ataque (la bola de rayo al lanzar o canalizar).
+@export var hand_fx: PackedScene
 
 
 ## Dispara proyectiles.

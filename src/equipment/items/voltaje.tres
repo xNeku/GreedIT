@@ -1,0 +1,41 @@
+[gd_resource type="Resource" script_class="Spell3DData" format=3]
+
+[ext_resource type="Script" path="res://src/equipment/attack_3d.gd" id="1_attack"]
+[ext_resource type="PackedScene" path="res://src/magic/fx/rayo/hand_orb.tscn" id="4_orb"]
+[ext_resource type="PackedScene" path="res://src/magic/fx/rayo/voltaje.tscn" id="5_fx"]
+[ext_resource type="Script" path="res://src/equipment/spell_3d_data.gd" id="6_spell"]
+[ext_resource type="Texture2D" path="res://assets/ui/icons/spells/lightning_voltaje.png" id="7_icon"]
+
+[sub_resource type="Resource" id="Resource_cast"]
+script = ExtResource("1_attack")
+clip = "Spell_Simple_Shoot"
+speed = 2.0
+hit_time = 0.3
+hit_window = 0.0
+move_multiplier = 0.5
+shape = 3
+area_radius = 3.0
+cone_degrees = 160.0
+knockback_multiplier = 1.4
+shake = 0.2
+stun = 0.25
+stun_chance = 0.35
+shock = 0.4
+fx_scene = ExtResource("5_fx")
+fx_on_hit = true
+fx_attached = true
+hand_fx = ExtResource("4_orb")
+
+[resource]
+script = ExtResource("6_spell")
+icon = ExtResource("7_icon")
+id = &"voltaje"
+display_name = "Voltaje"
+description = "Un barrido de rayos hacia donde miras, como un espadazo."
+mana_cost = 18.0
+cooldown = 1.2
+base_damage = 22.0
+crit_chance = 0.25
+crit_multiplier = 2.0
+max_range = 3.0
+cast = SubResource("Resource_cast")

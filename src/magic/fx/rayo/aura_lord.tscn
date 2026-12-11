@@ -1,0 +1,60 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/magic/fx/magic_aura_3d.gd" id="1_aura"]
+[ext_resource type="Script" path="res://src/magic/fx/magic_sprite_3d.gd" id="2_sprite"]
+[ext_resource type="Material" path="res://src/magic/fx/rayo/aura_lord_material.tres" id="3_aura"]
+[ext_resource type="Material" path="res://src/magic/fx/rayo/crackle_material.tres" id="4_crackle"]
+[ext_resource type="Script" path="res://src/magic/fx/lightning_arc_3d.gd" id="5_arc"]
+[ext_resource type="Material" path="res://src/magic/fx/rayo/arc_material.tres" id="6_arc"]
+
+[sub_resource type="QuadMesh" id="QuadMesh_aura"]
+size = Vector2(1.2, 2.1)
+center_offset = Vector3(0, 0.95, 0)
+
+[sub_resource type="QuadMesh" id="QuadMesh_crackle"]
+size = Vector2(0.4, 0.4)
+
+[node name="AuraLord" type="Node3D"]
+script = ExtResource("1_aura")
+
+[node name="Aura" type="MeshInstance3D" parent="."]
+cast_shadow = 0
+material_override = ExtResource("3_aura")
+mesh = SubResource("QuadMesh_aura")
+script = ExtResource("2_sprite")
+frames = 4
+fps = 12.0
+loop = true
+random_start = true
+fade_time = 0.25
+start_flash = 1.0
+start_flash_time = 0.12
+
+[node name="Crackles" type="CPUParticles3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.95, 0)
+cast_shadow = 0
+material_override = ExtResource("4_crackle")
+amount = 5
+lifetime = 0.14
+mesh = SubResource("QuadMesh_crackle")
+emission_shape = 3
+emission_box_extents = Vector3(0.45, 0.8, 0.45)
+direction = Vector3(0, 1, 0)
+spread = 180.0
+gravity = Vector3(0, 0, 0)
+initial_velocity_min = 0.2
+initial_velocity_max = 0.8
+angle_min = -180.0
+angle_max = 180.0
+
+[node name="BodyArcs" type="MeshInstance3D" parent="."]
+cast_shadow = 0
+material_override = ExtResource("6_arc")
+script = ExtResource("5_arc")
+swap_time = 0.07
+lifetime = 0.0
+kink_every = 0.5
+jitter = 0.1
+body_radius = 0.45
+body_arcs = 2
+body_duty = 0.35

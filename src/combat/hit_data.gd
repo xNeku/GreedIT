@@ -34,6 +34,8 @@ var consume_mark: StringName = &""
 var vulnerable := 0.0
 ## Segundos ralentizada.
 var slow := 0.0
+## Segundos electrocutada (solo se ve).
+var shock := 0.0
 
 
 ## Crea un golpe tirando el crítico. `base * multiplier`, ±10% de variación.
@@ -53,7 +55,8 @@ func apply_attack(attack: Attack3D) -> HitData:
 		return self
 	launch = attack.launch
 	hang = attack.hang_time
-	stun = attack.stun
+	stun = attack.stun if attack.stun_chance >= 1.0 or randf() < attack.stun_chance else 0.0
+	shock = attack.shock
 	slam = attack.slam
 	bleed = attack.bleed
 	burn = attack.burn
@@ -70,7 +73,7 @@ func to_dict() -> Dictionary:
 		"amount": amount, "crit": is_crit, "kb": knockback, "name": attack_name, "tags": tags,
 		"source": String(source.get_path()) if source and source.is_inside_tree() else "",
 	}
-	for key in ["launch", "hang", "stun", "bleed", "burn", "dot_time", "vulnerable", "slow"]:
+	for key in ["launch", "hang", "stun", "bleed", "burn", "dot_time", "vulnerable", "slow", "shock"]:
 		if get(key) != 0.0:
 			d[key] = get(key)
 	if slam:
@@ -91,7 +94,7 @@ static func from_dict(data: Dictionary, context: Node) -> HitData:
 	hit.knockback = data.get("kb", Vector2.ZERO)
 	hit.attack_name = data.get("name", &"")
 	hit.tags = data.get("tags", PackedStringArray())
-	for key in ["launch", "hang", "stun", "bleed", "burn", "dot_time", "vulnerable", "slow"]:
+	for key in ["launch", "hang", "stun", "bleed", "burn", "dot_time", "vulnerable", "slow", "shock"]:
 		hit.set(key, data.get(key, 0.0))
 	hit.slam = data.get("slam", false)
 	hit.pull_to = data.get("pull_to", Vector3.INF)

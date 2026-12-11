@@ -1,0 +1,90 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/combat/damage_zone_3d.gd" id="1_zone"]
+[ext_resource type="Script" path="res://src/equipment/attack_3d.gd" id="2_attack"]
+[ext_resource type="Script" path="res://src/magic/fx/magic_sprite_3d.gd" id="3_sprite"]
+[ext_resource type="Material" path="res://src/magic/fx/rayo/strike_material.tres" id="4_strike"]
+[ext_resource type="Material" path="res://src/magic/fx/rayo/strike_mark_material.tres" id="5_mark"]
+[ext_resource type="PackedScene" path="res://src/magic/fx/rayo/zap.tscn" id="6_zap"]
+
+[sub_resource type="Resource" id="Resource_effects"]
+script = ExtResource("2_attack")
+knockback_multiplier = 0.4
+stun = 0.35
+stun_chance = 0.3
+shock = 0.5
+
+[sub_resource type="QuadMesh" id="QuadMesh_bolt"]
+size = Vector2(1.2, 4.8)
+center_offset = Vector3(0, 2.125, 0)
+
+[sub_resource type="QuadMesh" id="QuadMesh_mark"]
+size = Vector2(1.6, 1.6)
+
+[sub_resource type="Animation" id="Animation_flash"]
+resource_name = "play"
+length = 0.4
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Flash:light_energy")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.04, 0.07, 0.4),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.0, 3.0, 0.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_flash"]
+_data = {
+&"play": SubResource("Animation_flash")
+}
+
+[node name="SkyStrike" type="Node3D"]
+script = ExtResource("1_zone")
+radius = 1.5
+duration = 0.1
+interval = 5.0
+damage_multiplier = 1.2
+effects = SubResource("Resource_effects")
+linger = 0.7
+
+[node name="Bolt" type="MeshInstance3D" parent="."]
+cast_shadow = 0
+material_override = ExtResource("4_strike")
+mesh = SubResource("QuadMesh_bolt")
+script = ExtResource("3_sprite")
+frames = 4
+frame_ms = PackedFloat32Array(55, 110, 70, 85)
+start_flash = 1.0
+start_flash_time = 0.06
+
+[node name="Mark" type="MeshInstance3D" parent="."]
+transform = Transform3D(-1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0.04, 0)
+cast_shadow = 0
+material_override = ExtResource("5_mark")
+mesh = SubResource("QuadMesh_mark")
+script = ExtResource("3_sprite")
+delay = 0.05
+reveal_time = 0.18
+hold = 0.12
+fade_time = 0.35
+
+[node name="Zap" parent="." instance=ExtResource("6_zap")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.35, 0)
+delay = 0.05
+
+[node name="Flash" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
+light_color = Color(0.56, 0.82, 0.96, 1)
+light_energy = 0.0
+omni_range = 6.0
+shadow_enabled = false
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_flash")
+}
+autoplay = &"play"

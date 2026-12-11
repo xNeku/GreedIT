@@ -17,6 +17,8 @@ signal weapon_changed(weapon: Weapon3DData)
 signal health_changed(health: float, max_health: float)
 signal mana_changed(mana: float, max_mana: float)
 signal spell_changed(spell: Spell3DData)
+## Se ha encendido, apagado o alargado el bufo (Q) o el arma imbuida (E).
+signal effects_changed
 ## Experiencia o nivel cambiados (solo en el ordenador de este jugador).
 signal xp_changed(level: int, xp: int, needed: int)
 ## Ha recogido un objeto del suelo (solo en el ordenador de este jugador).
@@ -89,6 +91,9 @@ const EQUIP_SLOTS: Array[StringName] = [&"head", &"neck", &"shoulders", &"chest"
 @export var respawn_time := 2.5
 ## Hechizos que lleva (la rueda del ratón cambia entre ellos; el clic de la rueda lanza el elegido).
 @export var spells: Array[Spell3DData] = []
+## Bufo (tecla Q) e imbuir el arma (tecla E): hechizos con `duration` (Lord y Queen of Thunder).
+@export var buff_spell: Spell3DData
+@export var imbue_spell: Spell3DData
 ## Efecto que sale encima del personaje al esquivar (un AuraFX).
 @export var dash_fx: PackedScene
 @export var max_mana := 100.0
@@ -169,6 +174,14 @@ var net_move := "":
 		if is_node_ready() and not is_local():
 			combat.on_net_move(value)
 var health := 100.0
+## Bufos encendidos ("buff", "imbue", separados por comas): sus auras se ven en todos los peers.
+var auras := "":
+	set(value):
+		if value == auras:
+			return
+		auras = value
+		if is_node_ready():
+			_update_auras()
 ## Nivel del personaje (sincronizado para que los demás lo vean).
 var level := 1
 
@@ -204,6 +217,11 @@ var _anim_counter := 0
 ## Animación de recuperación en curso (Attack3D.recovery_clip): no se corta por el reposo, solo al moverse.
 var _recovering_clip := ""
 var _spell_cooldown := 0.0
+## Segundos que le quedan al bufo y al imbuido ("buff", "imbue") y a su enfriamiento. Solo en el dueño.
+var _effects: Dictionary[StringName, float] = {}
+var _effect_cooldowns: Dictionary[StringName, float] = {}
+## Auras puestas (en todos los peers).
+var _aura_nodes: Dictionary[StringName, MagicAura3D] = {}
 ## Hechizo elegido (índice en `spells`). Solo lo usa el dueño: en red el hechizo viaja en la clave ("spell2").
 var spell_index := 0:
 	set(value):
@@ -306,6 +324,10 @@ func _unhandled_input(event: InputEvent) -> void:
 		jump()
 	elif event.is_action_pressed("dash"):
 		dodge()
+	elif event.is_action_pressed("buff"):
+		cast_effect(&"buff")
+	elif event.is_action_pressed("imbue"):
+		cast_effect(&"imbue")
 	elif event.is_action_pressed("spell_next"):
 		next_spell(1)
 	elif event.is_action_pressed("spell_prev"):
@@ -352,6 +374,127 @@ func cast_spell() -> void:
 	mana_changed.emit(mana, max_mana)
 	_spell_cooldown = spell.cooldown
 	combat.start(spell.cast, "spell%d" % spell_index)
+
+
+# --- Bufo (Q) e imbuir (E) -------------------------------------------------
+
+func effect_spell(slot: StringName) -> Spell3DData:
+	match slot:
+		&"buff":
+			return buff_spell
+		&"imbue":
+			return imbue_spell
+	return null
+
+
+func effect_active(slot: StringName) -> bool:
+	return _effects.get(slot, 0.0) > 0.0
+
+
+## Segundos que le quedan (0 = apagado).
+func effect_time(slot: StringName) -> float:
+	return _effects.get(slot, 0.0)
+
+
+func effect_cooldown(slot: StringName) -> float:
+	return _effect_cooldowns.get(slot, 0.0)
+
+
+## Q / E: enciende el bufo o imbuye el arma (gasta maná; si ya estaba, lo renueva).
+func cast_effect(slot: StringName) -> bool:
+	var s := effect_spell(slot)
+	if s == null or s.duration <= 0.0 or effect_cooldown(slot) > 0.0 or is_dead() or _dodge_timer > 0.0:
+		return false
+	var cost := spell_cost(s)
+	if mana < cost:
+		return false
+	mana -= cost
+	mana_changed.emit(mana, max_mana)
+	_effect_cooldowns[slot] = s.cooldown
+	_effects[slot] = s.duration
+	if s.cast and not is_attacking():
+		_cancel_charge()
+		combat.start(s.cast, String(slot))
+	_effects_updated()
+	return true
+
+
+func _tick_effects(delta: float) -> void:
+	for slot in _effect_cooldowns.keys():
+		_effect_cooldowns[slot] = maxf(0.0, _effect_cooldowns[slot] - delta)
+	if _effects.is_empty():
+		return
+	var ended := false
+	for slot in _effects.keys():
+		_effects[slot] -= delta
+		if _effects[slot] <= 0.0:
+			_effects.erase(slot)
+			ended = true
+	if ended:
+		_effects_updated()
+
+
+func _effects_updated() -> void:
+	var names := PackedStringArray()
+	for slot in _effects:
+		names.append(String(slot))
+	auras = ",".join(names)
+	_recalc_stats()
+	effects_changed.emit()
+
+
+## Un golpe nuestro ha sido crítico: Lord of Thunder se alarga (`crit_extends`).
+func _on_crit() -> void:
+	var s := buff_spell
+	if s and effect_active(&"buff") and s.crit_extends > 0.0:
+		_effects[&"buff"] = minf(_effects[&"buff"] + s.crit_extends, s.max_duration)
+		effects_changed.emit()
+
+
+## Lo que suman los bufos encendidos a una estadística (`stat()`).
+func _effect_stat(key: StringName) -> float:
+	var total := 0.0
+	for slot in _effects:
+		var s := effect_spell(slot)
+		if s == null:
+			continue
+		match key:
+			&"move_speed_pct":
+				total += s.buff_move_speed_pct
+			&"attack_speed_pct":
+				total += s.buff_attack_speed_pct
+			&"crit_chance":
+				total += s.buff_crit_chance
+	return total
+
+
+## Color de la estela del arma con lo encendido (transparente = la del arma). Vale en todos los peers.
+func trail_override() -> Color:
+	for slot in auras.split(",", false):
+		var s := effect_spell(StringName(slot))
+		if s and s.trail_color.a > 0.0:
+			return s.trail_color
+	return Color(0, 0, 0, 0)
+
+
+## Pone y quita las auras según `auras` (en todos los peers).
+func _update_auras() -> void:
+	var want := auras.split(",", false)
+	for slot in _aura_nodes.keys():
+		if not want.has(String(slot)):
+			if is_instance_valid(_aura_nodes[slot]):
+				_aura_nodes[slot].stop()
+			_aura_nodes.erase(slot)
+	for part in want:
+		var slot := StringName(part)
+		var s := effect_spell(slot)
+		if _aura_nodes.has(slot) or s == null or s.aura_scene == null:
+			continue
+		var aura := s.aura_scene.instantiate() as MagicAura3D
+		avatar_holder.add_child(aura)
+		if aura.follow_hand and avatar:
+			aura.hand = avatar.hand(false)
+		_aura_nodes[slot] = aura
 
 
 # --- Simulación (solo el dueño) -------------------------------------------
@@ -422,6 +565,8 @@ func _tick_death(delta: float) -> void:
 		mana = max_mana
 		stamina = max_stamina
 		streak_hits = 0
+		_effects.clear()
+		_effects_updated()
 		health_changed.emit(health, max_health)
 		mana_changed.emit(mana, max_mana)
 		stamina_changed.emit(stamina, max_stamina)
@@ -436,6 +581,7 @@ func _tick_timers(delta: float) -> void:
 	_hurt_timer = maxf(0.0, _hurt_timer - delta)
 	_dodge_cooldown_timer = maxf(0.0, _dodge_cooldown_timer - delta)
 	_spell_cooldown = maxf(0.0, _spell_cooldown - delta)
+	_tick_effects(delta)
 	_land_timer = maxf(0.0, _land_timer - delta)
 	_dodge_recovery_timer = maxf(0.0, _dodge_recovery_timer - delta)
 	if mana < max_mana:
@@ -910,9 +1056,11 @@ func spend_stamina(amount: float, warn: bool = true) -> bool:
 
 
 ## Un golpe nuestro ha dado: suma a la racha (barra de combo).
-func register_hit() -> void:
+func register_hit(crit: bool = false) -> void:
 	if not is_local():
 		return
+	if crit:
+		_on_crit()
 	streak_hits += 1
 	_streak_timer = streak_timeout
 	streak_changed.emit(streak_hits, 1.0)
@@ -925,7 +1073,7 @@ func stat(key: StringName) -> float:
 	var total := 0.0
 	for talent in talent_ranks:
 		total += float(talent.get(key)) * talent_ranks[talent]
-	return total
+	return total + _effect_stat(key)
 
 
 func spell_cost(s: Spell3DData) -> float:

@@ -1,0 +1,23 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/combat/fx/burst_fx.gd" id="1_burst"]
+[ext_resource type="Script" path="res://src/magic/fx/magic_sprite_3d.gd" id="2_sprite"]
+[ext_resource type="Material" path="res://src/magic/fx/rayo/voltaje_material.tres" id="3_mat"]
+
+[sub_resource type="QuadMesh" id="QuadMesh_sweep"]
+size = Vector2(4.8, 3.2)
+
+[node name="Voltaje" type="Node3D"]
+script = ExtResource("1_burst")
+lifetime = 0.5
+
+[node name="Sweep" type="MeshInstance3D" parent="."]
+transform = Transform3D(-1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0.9, 1.2)
+cast_shadow = 0
+material_override = ExtResource("3_mat")
+mesh = SubResource("QuadMesh_sweep")
+script = ExtResource("2_sprite")
+frames = 4
+frame_ms = PackedFloat32Array(60, 110, 75, 85)
+start_flash = 1.0
+fade_time = 0.06

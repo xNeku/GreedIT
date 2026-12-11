@@ -1,0 +1,12 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/magic/fx/lightning_arc_3d.gd" id="1_arc"]
+[ext_resource type="Material" path="res://src/magic/fx/rayo/arc_material.tres" id="2_mat"]
+
+[node name="ThinArc" type="MeshInstance3D"]
+cast_shadow = 0
+material_override = ExtResource("2_mat")
+script = ExtResource("1_arc")
+width_scale = 1.0
+lifetime = 0.22
+fade_time = 0.07

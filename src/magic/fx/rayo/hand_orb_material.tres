@@ -1,0 +1,16 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://src/magic/fx/shaders/magic_sprite_top.gdshader" id="1_shader"]
+[ext_resource type="Texture2D" path="res://assets/vfx/rayo/hand_orb.png" id="2_sprite"]
+
+[resource]
+render_priority = 2
+shader = ExtResource("1_shader")
+shader_parameter/c1 = Color(0.06275, 0.1294, 0.2471, 1)
+shader_parameter/c2 = Color(0.1216, 0.298, 0.5255, 1)
+shader_parameter/c3 = Color(0.2392, 0.5608, 0.8157, 1)
+shader_parameter/c4 = Color(0.5608, 0.8157, 0.9608, 1)
+shader_parameter/c5 = Color(0.949, 0.9843, 1, 1)
+shader_parameter/sprite = ExtResource("2_sprite")
+shader_parameter/hframes = 2
+shader_parameter/vframes = 2

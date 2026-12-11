@@ -67,6 +67,13 @@
 [ext_resource type="PackedScene" path="res://src/combat/zones/meditation.tscn" id="130_meditation"]
 [ext_resource type="PackedScene" path="res://src/combat/zones/fire_trail.tscn" id="130_fire_trail"]
 [ext_resource type="PackedScene" path="res://src/combat/fx/laser_beam.tscn" id="130_laser_beam"]
+[ext_resource type="PackedScene" path="res://src/magic/fx/rayo/sky_strike.tscn" id="140_skystrike"]
+[ext_resource type="PackedScene" path="res://src/magic/fx/rayo/wang.tscn" id="140_wang"]
+[ext_resource type="PackedScene" path="res://src/magic/fx/rayo/voltaje.tscn" id="140_voltaje"]
+[ext_resource type="PackedScene" path="res://src/magic/fx/rayo/zap.tscn" id="140_zap"]
+[ext_resource type="PackedScene" path="res://src/magic/fx/rayo/hand_orb.tscn" id="140_handorb"]
+[ext_resource type="PackedScene" path="res://src/magic/fx/rayo/aura_lord.tscn" id="140_auralord"]
+[ext_resource type="PackedScene" path="res://src/magic/fx/rayo/aura_queen.tscn" id="140_auraqueen"]
 [sub_resource type="Environment" id="Environment_env"]
 background_mode = 1
 background_color = Color(0.56, 0.74, 0.9, 1)
@@ -362,7 +369,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3001, 7)
 
 [node name="ShaderWarmup" type="Node3D" parent="PixelView/World"]
 script = ExtResource("60_shaderwarm")
-scenes = Array[PackedScene]([ExtResource("61_fireballts"), ExtResource("62_fireballex"), ExtResource("65_bolttscn"), ExtResource("66_throwndagg"), ExtResource("67_damagelabe"), ExtResource("70_firebolt"), ExtResource("71_lightball"), ExtResource("72_fireareaex"), ExtResource("73_lightstrike"), ExtResource("74_fireground"), ExtResource("75_dashaura"), ExtResource("101_rock"), ExtResource("102_mobbody"), ExtResource("119_lootburst"), ExtResource("120_lootbeam"), ExtResource("121_lootsparkles"), ExtResource("122_levelup"), ExtResource("130_marking_dagger"), ExtResource("130_thrown_sword"), ExtResource("130_laser_bolt"), ExtResource("130_laser_orb"), ExtResource("130_bullet"), ExtResource("130_piercing_bullet"), ExtResource("130_sticky_bullet"), ExtResource("130_flame"), ExtResource("130_heavy_arrow"), ExtResource("130_zone_mark"), ExtResource("130_arrow_rain"), ExtResource("130_meditation"), ExtResource("130_fire_trail"), ExtResource("130_laser_beam")])
+scenes = Array[PackedScene]([ExtResource("61_fireballts"), ExtResource("62_fireballex"), ExtResource("65_bolttscn"), ExtResource("66_throwndagg"), ExtResource("67_damagelabe"), ExtResource("70_firebolt"), ExtResource("71_lightball"), ExtResource("72_fireareaex"), ExtResource("73_lightstrike"), ExtResource("74_fireground"), ExtResource("75_dashaura"), ExtResource("101_rock"), ExtResource("102_mobbody"), ExtResource("119_lootburst"), ExtResource("120_lootbeam"), ExtResource("121_lootsparkles"), ExtResource("122_levelup"), ExtResource("130_marking_dagger"), ExtResource("130_thrown_sword"), ExtResource("130_laser_bolt"), ExtResource("130_laser_orb"), ExtResource("130_bullet"), ExtResource("130_piercing_bullet"), ExtResource("130_sticky_bullet"), ExtResource("130_flame"), ExtResource("130_heavy_arrow"), ExtResource("130_zone_mark"), ExtResource("130_arrow_rain"), ExtResource("130_meditation"), ExtResource("130_fire_trail"), ExtResource("130_laser_beam"), ExtResource("140_skystrike"), ExtResource("140_wang"), ExtResource("140_voltaje"), ExtResource("140_zap"), ExtResource("140_handorb"), ExtResource("140_auralord"), ExtResource("140_auraqueen")])
 
 [node name="Players" type="Node3D" parent="PixelView/World"]
 unique_name_in_owner = true

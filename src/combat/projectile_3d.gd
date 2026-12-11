@@ -101,7 +101,8 @@ func _deal(hurtbox: Hurtbox3D, multiplier: float) -> void:
 	hit.attack_name = &"projectile"
 	hurtbox.receive_hit(hit)
 	if shooter is Player3D:
-		(shooter as Player3D).register_hit()
+		(shooter as Player3D).register_hit(hit.is_crit)
+		(shooter as Player3D).combat.on_hit_landed(hurtbox, hit)
 
 
 ## Pegada a un enemigo: lo sigue, atrae a los de alrededor y explota al acabar.
