@@ -314,7 +314,7 @@ jugadores (`_spawn_player` corre en todos los peers y pone el dueño). Un client
     señal de `Events`).
   - `WeaponTrail3D` (`TrailMain`/`TrailOff` del jugador): estela entre `TrailBase` y `TrailTip`, que
     `Player3D._fit_trail` coloca a lo largo del modelo del arma; color = `Weapon3DData.trail_color`.
-  - `GhostTrail3D` (`Ghosts`): fantasmas del cuerpo al ir rápido, al esquivar, saltar o teletransportarse.
+  - `GhostTrail3D` (`Ghosts`): fantasmas del cuerpo al ir rápido, al esquivar, saltar o teletransportarse. **Apagados por ahora** (`enabled = false` en el jugador: el dueño los quitó porque fallaban).
   - `PlayerCombat3D._update_juice` enciende estela y fantasmas en todos los peers (también en las copias); el golpe al
     suelo, el bloqueo y la carga completa van por la RPC `_juice`.
   - **Sin destello blanco** en los enemigos al golpearlos (lo pidió el dueño: juego masivo, basta con un aplastón

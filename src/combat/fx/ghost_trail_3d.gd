@@ -6,6 +6,9 @@ extends Node3D
 ## los dos sitios. Funciona igual en todos los peers (en las copias mide la velocidad con la posición que llega).
 ## Rendimiento: las siluetas se reutilizan (`pool_size`) y la pose se copia en la CPU solo cuando hace falta.
 
+## Apagado = no deja siluetas (el destello del teletransporte sigue saliendo). Apagado por ahora en el jugador:
+## el dueño lo quitó porque fallaba.
+@export var enabled := true
 ## Personaje del que se copian las mallas (Avatar3D).
 @export var source: Node3D
 ## Cuerpo que se mueve (para medir la velocidad y los teletransportes).
@@ -83,7 +86,7 @@ func _physics_process(delta: float) -> void:
 
 ## Deja una silueta con la pose de ahora (desplazada `offset`).
 func snapshot(offset := Vector3.ZERO) -> void:
-	if not source.is_visible_in_tree():
+	if not enabled or not source.is_visible_in_tree():
 		return
 	if _pool.size() < pool_size:
 		var root := Node3D.new()
