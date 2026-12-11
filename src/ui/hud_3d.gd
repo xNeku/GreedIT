@@ -1,7 +1,8 @@
 class_name HUD3D
 extends CanvasLayer
 ## HUD estilo Diablo: abajo en el centro los orbes de vida y maná unidos por un puente con la barra de combo (racha
-## de golpes, amarilla) y la de estamina (verde); a los lados el arma que llevas y el hechizo elegido. A la izquierda
+## de golpes, amarilla) y la de estamina (verde); a los lados el arma que llevas y el hechizo elegido, y tras él los
+## huecos del bufo (Q) y del imbuir (E) con su tiempo y su enfriamiento. A la izquierda
 ## el tubo de la experiencia. También los nombres de los objetos del suelo, la lista de lo recogido y los paneles
 ## (C = personaje y bolsa, T = árbol de Legado).
 
@@ -20,6 +21,8 @@ extends CanvasLayer
 @onready var weapon_slot: HudSlot = %WeaponSlot
 @onready var spell_slot: HudSlot = %SpellSlot
 @onready var spell_name: Label = %SpellName
+@onready var buff_slot: HudEffectSlot = %BuffSlot
+@onready var imbue_slot: HudEffectSlot = %ImbueSlot
 @onready var xp_bar: XpBar = %XpTube
 ## Mapa de prueba del mundo (tecla M).
 @onready var world_map: WorldMapView = %WorldMap
@@ -55,6 +58,8 @@ func set_player(new_player: Player3D) -> void:
 	stamina_bar.set_fraction(player.stamina / maxf(player.max_stamina, 1.0), true)
 	_set_spell(player.spell, false)
 	_set_weapon(player.current_weapon)
+	buff_slot.set_player(player)
+	imbue_slot.set_player(player)
 	if character_panel:
 		character_panel.set_player(player)
 	if talent_panel:

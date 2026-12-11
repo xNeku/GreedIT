@@ -1452,8 +1452,9 @@ func _update_juice(a: Attack3D, t: float, bonus: float) -> void:
 			c = imbued
 		if bonus > 1.3:
 			c = Color(c.lightened(0.25), 1.0)
-		player.trail_main.emit(c)
-		player.trail_off.emit(c)
+		var mat := player.trail_material_override()
+		player.trail_main.emit(c, mat)
+		player.trail_off.emit(c, mat)
 	else:
 		player.trail_main.stop()
 		player.trail_off.stop()

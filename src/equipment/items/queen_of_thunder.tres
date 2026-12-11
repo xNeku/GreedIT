@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" path="res://src/magic/fx/rayo/aura_queen.tscn" id="8_aura"]
 [ext_resource type="PackedScene" path="res://src/magic/fx/rayo/queen_arc.tscn" id="9_arc"]
 [ext_resource type="PackedScene" path="res://src/magic/fx/rayo/queen_zap.tscn" id="10_zap"]
+[ext_resource type="Material" path="res://src/magic/fx/rayo/trail_lightning_material.tres" id="11_trail"]
 
 [sub_resource type="Resource" id="Resource_cast"]
 script = ExtResource("1_attack")
@@ -30,8 +31,9 @@ cast = SubResource("Resource_cast")
 aura_scene = ExtResource("8_aura")
 duration = 10.0
 bounces = 3
-bounce_damage_pct = 0.05
+bounce_damage_pct = 0.35
 bounce_range = 6.0
 bounce_arc = ExtResource("9_arc")
 bounce_impact = ExtResource("10_zap")
 trail_color = Color(0.75, 0.35, 1, 0.9)
+trail_material = ExtResource("11_trail")

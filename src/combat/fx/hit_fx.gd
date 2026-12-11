@@ -4,7 +4,8 @@ extends RefCounted
 ## que salen hacia donde empuja el golpe (más grandes con crítico), polvo al lanzar al aire y estallido al morir.
 ## Al que dio el golpe (si es este ordenador) le toca además el tirón de cámara y la pausa de los golpes fuertes.
 
-enum Flag { LETHAL = 1, LAUNCH = 2, HEAVY = 4 }
+## PLAIN = golpe que trae su propio impacto (la magia de rayo: chispazo azul): sin destello ni chispas amarillas.
+enum Flag { LETHAL = 1, LAUNCH = 2, HEAVY = 4, PLAIN = 8 }
 
 const SPARK := preload("res://src/combat/fx/impacts/hit_spark.tscn")
 const CRIT := preload("res://src/combat/fx/impacts/hit_crit.tscn")
@@ -26,7 +27,9 @@ static func show(parent: Node, at: Vector3, push: Vector2, is_crit: bool, flags:
 	var spot := at - dir * 0.55 # en la cara que recibe el golpe
 	var key := Vector3i(at.round())
 	var now := Time.get_ticks_msec()
-	if is_crit or flags != 0 or now - int(_last_spark.get(key, -1000)) >= MIN_GAP_MS:
+	if flags & Flag.PLAIN:
+		pass
+	elif is_crit or flags != 0 or now - int(_last_spark.get(key, -1000)) >= MIN_GAP_MS:
 		_last_spark[key] = now
 		if _last_spark.size() > 64:
 			_last_spark.clear()

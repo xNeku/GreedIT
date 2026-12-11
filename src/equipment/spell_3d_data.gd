@@ -30,7 +30,7 @@ extends ItemData
 ## Imbuir (Queen of Thunder): cada golpe del arma rebota a tantos enemigos más (a `bounce_range` m uno de otro)
 ## con este daño (x el del golpe).
 @export var bounces := 0
-@export var bounce_damage_pct := 0.05
+@export var bounce_damage_pct := 0.35
 @export var bounce_range := 6.0
 ## El rayo de cada rebote (LightningArc3D) y el contacto en cada enemigo.
 @export var bounce_arc: PackedScene
@@ -39,3 +39,6 @@ extends ItemData
 @export var aura_scene: PackedScene
 ## Color de la estela del arma mientras dura (transparente = la del arma).
 @export var trail_color := Color(0, 0, 0, 0)
+## Material de la estela mientras dura (vacío = la de siempre). P. ej. `trail_lightning_material.tres`: el dibujo
+## del rayo (R12) coloreado con `trail_color`.
+@export var trail_material: Material

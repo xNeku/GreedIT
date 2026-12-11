@@ -170,6 +170,9 @@ func _show(shown: String) -> void:
 			(node as CPUParticles3D).emitting = active.has(key)
 		else:
 			node.visible = active.has(key)
+	# aturdido por el rayo: ya lo dice el aura de electrocutado, sin estrellas encima
+	if active.has(&"shock"):
+		stun_node.visible = false
 	set_process(active.has(&"stun") or active.has(&"mark"))
 
 

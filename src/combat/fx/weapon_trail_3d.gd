@@ -24,6 +24,7 @@ var _tips: PackedVector3Array = []
 var _times: PackedFloat32Array = []
 var _clock := 0.0
 var _mesh: ImmediateMesh
+var _base_material: Material
 
 
 func _ready() -> void:
@@ -32,12 +33,16 @@ func _ready() -> void:
 	cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	_mesh = ImmediateMesh.new()
 	mesh = _mesh
+	_base_material = material_override
 	set_process(false)
 
 
-## Empieza o sigue la estela con ese color (alfa = fuerza).
-func emit(with_color: Color) -> void:
+## Empieza o sigue la estela con ese color (alfa = fuerza) y, si se da, otro material (la estela de rayo).
+func emit(with_color: Color, with_material: Material = null) -> void:
 	color = with_color
+	var want := with_material if with_material else _base_material
+	if material_override != want:
+		material_override = want
 	if not emitting:
 		emitting = true
 		set_process(true)

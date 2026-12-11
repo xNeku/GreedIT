@@ -160,7 +160,9 @@ jugadores (`_spawn_player` corre en todos los peers y pone el dueño). Un client
     `TitleLabel` (Jacquard), `BigTitleLabel` (números grandes), `MutedLabel` y `BoxPanel`. Las fuentes pixel solo se ven
     nítidas a su tamaño: texto a 9 y títulos a 10 (con `FontVariation` que los cuadra a la rejilla), grandes a 21.
   - HUD: abajo los orbes de vida y maná (`HudOrb`, shader de líquido con remolino) unidos por un puente con la barra de
-    combo (amarilla, racha de golpes) y la de estamina (verde); a los lados el arma puesta y el hechizo. A la izquierda
+    combo (amarilla, racha de golpes) y la de estamina (verde); a los lados el arma puesta y el hechizo, y tras el hechizo
+    los huecos de Q y E (`HudEffectSlot`: tecla encima, marco que brilla y barrita con el tiempo que queda; en
+    enfriamiento, el icono a oscuras con los segundos). A la izquierda
     el tubo de experiencia (`XpBar`), todo el alto y pegado al borde. Lo que se toca con el ratón (orbes, tubo) enseña sus números al pasar por encima.
   - Paneles: **C** = personaje (equipo alrededor del muñeco 3D, que gira arrastrando) + bolsa + estadísticas;
     **T** = árbol de Legado. Esc los cierra antes que el menú. Los huecos se arrastran o se usan con clic derecho.
@@ -284,10 +286,15 @@ jugadores (`_spawn_player` corre en todos los peers y pone el dueño). Un client
     `burst_effects`) y **Voltaje** (cono de 160° con el barrido). Los hechizos con forma o zona usan el daño del hechizo.
   - **Q = bufo, E = imbuir** (`Player3D.buff_spell`, `imbue_spell`: Spell3DData con `duration`). Lord of Thunder: más
     velocidad de movimiento y de ataque y crítico mientras dura (`stat()` los suma), cada crítico lo alarga. Queen of
-    Thunder: cada golpe del arma rebota a `bounces` enemigos (`PlayerCombat3D.on_hit_landed`) y la estela se pone morada.
+    Thunder: cada golpe del arma rebota a `bounces` enemigos con `bounce_damage_pct` del daño (`PlayerCombat3D.on_hit_landed`)
+    y la estela se pone morada con el dibujo del rayo en el filo (`Spell3DData.trail_material` =
+    `trail_lightning_material.tres`, `fx_trail` con `use_sprite`).
     Las auras se ven en todos por `Player3D.auras` (Sync).
   - En red: la cadena y los rebotes son la RPC `_spawn_chain` (solo visual; el daño lo pone el dueño con `receive_hit`).
     Al cortar un canalizado, `net_move` se vacía para que las copias quiten la bola de las manos.
+  - **Sin destellos amarillos** en los golpes de rayo (lo pidió el dueño): los golpes con `shock` llevan
+    `HitFX.Flag.PLAIN` (sin chispa ni crítico genéricos, ya traen su chispazo azul) y el aturdido no saca estrellas
+    si el bicho está electrocutado (lo dice su aura).
   - Dibujos en 5 grises: los colorea `magic_sprite.gdshader` con la rampa del material (azul del rayo; morado de la reina).
     Lo que cambia por copia (fotograma, revelado, destello, fundido) son **parámetros de instancia** (`instance uniform`,
     funcionan en Compatibility): un material vale para todas. 40 px = 1 m; el pivote con `QuadMesh.center_offset`. Los

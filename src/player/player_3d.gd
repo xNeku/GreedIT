@@ -477,6 +477,15 @@ func trail_override() -> Color:
 	return Color(0, 0, 0, 0)
 
 
+## Material de estela del bufo o imbuir activo (null = el del arma).
+func trail_material_override() -> Material:
+	for slot in auras.split(",", false):
+		var s := effect_spell(StringName(slot))
+		if s and s.trail_material:
+			return s.trail_material
+	return null
+
+
 ## Pone y quita las auras según `auras` (en todos los peers).
 func _update_auras() -> void:
 	var want := auras.split(",", false)

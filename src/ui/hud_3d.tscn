@@ -13,6 +13,7 @@
 [ext_resource type="Texture2D" path="res://assets/ui/kit/box_frame.png" id="14_box"]
 [ext_resource type="PackedScene" path="res://src/ui/panels/character_panel.tscn" id="15_char"]
 [ext_resource type="PackedScene" path="res://src/ui/panels/talent_panel.tscn" id="16_talent"]
+[ext_resource type="PackedScene" path="res://src/ui/hud/hud_effect_slot.tscn" id="17_effect"]
 
 [node name="HUD" type="CanvasLayer" node_paths=PackedStringArray("character_panel", "talent_panel")]
 script = ExtResource("1_hud3dgd")
@@ -144,6 +145,22 @@ offset_left = 404.0
 offset_top = 74.0
 offset_right = 428.0
 offset_bottom = 98.0
+
+[node name="BuffSlot" parent="Console" instance=ExtResource("17_effect")]
+unique_name_in_owner = true
+offset_left = 434.0
+offset_top = 74.0
+offset_right = 458.0
+offset_bottom = 98.0
+
+[node name="ImbueSlot" parent="Console" instance=ExtResource("17_effect")]
+unique_name_in_owner = true
+offset_left = 462.0
+offset_top = 74.0
+offset_right = 486.0
+offset_bottom = 98.0
+slot = &"imbue"
+color = Color(0.78, 0.45, 1, 1)
 
 [node name="SpellName" type="Label" parent="Console"]
 unique_name_in_owner = true

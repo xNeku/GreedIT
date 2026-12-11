@@ -289,6 +289,7 @@ func _take_damage(amount: int, is_crit: bool, hit: HitData) -> bool:
 		push = hit.knockback
 		flags |= HitFX.Flag.LAUNCH if hit.launch > 0.0 else 0
 		flags |= HitFX.Flag.HEAVY if hit.slam else 0
+		flags |= HitFX.Flag.PLAIN if hit.shock > 0.0 else 0 # el rayo trae su chispazo
 		if hit.source and hit.source.is_inside_tree():
 			source_peer = hit.source.get_multiplayer_authority()
 	if health <= 0.0:

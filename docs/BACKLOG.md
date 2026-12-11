@@ -288,10 +288,12 @@ Leyenda: `[ ]` pendiente · `[~]` en curso (pon tu nombre) · `[x]` hecho
 - [x] (Claude) Magia de rayo con el arte del lote 7 (`assets/vfx/rayo/`, `src/magic/fx/`): Manos de rayo (cadena al clic
   y canalizada, rayo del cielo y tormenta), Wang y Voltaje en la rueda, Lord of Thunder (Q) y Queen of Thunder (E), enemigo
   electrocutado. Capturas: `tests/magic_shots.tscn`
-  - [ ] Equilibrar jugando (daños, maná, probabilidad de aturdir). Queen of Thunder rebota con el 5 % del daño, como dice el
-    Notion: sale un "1"; ¿es eso o era otra cosa?
-  - [ ] HUD de Q y E (icono y tiempo que queda): de momento solo se ve el aura. El aspecto lo decide el dueño
-  - [ ] Estela del arma imbuida con el dibujo R12 (ahora solo cambia el color a morado) y chispazos R06 en el arma
+  - [ ] Equilibrar jugando (daños, maná, probabilidad de aturdir)
+  - [x] Queen of Thunder rebota con el 35 % del daño (el 5 % del Notion sacaba "1"; el dueño dijo que se subiera)
+  - [x] HUD de Q y E (`HudEffectSlot`): tecla, brillo y tiempo que queda, enfriamiento con segundos
+  - [x] Estela del arma imbuida con el dibujo R12 en el filo
+  - [x] Sin destellos ni estrellas amarillas en los golpes de rayo
+  - [ ] Chispazos R06 saltando del arma imbuida
   - [ ] Voltaje y el sello de Wang van a 2x píxeles (el dibujo a 1:1 se queda pequeño para el alcance): ¿dibujarlos más grandes?
   - [ ] Pergaminos, elementos por mano, maestría (diseño del Notion) y los otros elementos (fuego y hielo cuando llegue su arte)
 - [ ] `src/magic/magic_spell.gd` (MagicSpell) se ha quedado sin usar: la magia va con Spell3DData y Weapon3DData

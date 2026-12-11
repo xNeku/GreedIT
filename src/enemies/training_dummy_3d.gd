@@ -51,7 +51,7 @@ var _label_timer := 0.0
 func _ready() -> void:
 	_rest_y = pivot.position.y
 	hurtbox.hit_received.connect(_on_hit)
-	status.dot_damage.connect(func(amount: int) -> void: _show_hit.rpc(amount, false, Vector2.ZERO, 0.0, -1))
+	status.dot_damage.connect(func(amount: int) -> void: _show_hit.rpc(amount, false, Vector2.ZERO, 0.0, -1, 0))
 	_update_label()
 	_sleep()
 
@@ -62,15 +62,16 @@ func _on_hit(hit: HitData) -> void:
 	if hit.amount <= 0:
 		return # golpes sin daño (atraer a los enemigos)
 	var source_peer := hit.source.get_multiplayer_authority() if hit.source and hit.source.is_inside_tree() else 0
-	_show_hit.rpc(maxi(1, roundi(hit.amount * factor)), hit.is_crit, hit.knockback, hit.launch, source_peer)
+	_show_hit.rpc(maxi(1, roundi(hit.amount * factor)), hit.is_crit, hit.knockback, hit.launch, source_peer,
+		HitFX.Flag.PLAIN if hit.shock > 0.0 else 0) # el rayo trae su chispazo
 
 
 ## `source_peer` = quien dio el golpe (-1 = quemadura o sangrado: sin chispas).
 @rpc("authority", "call_local", "reliable")
-func _show_hit(amount: int, is_crit: bool, knockback: Vector2, launch: float, source_peer: int) -> void:
+func _show_hit(amount: int, is_crit: bool, knockback: Vector2, launch: float, source_peer: int, flags: int) -> void:
 	if source_peer >= 0:
 		HitFX.show(get_parent(), global_position + Vector3(0, 1.2, 0), knockback, is_crit,
-			HitFX.Flag.LAUNCH if launch > 0.0 else 0, source_peer, global_position)
+			flags | (HitFX.Flag.LAUNCH if launch > 0.0 else 0), source_peer, global_position)
 	var now := _now()
 	_hits.append(Vector2(now, amount))
 	_total += amount
