@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="MobData" format=3]
 
 [ext_resource type="Script" path="res://src/enemies/mob_data.gd" id="1_mobdata"]
-[ext_resource type="PackedScene" path="res://src/enemies/mob_body.tscn" id="2_body"]
+[ext_resource type="PackedScene" path="res://src/enemies/bodies/elf_male.tscn" id="2_body"]
 [ext_resource type="PackedScene" path="res://src/enemies/rock_projectile.tscn" id="3_projectile"]
 
 [resource]
@@ -9,7 +9,7 @@ script = ExtResource("1_mobdata")
 display_name = "Tirador"
 body_scene = ExtResource("2_body")
 body_scale = Vector3(0.95, 1, 0.95)
-tint = Color(0.55, 0.68, 0.95, 1)
+tint = Color(1, 1, 1, 1)
 max_health = 40
 damage = 9
 knockback = 4

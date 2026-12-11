@@ -39,6 +39,8 @@ assets/                 arte (solo datos, sin lógica)
     quaternius/         personaje base (Universal Base Characters) y Universal Animation Library: SOLO los archivos
                         que usa el juego (los packs enteros pesan cientos de MB; si hace falta algo más, se copia
                         ese archivo suelto). La ropa modular se quitó hasta que haya diseños propios.
+                        `Fantasy Races[Standard]/`: orcos y elfos de los bichos (licencia QAL, ver su README),
+                        aligerados con `tools/slim_glb.py` (solo la textura de color, a 512 px)
     kaykit_adventurers/ armas (weapons/) y animaciones de armas (animations/KayKit_Animations.glb)
     lowpoly_environment/ pack de entorno del dueño (árboles, rocas, arbustos, plantas, troncos, montañas)
     retarget/           mapas de huesos para compartir animaciones entre esqueletos (ver su README)
@@ -189,7 +191,10 @@ jugadores (`_spawn_player` corre en todos los peers y pone el dueño). Un client
   - Tecla **M**: mapa de prueba con biomas, montañas, caminos, sitios y jugadores (`src/ui/world_map_view.gd`).
 - **Bichos** (de prueba, `src/enemies/`): `mob.tscn` (Mob3D) vale para todos; lo que cambia va en su `MobData`
   (`types/brute|runner|fatso|shooter.tres`: vida, daño, velocidad, distancia de ataque, animaciones, tamaño y tinte,
-  proyectil). El cuerpo es `mob_body.tscn` (el maniquí de Quaternius con las mismas animaciones que el héroe).
+  proyectil). El cuerpo es una escena de `src/enemies/bodies/` (orco, orca, elfa, elfo de Fantasy Races; se visten
+  como el héroe: el esqueleto y las animaciones de UAL1 con el maniquí oculto y dos piezas de equipo de serie,
+  `<raza>_body.tres` con su piel `<raza>_skin.tres` y `<raza>_head.tres` con ojos y pelo). Para otra variante de
+  color: duplica la piel y cambia la textura (`Textures/` trae 2 más por raza). `mob_body.tscn` es el maniquí viejo.
   `MobDirector` (en `game_3d.tscn`) los hace aparecer sin parar alrededor de los jugadores que están fuera de la zona
   segura de la base (`safe_radius`, marcada en el suelo con `SafeZoneRing`), hasta un tope por jugador, con nivel
   según la zona de dificultad, y borra los que se quedan lejos. Solo el host simula y crea (MobSpawner); `Sync` reparte

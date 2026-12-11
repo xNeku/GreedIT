@@ -1,0 +1,35 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/characters/avatar_3d.gd" id="1_avatar"]
+[ext_resource type="PackedScene" path="res://assets/models/kaykit_adventurers/animations/KayKit_Animations.glb" id="2_kaykitanim"]
+[ext_resource type="PackedScene" path="res://assets/models/quaternius/Universal Animation Library 2[Standard]/Unreal-Godot/UAL2_Standard.glb" id="3_ual2"]
+[ext_resource type="PackedScene" path="res://assets/models/quaternius/Universal Animation Library[Standard]/Unreal-Godot/UAL1_Standard.glb" id="4_ual1"]
+[ext_resource type="Resource" path="res://src/enemies/bodies/orc_female_body.tres" id="5_body"]
+[ext_resource type="Resource" path="res://src/enemies/bodies/orc_female_head.tres" id="6_head"]
+
+[node name="MobBody" type="Node3D"]
+script = ExtResource("1_avatar")
+default_items = {
+6: ExtResource("5_body"),
+7: ExtResource("6_head")
+}
+looping_clips = PackedStringArray("Idle", "Jog_Fwd", "Walk", "Sprint", "Zombie_Idle", "Zombie_Walk_Fwd")
+extra_animation_sources = Array[PackedScene]([ExtResource("3_ual2"), ExtResource("2_kaykitanim")])
+animation_bone_remap = {
+"hand.l": "LeftHand",
+"hand.r": "RightHand",
+"handslot.l": "WeaponL",
+"handslot.r": "WeaponR"
+}
+extra_bones = {
+"WeaponL": ["LeftHand", Transform3D(0, -1, 0, -1, 0, 0, 0, 0, -1, 0, 0.085, 0.03)],
+"WeaponR": ["RightHand", Transform3D(0, 1, 0, 1, 0, 0, 0, 0, -1, 0, 0.085, 0.03)]
+}
+blend_time = 0.15
+
+[node name="Model" parent="." instance=ExtResource("4_ual1")]
+
+[node name="Mannequin" parent="Model/Armature/GeneralSkeleton"]
+visible = false
+
+[editable path="Model"]

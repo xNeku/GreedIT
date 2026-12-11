@@ -1,14 +1,14 @@
 [gd_resource type="Resource" script_class="MobData" format=3]
 
 [ext_resource type="Script" path="res://src/enemies/mob_data.gd" id="1_mobdata"]
-[ext_resource type="PackedScene" path="res://src/enemies/mob_body.tscn" id="2_body"]
+[ext_resource type="PackedScene" path="res://src/enemies/bodies/elf_female.tscn" id="2_body"]
 
 [resource]
 script = ExtResource("1_mobdata")
 display_name = "Corredor"
 body_scene = ExtResource("2_body")
 body_scale = Vector3(0.88, 0.96, 0.88)
-tint = Color(0.62, 0.85, 0.55, 1)
+tint = Color(1, 1, 1, 1)
 max_health = 35
 damage = 7
 knockback = 4

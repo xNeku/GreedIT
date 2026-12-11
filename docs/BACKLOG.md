@@ -196,7 +196,8 @@ Leyenda: `[ ]` pendiente · `[~]` en curso (pon tu nombre) · `[x]` hecho
 - [ ] Guardar el personaje (equipo, bolsa, nivel, talentos) entre partidas
 - [ ] Que la rareza cambie el objeto (afijos de la forja, ver GDD §5); ahora solo es el aspecto
 - [ ] Botín propio por bicho (`MobData.loot`) cuando haya objetos de verdad (ahora todos usan `test_loot.tres`)
-- [ ] Cuerpos propios para los bichos (ahora el maniquí tintado)
+- [x] Cuerpos para los bichos: orcos y elfos de Quaternius Fantasy Races (`src/enemies/bodies/`)
+- [ ] Que cada tipo de bicho salga con variantes de color al azar (las texturas ya están en `Fantasy Races/Textures`)
 
 - [ ] Pathfinding (NavigationAgent3D) cuando haya obstáculos de verdad
 - [ ] Primer boss
@@ -269,7 +270,8 @@ Leyenda: `[ ]` pendiente · `[~]` en curso (pon tu nombre) · `[x]` hecho
   - [x] Fase 1: inventario (`art_upgrade/inventory.md`) y capturas de referencia (`art_upgrade/reference/`,
     `tests/mob_shots.tscn`)
   - [x] Fase 2: guía de estilo (`art_upgrade/STYLE.md`) y láminas (`art_upgrade/tools/make_refs.py`)
-  - [ ] Esperando al dueño: revisar inventario y guía, y decidir cómo se hacen los bichos (STYLE.md §8)
+  - [ ] Esperando al dueño: decidir cómo se pintan los bichos (STYLE.md §8). Ya tienen cuerpos de Fantasy Races:
+    lo que se repinte serán sus texturas (`assets/models/quaternius/Fantasy Races[Standard]/`)
   - [ ] Fase 3: manifest de generación · Fase 4: postproceso y revisión · Fase 5: tecla F9 y `compare.html`
 - [ ] Magia del Notion (en pausa por el arte v2): `src/magic/` empezado (solo `MagicSpell`)
 - [ ] Paleta de piel/pelo intercambiable por shader (en vez de `self_modulate`)

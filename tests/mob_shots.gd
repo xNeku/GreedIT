@@ -28,11 +28,11 @@ func _run() -> void:
 	player.set_physics_process(false) # quieto: que los bichos no lo persigan todavía
 	await _wait(0.4)
 	var camera := _scene.find_child("Camera", true, false) as Camera3D
-	var zoom: float = camera.size
-	camera.size = 7.0
+	var zoom: float = camera.get("_zoom") # el zoom elegido (la cámara lo aplica en cada frame)
+	camera.set("_zoom", 6.0)
 	var names: Array[String] = []
 	for i in director.types.size():
-		names.append(director.spawn_now(i, player.global_position + Vector3(-2.4 + 1.6 * i, 0, -2.0 + 0.4 * i), 1))
+		names.append(director.spawn_now(i, player.global_position + Vector3(-3.0 + 2.0 * i, 0, -2.4 + 0.5 * i), 1))
 	await _wait(0.4)
 	for n in names:
 		var mob := director.get_parent().find_child(n, true, false) as Mob3D
@@ -41,7 +41,7 @@ func _run() -> void:
 			mob.yaw = PI * 0.25
 	await _wait(0.6)
 	await _shot("mobs_0_lineup")
-	camera.size = zoom
+	camera.set("_zoom", zoom)
 	for n in names:
 		var mob := director.get_parent().find_child(n, true, false) as Mob3D
 		if mob:

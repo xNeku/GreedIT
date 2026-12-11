@@ -1,14 +1,14 @@
 [gd_resource type="Resource" script_class="MobData" format=3]
 
 [ext_resource type="Script" path="res://src/enemies/mob_data.gd" id="1_mobdata"]
-[ext_resource type="PackedScene" path="res://src/enemies/mob_body.tscn" id="2_body"]
+[ext_resource type="PackedScene" path="res://src/enemies/bodies/orc_female.tscn" id="2_body"]
 
 [resource]
 script = ExtResource("1_mobdata")
 display_name = "Gordo"
 body_scene = ExtResource("2_body")
 body_scale = Vector3(1.4, 1.15, 1.4)
-tint = Color(0.7, 0.55, 0.85, 1)
+tint = Color(1, 1, 1, 1)
 max_health = 170
 damage = 22
 knockback = 11

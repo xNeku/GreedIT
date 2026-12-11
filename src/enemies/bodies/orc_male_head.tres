@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Script" path="res://src/equipment/equipment_data.gd" id="1_equipmentd"]
+[ext_resource type="PackedScene" path="res://assets/models/quaternius/Fantasy Races[Standard]/Orc_Male.glb" id="2_model"]
+
+[resource]
+script = ExtResource("1_equipmentd")
+id = &"orc_male_head"
+display_name = "Ojos y pelo: Orco"
+slot = 7
+skinned = true
+scene = ExtResource("2_model")
+mesh_names = PackedStringArray("Orc_Male_Eyes", "Orc_Male_Hair")

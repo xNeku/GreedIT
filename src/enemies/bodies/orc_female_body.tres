@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Script" path="res://src/equipment/equipment_data.gd" id="1_equipmentd"]
+[ext_resource type="PackedScene" path="res://assets/models/quaternius/Fantasy Races[Standard]/Orc_Female.glb" id="2_model"]
+[ext_resource type="Material" path="res://src/enemies/bodies/orc_female_skin.tres" id="3_skin"]
+
+[resource]
+script = ExtResource("1_equipmentd")
+id = &"orc_female_body"
+display_name = "Cuerpo: Orca (roja)"
+slot = 6
+skinned = true
+scene = ExtResource("2_model")
+mesh_names = PackedStringArray("Orc_Female_Body")
+material_override = ExtResource("3_skin")
