@@ -296,6 +296,9 @@ Leyenda: `[ ]` pendiente · `[~]` en curso (pon tu nombre) · `[x]` hecho
   - [ ] Chispazos R06 saltando del arma imbuida
   - [ ] Voltaje y el sello de Wang van a 2x píxeles (el dibujo a 1:1 se queda pequeño para el alcance): ¿dibujarlos más grandes?
   - [ ] Pergaminos, elementos por mano, maestría (diseño del Notion) y los otros elementos (fuego y hielo cuando llegue su arte)
+- [x] (Claude) Armas de Gemini modeladas con Sculta: Daga simple y Karambit cutre (`tools/sculta/`, `assets/models/greedit_weapons/`)
+  - [ ] Ataques propios (ahora usan los de la daga) y si el karambit va en agarre invertido
+  - [ ] Los colores de la paleta (hierro ennegrecido) se ven oscuros sobre la hierba: ¿aclarar la paleta de las armas?
 - [ ] `src/magic/magic_spell.gd` (MagicSpell) se ha quedado sin usar: la magia va con Spell3DData y Weapon3DData
 - [ ] Paleta de piel/pelo intercambiable por shader (en vez de `self_modulate`)
 - [ ] Vistas de espalda y perfil del personaje (ahora solo hay frontal)

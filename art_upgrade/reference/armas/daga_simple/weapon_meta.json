@@ -1,0 +1,38 @@
+{
+  "weapon_id": "daga_simple",
+  "category": "dagger",
+  "style": "blackened_iron_rust_brass",
+  "dimensions_meters": {
+    "total_length": 0.38,
+    "blade_length": 0.25,
+    "blade_max_width": 0.048,
+    "blade_max_thickness": 0.006,
+    "guard_width": 0.095,
+    "guard_height": 0.02,
+    "guard_thickness": 0.024,
+    "grip_length": 0.09,
+    "grip_width": 0.019,
+    "grip_thickness": 0.015,
+    "pommel_height": 0.02,
+    "pommel_width": 0.026
+  },
+  "grip_origin": {
+    "description": "Center of leather grip; set 3D mesh origin (0,0,0) here for hand socket",
+    "distance_from_pommel_bottom_m": 0.065,
+    "distance_to_blade_tip_m": 0.315
+  },
+  "flat_palette_5_tones": {
+    "blackened_iron": "#22201e",
+    "forged_iron": "#4a4540",
+    "worn_steel_edge": "#736b61",
+    "rust_and_dark_leather": "#5c321d",
+    "aged_brass": "#a07c3b",
+    "outline": "#090807"
+  },
+  "files": {
+    "reference_sheet": "daga_simple_ref_sheet.png",
+    "icon_48x48_native": "icon_daga_simple_48x48.png",
+    "icon_16x16_chunky": "icon_daga_simple_16x16.png",
+    "icon_16x16_x3_48x48": "icon_daga_simple_16x16_x3_48x48.png"
+  }
+}

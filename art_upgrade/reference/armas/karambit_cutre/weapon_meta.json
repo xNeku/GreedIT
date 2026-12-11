@@ -1,0 +1,39 @@
+{
+  "weapon_id": "karambit_cutre",
+  "category": "dagger_curved_karambit",
+  "tier": "poor_starter_scavenged",
+  "style": "crude_blackened_iron_heavy_rust_tarnished_brass_rag_wrap",
+  "dimensions_meters": {
+    "total_length": 0.28,
+    "blade_curved_height": 0.15,
+    "blade_hook_reach_x": 0.082,
+    "blade_max_thickness": 0.005,
+    "collar_width": 0.028,
+    "collar_thickness": 0.012,
+    "grip_length": 0.09,
+    "grip_thickness": 0.016,
+    "finger_ring_outer_diameter": 0.04,
+    "finger_ring_inner_diameter": 0.024,
+    "finger_ring_thickness": 0.008
+  },
+  "grip_origin": {
+    "description": "Center of ragged wrapped handle; set 3D mesh origin (0,0,0) here",
+    "distance_from_ring_bottom_m": 0.085,
+    "distance_to_top_curve_m": 0.195,
+    "finger_ring_center_y_offset_m": -0.065
+  },
+  "flat_palette_5_tones": {
+    "crude_blackened_iron": "#22201e",
+    "old_forged_iron": "#4a4540",
+    "uneven_sharpened_edge": "#736b61",
+    "heavy_rust_and_rag_wrap": "#5c321d",
+    "dirty_brass_collar": "#a07c3b",
+    "outline": "#090807"
+  },
+  "files": {
+    "reference_sheet": "karambit_cutre_ref_sheet.png",
+    "icon_48x48_native": "icon_karambit_cutre_48x48.png",
+    "icon_16x16_chunky": "icon_karambit_cutre_16x16.png",
+    "icon_16x16_x3_48x48": "icon_karambit_cutre_16x16_x3_48x48.png"
+  }
+}

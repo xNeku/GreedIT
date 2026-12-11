@@ -43,6 +43,7 @@ assets/                 arte (solo datos, sin lógica)
                         aligerados con `tools/slim_glb.py` (solo la textura de color, a 512 px)
     kaykit_adventurers/ armas (weapons/) y animaciones de armas (animations/KayKit_Animations.glb)
     lowpoly_environment/ pack de entorno del dueño (árboles, rocas, arbustos, plantas, troncos, montañas)
+    greedit_weapons/    armas propias: diseño de Gemini (lámina), modelo de Claude con Sculta (tools/sculta/*.sculta)
     retarget/           mapas de huesos para compartir animaciones entre esqueletos (ver su README)
     pixel_look_import.gd  script de importación de todos los modelos (estilo del juego)
   materials/            world_lit.gdshader: el material de todo el juego; world_light.gdshaderinc: luz y recorte
@@ -80,7 +81,7 @@ src/
     theme/              greedit_theme.tres: el tema de TODA la interfaz (puesto en el proyecto)
 assets_v2/              arte v2 aprobado (lo copia art_upgrade/tools/postprocess.py --approve; map.json dice qué sustituye)
 art_upgrade/            arte v2 con Gemini: inventario, guía (STYLE.md), manifest, referencias, postproceso, compare.html
-tools/                  scripts sueltos (gen_ui_kit.py, gen_ground.py, slim_glb.py)
+tools/                  scripts sueltos (gen_ui_kit.py, gen_ground.py, slim_glb.py); sculta/ = modelos en Sculta-Pipe
 tests/                  test de humo, test de red (host + cliente) y capturas (ui_shots, loot_shots, world_shots)
 docs/                   GDD y backlog
 ```
@@ -332,6 +333,18 @@ jugadores (`_spawn_player` corre en todos los peers y pone el dueño). Un client
     iconos 48x48 de las armas; sin argumentos, un escaparate girando).
 - **Modelos de armas de prueba** (`tools/gen_weapon_models.gd`, low poly por código): `short_bow`, `long_bow`,
   `rifle`, `laser_pistol`, `flamethrower` en `src/equipment/weapons/`.
+- **Armas diseñadas con Gemini y modeladas con Sculta** (modelador 3D por texto para IAs, https://github.com/wrong-nebula/sculta;
+  se instala con `npm install -g sculta-3d`):
+  1. Gemini entrega por arma una lámina ortográfica (frente, lado, medidas en metros, punto de agarre, 5 tonos planos),
+     el icono 48x48 y un `weapon_meta.json`. Se guardan en `art_upgrade/reference/armas/<id>/`.
+  2. Claude escribe el modelo en `tools/sculta/<id>.sculta` (Z = largo con el origen en el centro del mango, X = ancho,
+     Y = grosor; colores = la paleta de la lámina, una pieza por color) y lo exporta:
+     `sculta eval --strict --scene --out assets/models/greedit_weapons/<id>.glb --render vista.png tools/sculta/<id>.sculta`
+     (el .glb sale con Y arriba: la hoja hacia +Y, como las de KayKit).
+  3. El .glb lleva el Import Script del look (`pixel_look_import.gd`). La escena `src/equipment/weapons/<id>.tscn` lo
+     amplía x2,4 (tamaño de juego de las demás armas: a escala real no se leen en la vista isométrica) y el `.tres` del
+     objeto la usa (`scene`), con su icono en `assets/ui/icons/<id>.png`.
+  Hechas así: `daga_simple` y `karambit_cutre` (con los ataques de la daga).
 - **Aura de la esquiva**: `Player3D.dash_fx` (`src/combat/fx/dash_aura.tscn`, un `AuraFX`: efecto encima + tinte del
   cuerpo un rato). Sale en todos los peers por la RPC `_spawn_dash_fx`.
 - En red, los ataques se identifican por clave `"<conjunto>:<hueco>"` (`0:combo2`, `1:alt`, `2:heavy/rel`, `0:seq3`,

@@ -27,6 +27,8 @@
 [ext_resource type="Script" path="res://src/combat/hurtbox_3d.gd" id="22_hurtbox3dg"]
 [ext_resource type="Script" path="res://src/player/player_combat_3d.gd" id="23_combat"]
 [ext_resource type="Resource" path="res://src/equipment/items/dagger.tres" id="40_dagger"]
+[ext_resource type="Resource" path="res://src/equipment/items/daga_simple.tres" id="70_daga"]
+[ext_resource type="Resource" path="res://src/equipment/items/karambit_cutre.tres" id="70_karambit"]
 [ext_resource type="Resource" path="res://src/equipment/items/blade.tres" id="40_blade"]
 [ext_resource type="Resource" path="res://src/equipment/items/twin_blades.tres" id="40_twin_blades"]
 [ext_resource type="Resource" path="res://src/equipment/items/longbow.tres" id="40_longbow"]
@@ -125,7 +127,7 @@ script = ExtResource("8_player3dgd")
 avatar_scene = ExtResource("9_herotscn")
 starting_main_hand = ExtResource("2_swordtres")
 starting_off_hand = ExtResource("12_shieldroun")
-starting_bag = Array[ExtResource("10_itemdata")]([ExtResource("60_lhands"), ExtResource("40_dagger"), ExtResource("5_daggerstre"), ExtResource("40_blade"), ExtResource("40_twin_blades"), ExtResource("3_greatsword"), ExtResource("7_botres"), ExtResource("6_crossbowtr"), ExtResource("40_longbow"), ExtResource("40_laser"), ExtResource("40_rifle"), ExtResource("40_flamethrower"), ExtResource("4_axetres")])
+starting_bag = Array[ExtResource("10_itemdata")]([ExtResource("60_lhands"), ExtResource("70_daga"), ExtResource("70_karambit"), ExtResource("40_dagger"), ExtResource("5_daggerstre"), ExtResource("40_blade"), ExtResource("40_twin_blades"), ExtResource("3_greatsword"), ExtResource("7_botres"), ExtResource("6_crossbowtr"), ExtResource("40_longbow"), ExtResource("40_laser"), ExtResource("40_rifle"), ExtResource("40_flamethrower"), ExtResource("4_axetres")])
 unarmed = ExtResource("11_fiststres")
 spells = Array[ExtResource("13_spelldata")]([ExtResource("13_fireballtr"), ExtResource("13_firebolt"), ExtResource("13_lightball"), ExtResource("13_lightbolt"), ExtResource("60_wang"), ExtResource("60_voltaje")])
 buff_spell = ExtResource("60_lord")
