@@ -263,6 +263,15 @@ Leyenda: `[ ]` pendiente · `[~]` en curso (pon tu nombre) · `[x]` hecho
 
 ## Arte
 
+- [~] **Arte v2 con Gemini** (Claude): Claude prepara y revisa, Gemini genera. Todo en `art_upgrade/` (no se tocan los
+  originales; lo aprobado va a `assets_v2/`). Primer lote: HUD, partículas, efectos, números de daño, dagas y bichos
+  de prueba (armas no).
+  - [x] Fase 1: inventario (`art_upgrade/inventory.md`) y capturas de referencia (`art_upgrade/reference/`,
+    `tests/mob_shots.tscn`)
+  - [x] Fase 2: guía de estilo (`art_upgrade/STYLE.md`) y láminas (`art_upgrade/tools/make_refs.py`)
+  - [ ] Esperando al dueño: revisar inventario y guía, y decidir cómo se hacen los bichos (STYLE.md §8)
+  - [ ] Fase 3: manifest de generación · Fase 4: postproceso y revisión · Fase 5: tecla F9 y `compare.html`
+- [ ] Magia del Notion (en pausa por el arte v2): `src/magic/` empezado (solo `MagicSpell`)
 - [ ] Paleta de piel/pelo intercambiable por shader (en vez de `self_modulate`)
 - [ ] Vistas de espalda y perfil del personaje (ahora solo hay frontal)
 - [ ] Sprites de armas definitivos y más armas (hacha, lanza, bastón)
