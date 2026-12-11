@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://tests/art_swap_shots.gd" id="1_shots"]
+
+[node name="ArtSwapShots" type="Node"]
+script = ExtResource("1_shots")

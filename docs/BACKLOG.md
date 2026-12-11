@@ -274,7 +274,12 @@ Leyenda: `[ ]` pendiente · `[~]` en curso (pon tu nombre) · `[x]` hecho
   - [x] Fase 3: manifest de generación (`art_upgrade/manifest.md`, 42 entradas; lo escribe
     `tools/build_manifest.py` desde `tools/manifest_data.py`; estados en `status.json`; instrucciones `GEMINI.md`)
   - [ ] Esperando a Gemini: que deje las imágenes en `art_upgrade/incoming/`
-  - [ ] Fase 4: postproceso (`tools/postprocess.py`) y revisión · Fase 5: tecla F9 y `compare.html`
+  - [x] Herramientas listas (probadas con imágenes falsas): `tools/postprocess.py` (fondo, paleta, rejilla, tiras;
+    `--approve` copia a `assets_v2/`), tecla F9 (`ArtSwap`), `tools/build_compare.py` → `compare.html`,
+    `tests/art_swap_shots.tscn` (capturas antes/después) y sprites en grises en `fx_sprite_*`
+  - [ ] Fase 4: revisar lo que mande Gemini (lote 0 primero)
+  - [ ] F9 aún no cambia: chispas alargadas (P01, `fx_streak`), llama (P11, `fx_fire`), tiras grandes (E01-E04),
+    grieta y onda del suelo (E05, E06), estela (E07) y haz del botín (E08): cada uno necesita su textura en su shader
 - [ ] Magia del Notion (en pausa por el arte v2): `src/magic/` empezado (solo `MagicSpell`)
 - [ ] Paleta de piel/pelo intercambiable por shader (en vez de `self_modulate`)
 - [ ] Vistas de espalda y perfil del personaje (ahora solo hay frontal)

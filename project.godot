@@ -17,6 +17,7 @@ config/icon="res://icon.svg"
 Events="*res://src/autoload/events.gd"
 GameFeel="*res://src/autoload/game_feel.gd"
 Net="*res://src/autoload/net.gd"
+ArtSwap="*res://src/autoload/art_swap.gd"
 
 [display]
 

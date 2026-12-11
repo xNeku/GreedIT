@@ -55,7 +55,8 @@ assets/                 arte (solo datos, sin lógica)
                         tools/gen_ui_kit.py (no se pinta a mano; se cambia el script y se vuelve a ejecutar)
   ui/fonts/             Jacquard 12 (títulos) y Jersey 10 (texto), OFL
 src/
-  autoload/             Events (bus de señales), GameFeel (hitstop, pantalla completa), Net (solo / host / unirse)
+  autoload/             Events (bus de señales), GameFeel (hitstop, pantalla completa), Net (solo / host / unirse),
+                        ArtSwap (tecla F9: arte original / arte v2 de assets_v2/)
   characters/           Avatar3D, hero/ (el personaje), base/ (materiales y shaders del cuerpo base)
   equipment/            ItemData, EquipmentData, Weapon3DData, Attack3D, Spell3DData; items/ (.tres) y weapons/ (bō)
   combat/               HitData, Hitbox3D, Hurtbox3D, Projectile3D, Explosion3D, DamageLabel3D, OneShotFX,
@@ -74,7 +75,9 @@ src/
     hud/                orbes de vida y maná, barras (estamina, combo), tubo de experiencia, shaders pixelados
     panels/             personaje y bolsa (C), árbol de Legado (T), huecos de objeto, ayudas (tooltips)
     theme/              greedit_theme.tres: el tema de TODA la interfaz (puesto en el proyecto)
-tools/                  scripts sueltos (gen_ui_kit.py, gen_ground.py)
+assets_v2/              arte v2 aprobado (lo copia art_upgrade/tools/postprocess.py --approve; map.json dice qué sustituye)
+art_upgrade/            arte v2 con Gemini: inventario, guía (STYLE.md), manifest, referencias, postproceso, compare.html
+tools/                  scripts sueltos (gen_ui_kit.py, gen_ground.py, slim_glb.py)
 tests/                  test de humo, test de red (host + cliente) y capturas (ui_shots, loot_shots, world_shots)
 docs/                   GDD y backlog
 ```
@@ -286,6 +289,11 @@ jugadores (`_spawn_player` corre en todos los peers y pone el dueño). Un client
   - **Sin destello blanco** en los enemigos al golpearlos (lo pidió el dueño: juego masivo, basta con un aplastón
     pequeño, el tambaleo del muñeco y los efectos de estado).
   - Estados de los enemigos con efectos de verdad en `combat_status.tscn` (estrellas, fuego, gotas, hielo, runa).
+  - `fx_sprite_*` acepta un **dibujo en 5 grises** (`use_sprite`, `sprite`, `sprite_frames`, `sprite_animated`) en vez
+    de la forma calculada: el gris es el tono de la rampa. Sin dibujo, la fórmula de siempre.
+- **Arte v2** (`art_upgrade/`, ver su `GEMINI.md`): Gemini genera, `tools/postprocess.py` limpia y reduce, lo aprobado
+  va a `assets_v2/` y **F9** (`ArtSwap`) lo pone y lo quita en directo (texturas, tema, pieles, sprites de partículas,
+  números de daño); lo que no tenga versión v2 se queda igual. Capturas antes/después: `tests/art_swap_shots.tscn`.
   - Capturas: `tests/combat_reel.tscn` (graba cada ataque de un arma contra el muñeco con Movie Maker:
     `--weapon=sword --out=carpeta`, deja `clips.json`) y `tests/weapon_shots.tscn` (`--icons=carpeta` pinta los
     iconos 48x48 de las armas; sin argumentos, un escaparate girando).
