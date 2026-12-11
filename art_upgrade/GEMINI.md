@@ -21,8 +21,9 @@ prepara y revisa. Todo lo que necesitas está en esta carpeta `art_upgrade/`.
    - `N02` usa `N01` y `D01`/`D02` usan `A2` del mismo modo.
 4. **No toques** nada fuera de `art_upgrade/incoming/`: ni los assets originales, ni `manifest.md`, ni
    `status.json` (los estados los cambia Claude al revisar).
-5. **Lote 7 (magia de rayo)**: lee también `RAYO.md` (qué es cada pieza y cómo la monta el juego) y mira las
-   láminas guía de `reference/rayo/`. Lo verde de las guías nunca se dibuja.
+5. **Lotes de magia** (7 rayo, 8 fuego, 9 hielo): lee también su guía (`RAYO.md`, `FUEGO.md`, `HIELO.md`: qué
+   es cada pieza y cómo la monta el juego) y mira las láminas guía de `reference/rayo|fuego|hielo/`. Lo verde de
+   las guías nunca se dibuja. El concepto de cada lote (R00, F00, G00) va primero.
 6. Si una imagen no te sale como pide el prompt, guárdala igual con su nombre y apunta qué falló en
    `incoming/NOTAS.md` (una línea por entrada: `P04: los humos se tocan entre celdas`).
 

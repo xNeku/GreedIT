@@ -50,5 +50,5 @@ probabilidades**: es rápido y fuerte. Este lote pide todo el arte que el juego 
 - `strike_guide.png`: la celda de 48x192 del rayo del cielo, con el punto de impacto.
 - `aura_guide.png`: la celda de 48x84 de las auras, con la silueta del héroe a escala.
 
-**Lo verde de las guías nunca se dibuja.** Las vuelve a hacer `tools/make_rayo_refs.py` (con una captura nueva
+**Lo verde de las guías nunca se dibuja.** Las vuelve a hacer `tools/make_magic_refs.py` (con una captura nueva
 como argumento para la escena).

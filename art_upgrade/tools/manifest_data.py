@@ -107,12 +107,18 @@ def ui(id_, file, name, batch, original, size, k, aspect, body, accept, nine=Non
 
 
 def fx(id_, file, name, batch, original, size, k, aspect, body, why, accept, frames=None, anchor=False,
-       key_ref=None, topdown=False, extra_refs=(), variants=False, keep_cell=False, dest=None, key_text=None):
+       key_ref=None, topdown=False, extra_refs=(), variants=False, keep_cell=False, dest=None, key_text=None,
+       post_fill=False):
     w, h = size
     parts = [GAME, body]
     if topdown:
         parts.append(TOPDOWN)
     post = {"size": [w, h], "mode": "index", "fit": "fit"}
+    if post_fill:  # textura que se repite: ocupa la imagen entera
+        post.update({"fit": "fill"})
+        parts_bg = False
+    else:
+        parts_bg = True
     if keep_cell:  # la posición dentro de la celda importa (puntos de unión, pies del personaje)
         post.update({"keep_cell": True, "pad": 0})
     if frames:
@@ -122,7 +128,7 @@ def fx(id_, file, name, batch, original, size, k, aspect, body, why, accept, fra
         post.update({"size": [w * n, h], "grid": [cols, rows], "frames": n, "frame": [w, h]})
     else:
         parts.append(pixel(w, h, k))
-    parts += [INDEX, BG]
+    parts += [INDEX, BG] if parts_bg else [INDEX]
     refs = list(REFS_INDEX)
     if not anchor:
         refs.append(ANCHOR_FX)
@@ -622,13 +628,19 @@ RAYO_REFS = ["reference/rayo/scene_base.png"]
 R_KEY_TILE = "incoming/fx_bolt_tile_key_v2.png"
 
 
-def rayo(id_, file, name, size, k, aspect, body, why, accept, frames=None, guide=None, key_ref=None, **kw):
+def magic_fx(batch, folder, label, id_, file, name, size, k, aspect, body, why, accept, frames=None, guide=None,
+             key_ref=None, **kw):
+    """Pieza en grises de un lote de magia (rayo, fuego, hielo): lleva la escena del juego y, si hace falta, su guía."""
     refs = list(RAYO_REFS) + ([guide] if guide else [])
     if guide:
         body += " " + GUIDE
-    return fx(id_, file, name, 7, kw.pop("original", "nuevo (magia de rayo)"), size, k, aspect, body, why,
-              accept, frames=frames, key_ref=key_ref, extra_refs=refs, dest="fx/rayo/" + file.replace("_v2", ""),
-              **kw)
+    return fx(id_, file, name, batch, kw.pop("original", "nuevo (magia de %s)" % label), size, k, aspect, body,
+              why, accept, frames=frames, key_ref=key_ref, extra_refs=refs,
+              dest="fx/%s/%s" % (folder, file.replace("_v2", "")), **kw)
+
+
+def rayo(*args, **kw):
+    return magic_fx(7, "rayo", "rayo", *args, **kw)
 
 
 ENTRIES.append({
@@ -880,5 +892,402 @@ for id_, file, name, what, anchor in [
         "accept": [ACCEPT_PIXEL, ACCEPT_BG, "16x16 exactos (x3 = 48x48)", "Se entiende qué hace a 48x48",
                    "Contorno #090807 de 1 px", "Del mismo juego que los otros cinco (mismo azul, mismo trazo)"],
     })
+
+
+# --- Comunes de los lotes de fuego e hielo ---------------------------------------------------------------------
+
+AURA_GUIDE = "reference/rayo/aura_guide.png"
+
+
+def concept(id_, file, element, batch, guide, ramp, effects, style):
+    """Concepto pintado sobre la captura del juego: con él el dueño decide el color y el aspecto del lote."""
+    return {
+        "id": id_, "file": file, "name": "Concepto de la magia de %s en el juego (decide color y aspecto)" % element,
+        "batch": batch, "anchor": True, "original": "nuevo (magia de %s)" % element,
+        "dest": "(no va al juego: es la imagen con la que el dueño decide el aspecto y el color del lote)",
+        "ask": "lienzo 16:9 (como la captura adjunta); repintar encima de la captura",
+        "post": {"mode": "design"},
+        "prompt": " ".join([GAME,
+            "Paint over the attached game screenshot (scene_base.png) to make an in-game CONCEPT FRAME of the %s "
+            "magic. Keep the scene, the camera angle, the ground, the characters and the HUD exactly as they are. "
+            "The attached scene_guide.png shows with green marks where each effect goes (the green marks themselves "
+            "are not drawn): %s Colors of the magic: %s, and it lights the ground around it a little with those "
+            "same colors in dithered pixel-art steps." % (element.upper(), effects, ramp), style,
+            "Same chunky pixel art as the screenshot (one art pixel = 2x2 image pixels): hard edges and dithering, "
+            "no smooth glow, no bloom, no lens flare, no motion blur. No text."]),
+        "refs": ["reference/rayo/scene_base.png", guide, "reference/style_board.png", "incoming/rayo_concept_v2.png"],
+        "accept": ["Es la misma escena y cámara del juego, con los efectos en su sitio",
+                   "Del mismo juego que el concepto del rayo (R00): mismo píxel, mismo tramado",
+                   "Con esta imagen el dueño elige el color (si cambia, se reescribe la rampa del lote)"],
+    }
+
+
+def spell_icons(prefix, batch, folder_label, ramp_name, ramp, anchor_file, refs_extra, items):
+    pal = ICON_PAL.replace("brass #2a1f10", "%s %s; brass #2a1f10" % (ramp_name, ramp))
+    for n, (file, name, what) in enumerate(items):
+        refs = REFS_ICON + list(refs_extra) + ["incoming/icon_spell_lord_thunder_v2.png"]
+        if n:
+            refs.append("incoming/" + anchor_file)
+        ENTRIES.append({
+            "id": "%s%02d" % (prefix, n + 1), "file": file, "name": name, "batch": batch, "anchor": n == 0,
+            "original": "nuevo (hechizo de %s)" % folder_label, "dest": "ui/icons/spells/" + file.replace("_v2", ""),
+            "ask": "lienzo 1:1 (1024x1024); dibujo de 16x16 píxeles a bloques de 56 (el juego lo pone a 48x48, x3)",
+            "post": {"size": [48, 48], "mode": "icon", "fit": "fill", "art": [16, 16]},
+            "prompt": " ".join([GAME, "Draw a spell icon for " + what + ". Centered, using about 14 of the 16 art "
+                                "pixels in each direction, readable at a glance.", pixel(16, 16, 56), pal, BG,
+                                "Same family as the attached lightning spell icon (Lord of Thunder): same outline, "
+                                "same 5-tone shading, same chunky pixel size; this school uses its own color ramp."
+                                + ("" if n == 0 else " Same style as the attached approved first icon of this "
+                                   "school: these six icons are one set.")]),
+            "refs": refs,
+            "accept": [ACCEPT_PIXEL, ACCEPT_BG, "16x16 exactos (x3 = 48x48)", "Se entiende qué hace a 48x48",
+                       "Contorno #090807 de 1 px", "Del mismo juego que los iconos del rayo y que los otros cinco"],
+        })
+
+
+# Lote 8: magia de fuego (Notion «magias»: quemaduras, daño prolongado, explosiones, calcinar; FUEGO.md) --------
+
+FUEGO_RAMP = "#3a0c05 #7a1d08 #c2410e #f2861f #ffd36b"
+FIRE = ("It must look like REAL hand-drawn FIRE, not a soft blob and not smoke: licking tongues of flame with sharp, "
+        "curling tips that split and flicker upward, a #fafafa white-hot core at the base of each tongue, then "
+        "#c8c8c8 and #969696, and #646464/#323232 only at the ragged tips and the loose embers that break off. "
+        "Bold readable shapes, crisp edges.")
+WHY_FIRE = "Pieza en grises: el juego la colorea con la rampa del fuego (y con la de otro color si hace falta)."
+
+
+def fuego(*args, **kw):
+    return magic_fx(8, "fuego", "fuego", *args, **kw)
+
+
+ENTRIES.append(concept(
+    "F00", "fuego_concept_v2.png", "fuego", 8, "reference/fuego/scene_guide.png", FUEGO_RAMP,
+    "1) a roaring FLAMETHROWER blast (the green cone) pouring out of the hero's hand onto the first enemy, 2) a "
+    "big FIREBALL (the green line ending in a circle) that has already passed through two enemies, grown bigger "
+    "and is about to burst, 3) EMBERS: tongues of flame erupting from the ground inside the green ellipse on the "
+    "right, burning the enemy standing there, 4) the FURNACE: a glowing circle of heat and molten cracks on the "
+    "ground under the hero (the ellipse around the hero), 5) the hero wrapped in fire (the box), leaving a TRAIL "
+    "of small flames on the ground behind (the small squares), 6) the enemies that were hit are burning, with "
+    "flames licking up their bodies.", FIRE.replace("#fafafa white-hot core", "white-hot core").replace(
+        ", then #c8c8c8 and #969696, and #646464/#323232 only at", " stepping down through the fire colors to"),))
+
+ENTRIES.append(fuego(
+    "F01k", "fx_flame_jet_key_v2.png", "Llamarada (clic izquierdo): fotograma clave", (128, 48), 10,
+    "21:9 (1536x672)",
+    "Draw the peak moment of a FLAMETHROWER blast pouring out to the right: it leaves the hand at the middle of "
+    "the left edge (the green mark in the guide) as a narrow white-hot jet, and widens to the right into a "
+    "turbulent cone of licking flame tongues about 40 art pixels tall at the right end, where it breaks into "
+    "ragged tongues and loose embers. " + FIRE, "Se pone delante de la mano, girado hacia donde apuntas; el "
+    "juego la estira con el alcance.", ["Sale de la mitad del borde izquierdo y se abre hacia la derecha",
+                                        "Lenguas de fuego, no una nube"],
+    guide="reference/fuego/flame_jet_guide.png"))
+
+ENTRIES.append(fuego(
+    "F01", "fx_flame_jet_v2.png", "Llamarada: 4 fotogramas en bucle", (128, 48), 6, "2:3 (832x1248)",
+    "Draw a 4-frame LOOPING animation of the flamethrower blast from the attached keyframe, the 4 frames stacked "
+    "in one column: the jet always leaves the hand at the middle of the left edge, and the flame tongues roll and "
+    "churn to the right, changing shape every frame; frame 4 flows back into frame 1. " + FIRE, WHY_FIRE,
+    ["El origen (mitad del borde izquierdo) es el mismo en los 4", "Hace bucle"],
+    frames=(4, 1, 4), keep_cell=True, guide="reference/fuego/flame_jet_guide.png",
+    key_ref="incoming/fx_flame_jet_key_v2.png"))
+
+ENTRIES.append(fuego(
+    "F02k", "fx_fireball_key_v2.png", "Bola de fuego (clic derecho): fotograma clave", (48, 48), 20,
+    "1:1 (1024x1024)",
+    "Draw a FIREBALL flying to the RIGHT: a round, dense white-hot core about 18 art pixels across, wrapped in "
+    "swirling flame, with a tail of flame tongues and embers streaming back to the LEFT. " + FIRE,
+    "Fotograma clave primero.", ["Bola redonda con cola hacia la izquierda", "Núcleo blanco y denso"]))
+
+ENTRIES.append(fuego(
+    "F02", "fx_fireball_v2.png", "Bola de fuego: 4 fotogramas en bucle", (48, 48), 10, "1:1 (1024x1024)",
+    "Draw a 4-frame LOOPING animation of the fireball from the attached keyframe, in a 2x2 grid: the core boils "
+    "and the tail flickers and sheds embers, frame 4 flows back into frame 1. The ball stays the same size and in "
+    "the same place in every cell. " + FIRE, WHY_FIRE + " Crece cuantos más enemigos atraviesa (la escala la "
+    "pone el juego); al pasarse del límite explota con la explosión E03.", ["Hace bucle", "Mismo tamaño en los 4"],
+    frames=(4, 2, 2), key_ref="incoming/fx_fireball_key_v2.png"))
+
+ENTRIES.append(fuego(
+    "F03", "fx_eruption_v2.png", "Ascuas: llama que sale del suelo (4 fotogramas)", (48, 64), 6,
+    "3:4 (864x1184)",
+    "Draw a 4-frame animation of a TONGUE OF FIRE ERUPTING FROM THE GROUND, in a 2x2 grid, its base always at the "
+    "bottom center of the cell (the green mark in the guide): frame 1 a burst of sparks and a short flame "
+    "breaking out of the ground, frame 2 a tall twisting pillar of flame (about 56 art pixels), frame 3 the "
+    "pillar splitting into tongues and embers, frame 4 small dying flames and rising embers. " + FIRE,
+    WHY_FIRE + " El hechizo Ascuas pone muchas en su zona, cada una a su ritmo.",
+    ["La base está en el mismo sitio en los 4", "Sube del suelo"], frames=(4, 2, 2), keep_cell=True,
+    guide="reference/fuego/eruption_guide.png"))
+
+ENTRIES.append(fuego(
+    "F04", "fx_scorch_v2.png", "Suelo quemado (ascuas, rastro de fuego, explosiones)", (64, 64), 16,
+    "1:1 (1024x1024)",
+    "Draw a patch of BURNT GROUND: an irregular blackened scorch with glowing cracks and a few smouldering "
+    "embers. Use the greys as TIME, not as light: the center is #fafafa and the scorch gets darker toward its "
+    "ragged edge, down to #323232 (the game spreads it outward from the center, then lets it cool down).",
+    "Calco en el suelo: los grises dicen cuándo aparece cada trozo.", ["Del centro al borde va de claro a oscuro",
+                                                                     "No toca el borde"], topdown=True))
+
+ENTRIES.append(fuego(
+    "F05", "fx_furnace_v2.png", "Horno: círculo de calor en el suelo", (128, 128), 8, "1:1 (1024x1024)",
+    "Draw the ground circle of the FURNACE spell: a circle of radius 60 art pixels of red-hot ground, its rim a "
+    "ring of molten cracks and short flame tongues pointing outward, and inside a web of glowing lava cracks over "
+    "dark cooled crust. Here the greys ARE heat: #fafafa in the hottest cracks and the rim flames, #323232 in "
+    "the cooled crust between the cracks.", WHY_FIRE + " Se tumba en el suelo y el juego lo hace latir mientras "
+    "dura (tú y tus aliados corréis más, los enemigos van lentos y pierden vida).",
+    ["Círculo perfecto visto desde arriba", "Grietas de lava, no un disco liso"], topdown=True))
+
+ENTRIES.append(fuego(
+    "F06", "fx_aura_fire_lord_v2.png", "Aura de Lord of Fire (bufo): 4 fotogramas en bucle", (48, 84), 8,
+    "21:9 (1536x672)",
+    "Draw a 4-frame LOOPING animation of the LORD OF FIRE aura, in 4 tall cells in one row: the character is "
+    "WRAPPED IN FIRE and immune to harm. The dark green silhouette in the attached guide is where the character "
+    "stands, at that exact size and place in every cell (leave the silhouette area magenta except where a flame "
+    "passes in front of the body). Tall flame tongues rise around the whole body from the feet to above the "
+    "head, a ring of fire licks around the feet, embers rise; the flames climb and change every frame, frame 4 "
+    "flows back into frame 1. " + FIRE, WHY_FIRE + " Va con el héroe mientras dura el bufo; deja detrás el "
+    "rastro de fuego (llamas P11/F03 sobre el suelo quemado F04).",
+    ["El hueco del personaje coincide con la guía en los 4", "Poderosa: el fuego lo envuelve entero"],
+    frames=(4, 4, 1), keep_cell=True, guide=AURA_GUIDE))
+
+ENTRIES.append(fuego(
+    "F07", "fx_aura_burning_v2.png", "Enemigo ardiendo (estado quemado): 4 fotogramas en bucle", (48, 84), 8,
+    "21:9 (1536x672)",
+    "Draw a 4-frame LOOPING animation of an enemy who is ON FIRE, in 4 tall cells in one row: the dark green "
+    "silhouette in the attached guide is the body, at that exact size and place in every cell. Ragged flames "
+    "cling to the body and lick upward from the shoulders, arms, back and legs (draw them over the silhouette "
+    "area, the silhouette itself stays magenta), with thin smoke-like dark tips and embers flying off. Smaller "
+    "and messier than a heroic aura: it hurts. " + FIRE, WHY_FIRE + " Se escala al tamaño de cada bicho. "
+    "Junto con las ascuas F10 es el estado 'quemado' (el que se calcina).",
+    ["Las llamas van pegadas al cuerpo", "Más pequeña y desordenada que F06"],
+    frames=(4, 4, 1), keep_cell=True, guide=AURA_GUIDE))
+
+ENTRIES.append(fuego(
+    "F08", "fx_calcine_v2.png", "Calcinar: estallido (4 fotogramas)", (32, 32), 16, "1:1 (1024x1024)",
+    "Draw a 4-frame animation of a CALCINE burst (an enemy that was already burning gets hit by fire again), in a "
+    "2x2 grid: frame 1 a white-hot flash, frame 2 a jagged burst of flame and sparks, frame 3 the flames breaking "
+    "into flying embers and flakes of ash, frame 4 drifting ash and a couple of embers. " + FIRE, WHY_FIRE,
+    ["Explota desde el centro", "Acaba en ceniza"], frames=(4, 2, 2)))
+
+ENTRIES.append(fuego(
+    "F09", "fx_trail_fire_v2.png", "Estela del arma imbuida de fuego (Queen of Fire)", (128, 16), 11,
+    "21:9 (1536x672)",
+    "Draw a horizontal texture strip for the swing trail of a weapon wrapped in fire: the RIGHT end the newest "
+    "part (white-hot, dense, the full 16 rows), and toward the LEFT the trail breaks into flame tongues curling "
+    "UPWARD and loose embers until it vanishes at the left end. " + FIRE,
+    "Como E07: la estela sigue siendo código y esta textura le da el trazo de fuego.",
+    ["Derecha clara y llena, izquierda rota en lenguas", "Se lee bien estirada x4 en horizontal"],
+    original="src/combat/fx/shaders/fx_trail.gdshader"))
+
+ENTRIES.append(fuego(
+    "F10", "fx_embers_v2.png", "Ascuas y ceniza: 12 variantes", (16, 16), 18, "4:3 (1184x864)",
+    "Draw TWELVE different tiny fire particles, each in its own 16x16 cell: glowing embers (2-4 art pixels), "
+    "sparks with a short tail, flakes of ash, tiny flame tongues, little curls of hot smoke. " + FIRE,
+    WHY_SPRITE + " Salen del arma imbuida, de los quemados, del aura y de las explosiones.",
+    ["12 formas distintas", "Pequeñas y legibles"], frames=(12, 4, 3), variants=True, keep_cell=True))
+
+ENTRIES.append(fuego(
+    "F11k", "fx_hand_fire_key_v2.png", "Fuego en la mano: fotograma clave", (32, 32), 28, "1:1 (1024x1024)",
+    "Draw a ball of FIRE held in the hand while casting: a round white-hot core about 12 art pixels across with "
+    "flame tongues swirling around it and rising above it, and a few embers. " + FIRE, "Fotograma clave primero.",
+    ["Bola de fuego con lenguas hacia arriba"]))
+
+ENTRIES.append(fuego(
+    "F11", "fx_hand_fire_v2.png", "Fuego en la mano: 4 fotogramas en bucle", (32, 32), 16, "1:1 (1024x1024)",
+    "Draw a 4-frame LOOPING animation of the fire in the hand from the attached keyframe, in a 2x2 grid: the "
+    "tongues swirl and rise, frame 4 flows back into frame 1. Same size in every frame. " + FIRE,
+    WHY_SHEET + " Va pegada a la mano mientras lanzas.", ["Hace bucle", "Mismo tamaño en los 4"],
+    frames=(4, 2, 2), key_ref="incoming/fx_hand_fire_key_v2.png"))
+
+spell_icons("FI", 8, "fuego", "fire", FUEGO_RAMP, "icon_spell_fire_lord_v2.png",
+            ["reference/upscaled/fire_bolt_x16.png"], [
+    ("icon_spell_fire_lord_v2.png", "Icono: Lord of Fire (bufo)",
+     "LORD OF FIRE, a buff that wraps the caster in fire, makes him immune and leaves a trail of flames: a spiky "
+     "crown made of flame tongues on a small blazing ring of fire"),
+    ("icon_spell_fire_queen_v2.png", "Icono: Queen of Fire (imbuir el arma)",
+     "QUEEN OF FIRE, the weapons burn and enemies they kill explode: a steel sword pointing up with its blade "
+     "wrapped in flames and a small burst of fire at the tip"),
+    ("icon_spell_flame_jet_v2.png", "Icono: Llamarada (clic izquierdo)",
+     "FLAMETHROWER, a blast of fire pouring forward from an open hand: a widening cone of flame shooting from "
+     "the bottom-left to the top-right"),
+    ("icon_spell_fireball_v2.png", "Icono: Bola de fuego (clic derecho)",
+     "FIREBALL that grows as it passes through enemies: a big round fireball flying to the top-right with a "
+     "flaming tail, and a smaller one behind it"),
+    ("icon_spell_embers_v2.png", "Icono: Ascuas (llamas del suelo)",
+     "EMBERS, tongues of flame erupting from the ground: three flames bursting up from a cracked glowing patch "
+     "of ground"),
+    ("icon_spell_furnace_v2.png", "Icono: Horno (zona de calor)",
+     "FURNACE, a circle of heat on the ground: a glowing ring of molten cracks seen slightly from above with heat "
+     "waves rising from it"),
+])
+
+# Lote 9: magia de hielo (Notion «magias»: control, congelar; HIELO.md) -------------------------------------
+
+HIELO_RAMP = "#0f2433 #2a5d7a #5fa9c9 #a8e1ef #eefcff"
+ICE = ("It must look like REAL ICE: hard crystalline shapes with straight edges, flat facets and sharp points, "
+       "clean cracks, never soft, round or blobby. Each facet is a flat grey: #fafafa on the edges that catch the "
+       "light (top-left), #c8c8c8 and #969696 on the faces, #646464 and #323232 in the deep cracks and the far "
+       "side. Crisp edges.")
+WHY_ICE = "Pieza en grises: el juego la colorea con la rampa del hielo."
+
+
+def hielo(*args, **kw):
+    return magic_fx(9, "hielo", "hielo", *args, **kw)
+
+
+ENTRIES.append(concept(
+    "G00", "hielo_concept_v2.png", "hielo", 9, "reference/hielo/scene_guide.png", HIELO_RAMP,
+    "1) a volley of tiny, super fast ICICLES (the short green dashes) shooting from the hero's hand, 2) a "
+    "BLIZZARD (the big green ellipse): snow and ice swirling in a circle over the enemies, the ground under it "
+    "frosted, 3) a charged ICE BEAM (the thick green line): a straight crystalline beam from the hand to the elf on "
+    "the right, freezing him, 4) a FROZEN enemy encased in a block of ice (the box on the right), 5) an ICE MINION "
+    "(the box on the left): a copy of the hero made of ice, fighting at his side, 6) the hero wrapped in an ice "
+    "aura (the box in the middle), sliding on a streak of ice (the line behind him).", ICE.replace(
+        "Each facet is a flat grey: #fafafa on the edges that catch the light (top-left), #c8c8c8 and #969696 on "
+        "the faces, #646464 and #323232 in the deep cracks and the far side.", "Each facet is one flat ice color, "
+        "brightest on the edges that catch the light."), ))
+
+ENTRIES.append(hielo(
+    "G01", "fx_icicle_v2.png", "Estalactita (clic izquierdo e imbuición): 4 variantes", (32, 12), 26,
+    "2:3 (832x1248)",
+    "Draw FOUR different small ICICLE projectiles flying to the RIGHT, stacked in one column: each a sharp "
+    "crystal spike about 28 art pixels long and 6-8 tall, its needle tip touching the middle of the right edge "
+    "(the green mark in the guide) and a short broken frosty tail on the left. " + ICE,
+    WHY_ICE + " Proyectil muy rápido: cada disparo coge una variante; el juego la gira hacia donde vuela.",
+    ["Las 4 apuntan a la derecha con la punta en la mitad del borde", "Cristal anguloso, no una gota"],
+    frames=(4, 1, 4), variants=True, keep_cell=True, guide="reference/hielo/icicle_guide.png"))
+
+ENTRIES.append(hielo(
+    "G02", "fx_ice_shatter_v2.png", "Hielo que se rompe: 4 fotogramas (impacto de la estalactita)", (32, 32), 16,
+    "1:1 (1024x1024)",
+    "Draw a 4-frame animation of a piece of ice SHATTERING on impact, in a 2x2 grid: frame 1 a bright cracked "
+    "crystal, frame 2 it bursts into 6-8 angular shards flying out, frame 3 the shards smaller and further out "
+    "with a puff of frost, frame 4 a few tiny glinting chips. " + ICE, WHY_ICE,
+    ["Esquirlas angulosas que salen del centro"], frames=(4, 2, 2)))
+
+ENTRIES.append(hielo(
+    "G03k", "fx_ice_beam_key_v2.png", "Rayo de hielo: tramo, fotograma clave", (128, 24), 12, "21:9 (1536x672)",
+    "Draw ONE horizontal tile of a straight ICE BEAM, 128x24 art pixels: a solid crystalline beam about 12 art "
+    "pixels thick running along the middle rows (6-17), its core white and glassy with refraction streaks, its "
+    "edges made of small faceted crystals, and a few frost spikes growing out of its top and bottom. The LEFT and "
+    "RIGHT edges must match exactly, so copies of this tile placed side by side join into one endless beam. "
+    + ICE, "El rayo de hielo es un tramo que se repite a lo largo (como el del rayo): llega justo hasta donde "
+    "apuntas.", ["Recto y grueso por el centro", "Los bordes izquierdo y derecho empalman"],
+    guide="reference/rayo/bolt_tile_guide.png"))
+
+ENTRIES.append(hielo(
+    "G03", "fx_ice_beam_v2.png", "Rayo de hielo: 4 variantes del tramo", (128, 24), 8, "4:3 (1184x864)",
+    "Draw FOUR tiles of the same ice beam from the attached keyframe, stacked in one column, each with different "
+    "crystals, refraction streaks and frost spikes but the same thickness and the same position in the middle "
+    "rows (6-17). The LEFT and RIGHT edges of every tile match, so any tile joins any other side by side. " + ICE,
+    "El juego cambia de variante cada pocos fotogramas para que el rayo tiemble; más cargado = más ancho.",
+    ["Mismo grosor y altura en las 4", "Empalman sin cortes"], frames=(4, 1, 4), variants=True, keep_cell=True,
+    guide="reference/rayo/bolt_tile_guide.png", key_ref="incoming/fx_ice_beam_key_v2.png",
+    key_text="The attached keyframe tile sets the exact thickness, pixel size and style."))
+
+ENTRIES.append(hielo(
+    "G04", "fx_ice_charge_v2.png", "Carga del rayo de hielo (en la mano): 4 fotogramas en bucle", (32, 32), 16,
+    "1:1 (1024x1024)",
+    "Draw a 4-frame LOOPING animation of ICE ENERGY CHARGING in the hand, in a 2x2 grid: a small cluster of "
+    "sharp crystals around a white glassy core, with tiny frost motes being pulled inward from the edges, the "
+    "crystals turning and glinting each frame; frame 4 flows back into frame 1. " + ICE,
+    WHY_ICE + " Crece mientras cargas el rayo de hielo (escala del juego) y queda en la mano al disparar.",
+    ["Hace bucle", "Cristales, no una bola lisa"], frames=(4, 2, 2)))
+
+ENTRIES.append(hielo(
+    "G05", "fx_frost_v2.png", "Escarcha en el suelo (ventisca, zona lenta del salto)", (128, 128), 8,
+    "1:1 (1024x1024)",
+    "Draw a patch of FROST spreading on the ground: a roughly round patch of radius 58 art pixels of feathery "
+    "frost crystals and thin ice, with ice spikes and fern-like frost branches reaching out at its edge. Use the "
+    "greys as TIME, not as light: the center is #fafafa and the frost gets darker as it spreads, down to "
+    "#323232 at the tips of the outer branches (the game grows it outward from the center).",
+    "Calco en el suelo: los grises dicen cuándo aparece cada trozo (la escarcha crece).",
+    ["Del centro al borde va de claro a oscuro", "Ramas de escarcha, no un disco"], topdown=True))
+
+ENTRIES.append(hielo(
+    "G06", "fx_blizzard_v2.png", "Ventisca (clic derecho): remolino, 4 fotogramas en bucle", (128, 128), 4,
+    "1:1 (1024x1024)",
+    "Draw a 4-frame LOOPING animation of a BLIZZARD seen from directly above, in a 2x2 grid: a circle of "
+    "radius 58 art pixels of swirling wind streaks and driven snow turning clockwise, denser at the rim, with "
+    "snowflakes and ice motes caught in the streaks; frame 4 flows back into frame 1. " + ICE,
+    WHY_ICE + " Se tumba sobre la escarcha G05 y encima caen copos (G07).",
+    ["Gira y hace bucle", "Círculo visto desde arriba"], frames=(4, 2, 2), topdown=True))
+
+ENTRIES.append(hielo(
+    "G07", "fx_snow_v2.png", "Copos, cristales y esquirlas: 12 variantes", (16, 16), 18, "4:3 (1184x864)",
+    "Draw TWELVE different tiny ice particles, each in its own 16x16 cell: six-pointed snowflakes of different "
+    "shapes, tiny diamond crystals, small angular ice chips and little puffs of snow. " + ICE,
+    WHY_SPRITE + " Caen en la ventisca y salen del aura, del arma imbuida y de lo que se congela.",
+    ["12 formas distintas", "Copos de 6 puntas legibles"], frames=(12, 4, 3), variants=True, keep_cell=True))
+
+ENTRIES.append(hielo(
+    "G08", "fx_frozen_v2.png", "Enemigo congelado: bloque de hielo", (48, 84), 8, "9:16 (768x1344)",
+    "Draw a BLOCK OF ICE encasing a standing enemy: the dark green silhouette in the attached guide is the body, "
+    "at that exact size and place. Big angular ice crystals cover the feet and legs completely and climb up the "
+    "body; over the chest, arms and head the ice is a lattice of thick crystal edges and facets with gaps, so the "
+    "body shows through (leave those gaps magenta). Sharp spikes stick out at different angles and frost covers "
+    "the ground at the feet. " + ICE, WHY_ICE + " Se pone sobre el bicho mientras está congelado (no se mueve); "
+    "si muere congelado, el juego lo rompe con G09 y congela al de al lado.",
+    ["Cubre al personaje de la guía", "Se ve el cuerpo por los huecos"], guide=AURA_GUIDE, keep_cell=True))
+
+ENTRIES.append(hielo(
+    "G09", "fx_frozen_shatter_v2.png", "Bloque de hielo que estalla: 4 fotogramas", (48, 84), 8,
+    "21:9 (1536x672)",
+    "Draw a 4-frame animation of the BLOCK OF ICE around an enemy SHATTERING, in 4 tall cells in one row, the "
+    "same block and size as the attached frozen block: frame 1 the block cracks all over with bright cracks, "
+    "frame 2 it bursts outward into big angular chunks, frame 3 the chunks fly further out and fall, breaking "
+    "into smaller shards, frame 4 only small ice chips on the ground and a puff of frost. " + ICE,
+    WHY_ICE + " Al morir congelado o al acabar el estado.", ["Empieza como G08 y acaba en el suelo"],
+    frames=(4, 4, 1), keep_cell=True, guide=AURA_GUIDE, key_ref="incoming/fx_frozen_v2.png",
+    key_text="The attached image is the intact block: frame 1 starts from it."))
+
+ENTRIES.append(hielo(
+    "G10", "fx_aura_ice_lord_v2.png", "Aura de Ice Lord (bufo): 4 fotogramas en bucle", (48, 84), 8,
+    "21:9 (1536x672)",
+    "Draw a 4-frame LOOPING animation of the ICE LORD aura, in 4 tall cells in one row: the character is wrapped "
+    "in ice armour and cold. The dark green silhouette in the attached guide is where the character stands, at "
+    "that exact size and place in every cell (leave the silhouette area magenta except where a crystal passes in "
+    "front of the body). Sharp ice crystals hover and turn around the body like a cold armour, frost mist "
+    "crawls at the feet and a few snowflakes drift; it is calm and cold, not fiery. Frame 4 flows back into "
+    "frame 1. " + ICE, WHY_ICE + " Va con el héroe mientras dura el bufo (se desliza muy rápido; al saltar deja "
+    "escarcha G05 que frena).", ["El hueco del personaje coincide con la guía", "Fría y tranquila"],
+    frames=(4, 4, 1), keep_cell=True, guide=AURA_GUIDE))
+
+ENTRIES.append(hielo(
+    "G11", "fx_trail_ice_v2.png", "Estela de hielo (arma imbuida y deslizamiento)", (128, 16), 11,
+    "21:9 (1536x672)",
+    "Draw a horizontal texture strip for an ICE trail: the RIGHT end the newest part (bright, dense crystals, the "
+    "full 16 rows), and toward the LEFT the trail breaks into separate angular ice shards and frost specks until "
+    "it vanishes at the left end. " + ICE,
+    "Como E07: la estela del arma imbuida (Ice Queen) y la raya que deja el bufo al deslizarse.",
+    ["Derecha clara y llena, izquierda rota en esquirlas"], original="src/combat/fx/shaders/fx_trail.gdshader"))
+
+ENTRIES.append(hielo(
+    "G12", "fx_ice_surface_v2.png", "Superficie de hielo (súbditos de hielo y congelados)", (64, 64), 16,
+    "1:1 (1024x1024)",
+    "Draw a SEAMLESS TILEABLE square texture of solid ice: large flat crystal facets separated by straight "
+    "cracks, a few internal fracture lines and small trapped bubbles, filling the whole square. The left edge "
+    "must continue into the right edge and the top into the bottom (it repeats over a 3D model). " + ICE +
+    " Fill the whole square: no magenta background in this one.",
+    "Textura del material de hielo: el súbdito de hielo (Mentes de hielo) es una copia del héroe con este "
+    "material, y los congelados lo llevan por encima.", ["Se repite sin cortes en las 4 direcciones",
+                                                          "Facetas grandes (se ve a pocos píxeles)"],
+    post_fill=True))
+
+spell_icons("GI", 9, "hielo", "ice", HIELO_RAMP, "icon_spell_ice_lord_v2.png", [], [
+    ("icon_spell_ice_lord_v2.png", "Icono: Ice Lord (bufo)",
+     "ICE LORD, a buff that wraps the caster in ice so he slides across the land: a spiky crown made of ice "
+     "crystals over a swirl of frost"),
+    ("icon_spell_ice_queen_v2.png", "Icono: Ice Queen (imbuir el arma)",
+     "ICE QUEEN, hits throw icicles and freeze: a steel sword pointing up, its blade covered in ice crystals, "
+     "with three small icicles fanning out from the tip"),
+    ("icon_spell_icicles_v2.png", "Icono: Estalactitas (clic izquierdo)",
+     "ICICLES, tiny super fast ice spikes: three sharp icicles flying in parallel toward the top-right"),
+    ("icon_spell_blizzard_v2.png", "Icono: Ventisca (clic derecho)",
+     "BLIZZARD, snow storm over an area: a swirling ring of wind and snowflakes with a big snowflake in the "
+     "center"),
+    ("icon_spell_ice_minds_v2.png", "Icono: Mentes de hielo (súbditos)",
+     "ICE MINDS, frozen enemies become ice minions: a helmeted head made of ice crystal with two glowing eyes"),
+    ("icon_spell_ice_beam_v2.png", "Icono: Rayo de hielo (cargado)",
+     "ICE BEAM, a charged straight beam that freezes: a thick crystalline beam shooting from the bottom-left to "
+     "the top-right, ending in a burst of ice spikes"),
+])
 
 STATES = ["pendiente", "generado", "aprobado", "repetir"]

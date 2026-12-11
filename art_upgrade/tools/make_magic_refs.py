@@ -1,8 +1,9 @@
-"""Láminas guía del lote Rayo (arte v2 con Gemini): celdas con sus puntos de unión, la silueta del héroe a escala y
-el esquema de la escena. Las marcas verdes (#00FF00) son solo guías: los prompts dicen que no se dibujan.
+"""Láminas guía de los lotes de magia (arte v2 con Gemini: rayo, fuego, hielo): celdas con sus puntos de unión, la
+silueta del héroe a escala y el esquema de cada escena. Las marcas verdes (#00FF00) son solo guías: los prompts dicen
+que no se dibujan.
 
-Uso:  python3 art_upgrade/tools/make_rayo_refs.py [captura_de_la_escena.png]
-Salida: art_upgrade/reference/rayo/*.png y reference/upscaled/lightning_*_x16.png
+Uso:  python3 art_upgrade/tools/make_magic_refs.py [captura_de_la_escena.png]
+Salida: art_upgrade/reference/{rayo,fuego,hielo}/*.png y reference/upscaled/{lightning,fire}*_x16.png
 """
 import os
 import sys
@@ -98,8 +99,49 @@ def scene_guide(shot):
     img.save(os.path.join(OUT, "scene_guide.png"))
 
 
+def cell_guide(name, w, h, k, mark, folder):
+    """Celda vacía con una marca verde en el punto de anclaje (mark = (x, y) en píxeles del arte)."""
+    img, d = cell_canvas(w, h, k)
+    px(d, mark[0] - 1, mark[1] - 1, k, size=2)
+    os.makedirs(os.path.join(REF, folder), exist_ok=True)
+    img.save(os.path.join(REF, folder, name))
+
+
+def element_guides(shot):
+    """Esquemas de dónde va cada efecto en las escenas de fuego y de hielo (misma captura que el rayo)."""
+    base = Image.open(shot).convert("RGB")
+    hand = (930, 515)
+    # fuego: cono de la llamarada, recorrido de la bola, ascuas, horno bajo el héroe, rastro de fuego, explosión
+    img = base.copy()
+    d = ImageDraw.Draw(img)
+    d.polygon([hand, (1180, 440), (1190, 610)], outline=GREEN, width=5)
+    d.line([(1000, 470), (1330, 470), (1800, 300)], fill=GREEN, width=5)
+    d.ellipse((1770, 270, 1830, 330), outline=GREEN, width=5)
+    d.ellipse((1230, 600, 1470, 740), outline=GREEN, width=5)
+    d.ellipse((840, 590, 1080, 700), outline=GREEN, width=5)
+    for x in range(600, 840, 40):
+        d.rectangle((x, 640, x + 20, 660), outline=GREEN, width=4)
+    d.rectangle((900, 430, 1010, 650), outline=GREEN, width=3)
+    os.makedirs(os.path.join(REF, "fuego"), exist_ok=True)
+    img.save(os.path.join(REF, "fuego", "scene_guide.png"))
+    # hielo: estalactitas, ventisca, rayo de hielo, enemigo congelado, súbdito de hielo, aura y deslizamiento
+    img = base.copy()
+    d = ImageDraw.Draw(img)
+    for i in range(4):
+        y = 495 + i * 12
+        d.line([(960 + i * 40, y), (1010 + i * 40, y)], fill=GREEN, width=5)
+    d.ellipse((1150, 560, 1530, 780), outline=GREEN, width=5)
+    d.line([hand, (1830, 680)], fill=GREEN, width=9)
+    d.rectangle((1250, 400, 1370, 610), outline=GREEN, width=4)
+    d.rectangle((700, 420, 800, 640), outline=GREEN, width=4)
+    d.rectangle((900, 430, 1010, 650), outline=GREEN, width=3)
+    d.line([(600, 700), (900, 640)], fill=GREEN, width=5)
+    os.makedirs(os.path.join(REF, "hielo"), exist_ok=True)
+    img.save(os.path.join(REF, "hielo", "scene_guide.png"))
+
+
 def icons():
-    for name in ("lightning_ball", "lightning_bolt"):
+    for name in ("lightning_ball", "lightning_bolt", "fireball", "fire_bolt"):
         im = Image.open(os.path.join(ROOT, "assets", "ui", "icons", name + ".png")).convert("RGBA")
         bg = Image.new("RGBA", im.size, MAGENTA + (255,))
         bg.alpha_composite(im)
@@ -113,6 +155,10 @@ if __name__ == "__main__":
     strike_guide()
     aura_guide()
     icons()
+    cell_guide("flame_jet_guide.png", 128, 48, 8, (1, 24), "fuego")  # la mano a la izquierda, a media altura
+    cell_guide("eruption_guide.png", 48, 64, 12, (24, 62), "fuego")  # la base de la llama, abajo en el centro
+    cell_guide("icicle_guide.png", 32, 12, 24, (31, 6), "hielo")  # la punta, a la derecha a media altura
     if len(sys.argv) > 1:
         scene_guide(sys.argv[1])
-    print("láminas del rayo en", OUT)
+        element_guides(sys.argv[1])
+    print("láminas de la magia en", REF)

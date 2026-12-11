@@ -2420,5 +2420,1653 @@
    "Del mismo juego que los otros cinco (mismo azul, mismo trazo)"
   ],
   "status": "pendiente"
+ },
+ {
+  "id": "F00",
+  "file": "fuego_concept_v2.png",
+  "name": "Concepto de la magia de fuego en el juego (decide color y aspecto)",
+  "batch": 8,
+  "anchor": true,
+  "original": "nuevo (magia de fuego)",
+  "dest": "(no va al juego: es la imagen con la que el dueño decide el aspecto y el color del lote)",
+  "ask": "lienzo 16:9 (como la captura adjunta); repintar encima de la captura",
+  "post": {
+   "mode": "design"
+  },
+  "prompt": "This is game art for GreedIT, a dark-fantasy isometric action RPG that looks like a 1990s PC game (Diablo II, Ultima Online era): heavy blackened iron with rust and a few brass touches in the interface, a saturated natural world, and bold shapes that stay readable at a very small size. Paint over the attached game screenshot (scene_base.png) to make an in-game CONCEPT FRAME of the FUEGO magic. Keep the scene, the camera angle, the ground, the characters and the HUD exactly as they are. The attached scene_guide.png shows with green marks where each effect goes (the green marks themselves are not drawn): 1) a roaring FLAMETHROWER blast (the green cone) pouring out of the hero's hand onto the first enemy, 2) a big FIREBALL (the green line ending in a circle) that has already passed through two enemies, grown bigger and is about to burst, 3) EMBERS: tongues of flame erupting from the ground inside the green ellipse on the right, burning the enemy standing there, 4) the FURNACE: a glowing circle of heat and molten cracks on the ground under the hero (the ellipse around the hero), 5) the hero wrapped in fire (the box), leaving a TRAIL of small flames on the ground behind (the small squares), 6) the enemies that were hit are burning, with flames licking up their bodies. Colors of the magic: #3a0c05 #7a1d08 #c2410e #f2861f #ffd36b, and it lights the ground around it a little with those same colors in dithered pixel-art steps. It must look like REAL hand-drawn FIRE, not a soft blob and not smoke: licking tongues of flame with sharp, curling tips that split and flicker upward, a white-hot core at the base of each tongue stepping down through the fire colors to the ragged tips and the loose embers that break off. Bold readable shapes, crisp edges. Same chunky pixel art as the screenshot (one art pixel = 2x2 image pixels): hard edges and dithering, no smooth glow, no bloom, no lens flare, no motion blur. No text.",
+  "refs": [
+   "reference/rayo/scene_base.png",
+   "reference/fuego/scene_guide.png",
+   "reference/style_board.png",
+   "incoming/rayo_concept_v2.png"
+  ],
+  "accept": [
+   "Es la misma escena y cámara del juego, con los efectos en su sitio",
+   "Del mismo juego que el concepto del rayo (R00): mismo píxel, mismo tramado",
+   "Con esta imagen el dueño elige el color (si cambia, se reescribe la rampa del lote)"
+  ],
+  "status": "pendiente"
+ },
+ {
+  "id": "F01k",
+  "file": "fx_flame_jet_key_v2.png",
+  "name": "Llamarada (clic izquierdo): fotograma clave",
+  "batch": 8,
+  "anchor": false,
+  "original": "nuevo (magia de fuego)",
+  "dest": "fx/fuego/fx_flame_jet_key.png",
+  "ask": "lienzo 21:9 (1536x672); dibujo de 128x48 píxeles a bloques de 10",
+  "post": {
+   "size": [
+    128,
+    48
+   ],
+   "mode": "index",
+   "fit": "fit"
+  },
+  "why": "Se pone delante de la mano, girado hacia donde apuntas; el juego la estira con el alcance.",
+  "prompt": "This is game art for GreedIT, a dark-fantasy isometric action RPG that looks like a 1990s PC game (Diablo II, Ultima Online era): heavy blackened iron with rust and a few brass touches in the interface, a saturated natural world, and bold shapes that stay readable at a very small size. Draw the peak moment of a FLAMETHROWER blast pouring out to the right: it leaves the hand at the middle of the left edge (the green mark in the guide) as a narrow white-hot jet, and widens to the right into a turbulent cone of licking flame tongues about 40 art pixels tall at the right end, where it breaks into ragged tongues and loose embers. It must look like REAL hand-drawn FIRE, not a soft blob and not smoke: licking tongues of flame with sharp, curling tips that split and flicker upward, a #fafafa white-hot core at the base of each tongue, then #c8c8c8 and #969696, and #646464/#323232 only at the ragged tips and the loose embers that break off. Bold readable shapes, crisp edges. The bright green #00FF00 marks in the attached guide image are ONLY guides for position and scale: never draw them, and never draw anything green. Pixel art drawn on an exact 128x48 art-pixel grid and shown enlarged: every art pixel is one solid square block of 10x10 image pixels, all blocks the same size and aligned to a single grid. Hard edges only: no anti-aliasing, no blur, no soft gradients, no glow halo, no noise, no 3D render or photo look. Draw it as a GREYSCALE HEAT MAP using ONLY these 5 greys: #323232 (outer edge, coolest), #646464, #969696, #c8c8c8 and #fafafa (white-hot core). The game recolors every grey into a color ramp (fire, lightning, gold, poison...) exactly like the attached grey_index.png: copy the technique of its left example. Brightest in the core, darker toward the tips and edges. Where two greys meet over a large area use a 2x2 checkerboard dither; otherwise hard steps. No outline, no black, no other colors. Background: one perfectly flat, solid magenta #FF00FF filling the whole image, with no shadow, gradient, texture or vignette on it. Nothing else in the image: no text, no letters, no labels, no watermark, no signature, no frame around the picture. Match the line quality, dithering and pixel size of the attached approved effect anchor.",
+  "refs": [
+   "reference/grey_index.png",
+   "reference/style_board.png",
+   "incoming/fx_star4_v2.png",
+   "reference/rayo/scene_base.png",
+   "reference/fuego/flame_jet_guide.png"
+  ],
+  "accept": [
+   "Rejilla de píxeles limpia: al reducirla no quedan píxeles a medias ni bordes suavizados",
+   "Fondo magenta plano (se quita entero con la llave de color, sin halo rosa)",
+   "Solo los 5 grises (tras el ajuste de paleta no cambia más de un 5 % de los píxeles)",
+   "Sale de la mitad del borde izquierdo y se abre hacia la derecha",
+   "Lenguas de fuego, no una nube"
+  ],
+  "status": "pendiente"
+ },
+ {
+  "id": "F01",
+  "file": "fx_flame_jet_v2.png",
+  "name": "Llamarada: 4 fotogramas en bucle",
+  "batch": 8,
+  "anchor": false,
+  "original": "nuevo (magia de fuego)",
+  "dest": "fx/fuego/fx_flame_jet.png",
+  "ask": "lienzo 2:3 (832x1248); rejilla 1x4 de celdas de 128x48 píxeles a bloques de 6",
+  "post": {
+   "size": [
+    512,
+    48
+   ],
+   "mode": "index",
+   "fit": "fit",
+   "keep_cell": true,
+   "pad": 0,
+   "grid": [
+    1,
+    4
+   ],
+   "frames": 4,
+   "frame": [
+    128,
+    48
+   ]
+  },
+  "why": "Pieza en grises: el juego la colorea con la rampa del fuego (y con la de otro color si hace falta).",
+  "prompt": "This is game art for GreedIT, a dark-fantasy isometric action RPG that looks like a 1990s PC game (Diablo II, Ultima Online era): heavy blackened iron with rust and a few brass touches in the interface, a saturated natural world, and bold shapes that stay readable at a very small size. Draw a 4-frame LOOPING animation of the flamethrower blast from the attached keyframe, the 4 frames stacked in one column: the jet always leaves the hand at the middle of the left edge, and the flame tongues roll and churn to the right, changing shape every frame; frame 4 flows back into frame 1. It must look like REAL hand-drawn FIRE, not a soft blob and not smoke: licking tongues of flame with sharp, curling tips that split and flicker upward, a #fafafa white-hot core at the base of each tongue, then #c8c8c8 and #969696, and #646464/#323232 only at the ragged tips and the loose embers that break off. Bold readable shapes, crisp edges. The bright green #00FF00 marks in the attached guide image are ONLY guides for position and scale: never draw them, and never draw anything green. A 4-frame animation laid out as a 1-column x 4-row grid of equal cells, read left to right, top to bottom. Each cell is 128x48 art pixels. The effect stays centered on the same point in every cell and never crosses into a neighbouring cell. Leave the magenta background between cells (draw no grid lines). The grid fills the WHOLE image edge to edge with no outer margin (the image is cut into equal cells by position, so every cell must sit exactly in its slot). Pixel art drawn on an exact 128x192 art-pixel grid and shown enlarged: every art pixel is one solid square block of 6x6 image pixels, all blocks the same size and aligned to a single grid. Hard edges only: no anti-aliasing, no blur, no soft gradients, no glow halo, no noise, no 3D render or photo look. Draw it as a GREYSCALE HEAT MAP using ONLY these 5 greys: #323232 (outer edge, coolest), #646464, #969696, #c8c8c8 and #fafafa (white-hot core). The game recolors every grey into a color ramp (fire, lightning, gold, poison...) exactly like the attached grey_index.png: copy the technique of its left example. Brightest in the core, darker toward the tips and edges. Where two greys meet over a large area use a 2x2 checkerboard dither; otherwise hard steps. No outline, no black, no other colors. Background: one perfectly flat, solid magenta #FF00FF filling the whole image, with no shadow, gradient, texture or vignette on it. Nothing else in the image: no text, no letters, no labels, no watermark, no signature, no frame around the picture. Match the line quality, dithering and pixel size of the attached approved effect anchor. The attached keyframe is the brightest, biggest moment of this animation: reuse its exact shapes, pixel size and style, and build the other frames from it (growing in, then breaking apart and fading out by shrinking and getting darker).",
+  "refs": [
+   "reference/grey_index.png",
+   "reference/style_board.png",
+   "incoming/fx_star4_v2.png",
+   "incoming/fx_flame_jet_key_v2.png",
+   "reference/rayo/scene_base.png",
+   "reference/fuego/flame_jet_guide.png"
+  ],
+  "accept": [
+   "Rejilla de píxeles limpia: al reducirla no quedan píxeles a medias ni bordes suavizados",
+   "Fondo magenta plano (se quita entero con la llave de color, sin halo rosa)",
+   "Solo los 5 grises (tras el ajuste de paleta no cambia más de un 5 % de los píxeles)",
+   "El origen (mitad del borde izquierdo) es el mismo en los 4",
+   "Hace bucle",
+   "Los 4 fotogramas están en su celda, del mismo tamaño y centrados en el mismo punto (no 'baila' al reproducirlo)"
+  ],
+  "status": "pendiente"
+ },
+ {
+  "id": "F02k",
+  "file": "fx_fireball_key_v2.png",
+  "name": "Bola de fuego (clic derecho): fotograma clave",
+  "batch": 8,
+  "anchor": false,
+  "original": "nuevo (magia de fuego)",
+  "dest": "fx/fuego/fx_fireball_key.png",
+  "ask": "lienzo 1:1 (1024x1024); dibujo de 48x48 píxeles a bloques de 20",
+  "post": {
+   "size": [
+    48,
+    48
+   ],
+   "mode": "index",
+   "fit": "fit"
+  },
+  "why": "Fotograma clave primero.",
+  "prompt": "This is game art for GreedIT, a dark-fantasy isometric action RPG that looks like a 1990s PC game (Diablo II, Ultima Online era): heavy blackened iron with rust and a few brass touches in the interface, a saturated natural world, and bold shapes that stay readable at a very small size. Draw a FIREBALL flying to the RIGHT: a round, dense white-hot core about 18 art pixels across, wrapped in swirling flame, with a tail of flame tongues and embers streaming back to the LEFT. It must look like REAL hand-drawn FIRE, not a soft blob and not smoke: licking tongues of flame with sharp, curling tips that split and flicker upward, a #fafafa white-hot core at the base of each tongue, then #c8c8c8 and #969696, and #646464/#323232 only at the ragged tips and the loose embers that break off. Bold readable shapes, crisp edges. Pixel art drawn on an exact 48x48 art-pixel grid and shown enlarged: every art pixel is one solid square block of 20x20 image pixels, all blocks the same size and aligned to a single grid. Hard edges only: no anti-aliasing, no blur, no soft gradients, no glow halo, no noise, no 3D render or photo look. Draw it as a GREYSCALE HEAT MAP using ONLY these 5 greys: #323232 (outer edge, coolest), #646464, #969696, #c8c8c8 and #fafafa (white-hot core). The game recolors every grey into a color ramp (fire, lightning, gold, poison...) exactly like the attached grey_index.png: copy the technique of its left example. Brightest in the core, darker toward the tips and edges. Where two greys meet over a large area use a 2x2 checkerboard dither; otherwise hard steps. No outline, no black, no other colors. Background: one perfectly flat, solid magenta #FF00FF filling the whole image, with no shadow, gradient, texture or vignette on it. Nothing else in the image: no text, no letters, no labels, no watermark, no signature, no frame around the picture. Match the line quality, dithering and pixel size of the attached approved effect anchor.",
+  "refs": [
+   "reference/grey_index.png",
+   "reference/style_board.png",
+   "incoming/fx_star4_v2.png",
+   "reference/rayo/scene_base.png"
+  ],
+  "accept": [
+   "Rejilla de píxeles limpia: al reducirla no quedan píxeles a medias ni bordes suavizados",
+   "Fondo magenta plano (se quita entero con la llave de color, sin halo rosa)",
+   "Solo los 5 grises (tras el ajuste de paleta no cambia más de un 5 % de los píxeles)",
+   "Bola redonda con cola hacia la izquierda",
+   "Núcleo blanco y denso"
+  ],
+  "status": "pendiente"
+ },
+ {
+  "id": "F02",
+  "file": "fx_fireball_v2.png",
+  "name": "Bola de fuego: 4 fotogramas en bucle",
+  "batch": 8,
+  "anchor": false,
+  "original": "nuevo (magia de fuego)",
+  "dest": "fx/fuego/fx_fireball.png",
+  "ask": "lienzo 1:1 (1024x1024); rejilla 2x2 de celdas de 48x48 píxeles a bloques de 10",
+  "post": {
+   "size": [
+    192,
+    48
+   ],
+   "mode": "index",
+   "fit": "fit",
+   "grid": [
+    2,
+    2
+   ],
+   "frames": 4,
+   "frame": [
+    48,
+    48
+   ]
+  },
+  "why": "Pieza en grises: el juego la colorea con la rampa del fuego (y con la de otro color si hace falta). Crece cuantos más enemigos atraviesa (la escala la pone el juego); al pasarse del límite explota con la explosión E03.",
+  "prompt": "This is game art for GreedIT, a dark-fantasy isometric action RPG that looks like a 1990s PC game (Diablo II, Ultima Online era): heavy blackened iron with rust and a few brass touches in the interface, a saturated natural world, and bold shapes that stay readable at a very small size. Draw a 4-frame LOOPING animation of the fireball from the attached keyframe, in a 2x2 grid: the core boils and the tail flickers and sheds embers, frame 4 flows back into frame 1. The ball stays the same size and in the same place in every cell. It must look like REAL hand-drawn FIRE, not a soft blob and not smoke: licking tongues of flame with sharp, curling tips that split and flicker upward, a #fafafa white-hot core at the base of each tongue, then #c8c8c8 and #969696, and #646464/#323232 only at the ragged tips and the loose embers that break off. Bold readable shapes, crisp edges. A 4-frame animation laid out as a 2-column x 2-row grid of equal cells, read left to right, top to bottom. Each cell is 48x48 art pixels. The effect stays centered on the same point in every cell and never crosses into a neighbouring cell. Leave the magenta background between cells (draw no grid lines). Pixel art drawn on an exact 96x96 art-pixel grid and shown enlarged: every art pixel is one solid square block of 10x10 image pixels, all blocks the same size and aligned to a single grid. Hard edges only: no anti-aliasing, no blur, no soft gradients, no glow halo, no noise, no 3D render or photo look. Draw it as a GREYSCALE HEAT MAP using ONLY these 5 greys: #323232 (outer edge, coolest), #646464, #969696, #c8c8c8 and #fafafa (white-hot core). The game recolors every grey into a color ramp (fire, lightning, gold, poison...) exactly like the attached grey_index.png: copy the technique of its left example. Brightest in the core, darker toward the tips and edges. Where two greys meet over a large area use a 2x2 checkerboard dither; otherwise hard steps. No outline, no black, no other colors. Background: one perfectly flat, solid magenta #FF00FF filling the whole image, with no shadow, gradient, texture or vignette on it. Nothing else in the image: no text, no letters, no labels, no watermark, no signature, no frame around the picture. Match the line quality, dithering and pixel size of the attached approved effect anchor. The attached keyframe is the brightest, biggest moment of this animation: reuse its exact shapes, pixel size and style, and build the other frames from it (growing in, then breaking apart and fading out by shrinking and getting darker).",
+  "refs": [
+   "reference/grey_index.png",
+   "reference/style_board.png",
+   "incoming/fx_star4_v2.png",
+   "incoming/fx_fireball_key_v2.png",
+   "reference/rayo/scene_base.png"
+  ],
+  "accept": [
+   "Rejilla de píxeles limpia: al reducirla no quedan píxeles a medias ni bordes suavizados",
+   "Fondo magenta plano (se quita entero con la llave de color, sin halo rosa)",
+   "Solo los 5 grises (tras el ajuste de paleta no cambia más de un 5 % de los píxeles)",
+   "Hace bucle",
+   "Mismo tamaño en los 4",
+   "Los 4 fotogramas están en su celda, del mismo tamaño y centrados en el mismo punto (no 'baila' al reproducirlo)"
+  ],
+  "status": "pendiente"
+ },
+ {
+  "id": "F03",
+  "file": "fx_eruption_v2.png",
+  "name": "Ascuas: llama que sale del suelo (4 fotogramas)",
+  "batch": 8,
+  "anchor": false,
+  "original": "nuevo (magia de fuego)",
+  "dest": "fx/fuego/fx_eruption.png",
+  "ask": "lienzo 3:4 (864x1184); rejilla 2x2 de celdas de 48x64 píxeles a bloques de 6",
+  "post": {
+   "size": [
+    192,
+    64
+   ],
+   "mode": "index",
+   "fit": "fit",
+   "keep_cell": true,
+   "pad": 0,
+   "grid": [
+    2,
+    2
+   ],
+   "frames": 4,
+   "frame": [
+    48,
+    64
+   ]
+  },
+  "why": "Pieza en grises: el juego la colorea con la rampa del fuego (y con la de otro color si hace falta). El hechizo Ascuas pone muchas en su zona, cada una a su ritmo.",
+  "prompt": "This is game art for GreedIT, a dark-fantasy isometric action RPG that looks like a 1990s PC game (Diablo II, Ultima Online era): heavy blackened iron with rust and a few brass touches in the interface, a saturated natural world, and bold shapes that stay readable at a very small size. Draw a 4-frame animation of a TONGUE OF FIRE ERUPTING FROM THE GROUND, in a 2x2 grid, its base always at the bottom center of the cell (the green mark in the guide): frame 1 a burst of sparks and a short flame breaking out of the ground, frame 2 a tall twisting pillar of flame (about 56 art pixels), frame 3 the pillar splitting into tongues and embers, frame 4 small dying flames and rising embers. It must look like REAL hand-drawn FIRE, not a soft blob and not smoke: licking tongues of flame with sharp, curling tips that split and flicker upward, a #fafafa white-hot core at the base of each tongue, then #c8c8c8 and #969696, and #646464/#323232 only at the ragged tips and the loose embers that break off. Bold readable shapes, crisp edges. The bright green #00FF00 marks in the attached guide image are ONLY guides for position and scale: never draw them, and never draw anything green. A 4-frame animation laid out as a 2-column x 2-row grid of equal cells, read left to right, top to bottom. Each cell is 48x64 art pixels. The effect stays centered on the same point in every cell and never crosses into a neighbouring cell. Leave the magenta background between cells (draw no grid lines). The grid fills the WHOLE image edge to edge with no outer margin (the image is cut into equal cells by position, so every cell must sit exactly in its slot). Pixel art drawn on an exact 96x128 art-pixel grid and shown enlarged: every art pixel is one solid square block of 6x6 image pixels, all blocks the same size and aligned to a single grid. Hard edges only: no anti-aliasing, no blur, no soft gradients, no glow halo, no noise, no 3D render or photo look. Draw it as a GREYSCALE HEAT MAP using ONLY these 5 greys: #323232 (outer edge, coolest), #646464, #969696, #c8c8c8 and #fafafa (white-hot core). The game recolors every grey into a color ramp (fire, lightning, gold, poison...) exactly like the attached grey_index.png: copy the technique of its left example. Brightest in the core, darker toward the tips and edges. Where two greys meet over a large area use a 2x2 checkerboard dither; otherwise hard steps. No outline, no black, no other colors. Background: one perfectly flat, solid magenta #FF00FF filling the whole image, with no shadow, gradient, texture or vignette on it. Nothing else in the image: no text, no letters, no labels, no watermark, no signature, no frame around the picture. Match the line quality, dithering and pixel size of the attached approved effect anchor.",
+  "refs": [
+   "reference/grey_index.png",
+   "reference/style_board.png",
+   "incoming/fx_star4_v2.png",
+   "reference/rayo/scene_base.png",
+   "reference/fuego/eruption_guide.png"
+  ],
+  "accept": [
+   "Rejilla de píxeles limpia: al reducirla no quedan píxeles a medias ni bordes suavizados",
+   "Fondo magenta plano (se quita entero con la llave de color, sin halo rosa)",
+   "Solo los 5 grises (tras el ajuste de paleta no cambia más de un 5 % de los píxeles)",
+   "La base está en el mismo sitio en los 4",
+   "Sube del suelo",
+   "Los 4 fotogramas están en su celda, del mismo tamaño y centrados en el mismo punto (no 'baila' al reproducirlo)"
+  ],
+  "status": "pendiente"
+ },
+ {
+  "id": "F04",
+  "file": "fx_scorch_v2.png",
+  "name": "Suelo quemado (ascuas, rastro de fuego, explosiones)",
+  "batch": 8,
+  "anchor": false,
+  "original": "nuevo (magia de fuego)",
+  "dest": "fx/fuego/fx_scorch.png",
+  "ask": "lienzo 1:1 (1024x1024); dibujo de 64x64 píxeles a bloques de 16",
+  "post": {
+   "size": [
+    64,
+    64
+   ],
+   "mode": "index",
+   "fit": "fit"
+  },
+  "why": "Calco en el suelo: los grises dicen cuándo aparece cada trozo.",
+  "prompt": "This is game art for GreedIT, a dark-fantasy isometric action RPG that looks like a 1990s PC game (Diablo II, Ultima Online era): heavy blackened iron with rust and a few brass touches in the interface, a saturated natural world, and bold shapes that stay readable at a very small size. Draw a patch of BURNT GROUND: an irregular blackened scorch with glowing cracks and a few smouldering embers. Use the greys as TIME, not as light: the center is #fafafa and the scorch gets darker toward its ragged edge, down to #323232 (the game spreads it outward from the center, then lets it cool down). Seen from directly above, lying flat on the ground (top-down, perfectly circular / symmetric, no perspective): the game squashes it into the isometric view by itself. Pixel art drawn on an exact 64x64 art-pixel grid and shown enlarged: every art pixel is one solid square block of 16x16 image pixels, all blocks the same size and aligned to a single grid. Hard edges only: no anti-aliasing, no blur, no soft gradients, no glow halo, no noise, no 3D render or photo look. Draw it as a GREYSCALE HEAT MAP using ONLY these 5 greys: #323232 (outer edge, coolest), #646464, #969696, #c8c8c8 and #fafafa (white-hot core). The game recolors every grey into a color ramp (fire, lightning, gold, poison...) exactly like the attached grey_index.png: copy the technique of its left example. Brightest in the core, darker toward the tips and edges. Where two greys meet over a large area use a 2x2 checkerboard dither; otherwise hard steps. No outline, no black, no other colors. Background: one perfectly flat, solid magenta #FF00FF filling the whole image, with no shadow, gradient, texture or vignette on it. Nothing else in the image: no text, no letters, no labels, no watermark, no signature, no frame around the picture. Match the line quality, dithering and pixel size of the attached approved effect anchor.",
+  "refs": [
+   "reference/grey_index.png",
+   "reference/style_board.png",
+   "incoming/fx_star4_v2.png",
+   "reference/rayo/scene_base.png"
+  ],
+  "accept": [
+   "Rejilla de píxeles limpia: al reducirla no quedan píxeles a medias ni bordes suavizados",
+   "Fondo magenta plano (se quita entero con la llave de color, sin halo rosa)",
+   "Solo los 5 grises (tras el ajuste de paleta no cambia más de un 5 % de los píxeles)",
+   "Del centro al borde va de claro a oscuro",
+   "No toca el borde"
+  ],
+  "status": "pendiente"
+ },
+ {
+  "id": "F05",
+  "file": "fx_furnace_v2.png",
+  "name": "Horno: círculo de calor en el suelo",
+  "batch": 8,
+  "anchor": false,
+  "original": "nuevo (magia de fuego)",
+  "dest": "fx/fuego/fx_furnace.png",
+  "ask": "lienzo 1:1 (1024x1024); dibujo de 128x128 píxeles a bloques de 8",
+  "post": {
+   "size": [
+    128,
+    128
+   ],
+   "mode": "index",
+   "fit": "fit"
+  },
+  "why": "Pieza en grises: el juego la colorea con la rampa del fuego (y con la de otro color si hace falta). Se tumba en el suelo y el juego lo hace latir mientras dura (tú y tus aliados corréis más, los enemigos van lentos y pierden vida).",
+  "prompt": "This is game art for GreedIT, a dark-fantasy isometric action RPG that looks like a 1990s PC game (Diablo II, Ultima Online era): heavy blackened iron with rust and a few brass touches in the interface, a saturated natural world, and bold shapes that stay readable at a very small size. Draw the ground circle of the FURNACE spell: a circle of radius 60 art pixels of red-hot ground, its rim a ring of molten cracks and short flame tongues pointing outward, and inside a web of glowing lava cracks over dark cooled crust. Here the greys ARE heat: #fafafa in the hottest cracks and the rim flames, #323232 in the cooled crust between the cracks. Seen from directly above, lying flat on the ground (top-down, perfectly circular / symmetric, no perspective): the game squashes it into the isometric view by itself. Pixel art drawn on an exact 128x128 art-pixel grid and shown enlarged: every art pixel is one solid square block of 8x8 image pixels, all blocks the same size and aligned to a single grid. Hard edges only: no anti-aliasing, no blur, no soft gradients, no glow halo, no noise, no 3D render or photo look. Draw it as a GREYSCALE HEAT MAP using ONLY these 5 greys: #323232 (outer edge, coolest), #646464, #969696, #c8c8c8 and #fafafa (white-hot core). The game recolors every grey into a color ramp (fire, lightning, gold, poison...) exactly like the attached grey_index.png: copy the technique of its left example. Brightest in the core, darker toward the tips and edges. Where two greys meet over a large area use a 2x2 checkerboard dither; otherwise hard steps. No outline, no black, no other colors. Background: one perfectly flat, solid magenta #FF00FF filling the whole image, with no shadow, gradient, texture or vignette on it. Nothing else in the image: no text, no letters, no labels, no watermark, no signature, no frame around the picture. Match the line quality, dithering and pixel size of the attached approved effect anchor.",
+  "refs": [
+   "reference/grey_index.png",
+   "reference/style_board.png",
+   "incoming/fx_star4_v2.png",
+   "reference/rayo/scene_base.png"
+  ],
+  "accept": [
+   "Rejilla de píxeles limpia: al reducirla no quedan píxeles a medias ni bordes suavizados",
+   "Fondo magenta plano (se quita entero con la llave de color, sin halo rosa)",
+   "Solo los 5 grises (tras el ajuste de paleta no cambia más de un 5 % de los píxeles)",
+   "Círculo perfecto visto desde arriba",
+   "Grietas de lava, no un disco liso"
+  ],
+  "status": "pendiente"
+ },
+ {
+  "id": "F06",
+  "file": "fx_aura_fire_lord_v2.png",
+  "name": "Aura de Lord of Fire (bufo): 4 fotogramas en bucle",
+  "batch": 8,
+  "anchor": false,
+  "original": "nuevo (magia de fuego)",
+  "dest": "fx/fuego/fx_aura_fire_lord.png",
+  "ask": "lienzo 21:9 (1536x672); rejilla 4x1 de celdas de 48x84 píxeles a bloques de 8",
+  "post": {
+   "size": [
+    192,
+    84
+   ],
+   "mode": "index",
+   "fit": "fit",
+   "keep_cell": true,
+   "pad": 0,
+   "grid": [
+    4,
+    1
+   ],
+   "frames": 4,
+   "frame": [
+    48,
+    84
+   ]
+  },
+  "why": "Pieza en grises: el juego la colorea con la rampa del fuego (y con la de otro color si hace falta). Va con el héroe mientras dura el bufo; deja detrás el rastro de fuego (llamas P11/F03 sobre el suelo quemado F04).",
+  "prompt": "This is game art for GreedIT, a dark-fantasy isometric action RPG that looks like a 1990s PC game (Diablo II, Ultima Online era): heavy blackened iron with rust and a few brass touches in the interface, a saturated natural world, and bold shapes that stay readable at a very small size. Draw a 4-frame LOOPING animation of the LORD OF FIRE aura, in 4 tall cells in one row: the character is WRAPPED IN FIRE and immune to harm. The dark green silhouette in the attached guide is where the character stands, at that exact size and place in every cell (leave the silhouette area magenta except where a flame passes in front of the body). Tall flame tongues rise around the whole body from the feet to above the head, a ring of fire licks around the feet, embers rise; the flames climb and change every frame, frame 4 flows back into frame 1. It must look like REAL hand-drawn FIRE, not a soft blob and not smoke: licking tongues of flame with sharp, curling tips that split and flicker upward, a #fafafa white-hot core at the base of each tongue, then #c8c8c8 and #969696, and #646464/#323232 only at the ragged tips and the loose embers that break off. Bold readable shapes, crisp edges. The bright green #00FF00 marks in the attached guide image are ONLY guides for position and scale: never draw them, and never draw anything green. A 4-frame animation laid out as a 4-column x 1-row grid of equal cells, read left to right, top to bottom. Each cell is 48x84 art pixels. The effect stays centered on the same point in every cell and never crosses into a neighbouring cell. Leave the magenta background between cells (draw no grid lines). The grid fills the WHOLE image edge to edge with no outer margin (the image is cut into equal cells by position, so every cell must sit exactly in its slot). Pixel art drawn on an exact 192x84 art-pixel grid and shown enlarged: every art pixel is one solid square block of 8x8 image pixels, all blocks the same size and aligned to a single grid. Hard edges only: no anti-aliasing, no blur, no soft gradients, no glow halo, no noise, no 3D render or photo look. Draw it as a GREYSCALE HEAT MAP using ONLY these 5 greys: #323232 (outer edge, coolest), #646464, #969696, #c8c8c8 and #fafafa (white-hot core). The game recolors every grey into a color ramp (fire, lightning, gold, poison...) exactly like the attached grey_index.png: copy the technique of its left example. Brightest in the core, darker toward the tips and edges. Where two greys meet over a large area use a 2x2 checkerboard dither; otherwise hard steps. No outline, no black, no other colors. Background: one perfectly flat, solid magenta #FF00FF filling the whole image, with no shadow, gradient, texture or vignette on it. Nothing else in the image: no text, no letters, no labels, no watermark, no signature, no frame around the picture. Match the line quality, dithering and pixel size of the attached approved effect anchor.",
+  "refs": [
+   "reference/grey_index.png",
+   "reference/style_board.png",
+   "incoming/fx_star4_v2.png",
+   "reference/rayo/scene_base.png",
+   "reference/rayo/aura_guide.png"
+  ],
+  "accept": [
+   "Rejilla de píxeles limpia: al reducirla no quedan píxeles a medias ni bordes suavizados",
+   "Fondo magenta plano (se quita entero con la llave de color, sin halo rosa)",
+   "Solo los 5 grises (tras el ajuste de paleta no cambia más de un 5 % de los píxeles)",
+   "El hueco del personaje coincide con la guía en los 4",
+   "Poderosa: el fuego lo envuelve entero",
+   "Los 4 fotogramas están en su celda, del mismo tamaño y centrados en el mismo punto (no 'baila' al reproducirlo)"
+  ],
+  "status": "pendiente"
+ },
+ {
+  "id": "F07",
+  "file": "fx_aura_burning_v2.png",
+  "name": "Enemigo ardiendo (estado quemado): 4 fotogramas en bucle",
+  "batch": 8,
+  "anchor": false,
+  "original": "nuevo (magia de fuego)",
+  "dest": "fx/fuego/fx_aura_burning.png",
+  "ask": "lienzo 21:9 (1536x672); rejilla 4x1 de celdas de 48x84 píxeles a bloques de 8",
+  "post": {
+   "size": [
+    192,
+    84
+   ],
+   "mode": "index",
+   "fit": "fit",
+   "keep_cell": true,
+   "pad": 0,
+   "grid": [
+    4,
+    1
+   ],
+   "frames": 4,
+   "frame": [
+    48,
+    84
+   ]
+  },
+  "why": "Pieza en grises: el juego la colorea con la rampa del fuego (y con la de otro color si hace falta). Se escala al tamaño de cada bicho. Junto con las ascuas F10 es el estado 'quemado' (el que se calcina).",
+  "prompt": "This is game art for GreedIT, a dark-fantasy isometric action RPG that looks like a 1990s PC game (Diablo II, Ultima Online era): heavy blackened iron with rust and a few brass touches in the interface, a saturated natural world, and bold shapes that stay readable at a very small size. Draw a 4-frame LOOPING animation of an enemy who is ON FIRE, in 4 tall cells in one row: the dark green silhouette in the attached guide is the body, at that exact size and place in every cell. Ragged flames cling to the body and lick upward from the shoulders, arms, back and legs (draw them over the silhouette area, the silhouette itself stays magenta), with thin smoke-like dark tips and embers flying off. Smaller and messier than a heroic aura: it hurts. It must look like REAL hand-drawn FIRE, not a soft blob and not smoke: licking tongues of flame with sharp, curling tips that split and flicker upward, a #fafafa white-hot core at the base of each tongue, then #c8c8c8 and #969696, and #646464/#323232 only at the ragged tips and the loose embers that break off. Bold readable shapes, crisp edges. The bright green #00FF00 marks in the attached guide image are ONLY guides for position and scale: never draw them, and never draw anything green. A 4-frame animation laid out as a 4-column x 1-row grid of equal cells, read left to right, top to bottom. Each cell is 48x84 art pixels. The effect stays centered on the same point in every cell and never crosses into a neighbouring cell. Leave the magenta background between cells (draw no grid lines). The grid fills the WHOLE image edge to edge with no outer margin (the image is cut into equal cells by position, so every cell must sit exactly in its slot). Pixel art drawn on an exact 192x84 art-pixel grid and shown enlarged: every art pixel is one solid square block of 8x8 image pixels, all blocks the same size and aligned to a single grid. Hard edges only: no anti-aliasing, no blur, no soft gradients, no glow halo, no noise, no 3D render or photo look. Draw it as a GREYSCALE HEAT MAP using ONLY these 5 greys: #323232 (outer edge, coolest), #646464, #969696, #c8c8c8 and #fafafa (white-hot core). The game recolors every grey into a color ramp (fire, lightning, gold, poison...) exactly like the attached grey_index.png: copy the technique of its left example. Brightest in the core, darker toward the tips and edges. Where two greys meet over a large area use a 2x2 checkerboard dither; otherwise hard steps. No outline, no black, no other colors. Background: one perfectly flat, solid magenta #FF00FF filling the whole image, with no shadow, gradient, texture or vignette on it. Nothing else in the image: no text, no letters, no labels, no watermark, no signature, no frame around the picture. Match the line quality, dithering and pixel size of the attached approved effect anchor.",
+  "refs": [
+   "reference/grey_index.png",
+   "reference/style_board.png",
+   "incoming/fx_star4_v2.png",
+   "reference/rayo/scene_base.png",
+   "reference/rayo/aura_guide.png"
+  ],
+  "accept": [
+   "Rejilla de píxeles limpia: al reducirla no quedan píxeles a medias ni bordes suavizados",
+   "Fondo magenta plano (se quita entero con la llave de color, sin halo rosa)",
+   "Solo los 5 grises (tras el ajuste de paleta no cambia más de un 5 % de los píxeles)",
+   "Las llamas van pegadas al cuerpo",
+   "Más pequeña y desordenada que F06",
+   "Los 4 fotogramas están en su celda, del mismo tamaño y centrados en el mismo punto (no 'baila' al reproducirlo)"
+  ],
+  "status": "pendiente"
+ },
+ {
+  "id": "F08",
+  "file": "fx_calcine_v2.png",
+  "name": "Calcinar: estallido (4 fotogramas)",
+  "batch": 8,
+  "anchor": false,
+  "original": "nuevo (magia de fuego)",
+  "dest": "fx/fuego/fx_calcine.png",
+  "ask": "lienzo 1:1 (1024x1024); rejilla 2x2 de celdas de 32x32 píxeles a bloques de 16",
+  "post": {
+   "size": [
+    128,
+    32
+   ],
+   "mode": "index",
+   "fit": "fit",
+   "grid": [
+    2,
+    2
+   ],
+   "frames": 4,
+   "frame": [
+    32,
+    32
+   ]
+  },
+  "why": "Pieza en grises: el juego la colorea con la rampa del fuego (y con la de otro color si hace falta).",
+  "prompt": "This is game art for GreedIT, a dark-fantasy isometric action RPG that looks like a 1990s PC game (Diablo II, Ultima Online era): heavy blackened iron with rust and a few brass touches in the interface, a saturated natural world, and bold shapes that stay readable at a very small size. Draw a 4-frame animation of a CALCINE burst (an enemy that was already burning gets hit by fire again), in a 2x2 grid: frame 1 a white-hot flash, frame 2 a jagged burst of flame and sparks, frame 3 the flames breaking into flying embers and flakes of ash, frame 4 drifting ash and a couple of embers. It must look like REAL hand-drawn FIRE, not a soft blob and not smoke: licking tongues of flame with sharp, curling tips that split and flicker upward, a #fafafa white-hot core at the base of each tongue, then #c8c8c8 and #969696, and #646464/#323232 only at the ragged tips and the loose embers that break off. Bold readable shapes, crisp edges. A 4-frame animation laid out as a 2-column x 2-row grid of equal cells, read left to right, top to bottom. Each cell is 32x32 art pixels. The effect stays centered on the same point in every cell and never crosses into a neighbouring cell. Leave the magenta background between cells (draw no grid lines). Pixel art drawn on an exact 64x64 art-pixel grid and shown enlarged: every art pixel is one solid square block of 16x16 image pixels, all blocks the same size and aligned to a single grid. Hard edges only: no anti-aliasing, no blur, no soft gradients, no glow halo, no noise, no 3D render or photo look. Draw it as a GREYSCALE HEAT MAP using ONLY these 5 greys: #323232 (outer edge, coolest), #646464, #969696, #c8c8c8 and #fafafa (white-hot core). The game recolors every grey into a color ramp (fire, lightning, gold, poison...) exactly like the attached grey_index.png: copy the technique of its left example. Brightest in the core, darker toward the tips and edges. Where two greys meet over a large area use a 2x2 checkerboard dither; otherwise hard steps. No outline, no black, no other colors. Background: one perfectly flat, solid magenta #FF00FF filling the whole image, with no shadow, gradient, texture or vignette on it. Nothing else in the image: no text, no letters, no labels, no watermark, no signature, no frame around the picture. Match the line quality, dithering and pixel size of the attached approved effect anchor.",
+  "refs": [
+   "reference/grey_index.png",
+   "reference/style_board.png",
+   "incoming/fx_star4_v2.png",
+   "reference/rayo/scene_base.png"
+  ],
+  "accept": [
+   "Rejilla de píxeles limpia: al reducirla no quedan píxeles a medias ni bordes suavizados",
+   "Fondo magenta plano (se quita entero con la llave de color, sin halo rosa)",
+   "Solo los 5 grises (tras el ajuste de paleta no cambia más de un 5 % de los píxeles)",
+   "Explota desde el centro",
+   "Acaba en ceniza",
+   "Los 4 fotogramas están en su celda, del mismo tamaño y centrados en el mismo punto (no 'baila' al reproducirlo)"
+  ],
+  "status": "pendiente"
+ },
+ {
+  "id": "F09",
+  "file": "fx_trail_fire_v2.png",
+  "name": "Estela del arma imbuida de fuego (Queen of Fire)",
+  "batch": 8,
+  "anchor": false,
+  "original": "src/combat/fx/shaders/fx_trail.gdshader",
+  "dest": "fx/fuego/fx_trail_fire.png",
+  "ask": "lienzo 21:9 (1536x672); dibujo de 128x16 píxeles a bloques de 11",
+  "post": {
+   "size": [
+    128,
+    16
+   ],
+   "mode": "index",
+   "fit": "fit"
+  },
+  "why": "Como E07: la estela sigue siendo código y esta textura le da el trazo de fuego.",
+  "prompt": "This is game art for GreedIT, a dark-fantasy isometric action RPG that looks like a 1990s PC game (Diablo II, Ultima Online era): heavy blackened iron with rust and a few brass touches in the interface, a saturated natural world, and bold shapes that stay readable at a very small size. Draw a horizontal texture strip for the swing trail of a weapon wrapped in fire: the RIGHT end the newest part (white-hot, dense, the full 16 rows), and toward the LEFT the trail breaks into flame tongues curling UPWARD and loose embers until it vanishes at the left end. It must look like REAL hand-drawn FIRE, not a soft blob and not smoke: licking tongues of flame with sharp, curling tips that split and flicker upward, a #fafafa white-hot core at the base of each tongue, then #c8c8c8 and #969696, and #646464/#323232 only at the ragged tips and the loose embers that break off. Bold readable shapes, crisp edges. Pixel art drawn on an exact 128x16 art-pixel grid and shown enlarged: every art pixel is one solid square block of 11x11 image pixels, all blocks the same size and aligned to a single grid. Hard edges only: no anti-aliasing, no blur, no soft gradients, no glow halo, no noise, no 3D render or photo look. Draw it as a GREYSCALE HEAT MAP using ONLY these 5 greys: #323232 (outer edge, coolest), #646464, #969696, #c8c8c8 and #fafafa (white-hot core). The game recolors every grey into a color ramp (fire, lightning, gold, poison...) exactly like the attached grey_index.png: copy the technique of its left example. Brightest in the core, darker toward the tips and edges. Where two greys meet over a large area use a 2x2 checkerboard dither; otherwise hard steps. No outline, no black, no other colors. Background: one perfectly flat, solid magenta #FF00FF filling the whole image, with no shadow, gradient, texture or vignette on it. Nothing else in the image: no text, no letters, no labels, no watermark, no signature, no frame around the picture. Match the line quality, dithering and pixel size of the attached approved effect anchor.",
+  "refs": [
+   "reference/grey_index.png",
+   "reference/style_board.png",
+   "incoming/fx_star4_v2.png",
+   "reference/rayo/scene_base.png"
+  ],
+  "accept": [
+   "Rejilla de píxeles limpia: al reducirla no quedan píxeles a medias ni bordes suavizados",
+   "Fondo magenta plano (se quita entero con la llave de color, sin halo rosa)",
+   "Solo los 5 grises (tras el ajuste de paleta no cambia más de un 5 % de los píxeles)",
+   "Derecha clara y llena, izquierda rota en lenguas",
+   "Se lee bien estirada x4 en horizontal"
+  ],
+  "status": "pendiente"
+ },
+ {
+  "id": "F10",
+  "file": "fx_embers_v2.png",
+  "name": "Ascuas y ceniza: 12 variantes",
+  "batch": 8,
+  "anchor": false,
+  "original": "nuevo (magia de fuego)",
+  "dest": "fx/fuego/fx_embers.png",
+  "ask": "lienzo 4:3 (1184x864); rejilla 4x3 de celdas de 16x16 píxeles a bloques de 18",
+  "post": {
+   "size": [
+    192,
+    16
+   ],
+   "mode": "index",
+   "fit": "fit",
+   "keep_cell": true,
+   "pad": 0,
+   "grid": [
+    4,
+    3
+   ],
+   "frames": 12,
+   "frame": [
+    16,
+    16
+   ]
+  },
+  "why": "Sprite suelto en grises: lo usan las CPUParticles3D actuales (cuadrado que mira a la cámara) y el shader lo colorea con la rampa del efecto. Un dibujo vale para todos los colores; el movimiento sigue en Godot, que es más limpio que animarlo a mano. Salen del arma imbuida, de los quemados, del aura y de las explosiones.",
+  "prompt": "This is game art for GreedIT, a dark-fantasy isometric action RPG that looks like a 1990s PC game (Diablo II, Ultima Online era): heavy blackened iron with rust and a few brass touches in the interface, a saturated natural world, and bold shapes that stay readable at a very small size. Draw TWELVE different tiny fire particles, each in its own 16x16 cell: glowing embers (2-4 art pixels), sparks with a short tail, flakes of ash, tiny flame tongues, little curls of hot smoke. It must look like REAL hand-drawn FIRE, not a soft blob and not smoke: licking tongues of flame with sharp, curling tips that split and flicker upward, a #fafafa white-hot core at the base of each tongue, then #c8c8c8 and #969696, and #646464/#323232 only at the ragged tips and the loose embers that break off. Bold readable shapes, crisp edges. 12 separate variants (not an animation) laid out as a 4-column x 3-row grid of equal cells, read left to right, top to bottom. Each cell is 16x16 art pixels. The effect stays centered on the same point in every cell and never crosses into a neighbouring cell. Leave the magenta background between cells (draw no grid lines). The grid fills the WHOLE image edge to edge with no outer margin (the image is cut into equal cells by position, so every cell must sit exactly in its slot). Pixel art drawn on an exact 64x48 art-pixel grid and shown enlarged: every art pixel is one solid square block of 18x18 image pixels, all blocks the same size and aligned to a single grid. Hard edges only: no anti-aliasing, no blur, no soft gradients, no glow halo, no noise, no 3D render or photo look. Draw it as a GREYSCALE HEAT MAP using ONLY these 5 greys: #323232 (outer edge, coolest), #646464, #969696, #c8c8c8 and #fafafa (white-hot core). The game recolors every grey into a color ramp (fire, lightning, gold, poison...) exactly like the attached grey_index.png: copy the technique of its left example. Brightest in the core, darker toward the tips and edges. Where two greys meet over a large area use a 2x2 checkerboard dither; otherwise hard steps. No outline, no black, no other colors. Background: one perfectly flat, solid magenta #FF00FF filling the whole image, with no shadow, gradient, texture or vignette on it. Nothing else in the image: no text, no letters, no labels, no watermark, no signature, no frame around the picture. Match the line quality, dithering and pixel size of the attached approved effect anchor.",
+  "refs": [
+   "reference/grey_index.png",
+   "reference/style_board.png",
+   "incoming/fx_star4_v2.png",
+   "reference/rayo/scene_base.png"
+  ],
+  "accept": [
+   "Rejilla de píxeles limpia: al reducirla no quedan píxeles a medias ni bordes suavizados",
+   "Fondo magenta plano (se quita entero con la llave de color, sin halo rosa)",
+   "Solo los 5 grises (tras el ajuste de paleta no cambia más de un 5 % de los píxeles)",
+   "12 formas distintas",
+   "Pequeñas y legibles",
+   "Los 12 fotogramas están en su celda, del mismo tamaño y centrados en el mismo punto (no 'baila' al reproducirlo)"
+  ],
+  "status": "pendiente"
+ },
+ {
+  "id": "F11k",
+  "file": "fx_hand_fire_key_v2.png",
+  "name": "Fuego en la mano: fotograma clave",
+  "batch": 8,
+  "anchor": false,
+  "original": "nuevo (magia de fuego)",
+  "dest": "fx/fuego/fx_hand_fire_key.png",
+  "ask": "lienzo 1:1 (1024x1024); dibujo de 32x32 píxeles a bloques de 28",
+  "post": {
+   "size": [
+    32,
+    32
+   ],
+   "mode": "index",
+   "fit": "fit"
+  },
+  "why": "Fotograma clave primero.",
+  "prompt": "This is game art for GreedIT, a dark-fantasy isometric action RPG that looks like a 1990s PC game (Diablo II, Ultima Online era): heavy blackened iron with rust and a few brass touches in the interface, a saturated natural world, and bold shapes that stay readable at a very small size. Draw a ball of FIRE held in the hand while casting: a round white-hot core about 12 art pixels across with flame tongues swirling around it and rising above it, and a few embers. It must look like REAL hand-drawn FIRE, not a soft blob and not smoke: licking tongues of flame with sharp, curling tips that split and flicker upward, a #fafafa white-hot core at the base of each tongue, then #c8c8c8 and #969696, and #646464/#323232 only at the ragged tips and the loose embers that break off. Bold readable shapes, crisp edges. Pixel art drawn on an exact 32x32 art-pixel grid and shown enlarged: every art pixel is one solid square block of 28x28 image pixels, all blocks the same size and aligned to a single grid. Hard edges only: no anti-aliasing, no blur, no soft gradients, no glow halo, no noise, no 3D render or photo look. Draw it as a GREYSCALE HEAT MAP using ONLY these 5 greys: #323232 (outer edge, coolest), #646464, #969696, #c8c8c8 and #fafafa (white-hot core). The game recolors every grey into a color ramp (fire, lightning, gold, poison...) exactly like the attached grey_index.png: copy the technique of its left example. Brightest in the core, darker toward the tips and edges. Where two greys meet over a large area use a 2x2 checkerboard dither; otherwise hard steps. No outline, no black, no other colors. Background: one perfectly flat, solid magenta #FF00FF filling the whole image, with no shadow, gradient, texture or vignette on it. Nothing else in the image: no text, no letters, no labels, no watermark, no signature, no frame around the picture. Match the line quality, dithering and pixel size of the attached approved effect anchor.",
+  "refs": [
+   "reference/grey_index.png",
+   "reference/style_board.png",
+   "incoming/fx_star4_v2.png",
+   "reference/rayo/scene_base.png"
+  ],
+  "accept": [
+   "Rejilla de píxeles limpia: al reducirla no quedan píxeles a medias ni bordes suavizados",
+   "Fondo magenta plano (se quita entero con la llave de color, sin halo rosa)",
+   "Solo los 5 grises (tras el ajuste de paleta no cambia más de un 5 % de los píxeles)",
+   "Bola de fuego con lenguas hacia arriba"
+  ],
+  "status": "pendiente"
+ },
+ {
+  "id": "F11",
+  "file": "fx_hand_fire_v2.png",
+  "name": "Fuego en la mano: 4 fotogramas en bucle",
+  "batch": 8,
+  "anchor": false,
+  "original": "nuevo (magia de fuego)",
+  "dest": "fx/fuego/fx_hand_fire.png",
+  "ask": "lienzo 1:1 (1024x1024); rejilla 2x2 de celdas de 32x32 píxeles a bloques de 16",
+  "post": {
+   "size": [
+    128,
+    32
+   ],
+   "mode": "index",
+   "fit": "fit",
+   "grid": [
+    2,
+    2
+   ],
+   "frames": 4,
+   "frame": [
+    32,
+    32
+   ]
+  },
+  "why": "Tira de fotogramas: en los momentos grandes compensa una animación dibujada. Primero el fotograma clave y luego la tira con él de referencia; se reproduce sobre un cuadrado que mira a la cámara y se colorea con la rampa del efecto. Va pegada a la mano mientras lanzas.",
+  "prompt": "This is game art for GreedIT, a dark-fantasy isometric action RPG that looks like a 1990s PC game (Diablo II, Ultima Online era): heavy blackened iron with rust and a few brass touches in the interface, a saturated natural world, and bold shapes that stay readable at a very small size. Draw a 4-frame LOOPING animation of the fire in the hand from the attached keyframe, in a 2x2 grid: the tongues swirl and rise, frame 4 flows back into frame 1. Same size in every frame. It must look like REAL hand-drawn FIRE, not a soft blob and not smoke: licking tongues of flame with sharp, curling tips that split and flicker upward, a #fafafa white-hot core at the base of each tongue, then #c8c8c8 and #969696, and #646464/#323232 only at the ragged tips and the loose embers that break off. Bold readable shapes, crisp edges. A 4-frame animation laid out as a 2-column x 2-row grid of equal cells, read left to right, top to bottom. Each cell is 32x32 art pixels. The effect stays centered on the same point in every cell and never crosses into a neighbouring cell. Leave the magenta background between cells (draw no grid lines). Pixel art drawn on an exact 64x64 art-pixel grid and shown enlarged: every art pixel is one solid square block of 16x16 image pixels, all blocks the same size and aligned to a single grid. Hard edges only: no anti-aliasing, no blur, no soft gradients, no glow halo, no noise, no 3D render or photo look. Draw it as a GREYSCALE HEAT MAP using ONLY these 5 greys: #323232 (outer edge, coolest), #646464, #969696, #c8c8c8 and #fafafa (white-hot core). The game recolors every grey into a color ramp (fire, lightning, gold, poison...) exactly like the attached grey_index.png: copy the technique of its left example. Brightest in the core, darker toward the tips and edges. Where two greys meet over a large area use a 2x2 checkerboard dither; otherwise hard steps. No outline, no black, no other colors. Background: one perfectly flat, solid magenta #FF00FF filling the whole image, with no shadow, gradient, texture or vignette on it. Nothing else in the image: no text, no letters, no labels, no watermark, no signature, no frame around the picture. Match the line quality, dithering and pixel size of the attached approved effect anchor. The attached keyframe is the brightest, biggest moment of this animation: reuse its exact shapes, pixel size and style, and build the other frames from it (growing in, then breaking apart and fading out by shrinking and getting darker).",
+  "refs": [
+   "reference/grey_index.png",
+   "reference/style_board.png",
+   "incoming/fx_star4_v2.png",
+   "incoming/fx_hand_fire_key_v2.png",
+   "reference/rayo/scene_base.png"
+  ],
+  "accept": [
+   "Rejilla de píxeles limpia: al reducirla no quedan píxeles a medias ni bordes suavizados",
+   "Fondo magenta plano (se quita entero con la llave de color, sin halo rosa)",
+   "Solo los 5 grises (tras el ajuste de paleta no cambia más de un 5 % de los píxeles)",
+   "Hace bucle",
+   "Mismo tamaño en los 4",
+   "Los 4 fotogramas están en su celda, del mismo tamaño y centrados en el mismo punto (no 'baila' al reproducirlo)"
+  ],
+  "status": "pendiente"
+ },
+ {
+  "id": "FI01",
+  "file": "icon_spell_fire_lord_v2.png",
+  "name": "Icono: Lord of Fire (bufo)",
+  "batch": 8,
+  "anchor": true,
+  "original": "nuevo (hechizo de fuego)",
+  "dest": "ui/icons/spells/icon_spell_fire_lord.png",
+  "ask": "lienzo 1:1 (1024x1024); dibujo de 16x16 píxeles a bloques de 56 (el juego lo pone a 48x48, x3)",
+  "post": {
+   "size": [
+    48,
+    48
+   ],
+   "mode": "icon",
+   "fit": "fill",
+   "art": [
+    16,
+    16
+   ]
+  },
+  "prompt": "This is game art for GreedIT, a dark-fantasy isometric action RPG that looks like a 1990s PC game (Diablo II, Ultima Online era): heavy blackened iron with rust and a few brass touches in the interface, a saturated natural world, and bold shapes that stay readable at a very small size. Draw a spell icon for LORD OF FIRE, a buff that wraps the caster in fire, makes him immune and leaves a trail of flames: a spiky crown made of flame tongues on a small blazing ring of fire. Centered, using about 14 of the 16 art pixels in each direction, readable at a glance. Pixel art drawn on an exact 16x16 art-pixel grid and shown enlarged: every art pixel is one solid square block of 56x56 image pixels, all blocks the same size and aligned to a single grid. Hard edges only: no anti-aliasing, no blur, no soft gradients, no glow halo, no noise, no 3D render or photo look. Use ONLY these colors: outline #090807; steel #1a1918 #2d2a27 #4a4540 #736b61 #aaa194 plus the highlight #d5e6f4; leather/wood #1e120a #3a2414 #5b3a20 #81572f #ad8150; fire #3a0c05 #7a1d08 #c2410e #f2861f #ffd36b; brass #2a1f10 #4a3619 #735626 #a07c3b #cfad66. 5-tone ramps, light from the top-left, a 1-art-pixel #090807 outline around the whole silhouette, no anti-aliasing against the background. Background: one perfectly flat, solid magenta #FF00FF filling the whole image, with no shadow, gradient, texture or vignette on it. Nothing else in the image: no text, no letters, no labels, no watermark, no signature, no frame around the picture. Same family as the attached lightning spell icon (Lord of Thunder): same outline, same 5-tone shading, same chunky pixel size; this school uses its own color ramp.",
+  "refs": [
+   "reference/style_board.png",
+   "reference/palette.png",
+   "reference/upscaled/fireball_x16.png",
+   "reference/upscaled/shield_round_x16.png",
+   "reference/upscaled/fire_bolt_x16.png",
+   "incoming/icon_spell_lord_thunder_v2.png"
+  ],
+  "accept": [
+   "Rejilla de píxeles limpia: al reducirla no quedan píxeles a medias ni bordes suavizados",
+   "Fondo magenta plano (se quita entero con la llave de color, sin halo rosa)",
+   "16x16 exactos (x3 = 48x48)",
+   "Se entiende qué hace a 48x48",
+   "Contorno #090807 de 1 px",
+   "Del mismo juego que los iconos del rayo y que los otros cinco"
+  ],
+  "status": "pendiente"
+ },
+ {
+  "id": "FI02",
+  "file": "icon_spell_fire_queen_v2.png",
+  "name": "Icono: Queen of Fire (imbuir el arma)",
+  "batch": 8,
+  "anchor": false,
+  "original": "nuevo (hechizo de fuego)",
+  "dest": "ui/icons/spells/icon_spell_fire_queen.png",
+  "ask": "lienzo 1:1 (1024x1024); dibujo de 16x16 píxeles a bloques de 56 (el juego lo pone a 48x48, x3)",
+  "post": {
+   "size": [
+    48,
+    48
+   ],
+   "mode": "icon",
+   "fit": "fill",
+   "art": [
+    16,
+    16
+   ]
+  },
+  "prompt": "This is game art for GreedIT, a dark-fantasy isometric action RPG that looks like a 1990s PC game (Diablo II, Ultima Online era): heavy blackened iron with rust and a few brass touches in the interface, a saturated natural world, and bold shapes that stay readable at a very small size. Draw a spell icon for QUEEN OF FIRE, the weapons burn and enemies they kill explode: a steel sword pointing up with its blade wrapped in flames and a small burst of fire at the tip. Centered, using about 14 of the 16 art pixels in each direction, readable at a glance. Pixel art drawn on an exact 16x16 art-pixel grid and shown enlarged: every art pixel is one solid square block of 56x56 image pixels, all blocks the same size and aligned to a single grid. Hard edges only: no anti-aliasing, no blur, no soft gradients, no glow halo, no noise, no 3D render or photo look. Use ONLY these colors: outline #090807; steel #1a1918 #2d2a27 #4a4540 #736b61 #aaa194 plus the highlight #d5e6f4; leather/wood #1e120a #3a2414 #5b3a20 #81572f #ad8150; fire #3a0c05 #7a1d08 #c2410e #f2861f #ffd36b; brass #2a1f10 #4a3619 #735626 #a07c3b #cfad66. 5-tone ramps, light from the top-left, a 1-art-pixel #090807 outline around the whole silhouette, no anti-aliasing against the background. Background: one perfectly flat, solid magenta #FF00FF filling the whole image, with no shadow, gradient, texture or vignette on it. Nothing else in the image: no text, no letters, no labels, no watermark, no signature, no frame around the picture. Same family as the attached lightning spell icon (Lord of Thunder): same outline, same 5-tone shading, same chunky pixel size; this school uses its own color ramp. Same style as the attached approved first icon of this school: these six icons are one set.",
+  "refs": [
+   "reference/style_board.png",
+   "reference/palette.png",
+   "reference/upscaled/fireball_x16.png",
+   "reference/upscaled/shield_round_x16.png",
+   "reference/upscaled/fire_bolt_x16.png",
+   "incoming/icon_spell_lord_thunder_v2.png",
+   "incoming/icon_spell_fire_lord_v2.png"
+  ],
+  "accept": [
+   "Rejilla de píxeles limpia: al reducirla no quedan píxeles a medias ni bordes suavizados",
+   "Fondo magenta plano (se quita entero con la llave de color, sin halo rosa)",
+   "16x16 exactos (x3 = 48x48)",
+   "Se entiende qué hace a 48x48",
+   "Contorno #090807 de 1 px",
+   "Del mismo juego que los iconos del rayo y que los otros cinco"
+  ],
+  "status": "pendiente"
+ },
+ {
+  "id": "FI03",
+  "file": "icon_spell_flame_jet_v2.png",
+  "name": "Icono: Llamarada (clic izquierdo)",
+  "batch": 8,
+  "anchor": false,
+  "original": "nuevo (hechizo de fuego)",
+  "dest": "ui/icons/spells/icon_spell_flame_jet.png",
+  "ask": "lienzo 1:1 (1024x1024); dibujo de 16x16 píxeles a bloques de 56 (el juego lo pone a 48x48, x3)",
+  "post": {
+   "size": [
+    48,
+    48
+   ],
+   "mode": "icon",
+   "fit": "fill",
+   "art": [
+    16,
+    16
+   ]
+  },
+  "prompt": "This is game art for GreedIT, a dark-fantasy isometric action RPG that looks like a 1990s PC game (Diablo II, Ultima Online era): heavy blackened iron with rust and a few brass touches in the interface, a saturated natural world, and bold shapes that stay readable at a very small size. Draw a spell icon for FLAMETHROWER, a blast of fire pouring forward from an open hand: a widening cone of flame shooting from the bottom-left to the top-right. Centered, using about 14 of the 16 art pixels in each direction, readable at a glance. Pixel art drawn on an exact 16x16 art-pixel grid and shown enlarged: every art pixel is one solid square block of 56x56 image pixels, all blocks the same size and aligned to a single grid. Hard edges only: no anti-aliasing, no blur, no soft gradients, no glow halo, no noise, no 3D render or photo look. Use ONLY these colors: outline #090807; steel #1a1918 #2d2a27 #4a4540 #736b61 #aaa194 plus the highlight #d5e6f4; leather/wood #1e120a #3a2414 #5b3a20 #81572f #ad8150; fire #3a0c05 #7a1d08 #c2410e #f2861f #ffd36b; brass #2a1f10 #4a3619 #735626 #a07c3b #cfad66. 5-tone ramps, light from the top-left, a 1-art-pixel #090807 outline around the whole silhouette, no anti-aliasing against the background. Background: one perfectly flat, solid magenta #FF00FF filling the whole image, with no shadow, gradient, texture or vignette on it. Nothing else in the image: no text, no letters, no labels, no watermark, no signature, no frame around the picture. Same family as the attached lightning spell icon (Lord of Thunder): same outline, same 5-tone shading, same chunky pixel size; this school uses its own color ramp. Same style as the attached approved first icon of this school: these six icons are one set.",
+  "refs": [
+   "reference/style_board.png",
+   "reference/palette.png",
+   "reference/upscaled/fireball_x16.png",
+   "reference/upscaled/shield_round_x16.png",
+   "reference/upscaled/fire_bolt_x16.png",
+   "incoming/icon_spell_lord_thunder_v2.png",
+   "incoming/icon_spell_fire_lord_v2.png"
+  ],
+  "accept": [
+   "Rejilla de píxeles limpia: al reducirla no quedan píxeles a medias ni bordes suavizados",
+   "Fondo magenta plano (se quita entero con la llave de color, sin halo rosa)",
+   "16x16 exactos (x3 = 48x48)",
+   "Se entiende qué hace a 48x48",
+   "Contorno #090807 de 1 px",
+   "Del mismo juego que los iconos del rayo y que los otros cinco"
+  ],
+  "status": "pendiente"
+ },
+ {
+  "id": "FI04",
+  "file": "icon_spell_fireball_v2.png",
+  "name": "Icono: Bola de fuego (clic derecho)",
+  "batch": 8,
+  "anchor": false,
+  "original": "nuevo (hechizo de fuego)",
+  "dest": "ui/icons/spells/icon_spell_fireball.png",
+  "ask": "lienzo 1:1 (1024x1024); dibujo de 16x16 píxeles a bloques de 56 (el juego lo pone a 48x48, x3)",
+  "post": {
+   "size": [
+    48,
+    48
+   ],
+   "mode": "icon",
+   "fit": "fill",
+   "art": [
+    16,
+    16
+   ]
+  },
+  "prompt": "This is game art for GreedIT, a dark-fantasy isometric action RPG that looks like a 1990s PC game (Diablo II, Ultima Online era): heavy blackened iron with rust and a few brass touches in the interface, a saturated natural world, and bold shapes that stay readable at a very small size. Draw a spell icon for FIREBALL that grows as it passes through enemies: a big round fireball flying to the top-right with a flaming tail, and a smaller one behind it. Centered, using about 14 of the 16 art pixels in each direction, readable at a glance. Pixel art drawn on an exact 16x16 art-pixel grid and shown enlarged: every art pixel is one solid square block of 56x56 image pixels, all blocks the same size and aligned to a single grid. Hard edges only: no anti-aliasing, no blur, no soft gradients, no glow halo, no noise, no 3D render or photo look. Use ONLY these colors: outline #090807; steel #1a1918 #2d2a27 #4a4540 #736b61 #aaa194 plus the highlight #d5e6f4; leather/wood #1e120a #3a2414 #5b3a20 #81572f #ad8150; fire #3a0c05 #7a1d08 #c2410e #f2861f #ffd36b; brass #2a1f10 #4a3619 #735626 #a07c3b #cfad66. 5-tone ramps, light from the top-left, a 1-art-pixel #090807 outline around the whole silhouette, no anti-aliasing against the background. Background: one perfectly flat, solid magenta #FF00FF filling the whole image, with no shadow, gradient, texture or vignette on it. Nothing else in the image: no text, no letters, no labels, no watermark, no signature, no frame around the picture. Same family as the attached lightning spell icon (Lord of Thunder): same outline, same 5-tone shading, same chunky pixel size; this school uses its own color ramp. Same style as the attached approved first icon of this school: these six icons are one set.",
+  "refs": [
+   "reference/style_board.png",
+   "reference/palette.png",
+   "reference/upscaled/fireball_x16.png",
+   "reference/upscaled/shield_round_x16.png",
+   "reference/upscaled/fire_bolt_x16.png",
+   "incoming/icon_spell_lord_thunder_v2.png",
+   "incoming/icon_spell_fire_lord_v2.png"
+  ],
+  "accept": [
+   "Rejilla de píxeles limpia: al reducirla no quedan píxeles a medias ni bordes suavizados",
+   "Fondo magenta plano (se quita entero con la llave de color, sin halo rosa)",
+   "16x16 exactos (x3 = 48x48)",
+   "Se entiende qué hace a 48x48",
+   "Contorno #090807 de 1 px",
+   "Del mismo juego que los iconos del rayo y que los otros cinco"
+  ],
+  "status": "pendiente"
+ },
+ {
+  "id": "FI05",
+  "file": "icon_spell_embers_v2.png",
+  "name": "Icono: Ascuas (llamas del suelo)",
+  "batch": 8,
+  "anchor": false,
+  "original": "nuevo (hechizo de fuego)",
+  "dest": "ui/icons/spells/icon_spell_embers.png",
+  "ask": "lienzo 1:1 (1024x1024); dibujo de 16x16 píxeles a bloques de 56 (el juego lo pone a 48x48, x3)",
+  "post": {
+   "size": [
+    48,
+    48
+   ],
+   "mode": "icon",
+   "fit": "fill",
+   "art": [
+    16,
+    16
+   ]
+  },
+  "prompt": "This is game art for GreedIT, a dark-fantasy isometric action RPG that looks like a 1990s PC game (Diablo II, Ultima Online era): heavy blackened iron with rust and a few brass touches in the interface, a saturated natural world, and bold shapes that stay readable at a very small size. Draw a spell icon for EMBERS, tongues of flame erupting from the ground: three flames bursting up from a cracked glowing patch of ground. Centered, using about 14 of the 16 art pixels in each direction, readable at a glance. Pixel art drawn on an exact 16x16 art-pixel grid and shown enlarged: every art pixel is one solid square block of 56x56 image pixels, all blocks the same size and aligned to a single grid. Hard edges only: no anti-aliasing, no blur, no soft gradients, no glow halo, no noise, no 3D render or photo look. Use ONLY these colors: outline #090807; steel #1a1918 #2d2a27 #4a4540 #736b61 #aaa194 plus the highlight #d5e6f4; leather/wood #1e120a #3a2414 #5b3a20 #81572f #ad8150; fire #3a0c05 #7a1d08 #c2410e #f2861f #ffd36b; brass #2a1f10 #4a3619 #735626 #a07c3b #cfad66. 5-tone ramps, light from the top-left, a 1-art-pixel #090807 outline around the whole silhouette, no anti-aliasing against the background. Background: one perfectly flat, solid magenta #FF00FF filling the whole image, with no shadow, gradient, texture or vignette on it. Nothing else in the image: no text, no letters, no labels, no watermark, no signature, no frame around the picture. Same family as the attached lightning spell icon (Lord of Thunder): same outline, same 5-tone shading, same chunky pixel size; this school uses its own color ramp. Same style as the attached approved first icon of this school: these six icons are one set.",
+  "refs": [
+   "reference/style_board.png",
+   "reference/palette.png",
+   "reference/upscaled/fireball_x16.png",
+   "reference/upscaled/shield_round_x16.png",
+   "reference/upscaled/fire_bolt_x16.png",
+   "incoming/icon_spell_lord_thunder_v2.png",
+   "incoming/icon_spell_fire_lord_v2.png"
+  ],
+  "accept": [
+   "Rejilla de píxeles limpia: al reducirla no quedan píxeles a medias ni bordes suavizados",
+   "Fondo magenta plano (se quita entero con la llave de color, sin halo rosa)",
+   "16x16 exactos (x3 = 48x48)",
+   "Se entiende qué hace a 48x48",
+   "Contorno #090807 de 1 px",
+   "Del mismo juego que los iconos del rayo y que los otros cinco"
+  ],
+  "status": "pendiente"
+ },
+ {
+  "id": "FI06",
+  "file": "icon_spell_furnace_v2.png",
+  "name": "Icono: Horno (zona de calor)",
+  "batch": 8,
+  "anchor": false,
+  "original": "nuevo (hechizo de fuego)",
+  "dest": "ui/icons/spells/icon_spell_furnace.png",
+  "ask": "lienzo 1:1 (1024x1024); dibujo de 16x16 píxeles a bloques de 56 (el juego lo pone a 48x48, x3)",
+  "post": {
+   "size": [
+    48,
+    48
+   ],
+   "mode": "icon",
+   "fit": "fill",
+   "art": [
+    16,
+    16
+   ]
+  },
+  "prompt": "This is game art for GreedIT, a dark-fantasy isometric action RPG that looks like a 1990s PC game (Diablo II, Ultima Online era): heavy blackened iron with rust and a few brass touches in the interface, a saturated natural world, and bold shapes that stay readable at a very small size. Draw a spell icon for FURNACE, a circle of heat on the ground: a glowing ring of molten cracks seen slightly from above with heat waves rising from it. Centered, using about 14 of the 16 art pixels in each direction, readable at a glance. Pixel art drawn on an exact 16x16 art-pixel grid and shown enlarged: every art pixel is one solid square block of 56x56 image pixels, all blocks the same size and aligned to a single grid. Hard edges only: no anti-aliasing, no blur, no soft gradients, no glow halo, no noise, no 3D render or photo look. Use ONLY these colors: outline #090807; steel #1a1918 #2d2a27 #4a4540 #736b61 #aaa194 plus the highlight #d5e6f4; leather/wood #1e120a #3a2414 #5b3a20 #81572f #ad8150; fire #3a0c05 #7a1d08 #c2410e #f2861f #ffd36b; brass #2a1f10 #4a3619 #735626 #a07c3b #cfad66. 5-tone ramps, light from the top-left, a 1-art-pixel #090807 outline around the whole silhouette, no anti-aliasing against the background. Background: one perfectly flat, solid magenta #FF00FF filling the whole image, with no shadow, gradient, texture or vignette on it. Nothing else in the image: no text, no letters, no labels, no watermark, no signature, no frame around the picture. Same family as the attached lightning spell icon (Lord of Thunder): same outline, same 5-tone shading, same chunky pixel size; this school uses its own color ramp. Same style as the attached approved first icon of this school: these six icons are one set.",
+  "refs": [
+   "reference/style_board.png",
+   "reference/palette.png",
+   "reference/upscaled/fireball_x16.png",
+   "reference/upscaled/shield_round_x16.png",
+   "reference/upscaled/fire_bolt_x16.png",
+   "incoming/icon_spell_lord_thunder_v2.png",
+   "incoming/icon_spell_fire_lord_v2.png"
+  ],
+  "accept": [
+   "Rejilla de píxeles limpia: al reducirla no quedan píxeles a medias ni bordes suavizados",
+   "Fondo magenta plano (se quita entero con la llave de color, sin halo rosa)",
+   "16x16 exactos (x3 = 48x48)",
+   "Se entiende qué hace a 48x48",
+   "Contorno #090807 de 1 px",
+   "Del mismo juego que los iconos del rayo y que los otros cinco"
+  ],
+  "status": "pendiente"
+ },
+ {
+  "id": "G00",
+  "file": "hielo_concept_v2.png",
+  "name": "Concepto de la magia de hielo en el juego (decide color y aspecto)",
+  "batch": 9,
+  "anchor": true,
+  "original": "nuevo (magia de hielo)",
+  "dest": "(no va al juego: es la imagen con la que el dueño decide el aspecto y el color del lote)",
+  "ask": "lienzo 16:9 (como la captura adjunta); repintar encima de la captura",
+  "post": {
+   "mode": "design"
+  },
+  "prompt": "This is game art for GreedIT, a dark-fantasy isometric action RPG that looks like a 1990s PC game (Diablo II, Ultima Online era): heavy blackened iron with rust and a few brass touches in the interface, a saturated natural world, and bold shapes that stay readable at a very small size. Paint over the attached game screenshot (scene_base.png) to make an in-game CONCEPT FRAME of the HIELO magic. Keep the scene, the camera angle, the ground, the characters and the HUD exactly as they are. The attached scene_guide.png shows with green marks where each effect goes (the green marks themselves are not drawn): 1) a volley of tiny, super fast ICICLES (the short green dashes) shooting from the hero's hand, 2) a BLIZZARD (the big green ellipse): snow and ice swirling in a circle over the enemies, the ground under it frosted, 3) a charged ICE BEAM (the thick green line): a straight crystalline beam from the hand to the elf on the right, freezing him, 4) a FROZEN enemy encased in a block of ice (the box on the right), 5) an ICE MINION (the box on the left): a copy of the hero made of ice, fighting at his side, 6) the hero wrapped in an ice aura (the box in the middle), sliding on a streak of ice (the line behind him). Colors of the magic: #0f2433 #2a5d7a #5fa9c9 #a8e1ef #eefcff, and it lights the ground around it a little with those same colors in dithered pixel-art steps. It must look like REAL ICE: hard crystalline shapes with straight edges, flat facets and sharp points, clean cracks, never soft, round or blobby. Each facet is one flat ice color, brightest on the edges that catch the light. Crisp edges. Same chunky pixel art as the screenshot (one art pixel = 2x2 image pixels): hard edges and dithering, no smooth glow, no bloom, no lens flare, no motion blur. No text.",
+  "refs": [
+   "reference/rayo/scene_base.png",
+   "reference/hielo/scene_guide.png",
+   "reference/style_board.png",
+   "incoming/rayo_concept_v2.png"
+  ],
+  "accept": [
+   "Es la misma escena y cámara del juego, con los efectos en su sitio",
+   "Del mismo juego que el concepto del rayo (R00): mismo píxel, mismo tramado",
+   "Con esta imagen el dueño elige el color (si cambia, se reescribe la rampa del lote)"
+  ],
+  "status": "pendiente"
+ },
+ {
+  "id": "G01",
+  "file": "fx_icicle_v2.png",
+  "name": "Estalactita (clic izquierdo e imbuición): 4 variantes",
+  "batch": 9,
+  "anchor": false,
+  "original": "nuevo (magia de hielo)",
+  "dest": "fx/hielo/fx_icicle.png",
+  "ask": "lienzo 2:3 (832x1248); rejilla 1x4 de celdas de 32x12 píxeles a bloques de 26",
+  "post": {
+   "size": [
+    128,
+    12
+   ],
+   "mode": "index",
+   "fit": "fit",
+   "keep_cell": true,
+   "pad": 0,
+   "grid": [
+    1,
+    4
+   ],
+   "frames": 4,
+   "frame": [
+    32,
+    12
+   ]
+  },
+  "why": "Pieza en grises: el juego la colorea con la rampa del hielo. Proyectil muy rápido: cada disparo coge una variante; el juego la gira hacia donde vuela.",
+  "prompt": "This is game art for GreedIT, a dark-fantasy isometric action RPG that looks like a 1990s PC game (Diablo II, Ultima Online era): heavy blackened iron with rust and a few brass touches in the interface, a saturated natural world, and bold shapes that stay readable at a very small size. Draw FOUR different small ICICLE projectiles flying to the RIGHT, stacked in one column: each a sharp crystal spike about 28 art pixels long and 6-8 tall, its needle tip touching the middle of the right edge (the green mark in the guide) and a short broken frosty tail on the left. It must look like REAL ICE: hard crystalline shapes with straight edges, flat facets and sharp points, clean cracks, never soft, round or blobby. Each facet is a flat grey: #fafafa on the edges that catch the light (top-left), #c8c8c8 and #969696 on the faces, #646464 and #323232 in the deep cracks and the far side. Crisp edges. The bright green #00FF00 marks in the attached guide image are ONLY guides for position and scale: never draw them, and never draw anything green. 4 separate variants (not an animation) laid out as a 1-column x 4-row grid of equal cells, read left to right, top to bottom. Each cell is 32x12 art pixels. The effect stays centered on the same point in every cell and never crosses into a neighbouring cell. Leave the magenta background between cells (draw no grid lines). The grid fills the WHOLE image edge to edge with no outer margin (the image is cut into equal cells by position, so every cell must sit exactly in its slot). Pixel art drawn on an exact 32x48 art-pixel grid and shown enlarged: every art pixel is one solid square block of 26x26 image pixels, all blocks the same size and aligned to a single grid. Hard edges only: no anti-aliasing, no blur, no soft gradients, no glow halo, no noise, no 3D render or photo look. Draw it as a GREYSCALE HEAT MAP using ONLY these 5 greys: #323232 (outer edge, coolest), #646464, #969696, #c8c8c8 and #fafafa (white-hot core). The game recolors every grey into a color ramp (fire, lightning, gold, poison...) exactly like the attached grey_index.png: copy the technique of its left example. Brightest in the core, darker toward the tips and edges. Where two greys meet over a large area use a 2x2 checkerboard dither; otherwise hard steps. No outline, no black, no other colors. Background: one perfectly flat, solid magenta #FF00FF filling the whole image, with no shadow, gradient, texture or vignette on it. Nothing else in the image: no text, no letters, no labels, no watermark, no signature, no frame around the picture. Match the line quality, dithering and pixel size of the attached approved effect anchor.",
+  "refs": [
+   "reference/grey_index.png",
+   "reference/style_board.png",
+   "incoming/fx_star4_v2.png",
+   "reference/rayo/scene_base.png",
+   "reference/hielo/icicle_guide.png"
+  ],
+  "accept": [
+   "Rejilla de píxeles limpia: al reducirla no quedan píxeles a medias ni bordes suavizados",
+   "Fondo magenta plano (se quita entero con la llave de color, sin halo rosa)",
+   "Solo los 5 grises (tras el ajuste de paleta no cambia más de un 5 % de los píxeles)",
+   "Las 4 apuntan a la derecha con la punta en la mitad del borde",
+   "Cristal anguloso, no una gota",
+   "Los 4 fotogramas están en su celda, del mismo tamaño y centrados en el mismo punto (no 'baila' al reproducirlo)"
+  ],
+  "status": "pendiente"
+ },
+ {
+  "id": "G02",
+  "file": "fx_ice_shatter_v2.png",
+  "name": "Hielo que se rompe: 4 fotogramas (impacto de la estalactita)",
+  "batch": 9,
+  "anchor": false,
+  "original": "nuevo (magia de hielo)",
+  "dest": "fx/hielo/fx_ice_shatter.png",
+  "ask": "lienzo 1:1 (1024x1024); rejilla 2x2 de celdas de 32x32 píxeles a bloques de 16",
+  "post": {
+   "size": [
+    128,
+    32
+   ],
+   "mode": "index",
+   "fit": "fit",
+   "grid": [
+    2,
+    2
+   ],
+   "frames": 4,
+   "frame": [
+    32,
+    32
+   ]
+  },
+  "why": "Pieza en grises: el juego la colorea con la rampa del hielo.",
+  "prompt": "This is game art for GreedIT, a dark-fantasy isometric action RPG that looks like a 1990s PC game (Diablo II, Ultima Online era): heavy blackened iron with rust and a few brass touches in the interface, a saturated natural world, and bold shapes that stay readable at a very small size. Draw a 4-frame animation of a piece of ice SHATTERING on impact, in a 2x2 grid: frame 1 a bright cracked crystal, frame 2 it bursts into 6-8 angular shards flying out, frame 3 the shards smaller and further out with a puff of frost, frame 4 a few tiny glinting chips. It must look like REAL ICE: hard crystalline shapes with straight edges, flat facets and sharp points, clean cracks, never soft, round or blobby. Each facet is a flat grey: #fafafa on the edges that catch the light (top-left), #c8c8c8 and #969696 on the faces, #646464 and #323232 in the deep cracks and the far side. Crisp edges. A 4-frame animation laid out as a 2-column x 2-row grid of equal cells, read left to right, top to bottom. Each cell is 32x32 art pixels. The effect stays centered on the same point in every cell and never crosses into a neighbouring cell. Leave the magenta background between cells (draw no grid lines). Pixel art drawn on an exact 64x64 art-pixel grid and shown enlarged: every art pixel is one solid square block of 16x16 image pixels, all blocks the same size and aligned to a single grid. Hard edges only: no anti-aliasing, no blur, no soft gradients, no glow halo, no noise, no 3D render or photo look. Draw it as a GREYSCALE HEAT MAP using ONLY these 5 greys: #323232 (outer edge, coolest), #646464, #969696, #c8c8c8 and #fafafa (white-hot core). The game recolors every grey into a color ramp (fire, lightning, gold, poison...) exactly like the attached grey_index.png: copy the technique of its left example. Brightest in the core, darker toward the tips and edges. Where two greys meet over a large area use a 2x2 checkerboard dither; otherwise hard steps. No outline, no black, no other colors. Background: one perfectly flat, solid magenta #FF00FF filling the whole image, with no shadow, gradient, texture or vignette on it. Nothing else in the image: no text, no letters, no labels, no watermark, no signature, no frame around the picture. Match the line quality, dithering and pixel size of the attached approved effect anchor.",
+  "refs": [
+   "reference/grey_index.png",
+   "reference/style_board.png",
+   "incoming/fx_star4_v2.png",
+   "reference/rayo/scene_base.png"
+  ],
+  "accept": [
+   "Rejilla de píxeles limpia: al reducirla no quedan píxeles a medias ni bordes suavizados",
+   "Fondo magenta plano (se quita entero con la llave de color, sin halo rosa)",
+   "Solo los 5 grises (tras el ajuste de paleta no cambia más de un 5 % de los píxeles)",
+   "Esquirlas angulosas que salen del centro",
+   "Los 4 fotogramas están en su celda, del mismo tamaño y centrados en el mismo punto (no 'baila' al reproducirlo)"
+  ],
+  "status": "pendiente"
+ },
+ {
+  "id": "G03k",
+  "file": "fx_ice_beam_key_v2.png",
+  "name": "Rayo de hielo: tramo, fotograma clave",
+  "batch": 9,
+  "anchor": false,
+  "original": "nuevo (magia de hielo)",
+  "dest": "fx/hielo/fx_ice_beam_key.png",
+  "ask": "lienzo 21:9 (1536x672); dibujo de 128x24 píxeles a bloques de 12",
+  "post": {
+   "size": [
+    128,
+    24
+   ],
+   "mode": "index",
+   "fit": "fit"
+  },
+  "why": "El rayo de hielo es un tramo que se repite a lo largo (como el del rayo): llega justo hasta donde apuntas.",
+  "prompt": "This is game art for GreedIT, a dark-fantasy isometric action RPG that looks like a 1990s PC game (Diablo II, Ultima Online era): heavy blackened iron with rust and a few brass touches in the interface, a saturated natural world, and bold shapes that stay readable at a very small size. Draw ONE horizontal tile of a straight ICE BEAM, 128x24 art pixels: a solid crystalline beam about 12 art pixels thick running along the middle rows (6-17), its core white and glassy with refraction streaks, its edges made of small faceted crystals, and a few frost spikes growing out of its top and bottom. The LEFT and RIGHT edges must match exactly, so copies of this tile placed side by side join into one endless beam. It must look like REAL ICE: hard crystalline shapes with straight edges, flat facets and sharp points, clean cracks, never soft, round or blobby. Each facet is a flat grey: #fafafa on the edges that catch the light (top-left), #c8c8c8 and #969696 on the faces, #646464 and #323232 in the deep cracks and the far side. Crisp edges. The bright green #00FF00 marks in the attached guide image are ONLY guides for position and scale: never draw them, and never draw anything green. Pixel art drawn on an exact 128x24 art-pixel grid and shown enlarged: every art pixel is one solid square block of 12x12 image pixels, all blocks the same size and aligned to a single grid. Hard edges only: no anti-aliasing, no blur, no soft gradients, no glow halo, no noise, no 3D render or photo look. Draw it as a GREYSCALE HEAT MAP using ONLY these 5 greys: #323232 (outer edge, coolest), #646464, #969696, #c8c8c8 and #fafafa (white-hot core). The game recolors every grey into a color ramp (fire, lightning, gold, poison...) exactly like the attached grey_index.png: copy the technique of its left example. Brightest in the core, darker toward the tips and edges. Where two greys meet over a large area use a 2x2 checkerboard dither; otherwise hard steps. No outline, no black, no other colors. Background: one perfectly flat, solid magenta #FF00FF filling the whole image, with no shadow, gradient, texture or vignette on it. Nothing else in the image: no text, no letters, no labels, no watermark, no signature, no frame around the picture. Match the line quality, dithering and pixel size of the attached approved effect anchor.",
+  "refs": [
+   "reference/grey_index.png",
+   "reference/style_board.png",
+   "incoming/fx_star4_v2.png",
+   "reference/rayo/scene_base.png",
+   "reference/rayo/bolt_tile_guide.png"
+  ],
+  "accept": [
+   "Rejilla de píxeles limpia: al reducirla no quedan píxeles a medias ni bordes suavizados",
+   "Fondo magenta plano (se quita entero con la llave de color, sin halo rosa)",
+   "Solo los 5 grises (tras el ajuste de paleta no cambia más de un 5 % de los píxeles)",
+   "Recto y grueso por el centro",
+   "Los bordes izquierdo y derecho empalman"
+  ],
+  "status": "pendiente"
+ },
+ {
+  "id": "G03",
+  "file": "fx_ice_beam_v2.png",
+  "name": "Rayo de hielo: 4 variantes del tramo",
+  "batch": 9,
+  "anchor": false,
+  "original": "nuevo (magia de hielo)",
+  "dest": "fx/hielo/fx_ice_beam.png",
+  "ask": "lienzo 4:3 (1184x864); rejilla 1x4 de celdas de 128x24 píxeles a bloques de 8",
+  "post": {
+   "size": [
+    512,
+    24
+   ],
+   "mode": "index",
+   "fit": "fit",
+   "keep_cell": true,
+   "pad": 0,
+   "grid": [
+    1,
+    4
+   ],
+   "frames": 4,
+   "frame": [
+    128,
+    24
+   ]
+  },
+  "why": "El juego cambia de variante cada pocos fotogramas para que el rayo tiemble; más cargado = más ancho.",
+  "prompt": "This is game art for GreedIT, a dark-fantasy isometric action RPG that looks like a 1990s PC game (Diablo II, Ultima Online era): heavy blackened iron with rust and a few brass touches in the interface, a saturated natural world, and bold shapes that stay readable at a very small size. Draw FOUR tiles of the same ice beam from the attached keyframe, stacked in one column, each with different crystals, refraction streaks and frost spikes but the same thickness and the same position in the middle rows (6-17). The LEFT and RIGHT edges of every tile match, so any tile joins any other side by side. It must look like REAL ICE: hard crystalline shapes with straight edges, flat facets and sharp points, clean cracks, never soft, round or blobby. Each facet is a flat grey: #fafafa on the edges that catch the light (top-left), #c8c8c8 and #969696 on the faces, #646464 and #323232 in the deep cracks and the far side. Crisp edges. The bright green #00FF00 marks in the attached guide image are ONLY guides for position and scale: never draw them, and never draw anything green. 4 separate variants (not an animation) laid out as a 1-column x 4-row grid of equal cells, read left to right, top to bottom. Each cell is 128x24 art pixels. The effect stays centered on the same point in every cell and never crosses into a neighbouring cell. Leave the magenta background between cells (draw no grid lines). The grid fills the WHOLE image edge to edge with no outer margin (the image is cut into equal cells by position, so every cell must sit exactly in its slot). Pixel art drawn on an exact 128x96 art-pixel grid and shown enlarged: every art pixel is one solid square block of 8x8 image pixels, all blocks the same size and aligned to a single grid. Hard edges only: no anti-aliasing, no blur, no soft gradients, no glow halo, no noise, no 3D render or photo look. Draw it as a GREYSCALE HEAT MAP using ONLY these 5 greys: #323232 (outer edge, coolest), #646464, #969696, #c8c8c8 and #fafafa (white-hot core). The game recolors every grey into a color ramp (fire, lightning, gold, poison...) exactly like the attached grey_index.png: copy the technique of its left example. Brightest in the core, darker toward the tips and edges. Where two greys meet over a large area use a 2x2 checkerboard dither; otherwise hard steps. No outline, no black, no other colors. Background: one perfectly flat, solid magenta #FF00FF filling the whole image, with no shadow, gradient, texture or vignette on it. Nothing else in the image: no text, no letters, no labels, no watermark, no signature, no frame around the picture. Match the line quality, dithering and pixel size of the attached approved effect anchor. The attached keyframe tile sets the exact thickness, pixel size and style.",
+  "refs": [
+   "reference/grey_index.png",
+   "reference/style_board.png",
+   "incoming/fx_star4_v2.png",
+   "incoming/fx_ice_beam_key_v2.png",
+   "reference/rayo/scene_base.png",
+   "reference/rayo/bolt_tile_guide.png"
+  ],
+  "accept": [
+   "Rejilla de píxeles limpia: al reducirla no quedan píxeles a medias ni bordes suavizados",
+   "Fondo magenta plano (se quita entero con la llave de color, sin halo rosa)",
+   "Solo los 5 grises (tras el ajuste de paleta no cambia más de un 5 % de los píxeles)",
+   "Mismo grosor y altura en las 4",
+   "Empalman sin cortes",
+   "Los 4 fotogramas están en su celda, del mismo tamaño y centrados en el mismo punto (no 'baila' al reproducirlo)"
+  ],
+  "status": "pendiente"
+ },
+ {
+  "id": "G04",
+  "file": "fx_ice_charge_v2.png",
+  "name": "Carga del rayo de hielo (en la mano): 4 fotogramas en bucle",
+  "batch": 9,
+  "anchor": false,
+  "original": "nuevo (magia de hielo)",
+  "dest": "fx/hielo/fx_ice_charge.png",
+  "ask": "lienzo 1:1 (1024x1024); rejilla 2x2 de celdas de 32x32 píxeles a bloques de 16",
+  "post": {
+   "size": [
+    128,
+    32
+   ],
+   "mode": "index",
+   "fit": "fit",
+   "grid": [
+    2,
+    2
+   ],
+   "frames": 4,
+   "frame": [
+    32,
+    32
+   ]
+  },
+  "why": "Pieza en grises: el juego la colorea con la rampa del hielo. Crece mientras cargas el rayo de hielo (escala del juego) y queda en la mano al disparar.",
+  "prompt": "This is game art for GreedIT, a dark-fantasy isometric action RPG that looks like a 1990s PC game (Diablo II, Ultima Online era): heavy blackened iron with rust and a few brass touches in the interface, a saturated natural world, and bold shapes that stay readable at a very small size. Draw a 4-frame LOOPING animation of ICE ENERGY CHARGING in the hand, in a 2x2 grid: a small cluster of sharp crystals around a white glassy core, with tiny frost motes being pulled inward from the edges, the crystals turning and glinting each frame; frame 4 flows back into frame 1. It must look like REAL ICE: hard crystalline shapes with straight edges, flat facets and sharp points, clean cracks, never soft, round or blobby. Each facet is a flat grey: #fafafa on the edges that catch the light (top-left), #c8c8c8 and #969696 on the faces, #646464 and #323232 in the deep cracks and the far side. Crisp edges. A 4-frame animation laid out as a 2-column x 2-row grid of equal cells, read left to right, top to bottom. Each cell is 32x32 art pixels. The effect stays centered on the same point in every cell and never crosses into a neighbouring cell. Leave the magenta background between cells (draw no grid lines). Pixel art drawn on an exact 64x64 art-pixel grid and shown enlarged: every art pixel is one solid square block of 16x16 image pixels, all blocks the same size and aligned to a single grid. Hard edges only: no anti-aliasing, no blur, no soft gradients, no glow halo, no noise, no 3D render or photo look. Draw it as a GREYSCALE HEAT MAP using ONLY these 5 greys: #323232 (outer edge, coolest), #646464, #969696, #c8c8c8 and #fafafa (white-hot core). The game recolors every grey into a color ramp (fire, lightning, gold, poison...) exactly like the attached grey_index.png: copy the technique of its left example. Brightest in the core, darker toward the tips and edges. Where two greys meet over a large area use a 2x2 checkerboard dither; otherwise hard steps. No outline, no black, no other colors. Background: one perfectly flat, solid magenta #FF00FF filling the whole image, with no shadow, gradient, texture or vignette on it. Nothing else in the image: no text, no letters, no labels, no watermark, no signature, no frame around the picture. Match the line quality, dithering and pixel size of the attached approved effect anchor.",
+  "refs": [
+   "reference/grey_index.png",
+   "reference/style_board.png",
+   "incoming/fx_star4_v2.png",
+   "reference/rayo/scene_base.png"
+  ],
+  "accept": [
+   "Rejilla de píxeles limpia: al reducirla no quedan píxeles a medias ni bordes suavizados",
+   "Fondo magenta plano (se quita entero con la llave de color, sin halo rosa)",
+   "Solo los 5 grises (tras el ajuste de paleta no cambia más de un 5 % de los píxeles)",
+   "Hace bucle",
+   "Cristales, no una bola lisa",
+   "Los 4 fotogramas están en su celda, del mismo tamaño y centrados en el mismo punto (no 'baila' al reproducirlo)"
+  ],
+  "status": "pendiente"
+ },
+ {
+  "id": "G05",
+  "file": "fx_frost_v2.png",
+  "name": "Escarcha en el suelo (ventisca, zona lenta del salto)",
+  "batch": 9,
+  "anchor": false,
+  "original": "nuevo (magia de hielo)",
+  "dest": "fx/hielo/fx_frost.png",
+  "ask": "lienzo 1:1 (1024x1024); dibujo de 128x128 píxeles a bloques de 8",
+  "post": {
+   "size": [
+    128,
+    128
+   ],
+   "mode": "index",
+   "fit": "fit"
+  },
+  "why": "Calco en el suelo: los grises dicen cuándo aparece cada trozo (la escarcha crece).",
+  "prompt": "This is game art for GreedIT, a dark-fantasy isometric action RPG that looks like a 1990s PC game (Diablo II, Ultima Online era): heavy blackened iron with rust and a few brass touches in the interface, a saturated natural world, and bold shapes that stay readable at a very small size. Draw a patch of FROST spreading on the ground: a roughly round patch of radius 58 art pixels of feathery frost crystals and thin ice, with ice spikes and fern-like frost branches reaching out at its edge. Use the greys as TIME, not as light: the center is #fafafa and the frost gets darker as it spreads, down to #323232 at the tips of the outer branches (the game grows it outward from the center). Seen from directly above, lying flat on the ground (top-down, perfectly circular / symmetric, no perspective): the game squashes it into the isometric view by itself. Pixel art drawn on an exact 128x128 art-pixel grid and shown enlarged: every art pixel is one solid square block of 8x8 image pixels, all blocks the same size and aligned to a single grid. Hard edges only: no anti-aliasing, no blur, no soft gradients, no glow halo, no noise, no 3D render or photo look. Draw it as a GREYSCALE HEAT MAP using ONLY these 5 greys: #323232 (outer edge, coolest), #646464, #969696, #c8c8c8 and #fafafa (white-hot core). The game recolors every grey into a color ramp (fire, lightning, gold, poison...) exactly like the attached grey_index.png: copy the technique of its left example. Brightest in the core, darker toward the tips and edges. Where two greys meet over a large area use a 2x2 checkerboard dither; otherwise hard steps. No outline, no black, no other colors. Background: one perfectly flat, solid magenta #FF00FF filling the whole image, with no shadow, gradient, texture or vignette on it. Nothing else in the image: no text, no letters, no labels, no watermark, no signature, no frame around the picture. Match the line quality, dithering and pixel size of the attached approved effect anchor.",
+  "refs": [
+   "reference/grey_index.png",
+   "reference/style_board.png",
+   "incoming/fx_star4_v2.png",
+   "reference/rayo/scene_base.png"
+  ],
+  "accept": [
+   "Rejilla de píxeles limpia: al reducirla no quedan píxeles a medias ni bordes suavizados",
+   "Fondo magenta plano (se quita entero con la llave de color, sin halo rosa)",
+   "Solo los 5 grises (tras el ajuste de paleta no cambia más de un 5 % de los píxeles)",
+   "Del centro al borde va de claro a oscuro",
+   "Ramas de escarcha, no un disco"
+  ],
+  "status": "pendiente"
+ },
+ {
+  "id": "G06",
+  "file": "fx_blizzard_v2.png",
+  "name": "Ventisca (clic derecho): remolino, 4 fotogramas en bucle",
+  "batch": 9,
+  "anchor": false,
+  "original": "nuevo (magia de hielo)",
+  "dest": "fx/hielo/fx_blizzard.png",
+  "ask": "lienzo 1:1 (1024x1024); rejilla 2x2 de celdas de 128x128 píxeles a bloques de 4",
+  "post": {
+   "size": [
+    512,
+    128
+   ],
+   "mode": "index",
+   "fit": "fit",
+   "grid": [
+    2,
+    2
+   ],
+   "frames": 4,
+   "frame": [
+    128,
+    128
+   ]
+  },
+  "why": "Pieza en grises: el juego la colorea con la rampa del hielo. Se tumba sobre la escarcha G05 y encima caen copos (G07).",
+  "prompt": "This is game art for GreedIT, a dark-fantasy isometric action RPG that looks like a 1990s PC game (Diablo II, Ultima Online era): heavy blackened iron with rust and a few brass touches in the interface, a saturated natural world, and bold shapes that stay readable at a very small size. Draw a 4-frame LOOPING animation of a BLIZZARD seen from directly above, in a 2x2 grid: a circle of radius 58 art pixels of swirling wind streaks and driven snow turning clockwise, denser at the rim, with snowflakes and ice motes caught in the streaks; frame 4 flows back into frame 1. It must look like REAL ICE: hard crystalline shapes with straight edges, flat facets and sharp points, clean cracks, never soft, round or blobby. Each facet is a flat grey: #fafafa on the edges that catch the light (top-left), #c8c8c8 and #969696 on the faces, #646464 and #323232 in the deep cracks and the far side. Crisp edges. Seen from directly above, lying flat on the ground (top-down, perfectly circular / symmetric, no perspective): the game squashes it into the isometric view by itself. A 4-frame animation laid out as a 2-column x 2-row grid of equal cells, read left to right, top to bottom. Each cell is 128x128 art pixels. The effect stays centered on the same point in every cell and never crosses into a neighbouring cell. Leave the magenta background between cells (draw no grid lines). Pixel art drawn on an exact 256x256 art-pixel grid and shown enlarged: every art pixel is one solid square block of 4x4 image pixels, all blocks the same size and aligned to a single grid. Hard edges only: no anti-aliasing, no blur, no soft gradients, no glow halo, no noise, no 3D render or photo look. Draw it as a GREYSCALE HEAT MAP using ONLY these 5 greys: #323232 (outer edge, coolest), #646464, #969696, #c8c8c8 and #fafafa (white-hot core). The game recolors every grey into a color ramp (fire, lightning, gold, poison...) exactly like the attached grey_index.png: copy the technique of its left example. Brightest in the core, darker toward the tips and edges. Where two greys meet over a large area use a 2x2 checkerboard dither; otherwise hard steps. No outline, no black, no other colors. Background: one perfectly flat, solid magenta #FF00FF filling the whole image, with no shadow, gradient, texture or vignette on it. Nothing else in the image: no text, no letters, no labels, no watermark, no signature, no frame around the picture. Match the line quality, dithering and pixel size of the attached approved effect anchor.",
+  "refs": [
+   "reference/grey_index.png",
+   "reference/style_board.png",
+   "incoming/fx_star4_v2.png",
+   "reference/rayo/scene_base.png"
+  ],
+  "accept": [
+   "Rejilla de píxeles limpia: al reducirla no quedan píxeles a medias ni bordes suavizados",
+   "Fondo magenta plano (se quita entero con la llave de color, sin halo rosa)",
+   "Solo los 5 grises (tras el ajuste de paleta no cambia más de un 5 % de los píxeles)",
+   "Gira y hace bucle",
+   "Círculo visto desde arriba",
+   "Los 4 fotogramas están en su celda, del mismo tamaño y centrados en el mismo punto (no 'baila' al reproducirlo)"
+  ],
+  "status": "pendiente"
+ },
+ {
+  "id": "G07",
+  "file": "fx_snow_v2.png",
+  "name": "Copos, cristales y esquirlas: 12 variantes",
+  "batch": 9,
+  "anchor": false,
+  "original": "nuevo (magia de hielo)",
+  "dest": "fx/hielo/fx_snow.png",
+  "ask": "lienzo 4:3 (1184x864); rejilla 4x3 de celdas de 16x16 píxeles a bloques de 18",
+  "post": {
+   "size": [
+    192,
+    16
+   ],
+   "mode": "index",
+   "fit": "fit",
+   "keep_cell": true,
+   "pad": 0,
+   "grid": [
+    4,
+    3
+   ],
+   "frames": 12,
+   "frame": [
+    16,
+    16
+   ]
+  },
+  "why": "Sprite suelto en grises: lo usan las CPUParticles3D actuales (cuadrado que mira a la cámara) y el shader lo colorea con la rampa del efecto. Un dibujo vale para todos los colores; el movimiento sigue en Godot, que es más limpio que animarlo a mano. Caen en la ventisca y salen del aura, del arma imbuida y de lo que se congela.",
+  "prompt": "This is game art for GreedIT, a dark-fantasy isometric action RPG that looks like a 1990s PC game (Diablo II, Ultima Online era): heavy blackened iron with rust and a few brass touches in the interface, a saturated natural world, and bold shapes that stay readable at a very small size. Draw TWELVE different tiny ice particles, each in its own 16x16 cell: six-pointed snowflakes of different shapes, tiny diamond crystals, small angular ice chips and little puffs of snow. It must look like REAL ICE: hard crystalline shapes with straight edges, flat facets and sharp points, clean cracks, never soft, round or blobby. Each facet is a flat grey: #fafafa on the edges that catch the light (top-left), #c8c8c8 and #969696 on the faces, #646464 and #323232 in the deep cracks and the far side. Crisp edges. 12 separate variants (not an animation) laid out as a 4-column x 3-row grid of equal cells, read left to right, top to bottom. Each cell is 16x16 art pixels. The effect stays centered on the same point in every cell and never crosses into a neighbouring cell. Leave the magenta background between cells (draw no grid lines). The grid fills the WHOLE image edge to edge with no outer margin (the image is cut into equal cells by position, so every cell must sit exactly in its slot). Pixel art drawn on an exact 64x48 art-pixel grid and shown enlarged: every art pixel is one solid square block of 18x18 image pixels, all blocks the same size and aligned to a single grid. Hard edges only: no anti-aliasing, no blur, no soft gradients, no glow halo, no noise, no 3D render or photo look. Draw it as a GREYSCALE HEAT MAP using ONLY these 5 greys: #323232 (outer edge, coolest), #646464, #969696, #c8c8c8 and #fafafa (white-hot core). The game recolors every grey into a color ramp (fire, lightning, gold, poison...) exactly like the attached grey_index.png: copy the technique of its left example. Brightest in the core, darker toward the tips and edges. Where two greys meet over a large area use a 2x2 checkerboard dither; otherwise hard steps. No outline, no black, no other colors. Background: one perfectly flat, solid magenta #FF00FF filling the whole image, with no shadow, gradient, texture or vignette on it. Nothing else in the image: no text, no letters, no labels, no watermark, no signature, no frame around the picture. Match the line quality, dithering and pixel size of the attached approved effect anchor.",
+  "refs": [
+   "reference/grey_index.png",
+   "reference/style_board.png",
+   "incoming/fx_star4_v2.png",
+   "reference/rayo/scene_base.png"
+  ],
+  "accept": [
+   "Rejilla de píxeles limpia: al reducirla no quedan píxeles a medias ni bordes suavizados",
+   "Fondo magenta plano (se quita entero con la llave de color, sin halo rosa)",
+   "Solo los 5 grises (tras el ajuste de paleta no cambia más de un 5 % de los píxeles)",
+   "12 formas distintas",
+   "Copos de 6 puntas legibles",
+   "Los 12 fotogramas están en su celda, del mismo tamaño y centrados en el mismo punto (no 'baila' al reproducirlo)"
+  ],
+  "status": "pendiente"
+ },
+ {
+  "id": "G08",
+  "file": "fx_frozen_v2.png",
+  "name": "Enemigo congelado: bloque de hielo",
+  "batch": 9,
+  "anchor": false,
+  "original": "nuevo (magia de hielo)",
+  "dest": "fx/hielo/fx_frozen.png",
+  "ask": "lienzo 9:16 (768x1344); dibujo de 48x84 píxeles a bloques de 8",
+  "post": {
+   "size": [
+    48,
+    84
+   ],
+   "mode": "index",
+   "fit": "fit",
+   "keep_cell": true,
+   "pad": 0
+  },
+  "why": "Pieza en grises: el juego la colorea con la rampa del hielo. Se pone sobre el bicho mientras está congelado (no se mueve); si muere congelado, el juego lo rompe con G09 y congela al de al lado.",
+  "prompt": "This is game art for GreedIT, a dark-fantasy isometric action RPG that looks like a 1990s PC game (Diablo II, Ultima Online era): heavy blackened iron with rust and a few brass touches in the interface, a saturated natural world, and bold shapes that stay readable at a very small size. Draw a BLOCK OF ICE encasing a standing enemy: the dark green silhouette in the attached guide is the body, at that exact size and place. Big angular ice crystals cover the feet and legs completely and climb up the body; over the chest, arms and head the ice is a lattice of thick crystal edges and facets with gaps, so the body shows through (leave those gaps magenta). Sharp spikes stick out at different angles and frost covers the ground at the feet. It must look like REAL ICE: hard crystalline shapes with straight edges, flat facets and sharp points, clean cracks, never soft, round or blobby. Each facet is a flat grey: #fafafa on the edges that catch the light (top-left), #c8c8c8 and #969696 on the faces, #646464 and #323232 in the deep cracks and the far side. Crisp edges. The bright green #00FF00 marks in the attached guide image are ONLY guides for position and scale: never draw them, and never draw anything green. Pixel art drawn on an exact 48x84 art-pixel grid and shown enlarged: every art pixel is one solid square block of 8x8 image pixels, all blocks the same size and aligned to a single grid. Hard edges only: no anti-aliasing, no blur, no soft gradients, no glow halo, no noise, no 3D render or photo look. Draw it as a GREYSCALE HEAT MAP using ONLY these 5 greys: #323232 (outer edge, coolest), #646464, #969696, #c8c8c8 and #fafafa (white-hot core). The game recolors every grey into a color ramp (fire, lightning, gold, poison...) exactly like the attached grey_index.png: copy the technique of its left example. Brightest in the core, darker toward the tips and edges. Where two greys meet over a large area use a 2x2 checkerboard dither; otherwise hard steps. No outline, no black, no other colors. Background: one perfectly flat, solid magenta #FF00FF filling the whole image, with no shadow, gradient, texture or vignette on it. Nothing else in the image: no text, no letters, no labels, no watermark, no signature, no frame around the picture. Match the line quality, dithering and pixel size of the attached approved effect anchor.",
+  "refs": [
+   "reference/grey_index.png",
+   "reference/style_board.png",
+   "incoming/fx_star4_v2.png",
+   "reference/rayo/scene_base.png",
+   "reference/rayo/aura_guide.png"
+  ],
+  "accept": [
+   "Rejilla de píxeles limpia: al reducirla no quedan píxeles a medias ni bordes suavizados",
+   "Fondo magenta plano (se quita entero con la llave de color, sin halo rosa)",
+   "Solo los 5 grises (tras el ajuste de paleta no cambia más de un 5 % de los píxeles)",
+   "Cubre al personaje de la guía",
+   "Se ve el cuerpo por los huecos"
+  ],
+  "status": "pendiente"
+ },
+ {
+  "id": "G09",
+  "file": "fx_frozen_shatter_v2.png",
+  "name": "Bloque de hielo que estalla: 4 fotogramas",
+  "batch": 9,
+  "anchor": false,
+  "original": "nuevo (magia de hielo)",
+  "dest": "fx/hielo/fx_frozen_shatter.png",
+  "ask": "lienzo 21:9 (1536x672); rejilla 4x1 de celdas de 48x84 píxeles a bloques de 8",
+  "post": {
+   "size": [
+    192,
+    84
+   ],
+   "mode": "index",
+   "fit": "fit",
+   "keep_cell": true,
+   "pad": 0,
+   "grid": [
+    4,
+    1
+   ],
+   "frames": 4,
+   "frame": [
+    48,
+    84
+   ]
+  },
+  "why": "Pieza en grises: el juego la colorea con la rampa del hielo. Al morir congelado o al acabar el estado.",
+  "prompt": "This is game art for GreedIT, a dark-fantasy isometric action RPG that looks like a 1990s PC game (Diablo II, Ultima Online era): heavy blackened iron with rust and a few brass touches in the interface, a saturated natural world, and bold shapes that stay readable at a very small size. Draw a 4-frame animation of the BLOCK OF ICE around an enemy SHATTERING, in 4 tall cells in one row, the same block and size as the attached frozen block: frame 1 the block cracks all over with bright cracks, frame 2 it bursts outward into big angular chunks, frame 3 the chunks fly further out and fall, breaking into smaller shards, frame 4 only small ice chips on the ground and a puff of frost. It must look like REAL ICE: hard crystalline shapes with straight edges, flat facets and sharp points, clean cracks, never soft, round or blobby. Each facet is a flat grey: #fafafa on the edges that catch the light (top-left), #c8c8c8 and #969696 on the faces, #646464 and #323232 in the deep cracks and the far side. Crisp edges. The bright green #00FF00 marks in the attached guide image are ONLY guides for position and scale: never draw them, and never draw anything green. A 4-frame animation laid out as a 4-column x 1-row grid of equal cells, read left to right, top to bottom. Each cell is 48x84 art pixels. The effect stays centered on the same point in every cell and never crosses into a neighbouring cell. Leave the magenta background between cells (draw no grid lines). The grid fills the WHOLE image edge to edge with no outer margin (the image is cut into equal cells by position, so every cell must sit exactly in its slot). Pixel art drawn on an exact 192x84 art-pixel grid and shown enlarged: every art pixel is one solid square block of 8x8 image pixels, all blocks the same size and aligned to a single grid. Hard edges only: no anti-aliasing, no blur, no soft gradients, no glow halo, no noise, no 3D render or photo look. Draw it as a GREYSCALE HEAT MAP using ONLY these 5 greys: #323232 (outer edge, coolest), #646464, #969696, #c8c8c8 and #fafafa (white-hot core). The game recolors every grey into a color ramp (fire, lightning, gold, poison...) exactly like the attached grey_index.png: copy the technique of its left example. Brightest in the core, darker toward the tips and edges. Where two greys meet over a large area use a 2x2 checkerboard dither; otherwise hard steps. No outline, no black, no other colors. Background: one perfectly flat, solid magenta #FF00FF filling the whole image, with no shadow, gradient, texture or vignette on it. Nothing else in the image: no text, no letters, no labels, no watermark, no signature, no frame around the picture. Match the line quality, dithering and pixel size of the attached approved effect anchor. The attached image is the intact block: frame 1 starts from it.",
+  "refs": [
+   "reference/grey_index.png",
+   "reference/style_board.png",
+   "incoming/fx_star4_v2.png",
+   "incoming/fx_frozen_v2.png",
+   "reference/rayo/scene_base.png",
+   "reference/rayo/aura_guide.png"
+  ],
+  "accept": [
+   "Rejilla de píxeles limpia: al reducirla no quedan píxeles a medias ni bordes suavizados",
+   "Fondo magenta plano (se quita entero con la llave de color, sin halo rosa)",
+   "Solo los 5 grises (tras el ajuste de paleta no cambia más de un 5 % de los píxeles)",
+   "Empieza como G08 y acaba en el suelo",
+   "Los 4 fotogramas están en su celda, del mismo tamaño y centrados en el mismo punto (no 'baila' al reproducirlo)"
+  ],
+  "status": "pendiente"
+ },
+ {
+  "id": "G10",
+  "file": "fx_aura_ice_lord_v2.png",
+  "name": "Aura de Ice Lord (bufo): 4 fotogramas en bucle",
+  "batch": 9,
+  "anchor": false,
+  "original": "nuevo (magia de hielo)",
+  "dest": "fx/hielo/fx_aura_ice_lord.png",
+  "ask": "lienzo 21:9 (1536x672); rejilla 4x1 de celdas de 48x84 píxeles a bloques de 8",
+  "post": {
+   "size": [
+    192,
+    84
+   ],
+   "mode": "index",
+   "fit": "fit",
+   "keep_cell": true,
+   "pad": 0,
+   "grid": [
+    4,
+    1
+   ],
+   "frames": 4,
+   "frame": [
+    48,
+    84
+   ]
+  },
+  "why": "Pieza en grises: el juego la colorea con la rampa del hielo. Va con el héroe mientras dura el bufo (se desliza muy rápido; al saltar deja escarcha G05 que frena).",
+  "prompt": "This is game art for GreedIT, a dark-fantasy isometric action RPG that looks like a 1990s PC game (Diablo II, Ultima Online era): heavy blackened iron with rust and a few brass touches in the interface, a saturated natural world, and bold shapes that stay readable at a very small size. Draw a 4-frame LOOPING animation of the ICE LORD aura, in 4 tall cells in one row: the character is wrapped in ice armour and cold. The dark green silhouette in the attached guide is where the character stands, at that exact size and place in every cell (leave the silhouette area magenta except where a crystal passes in front of the body). Sharp ice crystals hover and turn around the body like a cold armour, frost mist crawls at the feet and a few snowflakes drift; it is calm and cold, not fiery. Frame 4 flows back into frame 1. It must look like REAL ICE: hard crystalline shapes with straight edges, flat facets and sharp points, clean cracks, never soft, round or blobby. Each facet is a flat grey: #fafafa on the edges that catch the light (top-left), #c8c8c8 and #969696 on the faces, #646464 and #323232 in the deep cracks and the far side. Crisp edges. The bright green #00FF00 marks in the attached guide image are ONLY guides for position and scale: never draw them, and never draw anything green. A 4-frame animation laid out as a 4-column x 1-row grid of equal cells, read left to right, top to bottom. Each cell is 48x84 art pixels. The effect stays centered on the same point in every cell and never crosses into a neighbouring cell. Leave the magenta background between cells (draw no grid lines). The grid fills the WHOLE image edge to edge with no outer margin (the image is cut into equal cells by position, so every cell must sit exactly in its slot). Pixel art drawn on an exact 192x84 art-pixel grid and shown enlarged: every art pixel is one solid square block of 8x8 image pixels, all blocks the same size and aligned to a single grid. Hard edges only: no anti-aliasing, no blur, no soft gradients, no glow halo, no noise, no 3D render or photo look. Draw it as a GREYSCALE HEAT MAP using ONLY these 5 greys: #323232 (outer edge, coolest), #646464, #969696, #c8c8c8 and #fafafa (white-hot core). The game recolors every grey into a color ramp (fire, lightning, gold, poison...) exactly like the attached grey_index.png: copy the technique of its left example. Brightest in the core, darker toward the tips and edges. Where two greys meet over a large area use a 2x2 checkerboard dither; otherwise hard steps. No outline, no black, no other colors. Background: one perfectly flat, solid magenta #FF00FF filling the whole image, with no shadow, gradient, texture or vignette on it. Nothing else in the image: no text, no letters, no labels, no watermark, no signature, no frame around the picture. Match the line quality, dithering and pixel size of the attached approved effect anchor.",
+  "refs": [
+   "reference/grey_index.png",
+   "reference/style_board.png",
+   "incoming/fx_star4_v2.png",
+   "reference/rayo/scene_base.png",
+   "reference/rayo/aura_guide.png"
+  ],
+  "accept": [
+   "Rejilla de píxeles limpia: al reducirla no quedan píxeles a medias ni bordes suavizados",
+   "Fondo magenta plano (se quita entero con la llave de color, sin halo rosa)",
+   "Solo los 5 grises (tras el ajuste de paleta no cambia más de un 5 % de los píxeles)",
+   "El hueco del personaje coincide con la guía",
+   "Fría y tranquila",
+   "Los 4 fotogramas están en su celda, del mismo tamaño y centrados en el mismo punto (no 'baila' al reproducirlo)"
+  ],
+  "status": "pendiente"
+ },
+ {
+  "id": "G11",
+  "file": "fx_trail_ice_v2.png",
+  "name": "Estela de hielo (arma imbuida y deslizamiento)",
+  "batch": 9,
+  "anchor": false,
+  "original": "src/combat/fx/shaders/fx_trail.gdshader",
+  "dest": "fx/hielo/fx_trail_ice.png",
+  "ask": "lienzo 21:9 (1536x672); dibujo de 128x16 píxeles a bloques de 11",
+  "post": {
+   "size": [
+    128,
+    16
+   ],
+   "mode": "index",
+   "fit": "fit"
+  },
+  "why": "Como E07: la estela del arma imbuida (Ice Queen) y la raya que deja el bufo al deslizarse.",
+  "prompt": "This is game art for GreedIT, a dark-fantasy isometric action RPG that looks like a 1990s PC game (Diablo II, Ultima Online era): heavy blackened iron with rust and a few brass touches in the interface, a saturated natural world, and bold shapes that stay readable at a very small size. Draw a horizontal texture strip for an ICE trail: the RIGHT end the newest part (bright, dense crystals, the full 16 rows), and toward the LEFT the trail breaks into separate angular ice shards and frost specks until it vanishes at the left end. It must look like REAL ICE: hard crystalline shapes with straight edges, flat facets and sharp points, clean cracks, never soft, round or blobby. Each facet is a flat grey: #fafafa on the edges that catch the light (top-left), #c8c8c8 and #969696 on the faces, #646464 and #323232 in the deep cracks and the far side. Crisp edges. Pixel art drawn on an exact 128x16 art-pixel grid and shown enlarged: every art pixel is one solid square block of 11x11 image pixels, all blocks the same size and aligned to a single grid. Hard edges only: no anti-aliasing, no blur, no soft gradients, no glow halo, no noise, no 3D render or photo look. Draw it as a GREYSCALE HEAT MAP using ONLY these 5 greys: #323232 (outer edge, coolest), #646464, #969696, #c8c8c8 and #fafafa (white-hot core). The game recolors every grey into a color ramp (fire, lightning, gold, poison...) exactly like the attached grey_index.png: copy the technique of its left example. Brightest in the core, darker toward the tips and edges. Where two greys meet over a large area use a 2x2 checkerboard dither; otherwise hard steps. No outline, no black, no other colors. Background: one perfectly flat, solid magenta #FF00FF filling the whole image, with no shadow, gradient, texture or vignette on it. Nothing else in the image: no text, no letters, no labels, no watermark, no signature, no frame around the picture. Match the line quality, dithering and pixel size of the attached approved effect anchor.",
+  "refs": [
+   "reference/grey_index.png",
+   "reference/style_board.png",
+   "incoming/fx_star4_v2.png",
+   "reference/rayo/scene_base.png"
+  ],
+  "accept": [
+   "Rejilla de píxeles limpia: al reducirla no quedan píxeles a medias ni bordes suavizados",
+   "Fondo magenta plano (se quita entero con la llave de color, sin halo rosa)",
+   "Solo los 5 grises (tras el ajuste de paleta no cambia más de un 5 % de los píxeles)",
+   "Derecha clara y llena, izquierda rota en esquirlas"
+  ],
+  "status": "pendiente"
+ },
+ {
+  "id": "G12",
+  "file": "fx_ice_surface_v2.png",
+  "name": "Superficie de hielo (súbditos de hielo y congelados)",
+  "batch": 9,
+  "anchor": false,
+  "original": "nuevo (magia de hielo)",
+  "dest": "fx/hielo/fx_ice_surface.png",
+  "ask": "lienzo 1:1 (1024x1024); dibujo de 64x64 píxeles a bloques de 16",
+  "post": {
+   "size": [
+    64,
+    64
+   ],
+   "mode": "index",
+   "fit": "fill"
+  },
+  "why": "Textura del material de hielo: el súbdito de hielo (Mentes de hielo) es una copia del héroe con este material, y los congelados lo llevan por encima.",
+  "prompt": "This is game art for GreedIT, a dark-fantasy isometric action RPG that looks like a 1990s PC game (Diablo II, Ultima Online era): heavy blackened iron with rust and a few brass touches in the interface, a saturated natural world, and bold shapes that stay readable at a very small size. Draw a SEAMLESS TILEABLE square texture of solid ice: large flat crystal facets separated by straight cracks, a few internal fracture lines and small trapped bubbles, filling the whole square. The left edge must continue into the right edge and the top into the bottom (it repeats over a 3D model). It must look like REAL ICE: hard crystalline shapes with straight edges, flat facets and sharp points, clean cracks, never soft, round or blobby. Each facet is a flat grey: #fafafa on the edges that catch the light (top-left), #c8c8c8 and #969696 on the faces, #646464 and #323232 in the deep cracks and the far side. Crisp edges. Fill the whole square: no magenta background in this one. Pixel art drawn on an exact 64x64 art-pixel grid and shown enlarged: every art pixel is one solid square block of 16x16 image pixels, all blocks the same size and aligned to a single grid. Hard edges only: no anti-aliasing, no blur, no soft gradients, no glow halo, no noise, no 3D render or photo look. Draw it as a GREYSCALE HEAT MAP using ONLY these 5 greys: #323232 (outer edge, coolest), #646464, #969696, #c8c8c8 and #fafafa (white-hot core). The game recolors every grey into a color ramp (fire, lightning, gold, poison...) exactly like the attached grey_index.png: copy the technique of its left example. Brightest in the core, darker toward the tips and edges. Where two greys meet over a large area use a 2x2 checkerboard dither; otherwise hard steps. No outline, no black, no other colors. Match the line quality, dithering and pixel size of the attached approved effect anchor.",
+  "refs": [
+   "reference/grey_index.png",
+   "reference/style_board.png",
+   "incoming/fx_star4_v2.png",
+   "reference/rayo/scene_base.png"
+  ],
+  "accept": [
+   "Rejilla de píxeles limpia: al reducirla no quedan píxeles a medias ni bordes suavizados",
+   "Fondo magenta plano (se quita entero con la llave de color, sin halo rosa)",
+   "Solo los 5 grises (tras el ajuste de paleta no cambia más de un 5 % de los píxeles)",
+   "Se repite sin cortes en las 4 direcciones",
+   "Facetas grandes (se ve a pocos píxeles)"
+  ],
+  "status": "pendiente"
+ },
+ {
+  "id": "GI01",
+  "file": "icon_spell_ice_lord_v2.png",
+  "name": "Icono: Ice Lord (bufo)",
+  "batch": 9,
+  "anchor": true,
+  "original": "nuevo (hechizo de hielo)",
+  "dest": "ui/icons/spells/icon_spell_ice_lord.png",
+  "ask": "lienzo 1:1 (1024x1024); dibujo de 16x16 píxeles a bloques de 56 (el juego lo pone a 48x48, x3)",
+  "post": {
+   "size": [
+    48,
+    48
+   ],
+   "mode": "icon",
+   "fit": "fill",
+   "art": [
+    16,
+    16
+   ]
+  },
+  "prompt": "This is game art for GreedIT, a dark-fantasy isometric action RPG that looks like a 1990s PC game (Diablo II, Ultima Online era): heavy blackened iron with rust and a few brass touches in the interface, a saturated natural world, and bold shapes that stay readable at a very small size. Draw a spell icon for ICE LORD, a buff that wraps the caster in ice so he slides across the land: a spiky crown made of ice crystals over a swirl of frost. Centered, using about 14 of the 16 art pixels in each direction, readable at a glance. Pixel art drawn on an exact 16x16 art-pixel grid and shown enlarged: every art pixel is one solid square block of 56x56 image pixels, all blocks the same size and aligned to a single grid. Hard edges only: no anti-aliasing, no blur, no soft gradients, no glow halo, no noise, no 3D render or photo look. Use ONLY these colors: outline #090807; steel #1a1918 #2d2a27 #4a4540 #736b61 #aaa194 plus the highlight #d5e6f4; leather/wood #1e120a #3a2414 #5b3a20 #81572f #ad8150; ice #0f2433 #2a5d7a #5fa9c9 #a8e1ef #eefcff; brass #2a1f10 #4a3619 #735626 #a07c3b #cfad66. 5-tone ramps, light from the top-left, a 1-art-pixel #090807 outline around the whole silhouette, no anti-aliasing against the background. Background: one perfectly flat, solid magenta #FF00FF filling the whole image, with no shadow, gradient, texture or vignette on it. Nothing else in the image: no text, no letters, no labels, no watermark, no signature, no frame around the picture. Same family as the attached lightning spell icon (Lord of Thunder): same outline, same 5-tone shading, same chunky pixel size; this school uses its own color ramp.",
+  "refs": [
+   "reference/style_board.png",
+   "reference/palette.png",
+   "reference/upscaled/fireball_x16.png",
+   "reference/upscaled/shield_round_x16.png",
+   "incoming/icon_spell_lord_thunder_v2.png"
+  ],
+  "accept": [
+   "Rejilla de píxeles limpia: al reducirla no quedan píxeles a medias ni bordes suavizados",
+   "Fondo magenta plano (se quita entero con la llave de color, sin halo rosa)",
+   "16x16 exactos (x3 = 48x48)",
+   "Se entiende qué hace a 48x48",
+   "Contorno #090807 de 1 px",
+   "Del mismo juego que los iconos del rayo y que los otros cinco"
+  ],
+  "status": "pendiente"
+ },
+ {
+  "id": "GI02",
+  "file": "icon_spell_ice_queen_v2.png",
+  "name": "Icono: Ice Queen (imbuir el arma)",
+  "batch": 9,
+  "anchor": false,
+  "original": "nuevo (hechizo de hielo)",
+  "dest": "ui/icons/spells/icon_spell_ice_queen.png",
+  "ask": "lienzo 1:1 (1024x1024); dibujo de 16x16 píxeles a bloques de 56 (el juego lo pone a 48x48, x3)",
+  "post": {
+   "size": [
+    48,
+    48
+   ],
+   "mode": "icon",
+   "fit": "fill",
+   "art": [
+    16,
+    16
+   ]
+  },
+  "prompt": "This is game art for GreedIT, a dark-fantasy isometric action RPG that looks like a 1990s PC game (Diablo II, Ultima Online era): heavy blackened iron with rust and a few brass touches in the interface, a saturated natural world, and bold shapes that stay readable at a very small size. Draw a spell icon for ICE QUEEN, hits throw icicles and freeze: a steel sword pointing up, its blade covered in ice crystals, with three small icicles fanning out from the tip. Centered, using about 14 of the 16 art pixels in each direction, readable at a glance. Pixel art drawn on an exact 16x16 art-pixel grid and shown enlarged: every art pixel is one solid square block of 56x56 image pixels, all blocks the same size and aligned to a single grid. Hard edges only: no anti-aliasing, no blur, no soft gradients, no glow halo, no noise, no 3D render or photo look. Use ONLY these colors: outline #090807; steel #1a1918 #2d2a27 #4a4540 #736b61 #aaa194 plus the highlight #d5e6f4; leather/wood #1e120a #3a2414 #5b3a20 #81572f #ad8150; ice #0f2433 #2a5d7a #5fa9c9 #a8e1ef #eefcff; brass #2a1f10 #4a3619 #735626 #a07c3b #cfad66. 5-tone ramps, light from the top-left, a 1-art-pixel #090807 outline around the whole silhouette, no anti-aliasing against the background. Background: one perfectly flat, solid magenta #FF00FF filling the whole image, with no shadow, gradient, texture or vignette on it. Nothing else in the image: no text, no letters, no labels, no watermark, no signature, no frame around the picture. Same family as the attached lightning spell icon (Lord of Thunder): same outline, same 5-tone shading, same chunky pixel size; this school uses its own color ramp. Same style as the attached approved first icon of this school: these six icons are one set.",
+  "refs": [
+   "reference/style_board.png",
+   "reference/palette.png",
+   "reference/upscaled/fireball_x16.png",
+   "reference/upscaled/shield_round_x16.png",
+   "incoming/icon_spell_lord_thunder_v2.png",
+   "incoming/icon_spell_ice_lord_v2.png"
+  ],
+  "accept": [
+   "Rejilla de píxeles limpia: al reducirla no quedan píxeles a medias ni bordes suavizados",
+   "Fondo magenta plano (se quita entero con la llave de color, sin halo rosa)",
+   "16x16 exactos (x3 = 48x48)",
+   "Se entiende qué hace a 48x48",
+   "Contorno #090807 de 1 px",
+   "Del mismo juego que los iconos del rayo y que los otros cinco"
+  ],
+  "status": "pendiente"
+ },
+ {
+  "id": "GI03",
+  "file": "icon_spell_icicles_v2.png",
+  "name": "Icono: Estalactitas (clic izquierdo)",
+  "batch": 9,
+  "anchor": false,
+  "original": "nuevo (hechizo de hielo)",
+  "dest": "ui/icons/spells/icon_spell_icicles.png",
+  "ask": "lienzo 1:1 (1024x1024); dibujo de 16x16 píxeles a bloques de 56 (el juego lo pone a 48x48, x3)",
+  "post": {
+   "size": [
+    48,
+    48
+   ],
+   "mode": "icon",
+   "fit": "fill",
+   "art": [
+    16,
+    16
+   ]
+  },
+  "prompt": "This is game art for GreedIT, a dark-fantasy isometric action RPG that looks like a 1990s PC game (Diablo II, Ultima Online era): heavy blackened iron with rust and a few brass touches in the interface, a saturated natural world, and bold shapes that stay readable at a very small size. Draw a spell icon for ICICLES, tiny super fast ice spikes: three sharp icicles flying in parallel toward the top-right. Centered, using about 14 of the 16 art pixels in each direction, readable at a glance. Pixel art drawn on an exact 16x16 art-pixel grid and shown enlarged: every art pixel is one solid square block of 56x56 image pixels, all blocks the same size and aligned to a single grid. Hard edges only: no anti-aliasing, no blur, no soft gradients, no glow halo, no noise, no 3D render or photo look. Use ONLY these colors: outline #090807; steel #1a1918 #2d2a27 #4a4540 #736b61 #aaa194 plus the highlight #d5e6f4; leather/wood #1e120a #3a2414 #5b3a20 #81572f #ad8150; ice #0f2433 #2a5d7a #5fa9c9 #a8e1ef #eefcff; brass #2a1f10 #4a3619 #735626 #a07c3b #cfad66. 5-tone ramps, light from the top-left, a 1-art-pixel #090807 outline around the whole silhouette, no anti-aliasing against the background. Background: one perfectly flat, solid magenta #FF00FF filling the whole image, with no shadow, gradient, texture or vignette on it. Nothing else in the image: no text, no letters, no labels, no watermark, no signature, no frame around the picture. Same family as the attached lightning spell icon (Lord of Thunder): same outline, same 5-tone shading, same chunky pixel size; this school uses its own color ramp. Same style as the attached approved first icon of this school: these six icons are one set.",
+  "refs": [
+   "reference/style_board.png",
+   "reference/palette.png",
+   "reference/upscaled/fireball_x16.png",
+   "reference/upscaled/shield_round_x16.png",
+   "incoming/icon_spell_lord_thunder_v2.png",
+   "incoming/icon_spell_ice_lord_v2.png"
+  ],
+  "accept": [
+   "Rejilla de píxeles limpia: al reducirla no quedan píxeles a medias ni bordes suavizados",
+   "Fondo magenta plano (se quita entero con la llave de color, sin halo rosa)",
+   "16x16 exactos (x3 = 48x48)",
+   "Se entiende qué hace a 48x48",
+   "Contorno #090807 de 1 px",
+   "Del mismo juego que los iconos del rayo y que los otros cinco"
+  ],
+  "status": "pendiente"
+ },
+ {
+  "id": "GI04",
+  "file": "icon_spell_blizzard_v2.png",
+  "name": "Icono: Ventisca (clic derecho)",
+  "batch": 9,
+  "anchor": false,
+  "original": "nuevo (hechizo de hielo)",
+  "dest": "ui/icons/spells/icon_spell_blizzard.png",
+  "ask": "lienzo 1:1 (1024x1024); dibujo de 16x16 píxeles a bloques de 56 (el juego lo pone a 48x48, x3)",
+  "post": {
+   "size": [
+    48,
+    48
+   ],
+   "mode": "icon",
+   "fit": "fill",
+   "art": [
+    16,
+    16
+   ]
+  },
+  "prompt": "This is game art for GreedIT, a dark-fantasy isometric action RPG that looks like a 1990s PC game (Diablo II, Ultima Online era): heavy blackened iron with rust and a few brass touches in the interface, a saturated natural world, and bold shapes that stay readable at a very small size. Draw a spell icon for BLIZZARD, snow storm over an area: a swirling ring of wind and snowflakes with a big snowflake in the center. Centered, using about 14 of the 16 art pixels in each direction, readable at a glance. Pixel art drawn on an exact 16x16 art-pixel grid and shown enlarged: every art pixel is one solid square block of 56x56 image pixels, all blocks the same size and aligned to a single grid. Hard edges only: no anti-aliasing, no blur, no soft gradients, no glow halo, no noise, no 3D render or photo look. Use ONLY these colors: outline #090807; steel #1a1918 #2d2a27 #4a4540 #736b61 #aaa194 plus the highlight #d5e6f4; leather/wood #1e120a #3a2414 #5b3a20 #81572f #ad8150; ice #0f2433 #2a5d7a #5fa9c9 #a8e1ef #eefcff; brass #2a1f10 #4a3619 #735626 #a07c3b #cfad66. 5-tone ramps, light from the top-left, a 1-art-pixel #090807 outline around the whole silhouette, no anti-aliasing against the background. Background: one perfectly flat, solid magenta #FF00FF filling the whole image, with no shadow, gradient, texture or vignette on it. Nothing else in the image: no text, no letters, no labels, no watermark, no signature, no frame around the picture. Same family as the attached lightning spell icon (Lord of Thunder): same outline, same 5-tone shading, same chunky pixel size; this school uses its own color ramp. Same style as the attached approved first icon of this school: these six icons are one set.",
+  "refs": [
+   "reference/style_board.png",
+   "reference/palette.png",
+   "reference/upscaled/fireball_x16.png",
+   "reference/upscaled/shield_round_x16.png",
+   "incoming/icon_spell_lord_thunder_v2.png",
+   "incoming/icon_spell_ice_lord_v2.png"
+  ],
+  "accept": [
+   "Rejilla de píxeles limpia: al reducirla no quedan píxeles a medias ni bordes suavizados",
+   "Fondo magenta plano (se quita entero con la llave de color, sin halo rosa)",
+   "16x16 exactos (x3 = 48x48)",
+   "Se entiende qué hace a 48x48",
+   "Contorno #090807 de 1 px",
+   "Del mismo juego que los iconos del rayo y que los otros cinco"
+  ],
+  "status": "pendiente"
+ },
+ {
+  "id": "GI05",
+  "file": "icon_spell_ice_minds_v2.png",
+  "name": "Icono: Mentes de hielo (súbditos)",
+  "batch": 9,
+  "anchor": false,
+  "original": "nuevo (hechizo de hielo)",
+  "dest": "ui/icons/spells/icon_spell_ice_minds.png",
+  "ask": "lienzo 1:1 (1024x1024); dibujo de 16x16 píxeles a bloques de 56 (el juego lo pone a 48x48, x3)",
+  "post": {
+   "size": [
+    48,
+    48
+   ],
+   "mode": "icon",
+   "fit": "fill",
+   "art": [
+    16,
+    16
+   ]
+  },
+  "prompt": "This is game art for GreedIT, a dark-fantasy isometric action RPG that looks like a 1990s PC game (Diablo II, Ultima Online era): heavy blackened iron with rust and a few brass touches in the interface, a saturated natural world, and bold shapes that stay readable at a very small size. Draw a spell icon for ICE MINDS, frozen enemies become ice minions: a helmeted head made of ice crystal with two glowing eyes. Centered, using about 14 of the 16 art pixels in each direction, readable at a glance. Pixel art drawn on an exact 16x16 art-pixel grid and shown enlarged: every art pixel is one solid square block of 56x56 image pixels, all blocks the same size and aligned to a single grid. Hard edges only: no anti-aliasing, no blur, no soft gradients, no glow halo, no noise, no 3D render or photo look. Use ONLY these colors: outline #090807; steel #1a1918 #2d2a27 #4a4540 #736b61 #aaa194 plus the highlight #d5e6f4; leather/wood #1e120a #3a2414 #5b3a20 #81572f #ad8150; ice #0f2433 #2a5d7a #5fa9c9 #a8e1ef #eefcff; brass #2a1f10 #4a3619 #735626 #a07c3b #cfad66. 5-tone ramps, light from the top-left, a 1-art-pixel #090807 outline around the whole silhouette, no anti-aliasing against the background. Background: one perfectly flat, solid magenta #FF00FF filling the whole image, with no shadow, gradient, texture or vignette on it. Nothing else in the image: no text, no letters, no labels, no watermark, no signature, no frame around the picture. Same family as the attached lightning spell icon (Lord of Thunder): same outline, same 5-tone shading, same chunky pixel size; this school uses its own color ramp. Same style as the attached approved first icon of this school: these six icons are one set.",
+  "refs": [
+   "reference/style_board.png",
+   "reference/palette.png",
+   "reference/upscaled/fireball_x16.png",
+   "reference/upscaled/shield_round_x16.png",
+   "incoming/icon_spell_lord_thunder_v2.png",
+   "incoming/icon_spell_ice_lord_v2.png"
+  ],
+  "accept": [
+   "Rejilla de píxeles limpia: al reducirla no quedan píxeles a medias ni bordes suavizados",
+   "Fondo magenta plano (se quita entero con la llave de color, sin halo rosa)",
+   "16x16 exactos (x3 = 48x48)",
+   "Se entiende qué hace a 48x48",
+   "Contorno #090807 de 1 px",
+   "Del mismo juego que los iconos del rayo y que los otros cinco"
+  ],
+  "status": "pendiente"
+ },
+ {
+  "id": "GI06",
+  "file": "icon_spell_ice_beam_v2.png",
+  "name": "Icono: Rayo de hielo (cargado)",
+  "batch": 9,
+  "anchor": false,
+  "original": "nuevo (hechizo de hielo)",
+  "dest": "ui/icons/spells/icon_spell_ice_beam.png",
+  "ask": "lienzo 1:1 (1024x1024); dibujo de 16x16 píxeles a bloques de 56 (el juego lo pone a 48x48, x3)",
+  "post": {
+   "size": [
+    48,
+    48
+   ],
+   "mode": "icon",
+   "fit": "fill",
+   "art": [
+    16,
+    16
+   ]
+  },
+  "prompt": "This is game art for GreedIT, a dark-fantasy isometric action RPG that looks like a 1990s PC game (Diablo II, Ultima Online era): heavy blackened iron with rust and a few brass touches in the interface, a saturated natural world, and bold shapes that stay readable at a very small size. Draw a spell icon for ICE BEAM, a charged straight beam that freezes: a thick crystalline beam shooting from the bottom-left to the top-right, ending in a burst of ice spikes. Centered, using about 14 of the 16 art pixels in each direction, readable at a glance. Pixel art drawn on an exact 16x16 art-pixel grid and shown enlarged: every art pixel is one solid square block of 56x56 image pixels, all blocks the same size and aligned to a single grid. Hard edges only: no anti-aliasing, no blur, no soft gradients, no glow halo, no noise, no 3D render or photo look. Use ONLY these colors: outline #090807; steel #1a1918 #2d2a27 #4a4540 #736b61 #aaa194 plus the highlight #d5e6f4; leather/wood #1e120a #3a2414 #5b3a20 #81572f #ad8150; ice #0f2433 #2a5d7a #5fa9c9 #a8e1ef #eefcff; brass #2a1f10 #4a3619 #735626 #a07c3b #cfad66. 5-tone ramps, light from the top-left, a 1-art-pixel #090807 outline around the whole silhouette, no anti-aliasing against the background. Background: one perfectly flat, solid magenta #FF00FF filling the whole image, with no shadow, gradient, texture or vignette on it. Nothing else in the image: no text, no letters, no labels, no watermark, no signature, no frame around the picture. Same family as the attached lightning spell icon (Lord of Thunder): same outline, same 5-tone shading, same chunky pixel size; this school uses its own color ramp. Same style as the attached approved first icon of this school: these six icons are one set.",
+  "refs": [
+   "reference/style_board.png",
+   "reference/palette.png",
+   "reference/upscaled/fireball_x16.png",
+   "reference/upscaled/shield_round_x16.png",
+   "incoming/icon_spell_lord_thunder_v2.png",
+   "incoming/icon_spell_ice_lord_v2.png"
+  ],
+  "accept": [
+   "Rejilla de píxeles limpia: al reducirla no quedan píxeles a medias ni bordes suavizados",
+   "Fondo magenta plano (se quita entero con la llave de color, sin halo rosa)",
+   "16x16 exactos (x3 = 48x48)",
+   "Se entiende qué hace a 48x48",
+   "Contorno #090807 de 1 px",
+   "Del mismo juego que los iconos del rayo y que los otros cinco"
+  ],
+  "status": "pendiente"
  }
 ]

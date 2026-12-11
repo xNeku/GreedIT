@@ -282,7 +282,9 @@ Leyenda: `[ ]` pendiente · `[~]` en curso (pon tu nombre) · `[x]` hecho
     grieta y onda del suelo (E05, E06), estela (E07) y haz del botín (E08): cada uno necesita su textura en su shader
   - [x] Lote 7, magia de rayo (23 entradas: concepto R00, tramos de rayo que empalman, rayo del cielo, calcos, Wang,
     Voltaje, bola en la mano, auras del héroe y del enemigo electrocutado, contacto, estela e iconos I01-I06); guía
-    `art_upgrade/RAYO.md` y láminas en `reference/rayo/` (`tools/make_rayo_refs.py`). Esperando a que el dueño elija color con R00
+    `art_upgrade/RAYO.md` y láminas en `reference/rayo/` (`tools/make_magic_refs.py`). Esperando a que el dueño elija color con R00
+  - [x] Lotes 8 (fuego, 21 entradas) y 9 (hielo, 19 entradas): guías `FUEGO.md` y `HIELO.md`, láminas en `reference/fuego|hielo/`.
+    Esperando a Gemini (conceptos F00 y G00 primero)
 - [ ] Magia del Notion: `src/magic/` empezado (solo `MagicSpell`). Rayo primero, montado con el arte del lote 7 (cadena por
   caminos quebrados con los tramos R01/R02, rayo del cielo, Wang, Voltaje, bufo e imbuición)
 - [ ] Paleta de piel/pelo intercambiable por shader (en vez de `self_modulate`)

@@ -19,7 +19,8 @@ import manifest_data as data  # noqa: E402
 BATCHES = {0: "Lote 0: anclas de estilo (primero; el resto las usa de referencia)", 1: "Lote 1: HUD",
            2: "Lote 2: partículas (sprites sueltos en grises)", 3: "Lote 3: efectos grandes (tiras y calcos)",
            4: "Lote 4: números de daño", 5: "Lote 5: dagas", 6: "Lote 6: el resto de bichos",
-           7: "Lote 7: magia de rayo (primero R00; cómo se monta cada pieza: RAYO.md)"}
+           7: "Lote 7: magia de rayo (primero R00; cómo se monta cada pieza: RAYO.md)",
+           8: "Lote 8: magia de fuego (primero F00; FUEGO.md)", 9: "Lote 9: magia de hielo (primero G00; HIELO.md)"}
 
 
 def ref_path(ref):

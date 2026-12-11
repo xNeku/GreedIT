@@ -202,6 +202,9 @@ def process(entry):
         save_gif(entry, frames)
     else:
         b = bbox(solid)
+        if post.get("keep_cell"):  # la posición importa (el cuerpo de la guía): la imagen entera, sin recortar
+            b = (0, 0, solid.shape[1], solid.shape[0])
+            fit, pad = "fill", 0
         if b is None:
             raise ValueError("no hay nada dibujado")
         if mode == "icon":  # se dibuja a la rejilla del arte (16x16) y se amplía sin suavizar al tamaño final
