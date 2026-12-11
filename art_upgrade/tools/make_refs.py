@@ -118,6 +118,61 @@ def make_board():
     print("style_board.png")
 
 
+# Originales que Gemini ve ampliados (sin suavizar) para copiar la rejilla de píxeles.
+UPSCALE = ["ui/kit/orb_socket.png", "ui/kit/gem.png", "ui/kit/gem_setting.png", "ui/kit/bar_frame.png",
+           "ui/kit/tube_frame.png", "ui/kit/slot.png", "ui/kit/slot_glow.png", "ui/kit/box_frame.png",
+           "ui/kit/panel_frame.png", "ui/kit/thin_frame.png", "ui/kit/title_plate.png", "ui/kit/close_button.png",
+           "ui/kit/divider.png", "ui/kit/node_frame.png", "ui/kit/node_frame_gold.png", "ui/kit/capstone_frame.png",
+           "ui/kit/capstone_frame_gold.png", "ui/icons/dagger.png", "ui/icons/daggers.png", "ui/icons/fireball.png",
+           "ui/icons/shield_round.png", "ui/kit/icons/t_agilidad_dagger.png", "ui/kit/icons/t_agilidad_crossed_daggers.png"]
+
+
+def make_upscaled():
+    out = os.path.join(REF, "upscaled")
+    os.makedirs(out, exist_ok=True)
+    for rel in UPSCALE:
+        im = Image.open(os.path.join(ROOT, "assets", rel)).convert("RGBA")
+        k = max(1, 768 // max(im.size))
+        big = Image.new("RGBA", (im.width * k, im.height * k), (255, 0, 255, 255))
+        big.alpha_composite(im.resize(big.size, Image.NEAREST))
+        big.convert("RGB").save(os.path.join(out, os.path.basename(rel)[:-4] + "_x%d.png" % k))
+    print("upscaled:", len(UPSCALE))
+
+
+GREYS = ["#323232", "#646464", "#969696", "#c8c8c8", "#fafafa"]
+RAMPS = {"in game: fire": ["#3a0c05", "#7a1d08", "#c2410e", "#f2861f", "#ffd36b"],
+         "lightning": ["#10213f", "#1f4c86", "#3d8fd0", "#8fd0f5", "#f2fbff"],
+         "gold": ["#2a1f10", "#5a4119", "#8e6a2c", "#c49a48", "#f0d58c"],
+         "poison": ["#1a0a2a", "#3d1466", "#6a2aa8", "#bf59ff", "#efd0ff"]}
+
+
+def make_grey_index():
+    """Guía de los 5 grises: cada gris es un tono de la rampa (como el suelo); el juego los recolorea."""
+    cell = 16
+    star = [  # estrella de 4 puntas de ejemplo, 15x15, valores 0 (fondo) a 5 (núcleo)
+        "000000010000000", "000000020000000", "000000020000000", "000000131000000", "000000232000000",
+        "000001343100000", "000012454210000", "123344555443321", "000012454210000", "000001343100000",
+        "000000232000000", "000000131000000", "000000020000000", "000000020000000", "000000010000000"]
+    w = 15 * cell
+    img = Image.new("RGB", (w * 5 + 6 * 24, w + 120), "#ff00ff")
+    d = ImageDraw.Draw(img)
+    f = font(18)
+    for i, (name, ramp) in enumerate([("DRAW THIS: 5 greys", GREYS)] + list(RAMPS.items())):
+        x0 = 24 + i * (w + 24)
+        for y, row in enumerate(star):
+            for x, v in enumerate(row):
+                if v != "0":
+                    d.rectangle((x0 + x * cell, 60 + y * cell, x0 + x * cell + cell - 1, 60 + y * cell + cell - 1),
+                                fill=ramp[int(v) - 1])
+        d.text((x0, 20), name, fill="#000000", font=f)
+        for k, c in enumerate(ramp):
+            d.rectangle((x0 + k * 40, w + 70, x0 + k * 40 + 36, w + 106), fill=c)
+    img.save(os.path.join(REF, "grey_index.png"))
+    print("grey_index.png")
+
+
 if __name__ == "__main__":
     make_palette()
     make_board()
+    make_upscaled()
+    make_grey_index()
