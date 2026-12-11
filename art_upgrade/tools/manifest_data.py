@@ -58,12 +58,16 @@ def pixel(w: int, h: int, k: int) -> str:
             "look." % (w, h, k, k))
 
 
-def grid(n: int, cols: int, rows: int, w: int, h: int, variants: bool = False) -> str:
+def grid(n: int, cols: int, rows: int, w: int, h: int, variants: bool = False, edge: bool = False) -> str:
     what = "%d separate variants (not an animation)" % n if variants else "A %d-frame animation" % n
-    return (what + " laid out as a %d-column x %d-row grid of equal cells, read left to right, top to "
+    text = (what + " laid out as a %d-column x %d-row grid of equal cells, read left to right, top to "
             "bottom. Each cell is %dx%d art pixels. The effect stays centered on the same point in every cell and "
             "never crosses into a neighbouring cell. Leave the magenta background between cells (draw no grid "
             "lines)." % (cols, rows, w, h))
+    if edge:
+        text += (" The grid fills the WHOLE image edge to edge with no outer margin (the image is cut into equal "
+                 "cells by position, so every cell must sit exactly in its slot).")
+    return text
 
 
 REFS_UI = ["reference/style_board.png", "reference/palette.png", "reference/screens/ui/hud_console_crop.png"]
@@ -103,15 +107,17 @@ def ui(id_, file, name, batch, original, size, k, aspect, body, accept, nine=Non
 
 
 def fx(id_, file, name, batch, original, size, k, aspect, body, why, accept, frames=None, anchor=False,
-       key_ref=None, topdown=False, extra_refs=(), variants=False):
+       key_ref=None, topdown=False, extra_refs=(), variants=False, keep_cell=False, dest=None, key_text=None):
     w, h = size
     parts = [GAME, body]
     if topdown:
         parts.append(TOPDOWN)
     post = {"size": [w, h], "mode": "index", "fit": "fit"}
+    if keep_cell:  # la posición dentro de la celda importa (puntos de unión, pies del personaje)
+        post.update({"keep_cell": True, "pad": 0})
     if frames:
         n, cols, rows = frames
-        parts.append(grid(n, cols, rows, w, h, variants))
+        parts.append(grid(n, cols, rows, w, h, variants, edge=keep_cell))
         parts.append(pixel(w * cols, h * rows, k))
         post.update({"size": [w * n, h], "grid": [cols, rows], "frames": n, "frame": [w, h]})
     else:
@@ -123,8 +129,8 @@ def fx(id_, file, name, batch, original, size, k, aspect, body, why, accept, fra
         parts.append("Match the line quality, dithering and pixel size of the attached approved effect anchor.")
     if key_ref:
         refs.append(key_ref)
-        parts.append("The attached keyframe is the brightest, biggest moment of this animation: reuse its exact "
-                     "shapes, pixel size and style, and build the other frames from it (growing in, then "
+        parts.append(key_text or "The attached keyframe is the brightest, biggest moment of this animation: reuse "
+                     "its exact shapes, pixel size and style, and build the other frames from it (growing in, then "
                      "breaking apart and fading out by shrinking and getting darker).")
     refs += list(extra_refs)
     acc = [ACCEPT_PIXEL, ACCEPT_BG, ACCEPT_INDEX] + accept
@@ -133,7 +139,7 @@ def fx(id_, file, name, batch, original, size, k, aspect, body, why, accept, fra
                    "'baila' al reproducirlo)" % frames[0])
     return {
         "id": id_, "file": file, "name": name, "batch": batch, "anchor": anchor, "original": original,
-        "dest": "fx/" + file.replace("_v2", ""),
+        "dest": dest or "fx/" + file.replace("_v2", ""),
         "ask": "lienzo %s; %s" % (aspect, ("rejilla %dx%d de celdas de %dx%d píxeles a bloques de %d" % (
             frames[1], frames[2], w, h, k)) if frames else "dibujo de %dx%d píxeles a bloques de %d" % (w, h, k)),
         "post": post, "why": why, "prompt": " ".join(parts), "refs": refs, "accept": acc,
@@ -592,5 +598,287 @@ ENTRIES.append(skin(
     "a SHOOTER, an elf slinger and archer: keep the lilac skin of the template, with a dark blue cloth mask over "
     "the lower face, a sleeveless green-brown hunting jerkin with a leather strap across the chest, leather "
     "bracers, dark green trousers and laced boots"))
+
+# Lote 7: magia de rayo (diseño del dueño en Notion, página "magias"; cómo se monta cada pieza: RAYO.md) -------
+
+# Rampa del rayo que ya usan los iconos y efectos del juego (de azul marino a blanco). R00 la confirma o la cambia.
+RAYO_RAMP = "#10213f #1f4c86 #3d8fd0 #8fd0f5 #f2fbff"
+
+BOLT = ("It must look like REAL LIGHTNING, not a cartoon zigzag and not particles: one continuous jagged channel "
+        "made of short straight segments that change direction at sharp, irregular angles (like a photo of a real "
+        "lightning strike), never smooth curves, sine waves or a regular zigzag. A 1-art-pixel #fafafa white-hot "
+        "core line, wrapped by #c8c8c8, then a 1-2 art pixel dithered glow of #969696 and #646464, with #323232 "
+        "only on the outermost edge. Small forks split off the main channel at sharp angles, get thinner and darker "
+        "and die out after 3-12 art pixels.")
+
+GUIDE = ("The bright green #00FF00 marks in the attached guide image are ONLY guides for position and scale: never "
+         "draw them, and never draw anything green.")
+
+WHY_BOLT = ("Los rayos los monta el juego: calcula un camino quebrado de verdad entre la mano y cada enemigo (o en "
+            "círculo, o en arco) y pone esta textura a lo largo, repetida tramo a tramo. Así el rayo llega justo al "
+            "enemigo a cualquier distancia, y cambiar de variante cada 2-3 fotogramas lo hace parpadear.")
+
+RAYO_REFS = ["reference/rayo/scene_base.png"]
+R_KEY_TILE = "incoming/fx_bolt_tile_key_v2.png"
+
+
+def rayo(id_, file, name, size, k, aspect, body, why, accept, frames=None, guide=None, key_ref=None, **kw):
+    refs = list(RAYO_REFS) + ([guide] if guide else [])
+    if guide:
+        body += " " + GUIDE
+    return fx(id_, file, name, 7, kw.pop("original", "nuevo (magia de rayo)"), size, k, aspect, body, why,
+              accept, frames=frames, key_ref=key_ref, extra_refs=refs, dest="fx/rayo/" + file.replace("_v2", ""),
+              **kw)
+
+
+ENTRIES.append({
+    "id": "R00", "file": "rayo_concept_v2.png", "name": "Concepto del rayo en el juego (decide color y aspecto)",
+    "batch": 7, "anchor": True, "original": "nuevo (magia de rayo)",
+    "dest": "(no va al juego: es la imagen con la que el dueño decide el aspecto y el color del lote)",
+    "ask": "lienzo 16:9 (como la captura adjunta); repintar encima de la captura",
+    "post": {"mode": "design"},
+    "prompt": " ".join([GAME,
+        "Paint over the attached game screenshot (scene_base.png) to make an in-game CONCEPT FRAME of the "
+        "LIGHTNING magic. Keep the scene, the camera angle, the ground, the characters and the HUD exactly as they "
+        "are. The attached scene_guide.png shows with green marks where each effect goes (the green marks "
+        "themselves are not drawn): 1) chain lightning leaving the hero's right hand and jumping from enemy to "
+        "enemy three times, 2) a lightning bolt striking down from the sky onto the elf at the far right, with a "
+        "bright impact splash on the ground, 3) a crackling electric circle on the ground (the green ellipse) "
+        "around the enemies, with lightning running along its rim, 4) the hero wrapped in a crackling aura of "
+        "lightning arcs rising around the body, 5) the enemies hit by the chain twitching, with small arcs "
+        "crawling over their bodies. Lightning colors: " + RAYO_RAMP + " (deep navy edge to white-hot core), "
+        "and the lightning lights the ground around it a little with those same colors in dithered pixel-art "
+        "steps.", BOLT.replace("#fafafa white-hot", "white-hot").replace(", wrapped by #c8c8c8, then a 1-2 art "
+        "pixel dithered glow of #969696 and #646464, with #323232 only on the outermost edge", " wrapped by a "
+        "1-2 art pixel dithered glow that steps down through the lightning colors"),
+        "Same chunky pixel art as the screenshot (one art pixel = 2x2 image pixels): hard edges and dithering, no "
+        "smooth glow, no bloom, no lens flare, no motion blur. No text."]),
+    "refs": ["reference/rayo/scene_base.png", "reference/rayo/scene_guide.png", "reference/style_board.png",
+             "reference/upscaled/lightning_ball_x16.png"],
+    "accept": ["Es la misma escena y cámara del juego, con los cinco efectos en su sitio",
+               "Rayos de verdad: canales quebrados con ramas, no chispitas ni partículas",
+               "Pixel art con tramado, sin brillos suaves (encaja con el suelo y los bichos)",
+               "Con esta imagen el dueño elige el color del rayo (si cambia, se reescribe la rampa del lote)"],
+})
+
+ENTRIES.append(rayo(
+    "R01k", "fx_bolt_tile_key_v2.png", "Tramo de rayo: fotograma clave", (128, 24), 12, "21:9 (1536x672)",
+    "Draw ONE horizontal tile of a lightning bolt channel, 128x24 art pixels. The channel ENTERS exactly at the "
+    "middle of the left edge (rows 11-12) and EXITS exactly at the middle of the right edge (rows 11-12), so "
+    "copies of this tile placed side by side join into one endless bolt. In between it wanders up and down "
+    "within the 24 rows (never touching the top or bottom edge) and throws 2-3 short forks.", WHY_BOLT,
+    ["Entra y sale por la mitad de los bordes izquierdo y derecho (tres copias seguidas forman un solo rayo)",
+     "Canal quebrado de verdad, con 2-3 ramas cortas", "Núcleo de 1 px #fafafa"],
+    guide="reference/rayo/bolt_tile_guide.png"))
+
+ENTRIES.append(rayo(
+    "R01", "fx_bolt_tile_v2.png", "Tramo de rayo: 4 variantes (rayos en cadena, del cielo, círculo y arco)",
+    (128, 24), 8, "4:3 (1184x864)",
+    "Draw FOUR different tiles of the same lightning bolt channel, each exactly like the attached keyframe tile "
+    "in thickness and style but with a different path and different forks. Every tile ENTERS at the middle of "
+    "its left edge (rows 11-12) and EXITS at the middle of its right edge (rows 11-12), so any tile joins any "
+    "other side by side. " + BOLT, WHY_BOLT,
+    ["Las 4 entran y salen a la misma altura (cualquiera empalma con cualquiera)",
+     "Mismo grosor y estilo que el clave R01k, caminos distintos"],
+    frames=(4, 1, 4), variants=True, keep_cell=True, guide="reference/rayo/bolt_tile_guide.png",
+    key_ref=R_KEY_TILE, key_text="The attached keyframe tile sets the exact thickness, pixel size and style."))
+
+ENTRIES.append(rayo(
+    "R02", "fx_arc_tile_v2.png", "Arco fino: 4 variantes (rebotes del arma, arcos por el cuerpo)", (128, 24), 8,
+    "4:3 (1184x864)",
+    "Draw FOUR tiles of a THIN secondary electric arc, the small cousin of the attached lightning tile: only the "
+    "1-art-pixel core (#fafafa and #c8c8c8) with a sparse 1-pixel #969696/#646464 glow, a nervous path with "
+    "many small sharp kinks, staying within rows 7-16, and one or two tiny forks of 2-4 pixels. Every tile "
+    "ENTERS at the middle of its left edge (rows 11-12) and EXITS at the middle of its right edge (rows 11-12). "
+    + BOLT, WHY_BOLT + " Este es el fino: rebotes de la imbuición (Queen of Thunder) y arcos que corren por "
+    "el cuerpo (Lord of Thunder y enemigos electrocutados).",
+    ["Mucho más fino que R01 (1-2 px)", "Entran y salen a la misma altura"],
+    frames=(4, 1, 4), variants=True, keep_cell=True, guide="reference/rayo/bolt_tile_guide.png",
+    key_ref=R_KEY_TILE, key_text="The attached keyframe tile shows the main bolt: this one is a much thinner "
+                                 "version of the same style."))
+
+ENTRIES.append(rayo(
+    "R03k", "fx_strike_key_v2.png", "Rayo del cielo: fotograma clave", (48, 192), 6, "9:16 (768x1344)",
+    "Draw the peak moment of a lightning bolt STRIKING DOWN FROM THE SKY, in a tall 48x192 art-pixel cell: a "
+    "thick main channel (3 art pixels of white-hot core at the bottom, 1-2 at the top) coming down from the top "
+    "edge and hitting the ground at the bottom-center point marked in the guide, 3-5 branches forking downward "
+    "off it, and a small bright splash of tiny forks where it touches the ground. " + BOLT, WHY_SHEET,
+    ["Baja del borde de arriba al punto del suelo (abajo en el centro)", "Ramas hacia abajo, núcleo grueso"],
+    guide="reference/rayo/strike_guide.png"))
+
+ENTRIES.append(rayo(
+    "R03", "fx_strike_v2.png", "Rayo del cielo: 4 fotogramas (clic derecho)", (48, 192), 5, "1:1 (1024x1024)",
+    "Draw a 4-frame animation of the lightning strike from the attached keyframe, 4 tall cells in one row: "
+    "frame 1 the thin stepped LEADER coming down from the top with many hesitant little forks, reaching about "
+    "two thirds of the way down; frame 2 the full strike (the keyframe), brightest, touching the ground point; "
+    "frame 3 the same channel thinner and flickering, branches gone, a few broken gaps; frame 4 only a dim, "
+    "broken afterimage of the channel in the darkest greys. The ground point stays at the bottom center of every "
+    "cell. " + BOLT, WHY_SHEET,
+    ["El punto del suelo está en el mismo sitio en los 4", "El 2 es igual que el clave R03k"],
+    frames=(4, 4, 1), keep_cell=True, guide="reference/rayo/strike_guide.png", key_ref="incoming/fx_strike_key_v2.png"))
+
+ENTRIES.append(rayo(
+    "R04", "fx_strike_mark_v2.png", "Marca del rayo en el suelo", (64, 64), 16, "1:1 (1024x1024)",
+    "Draw the mark a lightning strike leaves on the ground: a small scorched star in the center with 6-8 thin "
+    "jagged crackle lines (like tiny lightning channels burnt into the ground) radiating outward and forking. Use "
+    "the greys as TIME, not as light: the center is #fafafa and every line gets darker the farther it is from the "
+    "center, down to #323232 at the tips (the game reveals it from bright to dark, so it spreads outward, then "
+    "fades).", "Calco en el suelo (como la grieta E05): los grises dicen cuándo aparece cada trozo.",
+    ["Del centro a las puntas va de claro a oscuro", "Las líneas no tocan el borde"], topdown=True))
+
+ENTRIES.append(rayo(
+    "R05", "fx_wang_sigil_v2.png", "Wang: círculo eléctrico en el suelo", (128, 128), 8, "1:1 (1024x1024)",
+    "Draw the ground sigil of the WANG spell ('the potential energies converge'): an outer circle at radius 60 "
+    "art pixels made of short broken lightning segments, 8 jagged energy lines running from the outer circle "
+    "INWARD toward the center like lightning converging, and a small inner ring at radius 14 with a few angular "
+    "marks. Use the greys as TIME, not as light: the OUTER circle is #fafafa (it appears first), the converging "
+    "lines get darker as they approach the center, and the inner ring is #323232 (it appears last), so in the "
+    "game the energy runs inward and closes the circle.",
+    "Calco en el suelo: los grises son el orden de aparición (de fuera adentro). Encima, el juego dobla el tramo "
+    "R01 en círculo (el borde eléctrico de verdad) y pone chispas R06 mientras dura el aturdimiento.",
+    ["Fuera claro, dentro oscuro (la energía va hacia el centro)", "Círculo perfecto desde arriba",
+     "No toca el borde"], topdown=True))
+
+ENTRIES.append(rayo(
+    "R06", "fx_crackle_v2.png", "Chispazos: 12 variantes (aura, enemigos electrocutados, arma, mano)",
+    (16, 16), 18, "4:3 (1184x864)",
+    "Draw TWELVE different tiny electric crackles, each in its own 16x16 cell: small jagged lightning arcs 6-14 "
+    "art pixels long, some straight, some bent like a C, some forked into a Y, some a pair of tiny sparks, all "
+    "with a 1-pixel white-hot core. " + BOLT, WHY_SPRITE + " Cada partícula coge uno al azar y vive muy poco: "
+    "así salen los chispazos que corren por el héroe, por el arma imbuida y por los enemigos electrocutados.",
+    ["12 formas distintas, todas de rayo (quebradas, no curvas)", "Núcleo de 1 px"],
+    frames=(12, 4, 3), variants=True, keep_cell=True))
+
+ENTRIES.append(rayo(
+    "R07k", "fx_voltaje_key_v2.png", "Voltaje (barrido de rayos): fotograma clave", (96, 64), 14,
+    "3:2 (1248x832)",
+    "Draw the peak moment of the VOLTAJE spell, a SWEEP OF LIGHTNING shaped like a huge sword slash, seen from "
+    "directly above: the caster stands at the bottom center of the 96x64 cell, and in front of them (toward the "
+    "top of the cell) a crescent arc of about 160 degrees, radius 44 art pixels, made of 3-4 parallel jagged "
+    "lightning channels that bunch together in the middle of the arc (white-hot, 5-6 art pixels thick) and "
+    "split into forks at both ends.", WHY_SHEET + " Se tumba a la altura de la cintura y gira hacia donde "
+    "miras.", ["Media luna delante del personaje (abajo en el centro)", "Hecha de rayos quebrados, no de un "
+    "tajo liso"], topdown=True, original="nuevo (magia de rayo: hechizo Voltaje)"))
+
+ENTRIES.append(rayo(
+    "R07", "fx_voltaje_v2.png", "Voltaje: 4 fotogramas", (96, 64), 8, "3:2 (1248x832)",
+    "Draw a 4-frame animation of the Voltaje sweep from the attached keyframe, in a 2x2 grid: frame 1 the sweep "
+    "starting on the LEFT side of the arc (only the left third drawn, bright); frame 2 the full crescent (the "
+    "keyframe); frame 3 the crescent breaking into separate lightning channels that spread outward with long "
+    "forks; frame 4 a few dim dying forks where the arc was. The caster's point (bottom center) is the same in "
+    "every cell. " + BOLT, WHY_SHEET, ["El 2 es igual que el clave R07k", "Barre de izquierda a derecha"],
+    frames=(4, 2, 2), keep_cell=True, topdown=True, key_ref="incoming/fx_voltaje_key_v2.png"))
+
+ENTRIES.append(rayo(
+    "R08k", "fx_hand_orb_key_v2.png", "Bola de rayo en la mano: fotograma clave", (32, 32), 28,
+    "1:1 (1024x1024)",
+    "Draw a BALL OF LIGHTNING held in the hand while casting: a dense round knot of tangled tiny lightning "
+    "channels about 18 art pixels across with a white-hot core, and 3-4 short arcs leaping out of it in "
+    "different directions (up to the edge of the cell). " + BOLT, "Fotograma clave primero.",
+    ["Bola de rayos enredados, no una esfera lisa", "Arcos que saltan fuera"]))
+
+ENTRIES.append(rayo(
+    "R08", "fx_hand_orb_v2.png", "Bola de rayo en la mano: 4 fotogramas en bucle", (32, 32), 16,
+    "1:1 (1024x1024)",
+    "Draw a 4-frame LOOPING animation of the ball of lightning from the attached keyframe: the tangled core "
+    "churns (its channels change every frame) and the leaping arcs jump to different directions each frame, "
+    "frame 4 flows back into frame 1. Same size in every frame.", WHY_SHEET + " Va pegada a la mano "
+    "(GripR) mientras cargas o canalizas el rayo.", ["Hace bucle", "Mismo tamaño en los 4"],
+    frames=(4, 2, 2), key_ref="incoming/fx_hand_orb_key_v2.png",
+    key_text="The attached keyframe sets the exact size, pixel size and style of the ball."))
+
+ENTRIES.append(rayo(
+    "R09", "fx_aura_lord_v2.png", "Aura de Lord of Thunder (bufo): 4 fotogramas en bucle", (48, 84), 8,
+    "21:9 (1536x672)",
+    "Draw a 4-frame LOOPING animation of the LORD OF THUNDER aura, in 4 tall cells in one row: a powerful, "
+    "controlled aura of lightning around a standing character. The dark green silhouette in the attached guide "
+    "is where the character stands, at that exact size and place in every cell (leave the silhouette area "
+    "magenta, except where an arc passes in front of the body). 4-6 jagged lightning arcs RISE along both sides "
+    "of the body from the feet to a little above the head, like flames made of lightning, one or two arcs jump "
+    "across the body, and a few sparks crackle at the feet. The arcs flow upward and change every frame; frame 4 "
+    "flows back into frame 1. " + BOLT, "Tira en bucle detrás y delante del héroe mientras dura el bufo; "
+    "además el juego lanza arcos finos (R02) entre puntos del cuerpo y chispazos (R06), y se tiñe un poco el "
+    "cuerpo (como el aura de la esquiva).",
+    ["El hueco del personaje coincide con la silueta de la guía en las 4", "Sube y hace bucle",
+     "Se ve poderosa y ordenada (no caótica como R10)"],
+    frames=(4, 4, 1), keep_cell=True, guide="reference/rayo/aura_guide.png"))
+
+ENTRIES.append(rayo(
+    "R10", "fx_aura_shocked_v2.png", "Enemigo electrocutado: 4 fotogramas en bucle", (48, 84), 8,
+    "21:9 (1536x672)",
+    "Draw a 4-frame LOOPING animation of an enemy being ELECTROCUTED, in 4 tall cells in one row, the opposite "
+    "of a heroic aura: chaotic, painful and twitchy. The dark green silhouette in the attached guide is the "
+    "body, at that exact size and place in every cell. Jagged lightning arcs GRIP the body: they crawl OVER the "
+    "torso, arms, legs and head (draw them on top of the silhouette area, the silhouette itself stays magenta), "
+    "jump between the arms and the body, and one or two arcs leap from the feet into the ground. Small sparks "
+    "fly off. Every frame is abruptly different (twitching), with no upward flow. " + BOLT,
+    "Tira en bucle sobre el enemigo mientras está aturdido o recibe la cadena; se escala con el tamaño de cada "
+    "bicho. Junto con los chispazos R06 es el estado 'electrocutado'.",
+    ["Los arcos van por encima del cuerpo (no alrededor)", "Caótica y a tirones (distinta de R09)",
+     "La silueta coincide con la guía en las 4"],
+    frames=(4, 4, 1), keep_cell=True, guide="reference/rayo/aura_guide.png"))
+
+ENTRIES.append(rayo(
+    "R11", "fx_zap_contact_v2.png", "Chispazo de contacto: 4 fotogramas (donde el rayo toca)", (32, 32), 16,
+    "1:1 (1024x1024)",
+    "Draw a 4-frame animation of the ZAP where a lightning bolt touches a target, in a 2x2 grid: frame 1 a small "
+    "white-hot point with 4 tiny forks; frame 2 a jagged electric splash, 6-8 short lightning forks bursting out "
+    "from the center in all directions; frame 3 the forks longer, thinner and darker, broken; frame 4 only a few "
+    "loose sparks. " + BOLT, WHY_SHEET + " Sale en cada punta de la cadena y en cada rebote de la imbuición.",
+    ["Explota desde el centro", "Las puntas son rayos pequeños, no estrellas"], frames=(4, 2, 2)))
+
+ENTRIES.append(rayo(
+    "R12", "fx_trail_lightning_v2.png", "Estela del arma imbuida de rayo (Queen of Thunder)", (128, 16), 11,
+    "21:9 (1536x672)",
+    "Draw a horizontal texture strip for the swing trail of a weapon charged with lightning: 2-3 jagged "
+    "lightning channels running roughly parallel along the strip, the RIGHT end the newest part (white-hot, "
+    "dense, using the full 16 rows) and toward the LEFT the channels thin out, darken and break into separate "
+    "forks and loose sparks until they vanish at the left end. " + BOLT,
+    "Como E07: la estela sigue siendo código y esta textura le da el trazo de rayo mientras el arma está imbuida.",
+    ["Derecha clara y llena, izquierda rota", "Se lee bien estirada x4 en horizontal"],
+    original="src/combat/fx/shaders/fx_trail.gdshader"))
+
+RAYO_ICON_PAL = ICON_PAL.replace("brass #2a1f10", "lightning " + RAYO_RAMP + "; brass #2a1f10")
+ANCHOR_RAYO_ICON = "incoming/icon_spell_lord_thunder_v2.png"
+
+for id_, file, name, what, anchor in [
+    ("I01", "icon_spell_lord_thunder_v2.png", "Icono: Lord of Thunder (bufo)",
+     "LORD OF THUNDER, a buff that wraps the caster in lightning: a spiky crown made of five lightning bolts, "
+     "with small arcs crackling between its points", True),
+    ("I02", "icon_spell_queen_thunder_v2.png", "Icono: Queen of Thunder (imbuir el arma)",
+     "QUEEN OF THUNDER, the weapons absorb the power of lightning: a steel sword pointing up with a lightning "
+     "bolt coiled around the blade and a small lightning tiara above the tip", False),
+    ("I03", "icon_spell_chain_v2.png", "Icono: Cadena de rayos (clic izquierdo)",
+     "CHAIN LIGHTNING, held to fire bolts that jump between enemies: one jagged bolt jumping between three small "
+     "round dark targets laid out in a zigzag", False),
+    ("I04", "icon_spell_storm_v2.png", "Icono: Rayos del cielo (clic derecho)",
+     "LIGHTNING FROM THE SKY onto the area under the cursor: a heavy dark storm cloud at the top with a thick "
+     "bolt striking straight down to a small splash on the ground", False),
+    ("I05", "icon_spell_wang_v2.png", "Icono: Wang (círculo eléctrico)",
+     "WANG, potential energies converge into an electric circle on the ground that stuns: an electric ring seen "
+     "slightly from above with four jagged arcs converging into its center", False),
+    ("I06", "icon_spell_voltaje_v2.png", "Icono: Voltaje (barrido de rayos)",
+     "VOLTAJE, a sweep of lightning shaped like a sword slash: a wide crescent slash made of jagged lightning "
+     "channels, sweeping from bottom-left to top-right", False),
+]:
+    refs = REFS_ICON + ["reference/upscaled/lightning_ball_x16.png", "reference/upscaled/lightning_bolt_x16.png"]
+    if not anchor:
+        refs.append(ANCHOR_RAYO_ICON)
+    ENTRIES.append({
+        "id": id_, "file": file, "name": name, "batch": 7, "anchor": anchor,
+        "original": "nuevo (hechizo de rayo; hoy assets/ui/icons/lightning_*.png)",
+        "dest": "ui/icons/spells/" + file.replace("_v2", ""),
+        "ask": "lienzo 1:1 (1024x1024); dibujo de 16x16 píxeles a bloques de 56 (el juego lo pone a 48x48, x3)",
+        "post": {"size": [48, 48], "mode": "icon", "fit": "fill", "art": [16, 16]},
+        "prompt": " ".join([GAME, "Draw a spell icon for " + what + ". Centered, using about 14 of the 16 art "
+                            "pixels in each direction, readable at a glance.", pixel(16, 16, 56), RAYO_ICON_PAL,
+                            BG, "Same family as the attached item and spell icons (same outline, same 5-tone "
+                            "shading, same chunky pixel size, same lightning blue as the current lightning "
+                            "icons)." + ("" if anchor else " Same style as the attached approved Lord of Thunder "
+                            "icon: these six icons are one set.")]),
+        "refs": refs,
+        "accept": [ACCEPT_PIXEL, ACCEPT_BG, "16x16 exactos (x3 = 48x48)", "Se entiende qué hace a 48x48",
+                   "Contorno #090807 de 1 px", "Del mismo juego que los otros cinco (mismo azul, mismo trazo)"],
+    })
 
 STATES = ["pendiente", "generado", "aprobado", "repetir"]

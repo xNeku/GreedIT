@@ -280,7 +280,11 @@ Leyenda: `[ ]` pendiente · `[~]` en curso (pon tu nombre) · `[x]` hecho
   - [ ] Fase 4: revisar lo que mande Gemini (lote 0 primero)
   - [ ] F9 aún no cambia: chispas alargadas (P01, `fx_streak`), llama (P11, `fx_fire`), tiras grandes (E01-E04),
     grieta y onda del suelo (E05, E06), estela (E07) y haz del botín (E08): cada uno necesita su textura en su shader
-- [ ] Magia del Notion (en pausa por el arte v2): `src/magic/` empezado (solo `MagicSpell`)
+  - [x] Lote 7, magia de rayo (23 entradas: concepto R00, tramos de rayo que empalman, rayo del cielo, calcos, Wang,
+    Voltaje, bola en la mano, auras del héroe y del enemigo electrocutado, contacto, estela e iconos I01-I06); guía
+    `art_upgrade/RAYO.md` y láminas en `reference/rayo/` (`tools/make_rayo_refs.py`). Esperando a que el dueño elija color con R00
+- [ ] Magia del Notion: `src/magic/` empezado (solo `MagicSpell`). Rayo primero, montado con el arte del lote 7 (cadena por
+  caminos quebrados con los tramos R01/R02, rayo del cielo, Wang, Voltaje, bufo e imbuición)
 - [ ] Paleta de piel/pelo intercambiable por shader (en vez de `self_modulate`)
 - [ ] Vistas de espalda y perfil del personaje (ahora solo hay frontal)
 - [ ] Sprites de armas definitivos y más armas (hacha, lanza, bastón)

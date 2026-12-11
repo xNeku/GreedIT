@@ -294,6 +294,7 @@ jugadores (`_spawn_player` corre en todos los peers y pone el dueño). Un client
 - **Arte v2** (`art_upgrade/`, ver su `GEMINI.md`): Gemini genera, `tools/postprocess.py` limpia y reduce, lo aprobado
   va a `assets_v2/` y **F9** (`ArtSwap`) lo pone y lo quita en directo (texturas, tema, pieles, sprites de partículas,
   números de daño); lo que no tenga versión v2 se queda igual. Capturas antes/después: `tests/art_swap_shots.tscn`.
+  Lote 7 = arte de la magia de rayo (guía `art_upgrade/RAYO.md`, láminas guía en `art_upgrade/reference/rayo/`).
   - Capturas: `tests/combat_reel.tscn` (graba cada ataque de un arma contra el muñeco con Movie Maker:
     `--weapon=sword --out=carpeta`, deja `clips.json`) y `tests/weapon_shots.tscn` (`--icons=carpeta` pinta los
     iconos 48x48 de las armas; sin argumentos, un escaparate girando).

@@ -182,7 +182,9 @@ def process(entry):
         uy1 = max(b[3] for b in boxes if b)
         half_w = max(cw / 2 - ux0, ux1 - cw / 2)
         half_h = max(ch / 2 - uy0, uy1 - ch / 2)
-        if post["mode"] == "digits":  # los dígitos comparten línea base: marco por arriba y abajo, no centrado
+        if post.get("keep_cell"):  # la posición en la celda importa (puntos de unión, pies): la celda entera
+            common = (0, 0, cw, ch)
+        elif post["mode"] == "digits":  # los dígitos comparten línea base: marco por arriba y abajo, no centrado
             common = (ux0, uy0, ux1, uy1)
         else:
             common = (round(cw / 2 - half_w), round(ch / 2 - half_h), round(cw / 2 + half_w), round(ch / 2 + half_h))
