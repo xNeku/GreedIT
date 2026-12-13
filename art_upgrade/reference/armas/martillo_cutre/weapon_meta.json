@@ -1,0 +1,30 @@
+{
+  "weapon_id": "martillo_cutre",
+  "category": "shabby_warhammer",
+  "style": "rough_iron_rust_gnarled_wood_brass_straps",
+  "dimensions_meters": {
+    "total_length": 1.28,
+    "head_width": 0.33,
+    "head_height": 0.22,
+    "head_depth": 0.14,
+    "shaft_length": 1.28,
+    "shaft_diameter": 0.055
+  },
+  "grip_origin": {
+    "distance_from_shaft_bottom_m": 0.54,
+    "distance_to_top_m": 0.74
+  },
+  "flat_palette_5_tones": {
+    "blackened_iron_grip": "#22201e",
+    "rough_forged_iron": "#4a4540",
+    "battered_faces": "#736b61",
+    "wood_and_rust": "#5c321d",
+    "brass_straps": "#a07c3b",
+    "outline": "#090807"
+  },
+  "files": {
+    "reference_sheet": "martillo_cutre_ref_sheet.png",
+    "icon_48x48_native": "icon_martillo_cutre_48x48.png",
+    "icon_16x16_x3_48x48": "icon_martillo_cutre_16x16_x3_48x48.png"
+  }
+}

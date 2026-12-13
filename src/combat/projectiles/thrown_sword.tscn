@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" path="res://src/combat/projectile_3d.gd" id="1_projectile"]
 [ext_resource type="Shader" path="res://src/combat/fx/shaders/fx_sprite_mix.gdshader" id="3_3t35l"]
-[ext_resource type="PackedScene" path="res://assets/models/kaykit_adventurers/weapons/sword_1handed.gltf" id="3_sword"]
+[ext_resource type="PackedScene" path="res://src/equipment/weapons/carnicero_guerrero.tscn" id="3_sword"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_s"]
 radius = 0.6
@@ -71,7 +71,7 @@ magnet_radius = 5.0
 shape = SubResource("SphereShape3D_s")
 
 [node name="Sword" parent="." unique_id=950549983 instance=ExtResource("3_sword")]
-transform = Transform3D(1.2, 0, 0, 0, 0, -1.2, 0, 1.2, 0, 0, 0, -0.4)
+transform = Transform3D(1.15, 0, 0, 0, 0, -1.15, 0, 1.15, 0, 0, 0, -0.4)
 
 [node name="Sparkles" type="CPUParticles3D" parent="." unique_id=1889781547]
 amount = 14

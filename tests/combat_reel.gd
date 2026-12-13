@@ -3,7 +3,7 @@ extends Node
 ## grabarlos con Movie Maker y verlos en el Combat Lab. Apunta en un JSON en qué fotograma empieza y acaba cada uno.
 ## Uso (con pantalla; en la nube con xvfb-run):
 ##   godot --path . --fixed-fps 30 --write-movie /tmp/reel.avi res://tests/combat_reel.tscn -- \
-##     --out=/tmp/reel [--weapon=sword] [--zoom=10] [--shots]
+##     --out=/tmp/reel [--weapon=espada_madera] [--zoom=10] [--shots]
 ##   --shots: además guarda una captura a mitad de cada ataque (para revisar sin vídeo).
 
 var _out := "user://combat_reel"

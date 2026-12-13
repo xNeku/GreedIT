@@ -1,0 +1,29 @@
+{
+  "weapon_id": "rifle_caza_cutre",
+  "category": "shabby_hunting_rifle",
+  "style": "rusty_iron_rough_wood_brass_bands",
+  "dimensions_meters": {
+    "total_length": 1.12,
+    "stock_length": 0.42,
+    "barrel_length": 0.7,
+    "barrel_diameter": 0.022,
+    "butt_height": 0.115
+  },
+  "grip_origin": {
+    "distance_from_butt_m": 0.31,
+    "distance_to_muzzle_m": 0.81
+  },
+  "flat_palette_5_tones": {
+    "dark_iron_lock": "#22201e",
+    "old_iron_barrel": "#4a4540",
+    "rust_cracks": "#5c321d",
+    "rough_wood_stock": "#81572f",
+    "brass_bands": "#a07c3b",
+    "outline": "#090807"
+  },
+  "files": {
+    "reference_sheet": "rifle_caza_cutre_ref_sheet.png",
+    "icon_48x48_native": "icon_rifle_caza_cutre_48x48.png",
+    "icon_16x16_x3_48x48": "icon_rifle_caza_cutre_16x16_x3_48x48.png"
+  }
+}

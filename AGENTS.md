@@ -18,7 +18,7 @@ Si cambias una convención, actualiza este archivo en el mismo commit.
   no obliga a que el resto del juego lo sea.
 - Lo técnico (rendimiento, bugs, código, red) sí puedes decidirlo tú.
 - **Suspendida por ahora para el combate** (lo pidió el dueño, diciembre 2026): los efectos, estelas, impactos y
-  modelos de armas de prueba los hace Claude por código (`tools/gen_fx.gd`, `tools/gen_weapon_models.gd`) y los
+  modelos de armas de prueba los hace Claude por código (`tools/gen_fx.gd`; los modelos, con Sculta en `tools/sculta/`) y los
   enseña en el Combat Lab. Esos generadores crean escenas que luego se pueden retocar en el editor, pero si se vuelven
   a ejecutar las pisan (`--restyle` toca proyectiles y zonas existentes).
 
@@ -41,7 +41,7 @@ assets/                 arte (solo datos, sin lógica)
                         ese archivo suelto). La ropa modular se quitó hasta que haya diseños propios.
                         `Fantasy Races[Standard]/`: orcos y elfos de los bichos (licencia QAL, ver su README),
                         aligerados con `tools/slim_glb.py` (solo la textura de color, a 512 px)
-    kaykit_adventurers/ armas (weapons/) y animaciones de armas (animations/KayKit_Animations.glb)
+    kaykit_adventurers/ flechas y escudo redondo (weapons/) y animaciones de armas (animations/KayKit_Animations.glb)
     lowpoly_environment/ pack de entorno del dueño (árboles, rocas, arbustos, plantas, troncos, montañas)
     greedit_weapons/    armas propias: diseño de Gemini (lámina), modelo de Claude con Sculta (tools/sculta/*.sculta)
     retarget/           mapas de huesos para compartir animaciones entre esqueletos (ver su README)
@@ -60,7 +60,7 @@ src/
   autoload/             Events (bus de señales), GameFeel (hitstop, pantalla completa), Net (solo / host / unirse),
                         ArtSwap (tecla F9: arte original / arte v2 de assets_v2/)
   characters/           Avatar3D, hero/ (el personaje), base/ (materiales y shaders del cuerpo base)
-  equipment/            ItemData, EquipmentData, Weapon3DData, Attack3D, Spell3DData; items/ (.tres) y weapons/ (bō)
+  equipment/            ItemData, EquipmentData, Weapon3DData, Attack3D, Spell3DData; items/ (.tres) y weapons/ (escenas de los modelos de armas)
   combat/               HitData, Hitbox3D, Hurtbox3D, Projectile3D, Explosion3D, DamageLabel3D, OneShotFX,
                         projectiles/, fx/
   player/               Player3D (equipo, bolsa, estamina, racha de golpes, talentos)
@@ -81,7 +81,8 @@ src/
     theme/              greedit_theme.tres: el tema de TODA la interfaz (puesto en el proyecto)
 assets_v2/              arte v2 aprobado (lo copia art_upgrade/tools/postprocess.py --approve; map.json dice qué sustituye)
 art_upgrade/            arte v2 con Gemini: inventario, guía (STYLE.md), manifest, referencias, postproceso, compare.html
-tools/                  scripts sueltos (gen_ui_kit.py, gen_ground.py, slim_glb.py); sculta/ = modelos en Sculta-Pipe
+tools/                  scripts sueltos (gen_ui_kit.py, gen_ground.py, slim_glb.py); sculta/ = modelos de armas en Sculta-Pipe
+                        (y gen_*.py que escriben los .sculta de las armas con muchas piezas)
 tests/                  test de humo, test de red (host + cliente) y capturas (ui_shots, loot_shots, world_shots)
 docs/                   GDD y backlog
 ```
@@ -254,8 +255,8 @@ jugadores (`_spawn_player` corre en todos los peers y pone el dueño). Un client
     `alt_air` (en el aire) o **guardia** (`guard` + `guard_release`/`guard_full_release` con clic izquierdo y
     `guard_shout` con el derecho; la furia sube con el daño recibido). Con escudo (`allows_shield` y algo en la mano
     izquierda) el clic derecho es el del escudo: `Combat.shield_moves` = `src/equipment/shield_moves.tres`.
-  - **Posturas** (teclas 1, 2, 3; acciones `stance_1..3`): `stances` = otros `Weapon3DData` con sus ataques (vara:
-    mono/toro/serpiente; artista marcial: puños/palmas/patadas), con `stance_cooldown`. `sequences` (`ComboSequence`):
+  - **Posturas** (teclas 1, 2, 3; acciones `stance_1..3`): `stances` = otros `Weapon3DData` con sus ataques (artista marcial:
+    puños/palmas/patadas; la vara mono/toro/serpiente se quitó hasta que tenga modelo), con `stance_cooldown`. `sequences` (`ComboSequence`):
     golpes de varias posturas seguidos que acaban en un remate. `same_stance_bonus` potencia quedarte en una postura.
   - **Mecánicas del arma**: velocidad o alcance que suben con cada golpe, resistencias por control (toro), golpes que se
     repiten y lanzan (serpiente), calor y sobrecalentamiento (lanzallamas).
@@ -270,8 +271,9 @@ jugadores (`_spawn_player` corre en todos los peers y pone el dueño). Un client
     `Status` (`CombatStatus3D`, `src/combat/combat_status.tscn`), dentro de `mob.tscn` y del muñeco. Los iconos son de
     prueba (puntos de color).
   - Para añadir un arma: duplica un `.tres` de `src/equipment/items/`, ponle icono (`assets/ui/icons/`) y métela en
-    `starting_bag` de `player_3d.tscn` (o en una tabla de botín). El bō es una escena propia (`src/equipment/weapons/bo_staff.tscn`).
-    Arcos, rifle, láser y lanzallamas usan **modelos de prueba hechos por código** (ver Efectos y juice).
+    `starting_bag` de `player_3d.tscn` (o en una tabla de botín). Todas las armas usan modelos propios (ver «Armas
+    diseñadas con Gemini y modeladas con Sculta»). Las del dueño sin modelo se quitaron (vara, ballesta, láser,
+    lanzallamas, espadas del berserk); sus ataques están en el historial de git (commit e3784b9, el anterior a quitarlas).
 - **Hechizos**: `Player3D.spells` (lista de `Spell3DData`); **girar la rueda** cambia de hechizo (`spell_index`, el HUD
   lo enseña junto al orbe de maná) y el **clic de la rueda** lo lanza. Cada `.tres` (`fireball`, `fire_bolt`, `lightning_ball`,
   `lightning_bolt`) dice maná, enfriamiento, daño y su `cast` (un Attack3D con el proyectil). Los proyectiles con
@@ -329,10 +331,8 @@ jugadores (`_spawn_player` corre en todos los peers y pone el dueño). Un client
   Lotes 7, 8 y 9 = arte de la magia de rayo, fuego y hielo (guías `art_upgrade/RAYO.md`, `FUEGO.md`, `HIELO.md`;
   láminas guía en `art_upgrade/reference/rayo|fuego|hielo/`, las hace `tools/make_magic_refs.py`).
   - Capturas: `tests/combat_reel.tscn` (graba cada ataque de un arma contra el muñeco con Movie Maker:
-    `--weapon=sword --out=carpeta`, deja `clips.json`) y `tests/weapon_shots.tscn` (`--icons=carpeta` pinta los
+    `--weapon=espada_madera --out=carpeta`, deja `clips.json`) y `tests/weapon_shots.tscn` (`--icons=carpeta` pinta los
     iconos 48x48 de las armas; sin argumentos, un escaparate girando).
-- **Modelos de armas de prueba** (`tools/gen_weapon_models.gd`, low poly por código): `short_bow`, `long_bow`,
-  `rifle`, `laser_pistol`, `flamethrower` en `src/equipment/weapons/`.
 - **Armas diseñadas con Gemini y modeladas con Sculta** (modelador 3D por texto para IAs, https://github.com/wrong-nebula/sculta;
   se instala con `npm install -g sculta-3d`):
   1. Gemini entrega por arma una lámina ortográfica (frente, lado, medidas en metros, punto de agarre, 5 tonos planos),
@@ -342,9 +342,26 @@ jugadores (`_spawn_player` corre en todos los peers y pone el dueño). Un client
      `sculta eval --strict --scene --out assets/models/greedit_weapons/<id>.glb --render vista.png tools/sculta/<id>.sculta`
      (el .glb sale con Y arriba: la hoja hacia +Y, como las de KayKit).
   3. El .glb lleva el Import Script del look (`pixel_look_import.gd`). La escena `src/equipment/weapons/<id>.tscn` lo
-     amplía x2,4 (tamaño de juego de las demás armas: a escala real no se leen en la vista isométrica) y el `.tres` del
-     objeto la usa (`scene`), con su icono en `assets/ui/icons/<id>.png`.
-  Hechas así: `daga_simple` y `karambit_cutre` (con los ataques de la daga).
+     amplía (tamaño de juego: a escala real no se leen en la vista isométrica; x2,4 las dagas, x2,2 espadas y hacha,
+     x1,9 el martillo, x1,75 el espadón, x1,7 el arco (con las palas más gruesas que en la lámina), x1,5 el rifle) y el `.tres` del objeto la usa (`scene`), con su icono en
+     `assets/ui/icons/<id>.png`. Las de filo a un lado (hacha, cuchillas) se modelan con el filo a +X y la escena las
+     gira 180° sobre su largo (escala X y Z negativas), para que el filo vaya a -X como el hacha de KayKit.
+  4. **Filo metálico**: el metal va en tres capas (plancha `#4a4540`, filo `#8f877b` más ancho y fino, y un brillo
+     `#bdb5a6` en el borde): como el material no tiene brillos, el metal se lee por ese borde claro.
+  5. Arco y rifle tienen otros ejes: el arco curva hacia +Y (la cuerda; en Godot queda a -Z, como el arco viejo) y el
+     rifle se escribe con -Y = hacia la boca y Z = arriba (en Godot, cañón a +Z), con `tools/sculta/gen_rifle.py`.
+  Armas hechas así y con qué ataques (los `.tres` copian los ataques de un arma anterior; no hay herencia):
+  | Arma (`items/`) | Ataques |
+  |---|---|
+  | `espada_madera` (arma inicial, con escudo) | espada de estilo: rectos, contraataque, marca y vuelta |
+  | `hacha_cutre` (con escudo) | hachazos, furia, remolino |
+  | `carnicero_guerrero` | espada: diagonales, subida, lanzar la espada (la que vuela es este modelo), baile del demonio |
+  | `espadon_cutre` | espadón: lateral, por encima, guardia con furia |
+  | `martillo_cutre` | propio: barrido, martillazo, giro; carga = terremoto; der = salto aplastante; mantener der = molino |
+  | `daga_simple`, `karambit_cutre`, `carnicero_daga` | daga (una mano); las dagas lanzadas usan el modelo de la daga simple |
+  | `*_doble` de las tres dagas | dagas gemelas (`offhand_scene` = el mismo modelo en la otra mano) |
+  | `arco_madera` | arco largo: disparo, tensar, lluvia de flechas |
+  | `rifle_caza_cutre` | rifle: cadera, plancha, bala imantada, apuntado |
 - **Aura de la esquiva**: `Player3D.dash_fx` (`src/combat/fx/dash_aura.tscn`, un `AuraFX`: efecto encima + tinte del
   cuerpo un rato). Sale en todos los peers por la RPC `_spawn_dash_fx`.
 - En red, los ataques se identifican por clave `"<conjunto>:<hueco>"` (`0:combo2`, `1:alt`, `2:heavy/rel`, `0:seq3`,

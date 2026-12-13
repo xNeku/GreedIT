@@ -52,7 +52,7 @@ func _run_host() -> void:
 		_fail("el muñeco no recibió el daño del cliente")
 	else:
 		print("[host] el muñeco recibió %d golpe(s) del cliente" % dummy.total_hits)
-	if not await _wait_until(func() -> bool: return client.current_weapon != null and client.current_weapon.id == &"sword", 5.0):
+	if not await _wait_until(func() -> bool: return client.current_weapon != null and client.current_weapon.id == &"espada_madera", 5.0):
 		_fail("no se ve el cambio de arma del cliente")
 	else:
 		print("[host] veo al cliente con: %s" % client.current_weapon.display_name)
@@ -96,7 +96,7 @@ func _run_client() -> void:
 		_fail("no veo al jugador del host")
 	else:
 		print("[cliente] veo al host (%s)" % (_world.players.get_node("1") as Player3D).avatar.name)
-	me.equip_weapon_item(load("res://src/equipment/items/sword.tres")) # espada y escudo
+	me.equip_weapon_item(load("res://src/equipment/items/espada_madera.tres")) # espada y escudo
 	await _wait(0.3)
 
 	# 1) Espada: el host aplica el daño y nos devuelve los efectos.
@@ -112,16 +112,16 @@ func _run_client() -> void:
 	else:
 		print("[cliente] el muñeco muestra %d golpe(s) (ida y vuelta por red)" % dummy.total_hits)
 
-	# 2) Ballesta: los virotes se crean en todos, pero solo el mío hace daño.
+	# 2) Arco: las flechas se crean en todos, pero solo el mío hace daño.
 	var before := dummy.total_hits
-	me.equip_weapon_item(load("res://src/equipment/items/crossbow.tres"))
+	me.equip_weapon_item(load("res://src/equipment/items/arco_madera.tres"))
 	await _wait(0.2)
 	me.global_position = dummy.global_position + Vector3(0, 0, 6)
 	me.primary_down(); me.primary_up()
 	if not await _wait_until(func() -> bool: return dummy.total_hits > before, 4.0):
-		_fail("mis virotes no llegan al muñeco")
+		_fail("mis flechas no llegan al muñeco")
 	else:
-		print("[cliente] virote en el muñeco: %d golpe(s) más" % (dummy.total_hits - before))
+		print("[cliente] flecha en el muñeco: %d golpe(s) más" % (dummy.total_hits - before))
 	# 2b) Manos de rayo: la cadena la calcula el cliente y el daño se aplica en el host; el bufo se ve allí.
 	before = dummy.total_hits
 	me.equip_weapon_item(load("res://src/equipment/items/lightning_hands.tres"))
@@ -169,7 +169,7 @@ func _run_client() -> void:
 			print("[cliente] recogido: %s (%s)" % [got.item.display_name, got.rarity.display_name])
 		if not await _wait_until(func() -> bool: return drops.get_child_count() == 0, 3.0):
 			_fail("el objeto recogido no desaparece")
-	me.equip_weapon_item(load("res://src/equipment/items/sword.tres"))
+	me.equip_weapon_item(load("res://src/equipment/items/espada_madera.tres"))
 	me.global_position = dummy.global_position + Vector3(0, 0, 1.6)
 	me.primary_down(); me.primary_up() # para que el host vea la animación de espada al final
 	await _wait(1.5)

@@ -3,7 +3,7 @@ extends Node
 ##   --icons=carpeta   saca el icono 48x48 de cada arma (fondo transparente) en esa carpeta y sale.
 ##   --only=a,b        solo esas armas (por id).
 ##   (sin --icons)     vitrina: las armas girando en fila, para grabarla con Movie Maker (--write-movie).
-## Uso:   godot --path . res://tests/weapon_shots.tscn -- --icons=res://assets/ui/icons --only=rifle,laser
+## Uso:   godot --path . res://tests/weapon_shots.tscn -- --icons=res://assets/ui/icons --only=rifle_caza_cutre,arco_madera
 
 const ITEMS := "res://src/equipment/items/"
 const ICON_SIZE := 48

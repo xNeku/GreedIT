@@ -1,11 +1,5 @@
 [gd_scene format=3]
 
-[ext_resource type="Resource" path="res://src/equipment/items/sword.tres" id="2_swordtres"]
-[ext_resource type="Resource" path="res://src/equipment/items/greatsword.tres" id="3_greatsword"]
-[ext_resource type="Resource" path="res://src/equipment/items/axe.tres" id="4_axetres"]
-[ext_resource type="Resource" path="res://src/equipment/items/daggers.tres" id="5_daggerstre"]
-[ext_resource type="Resource" path="res://src/equipment/items/crossbow.tres" id="6_crossbowtr"]
-[ext_resource type="Resource" path="res://src/equipment/items/bo.tres" id="7_botres"]
 [ext_resource type="Script" path="res://src/player/player_3d.gd" id="8_player3dgd"]
 [ext_resource type="PackedScene" path="res://src/characters/hero/hero.tscn" id="9_herotscn"]
 [ext_resource type="Script" path="res://src/equipment/item_data.gd" id="10_itemdata"]
@@ -26,15 +20,6 @@
 [ext_resource type="Script" path="res://src/combat/hitbox_3d.gd" id="15_hitbox3dgd"]
 [ext_resource type="Script" path="res://src/combat/hurtbox_3d.gd" id="22_hurtbox3dg"]
 [ext_resource type="Script" path="res://src/player/player_combat_3d.gd" id="23_combat"]
-[ext_resource type="Resource" path="res://src/equipment/items/dagger.tres" id="40_dagger"]
-[ext_resource type="Resource" path="res://src/equipment/items/daga_simple.tres" id="70_daga"]
-[ext_resource type="Resource" path="res://src/equipment/items/karambit_cutre.tres" id="70_karambit"]
-[ext_resource type="Resource" path="res://src/equipment/items/blade.tres" id="40_blade"]
-[ext_resource type="Resource" path="res://src/equipment/items/twin_blades.tres" id="40_twin_blades"]
-[ext_resource type="Resource" path="res://src/equipment/items/longbow.tres" id="40_longbow"]
-[ext_resource type="Resource" path="res://src/equipment/items/laser.tres" id="40_laser"]
-[ext_resource type="Resource" path="res://src/equipment/items/rifle.tres" id="40_rifle"]
-[ext_resource type="Resource" path="res://src/equipment/items/flamethrower.tres" id="40_flamethrower"]
 [ext_resource type="Resource" path="res://src/equipment/shield_moves.tres" id="41_shield"]
 
 [ext_resource type="PackedScene" path="res://src/combat/fx/impacts/charge_glow.tscn" id="50_chargeglow"]
@@ -52,6 +37,19 @@
 [ext_resource type="Resource" path="res://src/equipment/items/voltaje.tres" id="60_voltaje"]
 [ext_resource type="Resource" path="res://src/equipment/items/lord_of_thunder.tres" id="60_lord"]
 [ext_resource type="Resource" path="res://src/equipment/items/queen_of_thunder.tres" id="60_queen"]
+[ext_resource type="Resource" path="res://src/equipment/items/espada_madera.tres" id="2_espada"]
+[ext_resource type="Resource" path="res://src/equipment/items/daga_simple.tres" id="70_daga"]
+[ext_resource type="Resource" path="res://src/equipment/items/daga_simple_doble.tres" id="70_daga2"]
+[ext_resource type="Resource" path="res://src/equipment/items/karambit_cutre.tres" id="70_karambit"]
+[ext_resource type="Resource" path="res://src/equipment/items/karambit_cutre_doble.tres" id="70_karambit2"]
+[ext_resource type="Resource" path="res://src/equipment/items/carnicero_daga.tres" id="70_cdaga"]
+[ext_resource type="Resource" path="res://src/equipment/items/carnicero_daga_doble.tres" id="70_cdaga2"]
+[ext_resource type="Resource" path="res://src/equipment/items/carnicero_guerrero.tres" id="70_carnicero"]
+[ext_resource type="Resource" path="res://src/equipment/items/hacha_cutre.tres" id="70_hacha"]
+[ext_resource type="Resource" path="res://src/equipment/items/espadon_cutre.tres" id="70_espadon"]
+[ext_resource type="Resource" path="res://src/equipment/items/martillo_cutre.tres" id="70_martillo"]
+[ext_resource type="Resource" path="res://src/equipment/items/arco_madera.tres" id="70_arco"]
+[ext_resource type="Resource" path="res://src/equipment/items/rifle_caza_cutre.tres" id="70_rifle"]
 
 [sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_player"]
 properties/0/path = NodePath(".:position")
@@ -125,9 +123,9 @@ collision_layer = 2
 collision_mask = 5
 script = ExtResource("8_player3dgd")
 avatar_scene = ExtResource("9_herotscn")
-starting_main_hand = ExtResource("2_swordtres")
+starting_main_hand = ExtResource("2_espada")
 starting_off_hand = ExtResource("12_shieldroun")
-starting_bag = Array[ExtResource("10_itemdata")]([ExtResource("60_lhands"), ExtResource("70_daga"), ExtResource("70_karambit"), ExtResource("40_dagger"), ExtResource("5_daggerstre"), ExtResource("40_blade"), ExtResource("40_twin_blades"), ExtResource("3_greatsword"), ExtResource("7_botres"), ExtResource("6_crossbowtr"), ExtResource("40_longbow"), ExtResource("40_laser"), ExtResource("40_rifle"), ExtResource("40_flamethrower"), ExtResource("4_axetres")])
+starting_bag = Array[ExtResource("10_itemdata")]([ExtResource("60_lhands"), ExtResource("70_daga"), ExtResource("70_daga2"), ExtResource("70_karambit"), ExtResource("70_karambit2"), ExtResource("70_cdaga"), ExtResource("70_cdaga2"), ExtResource("70_carnicero"), ExtResource("70_hacha"), ExtResource("70_espadon"), ExtResource("70_martillo"), ExtResource("70_arco"), ExtResource("70_rifle")])
 unarmed = ExtResource("11_fiststres")
 spells = Array[ExtResource("13_spelldata")]([ExtResource("13_fireballtr"), ExtResource("13_firebolt"), ExtResource("13_lightball"), ExtResource("13_lightbolt"), ExtResource("60_wang"), ExtResource("60_voltaje")])
 buff_spell = ExtResource("60_lord")

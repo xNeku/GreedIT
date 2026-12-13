@@ -2,15 +2,15 @@
 
 [ext_resource type="Script" path="res://src/loot/loot_table.gd" id="1_table"]
 [ext_resource type="Script" path="res://src/equipment/item_data.gd" id="20_itemdata"]
-[ext_resource type="Resource" path="res://src/equipment/items/sword.tres" id="2_sword"]
-[ext_resource type="Resource" path="res://src/equipment/items/axe.tres" id="3_axe"]
-[ext_resource type="Resource" path="res://src/equipment/items/daggers.tres" id="4_daggers"]
-[ext_resource type="Resource" path="res://src/equipment/items/crossbow.tres" id="5_crossbow"]
-[ext_resource type="Resource" path="res://src/equipment/items/greatsword.tres" id="6_greatsword"]
-[ext_resource type="Resource" path="res://src/equipment/items/bo.tres" id="7_bo"]
+[ext_resource type="Resource" path="res://src/equipment/items/espada_madera.tres" id="2_espada"]
+[ext_resource type="Resource" path="res://src/equipment/items/hacha_cutre.tres" id="3_hacha"]
+[ext_resource type="Resource" path="res://src/equipment/items/daga_simple_doble.tres" id="4_dagas"]
+[ext_resource type="Resource" path="res://src/equipment/items/arco_madera.tres" id="5_arco"]
+[ext_resource type="Resource" path="res://src/equipment/items/espadon_cutre.tres" id="6_espadon"]
+[ext_resource type="Resource" path="res://src/equipment/items/martillo_cutre.tres" id="7_martillo"]
 [ext_resource type="Resource" path="res://src/equipment/items/shield_round.tres" id="8_shield_round"]
 
 [resource]
 script = ExtResource("1_table")
-items = Array[ExtResource("20_itemdata")]([ExtResource("2_sword"), ExtResource("3_axe"), ExtResource("4_daggers"), ExtResource("5_crossbow"), ExtResource("6_greatsword"), ExtResource("7_bo"), ExtResource("8_shield_round")])
+items = Array[ExtResource("20_itemdata")]([ExtResource("2_espada"), ExtResource("3_hacha"), ExtResource("4_dagas"), ExtResource("5_arco"), ExtResource("6_espadon"), ExtResource("7_martillo"), ExtResource("8_shield_round")])
 drop_chance = 0.6

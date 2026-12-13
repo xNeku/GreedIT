@@ -1,0 +1,32 @@
+{
+  "weapon_id": "espadon_cutre",
+  "category": "shabby_greatsword",
+  "style": "blackened_iron_heavy_rust_crooked_brass",
+  "dimensions_meters": {
+    "total_length": 1.42,
+    "blade_length": 1.04,
+    "blade_max_width": 0.19,
+    "blade_max_thickness": 0.012,
+    "guard_width": 0.31,
+    "guard_height": 0.04,
+    "grip_length": 0.29,
+    "pommel_height": 0.05
+  },
+  "grip_origin": {
+    "distance_from_pommel_bottom_m": 0.25,
+    "distance_to_blade_tip_m": 1.17
+  },
+  "flat_palette_5_tones": {
+    "blackened_iron": "#22201e",
+    "forged_iron": "#4a4540",
+    "notched_edge": "#736b61",
+    "heavy_rust_leather": "#5c321d",
+    "dirty_brass": "#a07c3b",
+    "outline": "#090807"
+  },
+  "files": {
+    "reference_sheet": "espadon_cutre_ref_sheet.png",
+    "icon_48x48_native": "icon_espadon_cutre_48x48.png",
+    "icon_16x16_x3_48x48": "icon_espadon_cutre_16x16_x3_48x48.png"
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "weapon_id": "carnicero_daga",
+  "category": "assassin_butcher_cleaver",
+  "style": "blackened_iron_rust_plain_black_handle",
+  "dimensions_meters": {
+    "total_length": 0.32,
+    "blade_length": 0.19,
+    "blade_width": 0.095,
+    "blade_thickness": 0.004,
+    "hole_diameter": 0.018,
+    "grip_length": 0.13
+  },
+  "grip_origin": {
+    "distance_from_handle_bottom_m": 0.065,
+    "distance_to_blade_top_m": 0.255
+  },
+  "flat_palette_5_tones": {
+    "black_handle_and_spine": "#22201e",
+    "forged_iron": "#4a4540",
+    "worn_steel_edge": "#736b61",
+    "rust_stains": "#5c321d",
+    "brass_rivets": "#a07c3b",
+    "outline": "#090807"
+  },
+  "files": {
+    "reference_sheet": "carnicero_daga_ref_sheet.png",
+    "icon_48x48_native": "icon_carnicero_daga_48x48.png",
+    "icon_16x16_x3_48x48": "icon_carnicero_daga_16x16_x3_48x48.png"
+  }
+}

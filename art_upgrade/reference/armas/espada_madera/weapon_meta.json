@@ -1,0 +1,32 @@
+{
+  "weapon_id": "espada_madera",
+  "category": "wooden_training_sword",
+  "style": "carved_wood_hemp_cloth",
+  "dimensions_meters": {
+    "total_length": 0.82,
+    "blade_length": 0.62,
+    "blade_max_width": 0.082,
+    "blade_max_thickness": 0.018,
+    "guard_width": 0.19,
+    "guard_height": 0.035,
+    "grip_length": 0.135,
+    "pommel_height": 0.03
+  },
+  "grip_origin": {
+    "distance_from_pommel_bottom_m": 0.098,
+    "distance_to_blade_tip_m": 0.722
+  },
+  "flat_palette_5_tones": {
+    "wood_dark": "#2a190e",
+    "wood_mid": "#5b3a20",
+    "wood_light": "#81572f",
+    "cloth_nail": "#736b61",
+    "hemp_rope": "#a07c3b",
+    "outline": "#090807"
+  },
+  "files": {
+    "reference_sheet": "espada_madera_ref_sheet.png",
+    "icon_48x48_native": "icon_espada_madera_48x48.png",
+    "icon_16x16_x3_48x48": "icon_espada_madera_16x16_x3_48x48.png"
+  }
+}

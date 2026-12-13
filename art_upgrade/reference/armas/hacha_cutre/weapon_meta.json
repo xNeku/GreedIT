@@ -1,0 +1,29 @@
+{
+  "weapon_id": "hacha_cutre",
+  "category": "shabby_hand_axe",
+  "style": "blackened_iron_rust_gnarled_wood_brass_wire",
+  "dimensions_meters": {
+    "total_length": 0.68,
+    "head_height": 0.21,
+    "head_width": 0.21,
+    "eye_thickness": 0.042,
+    "haft_length": 0.68
+  },
+  "grip_origin": {
+    "distance_from_handle_bottom_m": 0.18,
+    "distance_to_top_m": 0.5
+  },
+  "flat_palette_5_tones": {
+    "blackened_iron_grip": "#22201e",
+    "forged_iron_head": "#4a4540",
+    "notched_bevel": "#736b61",
+    "wood_and_rust": "#5c321d",
+    "brass_wire": "#a07c3b",
+    "outline": "#090807"
+  },
+  "files": {
+    "reference_sheet": "hacha_cutre_ref_sheet.png",
+    "icon_48x48_native": "icon_hacha_cutre_48x48.png",
+    "icon_16x16_x3_48x48": "icon_hacha_cutre_16x16_x3_48x48.png"
+  }
+}

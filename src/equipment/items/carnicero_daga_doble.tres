@@ -1,0 +1,162 @@
+[gd_resource type="Resource" script_class="Weapon3DData" format=3]
+
+[ext_resource type="Script" path="res://src/equipment/attack_3d.gd" id="1_2tuwe"]
+[ext_resource type="PackedScene" path="res://src/combat/projectiles/marking_dagger.tscn" id="2_0fend"]
+[ext_resource type="Texture2D" path="res://assets/ui/icons/carnicero_daga.png" id="3_6gchc"]
+[ext_resource type="PackedScene" path="res://src/equipment/weapons/carnicero_daga.tscn" id="4_djkhs"]
+[ext_resource type="PackedScene" path="res://src/combat/projectiles/thrown_dagger.tscn" id="5_a3n7j"]
+[ext_resource type="Script" path="res://src/equipment/weapon_3d_data.gd" id="6_dodpq"]
+[ext_resource type="Script" path="res://src/equipment/combo_sequence.gd" id="7_t7uhl"]
+
+[sub_resource type="Resource" id="Resource_5rykt"]
+script = ExtResource("1_2tuwe")
+clip = "Dualwield_Melee_Attack_Stab"
+speed = 2.0
+hit_time = 0.35
+
+[sub_resource type="Resource" id="Resource_40vnq"]
+script = ExtResource("1_2tuwe")
+clip = "OverhandThrow"
+speed = 2.2
+hit_time = 0.3
+move_multiplier = 0.6
+damage_multiplier = 0.8
+mark = &"daga"
+projectiles = 1
+projectile_scene = ExtResource("2_0fend")
+
+[sub_resource type="Resource" id="Resource_n48is"]
+script = ExtResource("1_2tuwe")
+clip = "2H_Melee_Attack_Spinning"
+speed = 1.2
+move_multiplier = 0.6
+spin_turns = 1.0
+shape = 1
+area_radius = 2.5
+damage_multiplier = 0.45
+knockback_multiplier = 0.3
+bleed = 1.5
+hover = true
+channel = true
+channel_interval = 0.22
+channel_stamina = 14.0
+
+[sub_resource type="Resource" id="Resource_syif5"]
+script = ExtResource("1_2tuwe")
+clip = "2H_Melee_Attack_Spinning"
+speed = 1.0
+hit_time = 0.2
+hit_window = 0.5
+hits = 2
+spin_turns = 1.0
+shape = 1
+area_radius = 2.5
+shake = 0.2
+crit_on_mark = &"daga"
+teleport = 1
+needs_mark = &"daga"
+projectiles = 1
+
+[sub_resource type="Resource" id="Resource_ylbrg"]
+script = ExtResource("1_2tuwe")
+clip = "Dualwield_Melee_Attack_Slice"
+speed = 1.9
+hit_time = 0.35
+bleed = 1.0
+lunge = 4.0
+
+[sub_resource type="Resource" id="Resource_2fyqb"]
+script = ExtResource("1_2tuwe")
+clip = "Dualwield_Melee_Attack_Chop"
+speed = 1.9
+bleed = 1.0
+lunge = 4.0
+
+[sub_resource type="Resource" id="Resource_tf2m1"]
+script = ExtResource("1_2tuwe")
+clip = "2H_Melee_Attack_Spinning"
+speed = 0.9
+hit_time = 0.2
+hit_window = 0.6
+hits = 2
+spin_turns = 1.0
+shape = 1
+area_radius = 2.4
+knockback_multiplier = 0.0
+pull_to = 1.8
+slow = 1.5
+dash_distance = 2.5
+dash_time = 0.3
+
+[sub_resource type="Resource" id="Resource_rlhsy"]
+script = ExtResource("1_2tuwe")
+clip = "2H_Melee_Attack_Spinning"
+speed = 0.9
+hit_time = 0.2
+hit_window = 0.6
+hits = 2
+spin_turns = -1.0
+shape = 1
+area_radius = 2.4
+knockback_multiplier = 0.0
+pull_to = 1.8
+slow = 1.5
+dash_distance = 2.5
+dash_time = 0.3
+
+[sub_resource type="Resource" id="Resource_ehn6t"]
+script = ExtResource("1_2tuwe")
+clip = "2H_Melee_Attack_Spin"
+speed = 2.6
+hit_time = 0.45
+hit_window = 0.2
+spin_turns = 1.0
+shape = 1
+area_radius = 2.3
+damage_multiplier = 1.1
+launch = 9.0
+hang_time = 0.9
+
+[sub_resource type="Resource" id="Resource_p80yy"]
+script = ExtResource("1_2tuwe")
+clip = "Dualwield_Melee_Attack_Chop"
+speed = 1.5
+hit_time = 0.35
+hit_window = 0.3
+hits = 2
+move_multiplier = 0.0
+shape = 1
+area_radius = 2.4
+damage_multiplier = 1.5
+shake = 0.25
+launch = 4.0
+hang_time = 0.5
+hop = 9.0
+
+[resource]
+script = ExtResource("6_dodpq")
+trail_color = Color(0.9, 0.55, 0.45, 0.9)
+offhand_scene = ExtResource("4_djkhs")
+moves_hint = "Clic: izquierda, derecha, giros que agrupan, giro que lanza y subida · Mantén der: torbellino (también en el aire) · Der: daga que marca · Der sobre el marcado: tras él, giro y dagas a todos los marcados"
+base_damage = 8.0
+crit_chance = 0.15
+reach = 1.6
+knockback = 3.0
+combo = Array[ExtResource("1_2tuwe")]([SubResource("Resource_ylbrg"), SubResource("Resource_2fyqb"), SubResource("Resource_tf2m1"), SubResource("Resource_rlhsy"), SubResource("Resource_ehn6t"), SubResource("Resource_p80yy")])
+combo_window = 0.7
+hold_mode = 0
+alt = SubResource("Resource_40vnq")
+alt_hold = SubResource("Resource_n48is")
+alt_cooldown = 0.5
+alt_recast = SubResource("Resource_syif5")
+alt_air = SubResource("Resource_n48is")
+air = SubResource("Resource_5rykt")
+projectile_scene = ExtResource("5_a3n7j")
+projectile_speed = 26.0
+scene = ExtResource("4_djkhs")
+mesh_names = PackedStringArray()
+hides_body_parts = PackedStringArray()
+id = &"carnicero_daga_doble"
+display_name = "Cuchillas de carnicero"
+description = "Dos cuchillas de cocina. Pican lo que haga falta."
+icon = ExtResource("3_6gchc")

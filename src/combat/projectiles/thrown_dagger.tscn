@@ -1,7 +1,7 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://src/combat/projectile_3d.gd" id="1_projectile"]
-[ext_resource type="PackedScene" path="res://assets/models/kaykit_adventurers/weapons/dagger.gltf" id="3_daggergltf"]
+[ext_resource type="PackedScene" path="res://src/equipment/weapons/daga_simple.tscn" id="3_daggergltf"]
 [ext_resource type="Shader" path="res://src/combat/fx/shaders/fx_sprite_mix.gdshader" id="3_lgajv"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_s"]
@@ -51,7 +51,7 @@ magnet_radius = 5.0
 shape = SubResource("SphereShape3D_s")
 
 [node name="Dagger" parent="." unique_id=1618432714 instance=ExtResource("3_daggergltf")]
-transform = Transform3D(1.2, 0, 0, 0, 0, -1.2, 0, 1.2, 0, 0, 0, 0.2)
+transform = Transform3D(1.6, 0, 0, 0, 0, -1.6, 0, 1.6, 0, 0, 0, 0.2)
 
 [node name="Sparkles" type="CPUParticles3D" parent="." unique_id=1014481437]
 lifetime = 0.3

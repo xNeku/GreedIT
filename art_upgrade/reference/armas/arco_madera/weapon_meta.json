@@ -1,0 +1,29 @@
+{
+  "weapon_id": "arco_madera",
+  "category": "wooden_hunting_bow",
+  "style": "rustic_wood_leather_hemp",
+  "dimensions_meters": {
+    "total_length": 1.35,
+    "brace_height": 0.19,
+    "grip_length": 0.21,
+    "limb_max_width": 0.032,
+    "limb_max_thickness": 0.026
+  },
+  "grip_origin": {
+    "distance_from_lower_tip_m": 0.675,
+    "distance_to_upper_tip_m": 0.675
+  },
+  "flat_palette_5_tones": {
+    "leather_grip": "#2a190e",
+    "wood_stave": "#5b3a20",
+    "wood_back": "#81572f",
+    "hemp_bindings": "#a07c3b",
+    "bowstring": "#736b61",
+    "outline": "#090807"
+  },
+  "files": {
+    "reference_sheet": "arco_madera_ref_sheet.png",
+    "icon_48x48_native": "icon_arco_madera_48x48.png",
+    "icon_16x16_x3_48x48": "icon_arco_madera_16x16_x3_48x48.png"
+  }
+}

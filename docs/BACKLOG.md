@@ -298,7 +298,16 @@ Leyenda: `[ ]` pendiente · `[~]` en curso (pon tu nombre) · `[x]` hecho
   - [ ] Pergaminos, elementos por mano, maestría (diseño del Notion) y los otros elementos (fuego y hielo cuando llegue su arte)
 - [x] (Claude) Armas de Gemini modeladas con Sculta: Daga simple y Karambit cutre (`tools/sculta/`, `assets/models/greedit_weapons/`)
   - [ ] Ataques propios (ahora usan los de la daga) y si el karambit va en agarre invertido
-  - [ ] Los colores de la paleta (hierro ennegrecido) se ven oscuros sobre la hierba: ¿aclarar la paleta de las armas?
+  - [x] Filo metálico: el metal va en tres capas (plancha, filo claro y brillo en el borde)
+- [x] (Claude) Pack de armas de Gemini con Sculta: espada de madera (arma inicial), hacha, espadón, machete de carnicero,
+  martillo (ataques nuevos), cuchilla de carnicero, arco de madera y rifle de caza; las tres dagas en versión sola y doble.
+  Quitadas las armas viejas de KayKit y las de prueba por código; quitadas sin sustituto: vara (bō), ballesta (arco corto),
+  pistola láser, lanzallamas y espadas del berserk (sus ataques, en el commit e3784b9)
+  - [ ] Modelos que faltan para volver a meter: vara, ballesta/arco corto, pistola láser, lanzallamas, espadas del berserk
+    (dos espadas), escudo propio (sigue el de KayKit) y flechas propias
+  - [ ] Iconos propios para las versiones dobles de las dagas (ahora usan el de la sola)
+  - [ ] Martillo: probar y ajustar sus ataques (barrido, martillazo, giro, terremoto, salto aplastante, molino)
+  - [ ] Agarre a dos manos de martillo y espadón (la mano izquierda flota)
 - [ ] `src/magic/magic_spell.gd` (MagicSpell) se ha quedado sin usar: la magia va con Spell3DData y Weapon3DData
 - [ ] Paleta de piel/pelo intercambiable por shader (en vez de `self_modulate`)
 - [ ] Vistas de espalda y perfil del personaje (ahora solo hay frontal)
