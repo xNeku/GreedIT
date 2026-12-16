@@ -1,0 +1,10 @@
+# Lanza (de prueba, sin lámina de Gemini). Z = largo (origen = donde la agarra la mano), X = ancho, Y = grosor. Metros.
+def dia(z, w, t) = (z, [(w / 2, 0), (0, t / 2), (-w / 2, 0), (0, -t / 2)])
+shaft = cyl(0.016, 1.55, segs=8, z0=-0.55) | mat("madera", color=(0.48, 0.33, 0.2))
+butt = cone(0.018, 0.012, 0.05, z0=-0.6) | mat("hierro_negro", color=(0.133, 0.125, 0.118))
+wraps = cyl(0.018, 0.012, segs=8, at=[(0, 0, -0.09 + i * 0.03) for i in range(6)]) | mat("cuero", color=(0.361, 0.196, 0.114))
+socket = cone(0.02, 0.014, 0.1, z0=0.98) | mat("hierro", color=(0.290, 0.271, 0.251))
+head_edge = loft([dia(1.07, 0.03, 0.005), dia(1.14, 0.062, 0.006), dia(1.24, 0.04, 0.004), dia(1.32, 0.002, 0.001)], segs=8)
+  | mat("filo", color=(0.561, 0.529, 0.482))
+head = loft([dia(1.07, 0.024, 0.012), dia(1.14, 0.05, 0.012), dia(1.24, 0.03, 0.008), dia(1.31, 0.002, 0.002)], segs=8)
+  | mat("hierro", color=(0.290, 0.271, 0.251))

@@ -658,10 +658,14 @@ func _equip_test_gear() -> void:
 ## Maestría: se empieza con 1 casilla y la primera pieza; cada nivel de familia abre otra y desbloquea piezas.
 func _test_mastery() -> void:
 	var m := _player.mastery
-	var w := _player.current_weapon
-	if w.family == null:
+	var start_weapon := _player.current_weapon
+	if start_weapon.family == null:
 		_fail("el arma inicial no tiene familia")
 		return
+	# las armas de ahora solo tienen su golpe inicial: para probar las casillas, se le pone un segundo golpe un rato
+	var w := start_weapon
+	var saved_combo := w.combo
+	w.combo = [saved_combo[0], saved_combo[0].duplicate()] as Array[Attack3D]
 	if str(m.loadout(w, 0)) != "[0]" or m.slots_for(w.family) != 1:
 		_fail("la maestría no empieza con una casilla y la primera pieza (%s)" % [m.loadout(w, 0)])
 	if m.allows(w, &"hold") or m.add_piece(w, 0, 1):
@@ -681,6 +685,7 @@ func _test_mastery() -> void:
 			_fail("el panel del Maestro de armas no enseña las piezas del arma")
 		panel.hide()
 	print("maestría: %s nivel %d, combo %s" % [w.family.display_name, m.level_of(w.family), m.loadout(w, 0)])
+	w.combo = saved_combo
 
 
 ## Tala: un árbol cargado aguanta `chop_hits` golpes, cae y suelta madera.

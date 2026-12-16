@@ -93,6 +93,7 @@ art_upgrade/            arte v2 con Gemini: inventario, guía (STYLE.md), manife
 tools/                  scripts sueltos (gen_ui_kit.py, gen_ground.py, slim_glb.py); sculta/ = modelos de armas en Sculta-Pipe
                         (y gen_*.py que escriben los .sculta de las armas con muchas piezas)
 tests/                  test de humo, test de red (host + cliente) y capturas (ui_shots, loot_shots, world_shots)
+archive/                cosas guardadas fuera del juego (`.gdignore`): armas/ = ataques completos de antes
 docs/                   GDD, backlog y progreso/ (código del mapa de progreso; el diseño vive en Notion, ver «Contexto»)
 ```
 
@@ -256,9 +257,9 @@ jugadores (`_spawn_player` corre en todos los peers y pone el dueño). Un client
   - **Equipo**: solo se usa lo que llevas puesto (no hay barra de objetos). `equipment` (ranuras de `EQUIP_SLOTS`) y la
     bolsa `inventory` viven en su ordenador; `equip_from_bag`, `unequip`, `move_in_bag`, `slot_for(item)`. Sin arma =
     `unarmed` (puños). Empieza con `starting_main_hand` (espada) y `starting_bag` (arco); **F7** (`debug_test_bag`)
-    mete en la bolsa las de prueba (`test_bag`: manos de rayo, dagas, hacha, espadón, martillo, rifle...).
+    mete en la bolsa las de prueba (`test_bag`: manos de rayo, dagas, espadón, martillo, rifle, lanza y lanzables...).
   - **Maestría** (nodo `Mastery`, `WeaponMastery`, `src/progression/`): cada arma tiene familia (`Weapon3DData.family`,
-    `FamilyData` en `src/progression/families/`: Ligeras, Pesadas, Rango, Marcial; sin familia = todo abierto). La
+    `FamilyData` en `src/progression/families/`: Ligeras, Pesadas, Rango, Marcial, Lanzables; sin familia = todo abierto). La
     familia sube con los golpes (`register_hit`) y las bajas. Nivel 0 = 1 casilla de combo y la primera pieza; cada
     nivel abre una casilla más (`max_slots`) y desbloquea piezas (`Attack3D.unlock_level`, -1 = su posición; ocupan
     `slot_cost`) y extras (`hold_level`, `alt_extra_level`, `nth_level`, `stance_level`, `sequence_level`). El jugador
@@ -267,7 +268,7 @@ jugadores (`_spawn_player` corre en todos los peers y pone el dueño). Un client
     la primera pieza del combo): daga = apuñalada hacia delante (muy rápida), machete = tajo de lado (rápida), espada =
     diagonal (media rápida), espadón = diagonal (media lenta), martillo = de arriba abajo (lenta), lucero = hacia delante
     (lenta), vara = golpe recto, puños/palmas/patadas = el 1 de cada postura. **Rango** no hace cadena de combo
-    (`max_slots = 1`, solo el disparo básico); sube con efectos (cada tantos disparos, mantener, apuntar). Vive en el ordenador del dueño: la clave de red lleva el índice original
+    (`max_slots = 1`, solo el disparo básico; la **lanza** es de Rango: clic = la lanzas) ni los **Lanzables** (igual); suben con efectos (cada tantos disparos, mantener, apuntar). Vive en el ordenador del dueño: la clave de red lleva el índice original
     (`0:combo2`), así que las copias no la necesitan. Los tests ponen `mastery.unlock_all` para probar todos los golpes.
   - **Estamina** (`max_stamina`, `stamina_regen` tras `stamina_regen_delay`): la esquiva gasta `dodge_stamina_cost`
     (`jump_stamina_cost` está a 0); sin bastante, `stamina_denied` hace parpadear la barra.
@@ -310,6 +311,15 @@ jugadores (`_spawn_player` corre en todos los peers y pone el dueño). Un client
     métela en `test_bag` de `player_3d.tscn` (o en una tabla de botín). Todas las armas usan modelos propios (ver «Armas
     diseñadas con Gemini y modeladas con Sculta»). Las del dueño sin modelo se quitaron (vara, ballesta, láser,
     lanzallamas, espadas del berserk); sus ataques están en el historial de git (commit e3784b9, el anterior a quitarlas).
+  - **Por ahora cada arma solo tiene su golpe inicial** (lo pidió el dueño: «todo lo no mencionado fuera»): sin combos
+    largos, mantener, clic derecho, guardia ni armas dobles; el hacha y las dagas dobles se quitaron del juego. Los ataques
+    completos de antes están guardados en `archive/armas/` (copias de los `.tres`, con `.gdignore`: Godot no los carga)
+    para recuperar mecánicas cuando se diseñen.
+  - **Lanzables** (familia `lanzables.tres`; `estrella_ninja_1`, `bomba_1`, `granada_1`) y la **lanza** (`lanza_1`, Rango):
+    un ataque «Lanzar» con un proyectil que lleva el modelo del arma (`src/combat/projectiles/thrown_*.tscn`).
+    `Projectile3D`: `spin`/`tumble` giran el nodo `Model` (tirabuzón), `fall_gravity` + `throw_up` = tiro en arco que cae
+    donde apuntas (`aim_point`, lo pone `PlayerCombat3D._fire`; hasta `max_throw` m), `roll` = rueda por el suelo
+    (granada) y frena con `roll_friction`. La estrella atraviesa (`pierce`); bomba y granada explotan.
 - **Hechizos**: `Player3D.spells` (lista de `Spell3DData`); **girar la rueda** cambia de hechizo (`spell_index`, el HUD
   lo enseña junto al orbe de maná) y el **clic de la rueda** lo lanza. Cada `.tres` (`fireball`, `fire_bolt`, `lightning_ball`,
   `lightning_bolt`) dice maná, enfriamiento, daño y su `cast` (un Attack3D con el proyectil). Los proyectiles con
@@ -386,18 +396,17 @@ jugadores (`_spawn_player` corre en todos los peers y pone el dueño). Un client
      `#bdb5a6` en el borde): como el material no tiene brillos, el metal se lee por ese borde claro.
   5. Arco y rifle tienen otros ejes: el arco curva hacia +Y (la cuerda; en Godot queda a -Z, como el arco viejo) y el
      rifle se escribe con -Y = hacia la boca y Z = arriba (en Godot, cañón a +Z), con `tools/sculta/gen_rifle.py`.
-  Armas hechas así y con qué ataques (los `.tres` copian los ataques de un arma anterior; no hay herencia):
+  Armas hechas así y con qué ataques tenían (ahora solo el primero; el resto en `archive/armas/`):
   | Arma (`items/`) | Ataques |
   |---|---|
   | `espada_madera` (arma inicial) | espada de estilo: rectos, contraataque, marca y vuelta |
-  | `hacha_cutre` | hachazos, furia, remolino |
   | `carnicero_guerrero` (machete) | tajo de lado, diagonales, subida, lanzar la espada (la que vuela es este modelo), baile del demonio |
   | `espadon_cutre` | espadón: lateral, por encima, guardia con furia |
   | `martillo_cutre` | propio: martillazo, barrido, giro; carga = terremoto; der = salto aplastante; mantener der = molino |
   | `daga_simple`, `karambit_cutre`, `carnicero_daga` | daga (una mano); las dagas lanzadas usan el modelo de la daga simple |
-  | `*_doble` de las tres dagas | dagas gemelas (`offhand_scene` = el mismo modelo en la otra mano) |
   | `arco_madera` | arco largo: disparo, tensar, lluvia de flechas |
   | `rifle_caza_cutre` | rifle: cadera, plancha, bala imantada, apuntado |
+  | `lanza_1`, `estrella_ninja_1`, `bomba_1`, `granada_1` | lanzar (modelos provisionales de Claude; los de verdad, de Gemini: `art_upgrade/ARMAS_FASE1.md`) |
 - **Aura de la esquiva**: `Player3D.dash_fx` (`src/combat/fx/dash_aura.tscn`, un `AuraFX`: efecto encima + tinte del
   cuerpo un rato). Sale en todos los peers por la RPC `_spawn_dash_fx`.
 - En red, los ataques se identifican por clave `"<conjunto>:<hueco>"` (`0:combo2`, `1:alt`, `2:heavy/rel`, `0:seq3`,

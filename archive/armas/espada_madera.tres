@@ -1,0 +1,114 @@
+[gd_resource type="Resource" script_class="Weapon3DData" format=3]
+
+[ext_resource type="Script" path="res://src/equipment/attack_3d.gd" id="1_k5ny7"]
+[ext_resource type="PackedScene" path="res://src/combat/zones/zone_mark.tscn" id="2_aqgh2"]
+[ext_resource type="Texture2D" path="res://assets/ui/icons/espada_madera.png" id="3_66wav"]
+[ext_resource type="PackedScene" path="res://src/equipment/weapons/espada_madera.tscn" id="4_o2w3t"]
+[ext_resource type="Script" path="res://src/equipment/weapon_3d_data.gd" id="5_g0e0p"]
+[ext_resource type="Script" path="res://src/equipment/combo_sequence.gd" id="6_5awsn"]
+[ext_resource type="Resource" path="res://src/progression/families/ligeras.tres" id="fam_ligeras"]
+
+[sub_resource type="Resource" id="Resource_4k7n8"]
+script = ExtResource("1_k5ny7")
+clip = "Sword_Attack"
+speed = 2.0
+hit_time = 0.35
+
+[sub_resource type="Resource" id="Resource_gvm65"]
+script = ExtResource("1_k5ny7")
+clip = "Spell_Simple_Shoot"
+speed = 1.2
+hit_time = 0.3
+move_multiplier = 0.6
+damage_multiplier = 0.0
+zone_scene = ExtResource("2_aqgh2")
+
+[sub_resource type="Resource" id="Resource_15ci6"]
+script = ExtResource("1_k5ny7")
+clip = "Sword_Regular_Combo"
+speed = 2.0
+clip_end = 0.75
+hit_time = 0.12
+hit_window = 0.6
+hits = 3
+damage_multiplier = 0.8
+shake = 0.2
+stun = 1.0
+vulnerable = 3.0
+
+[sub_resource type="Resource" id="Resource_j1mla"]
+script = ExtResource("1_k5ny7")
+clip = "1H_Melee_Attack_Slice_Horizontal"
+speed = 1.5
+hit_time = 0.35
+hit_window = 0.3
+spin_turns = 1.0
+shape = 1
+area_radius = 3.0
+damage_multiplier = 1.5
+shake = 0.25
+teleport = 2
+
+[sub_resource type="Resource" id="Resource_qwcuv"]
+script = ExtResource("1_k5ny7")
+clip = "Sword_Regular_A"
+recovery_clip = "Sword_Regular_A_Rec"
+speed = 1.0
+hit_time = 0.55
+lunge = 5.0
+
+[sub_resource type="Resource" id="Resource_ehsug"]
+script = ExtResource("1_k5ny7")
+clip = "Sword_Regular_B"
+recovery_clip = "Sword_Regular_B_Rec"
+speed = 1.0
+hit_time = 0.5
+lunge = 5.0
+
+[sub_resource type="Resource" id="Resource_573ik"]
+script = ExtResource("1_k5ny7")
+clip = "1H_Melee_Attack_Slice_Horizontal"
+shape = 2
+reach_scale = 2.4
+damage_multiplier = 1.4
+shake = 0.15
+dash_distance = 3.5
+dash_time = 0.25
+dash_direction = 1
+
+[sub_resource type="Resource" id="Resource_oo0qi"]
+script = ExtResource("1_k5ny7")
+clip = "Sword_Attack"
+speed = 1.4
+hit_time = 0.45
+damage_multiplier = 1.4
+shake = 0.3
+launch = 10.0
+hang_time = 0.8
+lunge = 4.0
+
+[resource]
+script = ExtResource("5_g0e0p")
+family = ExtResource("fam_ligeras")
+trail_color = Color(0.4, 0.78, 1, 0.9)
+moves_hint = "Clic: recto, recto y onda que te desliza · Mantén: golpe cargado que lanza · Der tras un clic: contraataque (3 golpes, rompe y aturde) · Der: marca el sitio; der otra vez: vuelves con un barrido"
+base_damage = 12.0
+reach = 2.0
+width = 2.2
+combo = Array[ExtResource("1_k5ny7")]([SubResource("Resource_qwcuv"), SubResource("Resource_ehsug"), SubResource("Resource_573ik")])
+combo_window = 0.7
+heavy = SubResource("Resource_oo0qi")
+max_charge_time = 0.7
+max_charge_multiplier = 2.0
+alt = SubResource("Resource_gvm65")
+alt_cooldown = 0.4
+alt_counter = SubResource("Resource_15ci6")
+alt_recast = SubResource("Resource_j1mla")
+air = SubResource("Resource_4k7n8")
+scene = ExtResource("4_o2w3t")
+mesh_names = PackedStringArray()
+hides_body_parts = PackedStringArray()
+id = &"espada_madera"
+display_name = "Espada de madera"
+description = "Una tabla tallada con la guarda atada con cáñamo. Para empezar, y para no matar a tu maestro."
+icon = ExtResource("3_66wav")

@@ -29,3 +29,7 @@ Al pasarlo, se borra de la lista.
 - ⚙️ Familias de armas › «Tipos de golpe 1»: golpe inicial por subfamilia y ritmo (daga muy rápida, machete rápida,
   espada media rápida, espadón media lenta, martillo y lucero lentas; vara y marcial según golpe y postura). Las armas
   ligeras escalan mejor con la velocidad de ataque. Rango sin combos: disparo básico y efectos (cada tantos, mantener).
+- ⚙️ Familias de armas: la **lanza** va en Rango (se lanza y también pega cuerpo a cuerpo; ahora solo se lanza). Los
+  **Lanzables** no tienen combos: se lanzan de uno en uno (con tirabuzón si lo tienen), se mejoran más adelante (diseño
+  pendiente). Granadas rodando por el suelo, estrella ninja atraviesa girando. **Cuchillas quitadas** por ahora.
+- De momento en el juego solo está el golpe inicial de cada arma; armas dobles y hacha fuera hasta que se diseñen.

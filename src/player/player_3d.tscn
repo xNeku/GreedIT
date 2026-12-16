@@ -37,17 +37,17 @@
 [ext_resource type="Resource" path="res://src/equipment/items/queen_of_thunder.tres" id="60_queen"]
 [ext_resource type="Resource" path="res://src/equipment/items/espada_madera.tres" id="2_espada"]
 [ext_resource type="Resource" path="res://src/equipment/items/daga_simple.tres" id="70_daga"]
-[ext_resource type="Resource" path="res://src/equipment/items/daga_simple_doble.tres" id="70_daga2"]
 [ext_resource type="Resource" path="res://src/equipment/items/karambit_cutre.tres" id="70_karambit"]
-[ext_resource type="Resource" path="res://src/equipment/items/karambit_cutre_doble.tres" id="70_karambit2"]
 [ext_resource type="Resource" path="res://src/equipment/items/carnicero_daga.tres" id="70_cdaga"]
-[ext_resource type="Resource" path="res://src/equipment/items/carnicero_daga_doble.tres" id="70_cdaga2"]
 [ext_resource type="Resource" path="res://src/equipment/items/carnicero_guerrero.tres" id="70_carnicero"]
-[ext_resource type="Resource" path="res://src/equipment/items/hacha_cutre.tres" id="70_hacha"]
 [ext_resource type="Resource" path="res://src/equipment/items/espadon_cutre.tres" id="70_espadon"]
 [ext_resource type="Resource" path="res://src/equipment/items/martillo_cutre.tres" id="70_martillo"]
 [ext_resource type="Resource" path="res://src/equipment/items/arco_madera.tres" id="70_arco"]
 [ext_resource type="Resource" path="res://src/equipment/items/rifle_caza_cutre.tres" id="70_rifle"]
+[ext_resource type="Resource" path="res://src/equipment/items/lanza_1.tres" id="80_lanza"]
+[ext_resource type="Resource" path="res://src/equipment/items/estrella_ninja_1.tres" id="80_estrella_ninja_1"]
+[ext_resource type="Resource" path="res://src/equipment/items/bomba_1.tres" id="80_bomba"]
+[ext_resource type="Resource" path="res://src/equipment/items/granada_1.tres" id="80_granada"]
 [ext_resource type="Script" path="res://src/progression/weapon_mastery.gd" id="90_mastery"]
 
 [sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_player"]
@@ -124,7 +124,7 @@ script = ExtResource("8_player3dgd")
 avatar_scene = ExtResource("9_herotscn")
 starting_main_hand = ExtResource("2_espada")
 starting_bag = Array[ExtResource("10_itemdata")]([ExtResource("70_arco")])
-test_bag = Array[ExtResource("10_itemdata")]([ExtResource("60_lhands"), ExtResource("70_daga"), ExtResource("70_daga2"), ExtResource("70_karambit"), ExtResource("70_karambit2"), ExtResource("70_cdaga"), ExtResource("70_cdaga2"), ExtResource("70_carnicero"), ExtResource("70_hacha"), ExtResource("70_espadon"), ExtResource("70_martillo"), ExtResource("70_rifle")])
+test_bag = Array[ExtResource("10_itemdata")]([ExtResource("60_lhands"), ExtResource("70_daga"), ExtResource("70_karambit"), ExtResource("70_cdaga"), ExtResource("70_carnicero"), ExtResource("70_espadon"), ExtResource("70_martillo"), ExtResource("70_rifle"), ExtResource("80_lanza"), ExtResource("80_estrella_ninja_1"), ExtResource("80_bomba"), ExtResource("80_granada")])
 unarmed = ExtResource("11_fiststres")
 spells = Array[ExtResource("13_spelldata")]([ExtResource("13_fireballtr"), ExtResource("13_firebolt"), ExtResource("13_lightball"), ExtResource("13_lightbolt"), ExtResource("60_wang"), ExtResource("60_voltaje")])
 buff_spell = ExtResource("60_lord")

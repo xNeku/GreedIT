@@ -15,8 +15,21 @@ signal finished(at: Vector3)
 @export var pierce := false
 ## Explosión al chocar o al llegar a `max_distance` (Explosion3D).
 @export var explosion_scene: PackedScene
-## Gira sobre sí mismo (vueltas por segundo, eje vertical): dagas lanzadas.
+## Gira sobre sí mismo (vueltas por segundo, eje vertical): dagas lanzadas, estrellas ninja.
 @export var spin := 0.0
+## Tirabuzón: vueltas por segundo sobre el eje de avance (bombas, estrellas).
+@export var tumble := 0.0
+@export_group("Lanzado")
+## Gravedad (m/s²): con ella el proyectil hace un arco y explota al tocar el suelo (bombas). 0 = recto.
+@export var fall_gravity := 0.0
+## Velocidad hacia arriba al lanzarlo (m/s), para el arco.
+@export var throw_up := 0.0
+## Rueda por el suelo (granadas): baja a los pies del que lo lanza, frena y explota al acabar su vida o al tocar a un
+## enemigo. Su máscara no debe incluir el mundo (si no, explota al tocar el suelo).
+@export var roll := false
+## Altura del centro al rodar (m) y frenada (m/s por segundo).
+@export var roll_height := 0.2
+@export var roll_friction := 7.0
 @export_group("Imantada")
 ## Segundos pegada al enemigo antes de explotar (0 = no se pega).
 @export var stick_time := 0.0
@@ -43,6 +56,13 @@ var _stuck: Hurtbox3D
 var _stuck_offset := Vector3.ZERO
 var _stuck_time := 0.0
 var _pull_timer := 0.0
+var _vy := 0.0
+var _started := false
+## Punto del ratón al lanzarlo: con gravedad, el arco cae ahí (hasta `max_throw` m).
+var aim_point := Vector3.INF
+@export var max_throw := 12.0
+## Hijo que gira al rodar (si no hay, gira el proyectil entero).
+@onready var _model: Node3D = get_node_or_null(^"Model") as Node3D
 
 
 func _ready() -> void:
@@ -52,17 +72,41 @@ func _ready() -> void:
 
 
 func _physics_process(delta: float) -> void:
+	if not _started:
+		_start_throw()
+	var turner: Node3D = _model if _model else self
 	if spin != 0.0:
-		rotate_object_local(Vector3.UP, TAU * spin * delta)
+		turner.rotate_object_local(Vector3.UP, TAU * spin * delta)
+	if tumble != 0.0:
+		turner.rotate_object_local(Vector3.FORWARD, TAU * tumble * delta)
 	if _stuck:
 		_tick_stuck(delta)
 		return
+	if roll:
+		speed = maxf(0.0, speed - roll_friction * delta)
+		if _model:
+			_model.rotate(Vector3.RIGHT, -speed / maxf(roll_height, 0.05) * delta)
+	if fall_gravity > 0.0:
+		_vy -= fall_gravity * delta
+		global_position.y += _vy * delta
 	var step := speed * delta
 	global_position += direction * step
 	_travelled += step
 	lifetime -= delta
 	if lifetime <= 0.0 or (max_distance > 0.0 and _travelled >= max_distance):
 		_finish()
+
+
+## Primer frame (ya está colocado): arco hacia el ratón o bajar al suelo para rodar.
+func _start_throw() -> void:
+	_started = true
+	_vy = throw_up
+	if roll and shooter is Node3D:
+		global_position.y = (shooter as Node3D).global_position.y + roll_height
+	if fall_gravity > 0.0 and aim_point != Vector3.INF and speed > 0.0:
+		var flat := clampf(Vector2(aim_point.x - global_position.x, aim_point.z - global_position.z).length(), 1.5, max_throw)
+		var t := flat / speed
+		_vy = (aim_point.y + 0.1 - global_position.y + 0.5 * fall_gravity * t * t) / t
 
 
 func _on_area_entered(area: Area3D) -> void:

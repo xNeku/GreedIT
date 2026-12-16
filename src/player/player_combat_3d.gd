@@ -1424,6 +1424,7 @@ func _fire(attack_key: String, origin: Vector3, fire_yaw: float, bonus: float, t
 			projectile.max_distance = clampf(flat, 1.5, spell_data.max_range)
 		elif a.projectile_range > 0.0:
 			projectile.max_distance = a.projectile_range
+		projectile.aim_point = target
 		projectile.scale = Vector3.ONE * a.projectile_scale
 		player.get_parent().add_child(projectile)
 		projectile.global_position = origin
