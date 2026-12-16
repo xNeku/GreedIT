@@ -102,19 +102,6 @@ func _record_weapon(w: Weapon3DData) -> void:
 		_stance_name = ""
 	for i in w.sequences.size():
 		await _record_sequence(w, i)
-	if w.allows_shield and _player.equipment.has(&"off_hand"):
-		_stance_name = "Con escudo"
-		await _record_guard("escudo", "Escudo: guardia (clic der.) y golpe (clic izq.)", combat.shield_moves)
-		# y el clic derecho del arma sin escudo
-		var off: Dictionary = _player.equipment[&"off_hand"]
-		_player.unequip(&"off_hand")
-		await _wait(0.2)
-		_stance_name = "Sin escudo"
-		await _record_right(combat.moves, combat.moves.reach * 0.5 + 0.7)
-		_player.equipment[&"off_hand"] = off
-		_player.inventory.erase(off)
-		_player._sync_hands()
-		_stance_name = ""
 
 
 # --- Un ataque ---------------------------------------------------------------------------------
@@ -260,8 +247,6 @@ func _record_moves(m: Weapon3DData) -> void:
 
 func _record_right(m: Weapon3DData, near: float) -> void:
 	var combat := _player.combat
-	if combat._shield_active():
-		return # lo enseña el escudo al final
 	if m.guard:
 		await _record_guard("guard", "Guardia (clic der.) y salida (clic izq.)", m)
 		if m.guard_shout:
@@ -380,12 +365,7 @@ func _wait(seconds: float) -> void:
 	await get_tree().create_timer(seconds, true, false, true).timeout
 
 
-## Las armas de prueba (F7) y el escudo en la mano izquierda, como empezaba antes el jugador.
+## Las armas de prueba (F7) y todos los golpes desbloqueados.
 func _equip_test_gear() -> void:
 	_player.mastery.unlock_all = true # todos los golpes de cada arma, sin subir la maestría
 	_player.give_test_bag()
-	for i in _player.inventory.size():
-		var entry: Dictionary = _player.inventory[i]
-		if entry.item is EquipmentData and (entry.item as EquipmentData).slot == EquipmentData.Slot.OFF_HAND:
-			_player.equip_from_bag(i)
-			break

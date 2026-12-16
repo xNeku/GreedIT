@@ -23,8 +23,6 @@ signal fury_changed(fury: float)
 @export var stance_switch_streak := 2
 ## Curación por enemigo muerto cerca durante el grito (parte de la vida máxima).
 @export var shout_heal := 0.06
-## Clic derecho con escudo (armas con `allows_shield` y un escudo en la otra mano): guardia y golpe de escudo.
-@export var shield_moves: Weapon3DData
 @export_group("Efectos")
 ## Golpe al suelo (áreas, caídas, aterrizajes): onda, polvo, piedras y grieta.
 @export var slam_fx: PackedScene
@@ -92,10 +90,8 @@ var _stance_cooldown := 0.0
 
 # --- Mecánicas de las armas ---
 var _guarding := false
-## Conjunto del que sale la guardia en curso (el arma o el escudo).
+## Conjunto del que sale la guardia en curso.
 var _guard_moves: Weapon3DData
-## Lleva escudo en la otra mano (lo pone Player3D al equipar).
-var has_shield := false
 var fury := 0.0
 var _shout := 0.0
 var _shout_full := false
@@ -188,9 +184,6 @@ func _update_moves() -> void:
 		moves = null
 		return
 	moves = weapon.stances[stance] if not weapon.stances.is_empty() else weapon
-	# las posturas que no admiten escudo lo esconden (la serpiente usa las dos manos)
-	if has_shield and player and player.avatar:
-		player.avatar.set_slot_visible(EquipmentData.Slot.OFF_HAND, moves == weapon or moves.allows_shield)
 	stance_changed.emit(stance, moves)
 
 
@@ -274,10 +267,6 @@ func secondary_down() -> void:
 			_guarding = false
 			_start_shout()
 		return
-	if _shield_active():
-		if not is_attacking():
-			_start_guard(shield_moves)
-		return
 	if _overheated > 0.0 and moves.alt and moves.alt.channel_heat > 0.0:
 		player.stamina_denied.emit()
 		return
@@ -322,11 +311,6 @@ func secondary_up() -> void:
 ## Clave de red de un ataque del conjunto actual.
 func _k(slot: String) -> String:
 	return "%d:%s" % [_ms(), slot]
-
-
-func _shield_active() -> bool:
-	return has_shield and shield_moves != null and weapon != null and weapon.allows_shield \
-		and (moves == weapon or moves.allows_shield)
 
 
 func _is_combo_attack() -> bool:
@@ -1253,7 +1237,7 @@ func _release_guard() -> void:
 	fury = 0.0
 	fury_changed.emit(fury)
 	var slot := "full_release" if full else "release"
-	start(a, "S:" + slot if g == shield_moves else _k(slot), power)
+	start(a, _k(slot), power)
 
 
 func _start_shout() -> void:
@@ -1360,8 +1344,6 @@ func attack_by_key(attack_key: String) -> Attack3D:
 		var ms := head.get_slice(":", 0).to_int()
 		var slot := head.get_slice(":", 1)
 		var m: Weapon3DData = sets[ms] if ms >= 0 and ms < sets.size() else weapon
-		if head.begins_with("S:") and shield_moves:
-			m = shield_moves
 		match slot:
 			"heavy": a = m.heavy
 			"alt": a = m.alt
@@ -1454,8 +1436,6 @@ func _fire(attack_key: String, origin: Vector3, fire_yaw: float, bonus: float, t
 func _moves_of(attack_key: String) -> Weapon3DData:
 	if weapon == null:
 		return null
-	if attack_key.begins_with("S:"):
-		return weapon # el golpe de escudo usa el daño del arma
 	var sets := weapon.movesets()
 	var ms := attack_key.get_slice(":", 0).to_int()
 	return sets[ms] if ms >= 0 and ms < sets.size() else weapon

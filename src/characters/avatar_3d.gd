@@ -251,7 +251,7 @@ func slot_node(slot: EquipmentData.Slot) -> Node3D:
 	return null
 
 
-## Enseña u oculta lo que hay en una ranura sin quitarlo (el escudo en las posturas que no lo usan).
+## Enseña u oculta lo que hay en una ranura sin quitarlo (p. ej. la otra mano en una postura que no la usa).
 func set_slot_visible(slot: EquipmentData.Slot, value: bool) -> void:
 	if _slots.has(slot):
 		for node: Node in _slots[slot].nodes:

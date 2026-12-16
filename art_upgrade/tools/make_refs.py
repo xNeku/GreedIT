@@ -124,7 +124,7 @@ UPSCALE = ["ui/kit/orb_socket.png", "ui/kit/gem.png", "ui/kit/gem_setting.png", 
            "ui/kit/panel_frame.png", "ui/kit/thin_frame.png", "ui/kit/title_plate.png", "ui/kit/close_button.png",
            "ui/kit/divider.png", "ui/kit/node_frame.png", "ui/kit/node_frame_gold.png", "ui/kit/capstone_frame.png",
            "ui/kit/capstone_frame_gold.png", "ui/icons/dagger.png", "ui/icons/daggers.png", "ui/icons/fireball.png",
-           "ui/icons/shield_round.png", "ui/kit/icons/t_agilidad_dagger.png", "ui/kit/icons/t_agilidad_crossed_daggers.png"]
+           "ui/kit/icons/t_agilidad_dagger.png", "ui/kit/icons/t_agilidad_crossed_daggers.png"]
 
 
 def make_upscaled():

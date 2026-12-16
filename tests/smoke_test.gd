@@ -126,8 +126,6 @@ func _test_weapon(index: int, weapon: Weapon3DData) -> void:
 	if weapon == null and w != _player.unarmed:
 		_fail("sin arma debería ser el artista marcial")
 	print("%d %s" % [index + 1, w.display_name])
-	if w.allows_shield and _player.equipment.has(&"off_hand") and _player.avatar.equipped(EquipmentData.Slot.OFF_HAND) == null:
-		_fail("%s debería llevar escudo" % w.display_name)
 	if w.offhand_scene and _player.avatar.equipped(EquipmentData.Slot.OFF_HAND) == null:
 		_fail("%s debería llevar arma en la otra mano" % w.display_name)
 	var combat := _player.combat
@@ -145,17 +143,6 @@ func _test_weapon(index: int, weapon: Weapon3DData) -> void:
 		combat.set_stance(0)
 	if not w.sequences.is_empty():
 		await _test_sequence(w)
-	# con escudo, el clic derecho es la guardia del escudo; sin él, lo del arma
-	if w.allows_shield and _player.equipment.has(&"off_hand"):
-		await _test_guard("escudo", combat.shield_moves)
-		var off: Dictionary = _player.equipment[&"off_hand"]
-		_player.unequip(&"off_hand")
-		if combat.has_shield:
-			_fail("sin escudo, el clic derecho debería ser el del arma")
-		await _test_right("w%d_%s_noshield" % [index + 1, w.id], combat.moves)
-		_player.equipment[&"off_hand"] = off
-		_player.inventory.erase(off)
-		_player._sync_hands()
 	_player.aim_target_override = null
 
 
@@ -223,9 +210,6 @@ func _test_right(tag: String, m: Weapon3DData) -> void:
 	var combat := _player.combat
 	var ranged := _player.current_weapon.kind != Weapon3DData.Kind.MELEE
 	var near := 6.0 if ranged else m.reach * 0.5 + 0.7
-	if combat._shield_active():
-		await _test_guard("escudo", combat.shield_moves)
-		return
 	if m.guard:
 		await _test_guard("guardia", m)
 		return
@@ -665,15 +649,10 @@ func _test_effects() -> void:
 		_fail("los bufos no se apagan al acabar")
 
 
-## Las armas de prueba (F7) y el escudo en la mano izquierda, como empezaba antes el jugador.
+## Las armas de prueba (F7) y todos los golpes desbloqueados.
 func _equip_test_gear() -> void:
 	_player.mastery.unlock_all = true # todos los golpes de cada arma, sin subir la maestría
 	_player.give_test_bag()
-	for i in _player.inventory.size():
-		var entry: Dictionary = _player.inventory[i]
-		if entry.item is EquipmentData and (entry.item as EquipmentData).slot == EquipmentData.Slot.OFF_HAND:
-			_player.equip_from_bag(i)
-			break
 
 
 ## Maestría: se empieza con 1 casilla y la primera pieza; cada nivel de familia abre otra y desbloquea piezas.

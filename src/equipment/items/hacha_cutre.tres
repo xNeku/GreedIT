@@ -42,7 +42,6 @@ lunge = 4.0
 script = ExtResource("2_weapon3dda")
 family = ExtResource("fam_ligeras")
 trail_color = Color(1, 0.75, 0.3, 0.9)
-allows_shield = true
 moves_hint = "Clic: hachazos · Mantén: furia (ráfaga) · Der: remolino · En el aire: golpe aéreo"
 base_damage = 15.0
 crit_chance = 0.12

@@ -9,7 +9,6 @@
 [ext_resource type="Resource" path="res://src/progression/trees/vida.tres" id="33_vida"]
 [ext_resource type="Resource" path="res://src/progression/trees/magia.tres" id="34_magia"]
 [ext_resource type="Resource" path="res://src/equipment/items/fists.tres" id="11_fiststres"]
-[ext_resource type="Resource" path="res://src/equipment/items/shield_round.tres" id="12_shieldroun"]
 [ext_resource type="Resource" path="res://src/equipment/items/fireball.tres" id="13_fireballtr"]
 [ext_resource type="Resource" path="res://src/equipment/items/fire_bolt.tres" id="13_firebolt"]
 [ext_resource type="Resource" path="res://src/equipment/items/lightning_ball.tres" id="13_lightball"]
@@ -20,7 +19,6 @@
 [ext_resource type="Script" path="res://src/combat/hitbox_3d.gd" id="15_hitbox3dgd"]
 [ext_resource type="Script" path="res://src/combat/hurtbox_3d.gd" id="22_hurtbox3dg"]
 [ext_resource type="Script" path="res://src/player/player_combat_3d.gd" id="23_combat"]
-[ext_resource type="Resource" path="res://src/equipment/shield_moves.tres" id="41_shield"]
 
 [ext_resource type="PackedScene" path="res://src/combat/fx/impacts/charge_glow.tscn" id="50_chargeglow"]
 [ext_resource type="Script" path="res://src/combat/fx/weapon_trail_3d.gd" id="50_trail"]
@@ -126,7 +124,7 @@ script = ExtResource("8_player3dgd")
 avatar_scene = ExtResource("9_herotscn")
 starting_main_hand = ExtResource("2_espada")
 starting_bag = Array[ExtResource("10_itemdata")]([ExtResource("70_arco")])
-test_bag = Array[ExtResource("10_itemdata")]([ExtResource("12_shieldroun"), ExtResource("60_lhands"), ExtResource("70_daga"), ExtResource("70_daga2"), ExtResource("70_karambit"), ExtResource("70_karambit2"), ExtResource("70_cdaga"), ExtResource("70_cdaga2"), ExtResource("70_carnicero"), ExtResource("70_hacha"), ExtResource("70_espadon"), ExtResource("70_martillo"), ExtResource("70_rifle")])
+test_bag = Array[ExtResource("10_itemdata")]([ExtResource("60_lhands"), ExtResource("70_daga"), ExtResource("70_daga2"), ExtResource("70_karambit"), ExtResource("70_karambit2"), ExtResource("70_cdaga"), ExtResource("70_cdaga2"), ExtResource("70_carnicero"), ExtResource("70_hacha"), ExtResource("70_espadon"), ExtResource("70_martillo"), ExtResource("70_rifle")])
 unarmed = ExtResource("11_fiststres")
 spells = Array[ExtResource("13_spelldata")]([ExtResource("13_fireballtr"), ExtResource("13_firebolt"), ExtResource("13_lightball"), ExtResource("13_lightbolt"), ExtResource("60_wang"), ExtResource("60_voltaje")])
 buff_spell = ExtResource("60_lord")
@@ -203,7 +201,6 @@ script = ExtResource("90_mastery")
 
 [node name="Combat" type="Node" parent="."]
 script = ExtResource("23_combat")
-shield_moves = ExtResource("41_shield")
 slam_fx = ExtResource("50_slam")
 block_fx = ExtResource("50_block")
 charge_full_fx = ExtResource("50_chargefull")

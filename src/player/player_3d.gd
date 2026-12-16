@@ -79,8 +79,6 @@ const EQUIP_SLOTS: Array[StringName] = [&"head", &"neck", &"shoulders", &"chest"
 @export var avatar_scene: PackedScene
 ## Arma con la que empiezas.
 @export var starting_main_hand: Weapon3DData
-## Mano izquierda con la que empiezas (escudo; solo se ve con armas que lo admiten, `allows_shield`).
-@export var starting_off_hand: EquipmentData
 ## Lo que llevas en la bolsa al empezar.
 @export var starting_bag: Array[ItemData] = []
 ## Armas de prueba: la tecla F7 (`debug_test_bag`) las mete en la bolsa.
@@ -897,18 +895,14 @@ func _equip_weapon() -> void:
 	current_weapon = item if item else unarmed
 	avatar.equip(current_weapon)
 	avatar.unequip(EquipmentData.Slot.OFF_HAND)
-	var off_hand := _load_item(off_hand_path) as EquipmentData
 	if current_weapon.offhand_scene:
 		var offhand := EquipmentData.new()
 		offhand.slot = EquipmentData.Slot.OFF_HAND
 		offhand.scene = current_weapon.offhand_scene
 		avatar.equip(offhand)
-	elif off_hand and current_weapon.allows_shield:
-		avatar.equip(off_hand)
 	var box := hitbox_shape.shape as BoxShape3D
 	box.size = Vector3(current_weapon.width, 2.0, current_weapon.reach)
 	hitbox_shape.position = Vector3(0, 1.0, current_weapon.reach * 0.5 + 0.3)
-	combat.has_shield = off_hand != null and current_weapon.allows_shield and current_weapon.offhand_scene == null
 	_fit_trail(trail_main, avatar.slot_node(EquipmentData.Slot.MAIN_HAND))
 	_fit_trail(trail_off, avatar.slot_node(EquipmentData.Slot.OFF_HAND) if current_weapon.offhand_scene else null)
 	ghosts.set_color(current_weapon.trail_color)
@@ -956,8 +950,6 @@ func _fit_trail(trail: WeaponTrail3D, weapon_node: Node3D) -> void:
 func _setup_starting_gear() -> void:
 	if starting_main_hand:
 		equipment[&"main_hand"] = {"item": starting_main_hand, "rarity": null}
-	if starting_off_hand:
-		equipment[&"off_hand"] = {"item": starting_off_hand, "rarity": null}
 	for item in starting_bag:
 		if item:
 			inventory.append({"item": item, "rarity": null})

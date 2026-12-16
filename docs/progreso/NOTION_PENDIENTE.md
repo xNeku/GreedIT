@@ -21,3 +21,8 @@ Al pasarlo, se borra de la lista.
 - ❓ Nuevas: al morir, ¿se pierden también las gemas engastadas o solo las sueltas? ¿Cuántos huecos de gema por arma?
   ¿Cuánto crece el personaje con la vida (tope)? El escudo, ¿de qué familia es?
 - Objetos y armaduras de cada fase: se apuntan en el artefacto «Progresión de objetos» (enlazarlo desde 🗺️ Progreso).
+- Respuestas del dueño (diciembre): + vida = algo más grande (y el arma), tope +15 % en todo el juego, las áreas de
+  ataque van aparte; reflejo de la Hojalata bajado a 10 %; al morir solo se pierden las gemas NO equipadas; huecos de
+  gema: 0 → 1 → 2, hasta 3 en algunas cosas de late, en la Fase 1 como mucho 1. Escudos fuera del juego por ahora.
+- Escalones de armas: madera (martillo, vara), mineral cutre (daga cutre, espadón cutre, estrella ninja I, arco
+  cutre), hierro (todas las familias e internas menos las especiales, «<arma> I»). Están en Progresión de objetos.

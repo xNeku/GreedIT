@@ -1113,7 +1113,6 @@ def main():
         for n in names:
             icon(n, RAMPS[branch], name="t_%s_%s" % (branch, n.replace("slot_", "")))
     # iconos de objetos que no tenían (a 48x48 como los demás)
-    icon("slot_off_hand", RAMPS["madera"], 3, "shield_round", os.path.join(OUT, "..", "icons"))
     icon("orb", RAMPS["fuego"], 3, "fireball", os.path.join(OUT, "..", "icons"))
     icon("slot_spell", RAMPS["fuego"], 3, "fire_bolt", os.path.join(OUT, "..", "icons"))
     icon("orb", RAMPS["rayo"], 3, "lightning_ball", os.path.join(OUT, "..", "icons"))

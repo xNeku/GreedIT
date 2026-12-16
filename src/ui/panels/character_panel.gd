@@ -131,14 +131,11 @@ func _dress_doll() -> void:
 	var weapon := player.current_weapon
 	_doll.equip(weapon)
 	_doll.unequip(EquipmentData.Slot.OFF_HAND)
-	var off: Dictionary = player.equipment.get(&"off_hand", {})
 	if weapon.offhand_scene:
 		var offhand := EquipmentData.new()
 		offhand.slot = EquipmentData.Slot.OFF_HAND
 		offhand.scene = weapon.offhand_scene
 		_doll.equip(offhand)
-	elif off and weapon.allows_shield:
-		_doll.equip(off.item)
 	_doll.play(weapon.idle_clip, 1.0)
 
 

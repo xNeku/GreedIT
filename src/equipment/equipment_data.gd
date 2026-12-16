@@ -1,6 +1,6 @@
 class_name EquipmentData
 extends ItemData
-## Pieza de equipo 3D (arma, escudo, casco, ropa, y también cuerpo, pelo y barba del personaje).
+## Pieza de equipo 3D (arma, casco, ropa, y también cuerpo, pelo y barba del personaje).
 ##
 ## Dos maneras de ponerla sobre el personaje:
 ##  - `scene` (rígida): un glTF que se pega al hueso de la ranura (armas a la mano, casco a la cabeza...).

@@ -8,9 +8,8 @@
 [ext_resource type="Resource" path="res://src/equipment/items/arco_madera.tres" id="5_arco"]
 [ext_resource type="Resource" path="res://src/equipment/items/espadon_cutre.tres" id="6_espadon"]
 [ext_resource type="Resource" path="res://src/equipment/items/martillo_cutre.tres" id="7_martillo"]
-[ext_resource type="Resource" path="res://src/equipment/items/shield_round.tres" id="8_shield_round"]
 
 [resource]
 script = ExtResource("1_table")
-items = Array[ExtResource("20_itemdata")]([ExtResource("2_espada"), ExtResource("3_hacha"), ExtResource("4_dagas"), ExtResource("5_arco"), ExtResource("6_espadon"), ExtResource("7_martillo"), ExtResource("8_shield_round")])
+items = Array[ExtResource("20_itemdata")]([ExtResource("2_espada"), ExtResource("3_hacha"), ExtResource("4_dagas"), ExtResource("5_arco"), ExtResource("6_espadon"), ExtResource("7_martillo")])
 drop_chance = 0.6

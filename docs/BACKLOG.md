@@ -192,7 +192,7 @@ Leyenda: `[ ]` pendiente · `[~]` en curso (pon tu nombre) · `[x]` hecho
 - [ ] Sonidos de caída por rareza (`RarityData.land_sound`, ahora vacío)
 - [x] Panel de personaje (C): equipo alrededor del muñeco 3D, bolsa de 40 huecos, estadísticas; arrastrar o clic
   derecho para equiparse lo recogido
-- [ ] Objetos para los huecos vacíos (cabeza, pecho, anillos, talismanes, brebajes...): ahora solo hay armas y escudo
+- [ ] Objetos para los huecos vacíos (cabeza, pecho, anillos, talismanes, brebajes...): ahora solo hay armas (escudos quitados por ahora)
 - [ ] Guardar el personaje (equipo, bolsa, nivel, talentos) entre partidas
 - [ ] Que la rareza cambie el objeto (afijos de la forja, ver GDD §5); ahora solo es el aspecto
 - [ ] Botín propio por bicho (`MobData.loot`) cuando haya objetos de verdad (ahora todos usan `test_loot.tres`)
@@ -265,6 +265,9 @@ Notion «❓ Preguntas y contradicciones».
   contador de bajas (`Player3D.kills`, para todos los que hicieron daño), empezar con espada + arco (armas de prueba con F7)
   - Pendiente: iconos de los materiales provisionales (madera, pieles); los árboles talados no se sincronizan a quien
     entra tarde
+- [x] (Claude) Escudos quitados (el dueño los quiere fuera por ahora): objeto, guardia de escudo y `allows_shield`
+- [ ] Tamaño por vida: el personaje (y su arma) crece con la vida, tope +15 % en todo el juego; las áreas de los
+  ataques suben aparte del modelo. Pendiente de los números de vida
 - [x] (Claude) Maestría por familia y casillas de combo: `FamilyData` (Ligeras, Pesadas, Rango, Marcial), nivel con
   golpes y bajas, 1 casilla a nivel 0 y una más por nivel, piezas (`Attack3D.unlock_level`, `slot_cost`) y extras
   (mantener, clic derecho avanzado, especial, posturas, secuencias) por nivel; panel del Maestro de armas (K)

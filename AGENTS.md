@@ -49,7 +49,7 @@ assets/                 arte (solo datos, sin lógica)
                         ese archivo suelto). La ropa modular se quitó hasta que haya diseños propios.
                         `Fantasy Races[Standard]/`: orcos y elfos de los bichos (licencia QAL, ver su README),
                         aligerados con `tools/slim_glb.py` (solo la textura de color, a 512 px)
-    kaykit_adventurers/ flechas y escudo redondo (weapons/) y animaciones de armas (animations/KayKit_Animations.glb)
+    kaykit_adventurers/ flechas (weapons/) y animaciones de armas (animations/KayKit_Animations.glb)
     lowpoly_environment/ pack de entorno del dueño (árboles, rocas, arbustos, plantas, troncos, montañas)
     greedit_weapons/    armas propias: diseño de Gemini (lámina), modelo de Claude con Sculta (tools/sculta/*.sculta)
     retarget/           mapas de huesos para compartir animaciones entre esqueletos (ver su README)
@@ -256,7 +256,7 @@ jugadores (`_spawn_player` corre en todos los peers y pone el dueño). Un client
   - **Equipo**: solo se usa lo que llevas puesto (no hay barra de objetos). `equipment` (ranuras de `EQUIP_SLOTS`) y la
     bolsa `inventory` viven en su ordenador; `equip_from_bag`, `unequip`, `move_in_bag`, `slot_for(item)`. Sin arma =
     `unarmed` (puños). Empieza con `starting_main_hand` (espada) y `starting_bag` (arco); **F7** (`debug_test_bag`)
-    mete en la bolsa las de prueba (`test_bag`: escudo, manos de rayo, dagas, hacha, espadón, martillo, rifle...).
+    mete en la bolsa las de prueba (`test_bag`: manos de rayo, dagas, hacha, espadón, martillo, rifle...).
   - **Maestría** (nodo `Mastery`, `WeaponMastery`, `src/progression/`): cada arma tiene familia (`Weapon3DData.family`,
     `FamilyData` en `src/progression/families/`: Ligeras, Pesadas, Rango, Marcial; sin familia = todo abierto). La
     familia sube con los golpes (`register_hit`) y las bajas. Nivel 0 = 1 casilla de combo y la primera pieza; cada
@@ -285,8 +285,8 @@ jugadores (`_spawn_player` corre en todos los peers y pone el dueño). Un client
   - **Clic derecho**: `alt` (o la cadena `alt_combo`), `alt_hold` (mantener: carga o canalizado), `alt_counter` (justo
     tras un clic izquierdo), `alt_recast` (segundo clic: a la espalda del enemigo marcado o de vuelta al sitio marcado),
     `alt_air` (en el aire) o **guardia** (`guard` + `guard_release`/`guard_full_release` con clic izquierdo y
-    `guard_shout` con el derecho; la furia sube con el daño recibido). Con escudo (`allows_shield` y algo en la mano
-    izquierda) el clic derecho es el del escudo: `Combat.shield_moves` = `src/equipment/shield_moves.tres`.
+    `guard_shout` con el derecho; la furia sube con el daño recibido). **Escudos quitados por ahora** (lo pidió el dueño; estaban en el commit
+    f29b7cb: `shield_round.tres`, `shield_moves.tres`, `allows_shield`).
   - **Posturas** (teclas 1, 2, 3; acciones `stance_1..3`): `stances` = otros `Weapon3DData` con sus ataques (artista marcial:
     puños/palmas/patadas; la vara mono/toro/serpiente se quitó hasta que tenga modelo), con `stance_cooldown`. `sequences` (`ComboSequence`):
     golpes de varias posturas seguidos que acaban en un remate. `same_stance_bonus` potencia quedarte en una postura.
@@ -385,8 +385,8 @@ jugadores (`_spawn_player` corre en todos los peers y pone el dueño). Un client
   Armas hechas así y con qué ataques (los `.tres` copian los ataques de un arma anterior; no hay herencia):
   | Arma (`items/`) | Ataques |
   |---|---|
-  | `espada_madera` (arma inicial, con escudo) | espada de estilo: rectos, contraataque, marca y vuelta |
-  | `hacha_cutre` (con escudo) | hachazos, furia, remolino |
+  | `espada_madera` (arma inicial) | espada de estilo: rectos, contraataque, marca y vuelta |
+  | `hacha_cutre` | hachazos, furia, remolino |
   | `carnicero_guerrero` | espada: diagonales, subida, lanzar la espada (la que vuela es este modelo), baile del demonio |
   | `espadon_cutre` | espadón: lateral, por encima, guardia con furia |
   | `martillo_cutre` | propio: barrido, martillazo, giro; carga = terremoto; der = salto aplastante; mantener der = molino |
@@ -397,7 +397,7 @@ jugadores (`_spawn_player` corre en todos los peers y pone el dueño). Un client
 - **Aura de la esquiva**: `Player3D.dash_fx` (`src/combat/fx/dash_aura.tscn`, un `AuraFX`: efecto encima + tinte del
   cuerpo un rato). Sale en todos los peers por la RPC `_spawn_dash_fx`.
 - En red, los ataques se identifican por clave `"<conjunto>:<hueco>"` (`0:combo2`, `1:alt`, `2:heavy/rel`, `0:seq3`,
-  `S:release` = escudo, `spell0`..`spellN`, `.../land`); conjunto 0 = el arma, 1.. = sus posturas. `PlayerCombat3D._fire`
+  `spell0`..`spellN`, `.../land`); conjunto 0 = el arma, 1.. = sus posturas. `PlayerCombat3D._fire`
   (proyectiles), `_spawn_fx` (efectos) y `_spawn_zone` (zonas) son RPC; por `Sync` van `charging`, `stance_index` y
   `net_move` (el ataque en curso, para que las copias hagan los mismos giros y volteretas).
 
@@ -412,7 +412,7 @@ Huesos que usa el código (`Avatar3D.slot_bones`, nombres del humanoide):
 | Ranura | Hueso | Qué va ahí |
 |---|---|---|
 | MAIN_HAND | `RightHand` (+ `GripR`) | arma principal (el mango en el origen) |
-| OFF_HAND | `LeftHand` (+ `GripL`) | escudo, segunda daga, libro |
+| OFF_HAND | `LeftHand` (+ `GripL`) | segunda daga, libro |
 | HEAD | `Head` | casco, sombrero, capucha |
 | BACK / CHEST | `UpperChest` | capa / piezas rígidas del pecho |
 | OUTFIT | (con esqueleto) | conjunto de ropa entero de los personajes modulares |
@@ -420,7 +420,7 @@ Huesos que usa el código (`Avatar3D.slot_bones`, nombres del humanoide):
 
 Dos tipos de pieza (`EquipmentData`):
 
-1. **Rígida** (armas, escudos, cascos): un .glb suelto, modelado con el origen donde la agarra la mano. Se pega al hueso.
+1. **Rígida** (armas, cascos): un .glb suelto, modelado con el origen donde la agarra la mano. Se pega al hueso.
    Si queda torcida, se corrige con `position_offset` / `rotation_offset_degrees` en su `.tres`, no en código.
 2. **Con esqueleto** (`skinned = true`: petos, pantalones, botas, ropa): en Blender se modela **encima del cuerpo base**
    y se pesa (*weight paint*) al **mismo esqueleto**. Se exporta en un .glb. Al equiparla, sus mallas se pasan al

@@ -22,8 +22,6 @@ enum HoldMode { NONE, CHARGE, REPEAT, CHANNEL, SPRINT }
 @export var family: FamilyData
 ## Arma de la otra mano (dagas dobles...). Se equipa a la vez.
 @export var offhand_scene: PackedScene
-## Si se puede llevar escudo en la otra mano (armas de una mano sin arma secundaria).
-@export var allows_shield := false
 ## Animación en reposo con esta arma.
 @export var idle_clip := "Idle"
 ## Animación al correr con esta arma (vacío = la normal).
