@@ -271,8 +271,8 @@
    "fuente": "Troll de sangre, siempre: una para cada jugador",
    "pn": 100,
    "pp": 100,
-   "stats": "¿Qué es? ¿La piedra para volver a la base?",
-   "estado": "todo",
+   "stats": "Gema para engastar en el yunque · mod por decidir",
+   "estado": "prov",
    "notion": "43883a899d678128b4add204400c114b",
    "fase": 1
   },
@@ -2068,13 +2068,13 @@
   },
   {
    "g": "Preguntas",
-   "t": "GDD: el primer boss suelta una piedra para volver a la base. ¿Es la «gema piedra» del Troll (una por jugador)? El núcleo de sangre es otra cosa (material, uso por decidir).",
-   "where": "Troll de sangre"
+   "t": "Muerte: sueltas los materiales en un saco. ¿Sigue?",
+   "where": "Loot y rarezas"
   },
   {
    "g": "Preguntas",
-   "t": "Muerte: sueltas los materiales en un saco. ¿Sigue?",
-   "where": "Loot y rarezas"
+   "t": "Qué mod da la gema piedra del Troll y para qué sirve el núcleo de sangre.",
+   "where": "Troll"
   }
  ]
 }
