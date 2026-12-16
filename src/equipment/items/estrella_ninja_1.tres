@@ -4,7 +4,7 @@
 [ext_resource type="Texture2D" path="res://assets/ui/icons/estrella_ninja_1.png" id="6_icon"]
 [ext_resource type="Script" path="res://src/equipment/weapon_3d_data.gd" id="2_weapon"]
 [ext_resource type="Resource" path="res://src/progression/families/lanzables.tres" id="3_family"]
-[ext_resource type="PackedScene" path="res://src/equipment/weapons/estrella_ninja.tscn" id="4_scene"]
+[ext_resource type="PackedScene" path="res://src/equipment/weapons/estrella_ninja_1.tscn" id="4_scene"]
 [ext_resource type="PackedScene" path="res://src/combat/projectiles/thrown_star.tscn" id="5_proj"]
 
 [sub_resource type="Resource" id="Resource_throw"]

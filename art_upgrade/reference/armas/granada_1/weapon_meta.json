@@ -1,0 +1,29 @@
+{
+  "weapon_id": "granada_1",
+  "tier": "hierro_1",
+  "category": "iron_fragmentation_grenade",
+  "style": "clean_cool_iron_waffle_brass_ring",
+  "dimensions_meters": {
+    "total_height": 0.12,
+    "body_height": 0.094,
+    "body_diameter": 0.064
+  },
+  "grip_origin": {
+    "description": "Center of iron oval grenade body (roll & throw origin)",
+    "offset_from_center_m": 0.0
+  },
+  "flat_palette_5_tones": {
+    "iron_grooves": "#2b2d30",
+    "iron_body": "#5f6266",
+    "iron_lever_cap": "#8e9195",
+    "lever_highlight": "#b9bbbb",
+    "clean_brass_ring": "#b08d4a",
+    "outline": "#090807"
+  },
+  "files": {
+    "reference_sheet": "granada_1_ref_sheet.png",
+    "icon_48x48_native": "icon_granada_1_48x48.png",
+    "icon_16x16_chunky": "icon_granada_1_16x16.png",
+    "icon_16x16_x3_48x48": "icon_granada_1_16x16_x3_48x48.png"
+  }
+}

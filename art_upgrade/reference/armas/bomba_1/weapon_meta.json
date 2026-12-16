@@ -1,0 +1,29 @@
+{
+  "weapon_id": "bomba_1",
+  "tier": "hierro_1",
+  "category": "iron_bomb_banded",
+  "style": "clean_cool_iron_crossed_bands_brass_neck",
+  "dimensions_meters": {
+    "sphere_diameter": 0.17,
+    "total_height_with_fuse": 0.23,
+    "neck_diameter": 0.04
+  },
+  "grip_origin": {
+    "description": "Geometric center of iron sphere (spin & throw origin)",
+    "offset_from_center_m": 0.0
+  },
+  "flat_palette_5_tones": {
+    "iron_bands": "#2b2d30",
+    "iron_sphere": "#5f6266",
+    "iron_rim": "#8e9195",
+    "rivet_highlight": "#b9bbbb",
+    "clean_brass_neck_fuse": "#b08d4a",
+    "outline": "#090807"
+  },
+  "files": {
+    "reference_sheet": "bomba_1_ref_sheet.png",
+    "icon_48x48_native": "icon_bomba_1_48x48.png",
+    "icon_16x16_chunky": "icon_bomba_1_16x16.png",
+    "icon_16x16_x3_48x48": "icon_bomba_1_16x16_x3_48x48.png"
+  }
+}

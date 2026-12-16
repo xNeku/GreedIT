@@ -4,7 +4,7 @@
 [ext_resource type="Texture2D" path="res://assets/ui/icons/granada_1.png" id="6_icon"]
 [ext_resource type="Script" path="res://src/equipment/weapon_3d_data.gd" id="2_weapon"]
 [ext_resource type="Resource" path="res://src/progression/families/lanzables.tres" id="3_family"]
-[ext_resource type="PackedScene" path="res://src/equipment/weapons/granada.tscn" id="4_scene"]
+[ext_resource type="PackedScene" path="res://src/equipment/weapons/granada_1.tscn" id="4_scene"]
 [ext_resource type="PackedScene" path="res://src/combat/projectiles/thrown_grenade.tscn" id="5_proj"]
 
 [sub_resource type="Resource" id="Resource_throw"]
@@ -20,7 +20,7 @@ script = ExtResource("2_weapon")
 family = ExtResource("3_family")
 kind = 1
 moves_hint = "Clic: la tiras rodando por el suelo; explota"
-base_damage = 26.0
+base_damage = 35.0
 crit_chance = 0.1
 combo = Array[ExtResource("1_atk")]([SubResource("Resource_throw")])
 combo_window = 0.5

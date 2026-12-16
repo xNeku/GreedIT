@@ -1,0 +1,29 @@
+{
+  "weapon_id": "estrella_ninja_1",
+  "tier": "mineral_cutre",
+  "category": "shuriken_4_point",
+  "style": "blackened_iron_rust_brass",
+  "dimensions_meters": {
+    "diameter_tip_to_tip": 0.12,
+    "thickness": 0.005,
+    "center_hole_diameter": 0.015
+  },
+  "grip_origin": {
+    "description": "Center of shuriken hole (spin axis & throw origin)",
+    "offset_from_center_m": 0.0
+  },
+  "flat_palette_5_tones": {
+    "blackened_iron": "#22201e",
+    "forged_iron": "#4a4540",
+    "burnished_tips": "#736b61",
+    "rust": "#5c321d",
+    "dirty_brass_ring": "#a07c3b",
+    "outline": "#090807"
+  },
+  "files": {
+    "reference_sheet": "estrella_ninja_1_ref_sheet.png",
+    "icon_48x48_native": "icon_estrella_ninja_1_48x48.png",
+    "icon_16x16_chunky": "icon_estrella_ninja_1_16x16.png",
+    "icon_16x16_x3_48x48": "icon_estrella_ninja_1_16x16_x3_48x48.png"
+  }
+}

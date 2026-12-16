@@ -1,0 +1,7 @@
+# Bomba I: esfera negra con mecha (más simple que la lámina, lo pidió el dueño) (lámina de Gemini). Lo genera tools/sculta/gen_fase1.py.
+body = revolve([(0.0000, -0.0850), (0.0325, -0.0785), (0.0601, -0.0601), (0.0785, -0.0325), (0.0850, -0.0000), (0.0785, 0.0325), (0.0601, 0.0601), (0.0325, 0.0785), (0.0000, 0.0850)], segs=12)
+  | mat("hierro_negro", color=(0.122, 0.110, 0.106))
+neck = cyl(0.0200, 0.0280, segs=10, z0=0.0700)
+  | mat("cuello", color=(0.169, 0.176, 0.188))
+fuse = cyl(0.005, 0.06, segs=6, z0=0.0) | rot(18, 0, 0) | move(0, 0, 0.095)
+  | mat("mecha", color=(0.784, 0.690, 0.537))

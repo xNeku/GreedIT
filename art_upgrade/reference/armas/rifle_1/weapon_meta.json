@@ -1,0 +1,31 @@
+{
+  "weapon_id": "rifle_1",
+  "tier": "hierro_1",
+  "category": "iron_bolt_action_rifle",
+  "style": "clean_cool_iron_light_wood_bolt_action",
+  "dimensions_meters": {
+    "total_length": 1.1,
+    "stock_length": 0.41,
+    "barrel_length": 0.69,
+    "barrel_diameter": 0.022
+  },
+  "grip_origin": {
+    "description": "Pistol-grip wrist behind trigger (add Muzzle Marker3D at +0.782 m forward)",
+    "distance_from_butt_m": 0.318,
+    "distance_to_muzzle_m": 0.782
+  },
+  "flat_palette_5_tones": {
+    "iron_bands_receiver": "#2b2d30",
+    "iron_barrel": "#5f6266",
+    "iron_bolt_edge": "#8e9195",
+    "bolt_knob_highlight": "#b9bbbb",
+    "clean_light_wood": "#a8794c",
+    "outline": "#090807"
+  },
+  "files": {
+    "reference_sheet": "rifle_1_ref_sheet.png",
+    "icon_48x48_native": "icon_rifle_1_48x48.png",
+    "icon_16x16_chunky": "icon_rifle_1_16x16.png",
+    "icon_16x16_x3_48x48": "icon_rifle_1_16x16_x3_48x48.png"
+  }
+}

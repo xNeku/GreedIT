@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="Weapon3DData" format=3]
+[ext_resource type="Script" path="res://src/equipment/attack_3d.gd" id="1_atk"]
+[ext_resource type="Script" path="res://src/equipment/weapon_3d_data.gd" id="2_weapon"]
+[ext_resource type="PackedScene" path="res://src/equipment/weapons/daga_1.tscn" id="3_scene"]
+[ext_resource type="Texture2D" path="res://assets/ui/icons/daga_1.png" id="4_icon"]
+[ext_resource type="Resource" path="res://src/progression/families/ligeras.tres" id="5_family"]
+
+[sub_resource type="Resource" id="Resource_first"]
+script = ExtResource("1_atk")
+clip = "1H_Melee_Attack_Stab"
+speed = 2.4
+hit_time = 0.35
+lunge = 6.0
+
+[resource]
+script = ExtResource("2_weapon")
+family = ExtResource("5_family")
+trail_color = Color(0.8, 0.84, 0.88, 0.9)
+moves_hint = "Clic: apuñalada hacia delante (muy rápida)"
+base_damage = 11.0
+crit_chance = 0.08
+reach = 1.7
+width = 1.6
+knockback = 3.0
+combo = Array[ExtResource("1_atk")]([SubResource("Resource_first")])
+combo_window = 0.8
+scene = ExtResource("3_scene")
+mesh_names = PackedStringArray()
+hides_body_parts = PackedStringArray()
+id = &"daga_1"
+display_name = "Daga I"
+description = "Hierro limpio, medio dentada. Entra por un lado y sale peor por el otro."
+icon = ExtResource("4_icon")

@@ -342,8 +342,10 @@ Notion «❓ Preguntas y contradicciones».
 - [x] (Claude) Armas recortadas a su golpe inicial (pedido del dueño): fuera combos largos, mantener, clic derecho,
   guardia, hacha y dagas dobles; los ataques de antes guardados en `archive/armas/`. Lanza I (Rango, se lanza) y
   lanzables (estrella ninja I atraviesa girando, bomba I en arco, granada I rodando); cuchillas quitadas
-  - [ ] Modelos de verdad de lanza y lanzables (ahora provisionales de Sculta) y del resto de la Fase 1: encargo a Gemini
-    en `art_upgrade/ARMAS_FASE1.md`
+  - [x] Armas de la Fase 1 de Gemini modeladas (`tools/sculta/gen_fase1.py`): daga, espada, espadón, martillo, garrote,
+    hachas, varas, arcos (cutre, I, pesado), rifle I, lanza cutre y lanzables; quitado el rifle de caza cutre
+  - [ ] Golpe inicial de hachas y garrote (ahora de arriba abajo, provisional) y si la vara lleva posturas
+  - [ ] Agarre a dos manos de hacha, espadón y arco pesado (la mano izquierda flota)
   - [ ] Ver en el juego cómo vuelan (punta de la lanza, altura de la granada al rodar) y mejorar sus iconos provisionales
   - [ ] Diseño de los lanzables (mejoras «que acaban haciendo movidas bien locas», lo hablará el dueño)
 - [ ] `src/magic/magic_spell.gd` (MagicSpell) se ha quedado sin usar: la magia va con Spell3DData y Weapon3DData

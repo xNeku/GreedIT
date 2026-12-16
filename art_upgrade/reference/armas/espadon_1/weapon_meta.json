@@ -1,0 +1,36 @@
+{
+  "weapon_id": "espadon_1",
+  "tier": "hierro_1",
+  "category": "iron_greatsword_ricasso",
+  "style": "clean_cool_iron_black_leather",
+  "dimensions_meters": {
+    "total_length": 1.5,
+    "blade_length": 1.12,
+    "ricasso_length": 0.14,
+    "blade_max_width": 0.14,
+    "blade_max_thickness": 0.011,
+    "guard_width": 0.34,
+    "guard_height": 0.03,
+    "grip_length": 0.29,
+    "pommel_height": 0.06
+  },
+  "grip_origin": {
+    "description": "Upper hand grip on 2H handle (second hand on pommel or black-leather ricasso)",
+    "distance_from_pommel_bottom_m": 0.247,
+    "distance_to_blade_tip_m": 1.253
+  },
+  "flat_palette_5_tones": {
+    "iron_dark": "#2b2d30",
+    "iron_clean": "#5f6266",
+    "iron_edge": "#8e9195",
+    "edge_highlight": "#b9bbbb",
+    "black_leather_ricasso_grip": "#1f1c1b",
+    "outline": "#090807"
+  },
+  "files": {
+    "reference_sheet": "espadon_1_ref_sheet.png",
+    "icon_48x48_native": "icon_espadon_1_48x48.png",
+    "icon_16x16_chunky": "icon_espadon_1_16x16.png",
+    "icon_16x16_x3_48x48": "icon_espadon_1_16x16_x3_48x48.png"
+  }
+}

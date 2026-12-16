@@ -1,0 +1,35 @@
+{
+  "weapon_id": "daga_1",
+  "tier": "hierro_1",
+  "category": "iron_dagger_serrated",
+  "style": "clean_cool_iron_black_band",
+  "dimensions_meters": {
+    "total_length": 0.34,
+    "blade_length": 0.22,
+    "blade_max_width": 0.028,
+    "blade_max_thickness": 0.005,
+    "guard_width": 0.072,
+    "guard_height": 0.014,
+    "grip_length": 0.084,
+    "pommel_height": 0.022
+  },
+  "grip_origin": {
+    "description": "Center of spiral black-band grip",
+    "distance_from_pommel_bottom_m": 0.064,
+    "distance_to_blade_tip_m": 0.276
+  },
+  "flat_palette_5_tones": {
+    "iron_dark": "#2b2d30",
+    "iron_clean": "#5f6266",
+    "iron_edge": "#8e9195",
+    "edge_highlight": "#b9bbbb",
+    "black_leather_band": "#1f1c1b",
+    "outline": "#090807"
+  },
+  "files": {
+    "reference_sheet": "daga_1_ref_sheet.png",
+    "icon_48x48_native": "icon_daga_1_48x48.png",
+    "icon_16x16_chunky": "icon_daga_1_16x16.png",
+    "icon_16x16_x3_48x48": "icon_daga_1_16x16_x3_48x48.png"
+  }
+}

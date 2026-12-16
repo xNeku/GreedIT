@@ -1,0 +1,31 @@
+{
+  "weapon_id": "arco_pesado_1",
+  "tier": "hierro_1",
+  "category": "iron_heavy_longbow",
+  "style": "clean_cool_iron_reinforced_longbow",
+  "dimensions_meters": {
+    "total_length": 1.7,
+    "brace_height": 0.26,
+    "grip_length": 0.28,
+    "reinforcements_per_limb": 3
+  },
+  "grip_origin": {
+    "description": "Center of wide black-leather grip directly below arrow-rest shelf",
+    "distance_from_lower_tip_m": 0.85,
+    "distance_to_upper_tip_m": 0.85
+  },
+  "flat_palette_5_tones": {
+    "iron_reinforcements": "#2b2d30",
+    "iron_limbs": "#5f6266",
+    "iron_spine_shelf": "#8e9195",
+    "string_rivets": "#b9bbbb",
+    "black_leather_grip": "#1f1c1b",
+    "outline": "#090807"
+  },
+  "files": {
+    "reference_sheet": "arco_pesado_1_ref_sheet.png",
+    "icon_48x48_native": "icon_arco_pesado_1_48x48.png",
+    "icon_16x16_chunky": "icon_arco_pesado_1_16x16.png",
+    "icon_16x16_x3_48x48": "icon_arco_pesado_1_16x16_x3_48x48.png"
+  }
+}

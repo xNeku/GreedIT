@@ -1,0 +1,31 @@
+{
+  "weapon_id": "arco_1",
+  "tier": "hierro_1",
+  "category": "iron_recurve_bow",
+  "style": "clean_light_wood_iron_tips_riser",
+  "dimensions_meters": {
+    "total_length": 1.3,
+    "brace_height": 0.2,
+    "riser_plate_length": 0.24,
+    "limb_max_thickness": 0.028
+  },
+  "grip_origin": {
+    "description": "Center of black-band grip on iron riser plate",
+    "distance_from_lower_tip_m": 0.65,
+    "distance_to_upper_tip_m": 0.65
+  },
+  "flat_palette_5_tones": {
+    "black_grip_band": "#2b2d30",
+    "iron_tips_riser": "#5f6266",
+    "iron_highlight": "#8e9195",
+    "pale_string_rivets": "#b9bbbb",
+    "clean_light_wood": "#a8794c",
+    "outline": "#090807"
+  },
+  "files": {
+    "reference_sheet": "arco_1_ref_sheet.png",
+    "icon_48x48_native": "icon_arco_1_48x48.png",
+    "icon_16x16_chunky": "icon_arco_1_16x16.png",
+    "icon_16x16_x3_48x48": "icon_arco_1_16x16_x3_48x48.png"
+  }
+}

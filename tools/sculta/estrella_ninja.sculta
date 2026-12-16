@@ -1,9 +1,0 @@
-# Estrella ninja (de prueba, sin lámina de Gemini). Plana en XY, grosor en Z (en Godot queda tumbada). Metros.
-def pt(a, r) = (r * cos(a * pi / 180), r * sin(a * pi / 180))
-_star = [pt(0, 0.055), pt(45, 0.016), pt(90, 0.055), pt(135, 0.016), pt(180, 0.055), pt(225, 0.016), pt(270, 0.055), pt(315, 0.016)]
-_edge = [pt(0, 0.06), pt(45, 0.019), pt(90, 0.06), pt(135, 0.019), pt(180, 0.06), pt(225, 0.019), pt(270, 0.06), pt(315, 0.019)]
-edge = extrude2d(_edge, -0.0015, 0.0015) | cut(cyl(0.008, 0.01, segs=12, z0=-0.005))
-  | mat("brillo", color=(0.741, 0.710, 0.651))
-star = extrude2d(_star, -0.003, 0.003) | cut(cyl(0.008, 0.01, segs=12, z0=-0.005))
-  | mat("hierro", color=(0.290, 0.271, 0.251))
-ring = pipe(0.014, 0.008, 0.008, segs=12, z0=-0.004) | mat("hierro_negro", color=(0.133, 0.125, 0.118))

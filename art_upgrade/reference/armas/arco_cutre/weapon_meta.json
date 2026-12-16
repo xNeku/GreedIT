@@ -1,0 +1,31 @@
+{
+  "weapon_id": "arco_cutre",
+  "tier": "mineral_cutre",
+  "category": "shabby_shortbow",
+  "style": "rough_wood_iron_patches_gut_string",
+  "dimensions_meters": {
+    "total_length": 1.1,
+    "brace_height": 0.17,
+    "grip_length": 0.18,
+    "limb_max_thickness": 0.034
+  },
+  "grip_origin": {
+    "description": "Center of old leather grip",
+    "distance_from_lower_tip_m": 0.55,
+    "distance_to_upper_tip_m": 0.55
+  },
+  "flat_palette_5_tones": {
+    "old_leather_knots": "#22201e",
+    "nailed_iron_patches": "#4a4540",
+    "gut_string": "#736b61",
+    "rough_wood": "#5c321d",
+    "brass_nails_wire": "#a07c3b",
+    "outline": "#090807"
+  },
+  "files": {
+    "reference_sheet": "arco_cutre_ref_sheet.png",
+    "icon_48x48_native": "icon_arco_cutre_48x48.png",
+    "icon_16x16_chunky": "icon_arco_cutre_16x16.png",
+    "icon_16x16_x3_48x48": "icon_arco_cutre_16x16_x3_48x48.png"
+  }
+}

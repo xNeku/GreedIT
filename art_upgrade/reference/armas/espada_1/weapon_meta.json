@@ -1,0 +1,35 @@
+{
+  "weapon_id": "espada_1",
+  "tier": "hierro_1",
+  "category": "iron_arming_sword",
+  "style": "clean_cool_iron_black_band",
+  "dimensions_meters": {
+    "total_length": 0.9,
+    "blade_length": 0.7,
+    "blade_max_width": 0.066,
+    "blade_max_thickness": 0.008,
+    "guard_width": 0.2,
+    "guard_height": 0.025,
+    "grip_length": 0.125,
+    "pommel_diameter": 0.05
+  },
+  "grip_origin": {
+    "description": "Center of black-band leather grip",
+    "distance_from_pommel_bottom_m": 0.114,
+    "distance_to_blade_tip_m": 0.786
+  },
+  "flat_palette_5_tones": {
+    "iron_dark": "#2b2d30",
+    "iron_clean": "#5f6266",
+    "iron_edge": "#8e9195",
+    "edge_highlight": "#b9bbbb",
+    "black_leather_band": "#1f1c1b",
+    "outline": "#090807"
+  },
+  "files": {
+    "reference_sheet": "espada_1_ref_sheet.png",
+    "icon_48x48_native": "icon_espada_1_48x48.png",
+    "icon_16x16_chunky": "icon_espada_1_16x16.png",
+    "icon_16x16_x3_48x48": "icon_espada_1_16x16_x3_48x48.png"
+  }
+}

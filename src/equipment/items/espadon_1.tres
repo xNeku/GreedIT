@@ -1,0 +1,35 @@
+[gd_resource type="Resource" script_class="Weapon3DData" format=3]
+[ext_resource type="Script" path="res://src/equipment/attack_3d.gd" id="1_atk"]
+[ext_resource type="Script" path="res://src/equipment/weapon_3d_data.gd" id="2_weapon"]
+[ext_resource type="PackedScene" path="res://src/equipment/weapons/espadon_1.tscn" id="3_scene"]
+[ext_resource type="Texture2D" path="res://assets/ui/icons/espadon_1.png" id="4_icon"]
+[ext_resource type="Resource" path="res://src/progression/families/pesadas.tres" id="5_family"]
+
+[sub_resource type="Resource" id="Resource_first"]
+script = ExtResource("1_atk")
+clip = "2H_Melee_Attack_Slice"
+speed = 1.1
+hit_time = 0.45
+windup = 0.18
+shake = 0.15
+lunge = 4.0
+
+[resource]
+script = ExtResource("2_weapon")
+family = ExtResource("5_family")
+trail_color = Color(0.8, 0.84, 0.88, 0.9)
+moves_hint = "Clic: tajo diagonal (media lenta)"
+base_damage = 27.0
+crit_chance = 0.04
+reach = 2.6
+width = 2.8
+knockback = 8.0
+combo = Array[ExtResource("1_atk")]([SubResource("Resource_first")])
+combo_window = 0.8
+scene = ExtResource("3_scene")
+mesh_names = PackedStringArray()
+hides_body_parts = PackedStringArray()
+id = &"espadon_1"
+display_name = "Espadón I"
+description = "A dos manos, con el recazo forrado de cuero para agarrarlo corto."
+icon = ExtResource("4_icon")

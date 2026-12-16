@@ -1,0 +1,32 @@
+{
+  "weapon_id": "hacha_pequena_1",
+  "tier": "hierro_1",
+  "category": "iron_bearded_hand_axe",
+  "style": "clean_cool_iron_light_wood_black_band",
+  "dimensions_meters": {
+    "total_length": 0.45,
+    "head_height": 0.14,
+    "head_width_with_spike": 0.17,
+    "eye_thickness": 0.028,
+    "haft_length": 0.45
+  },
+  "grip_origin": {
+    "description": "Black band near lower end of light-wood handle",
+    "distance_from_handle_bottom_m": 0.105,
+    "distance_to_top_m": 0.345
+  },
+  "flat_palette_5_tones": {
+    "iron_dark_and_black_band": "#2b2d30",
+    "iron_clean": "#5f6266",
+    "iron_edge": "#8e9195",
+    "edge_highlight_rivets": "#b9bbbb",
+    "clean_light_wood": "#a8794c",
+    "outline": "#090807"
+  },
+  "files": {
+    "reference_sheet": "hacha_pequena_1_ref_sheet.png",
+    "icon_48x48_native": "icon_hacha_pequena_1_48x48.png",
+    "icon_16x16_chunky": "icon_hacha_pequena_1_16x16.png",
+    "icon_16x16_x3_48x48": "icon_hacha_pequena_1_16x16_x3_48x48.png"
+  }
+}

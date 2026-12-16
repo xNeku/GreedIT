@@ -1,0 +1,32 @@
+{
+  "weapon_id": "vara_madera",
+  "tier": "madera",
+  "category": "wooden_bo_staff",
+  "style": "carved_wood_cloth_hemp",
+  "dimensions_meters": {
+    "total_length": 1.6,
+    "center_diameter": 0.036,
+    "tip_diameter": 0.026,
+    "center_wrap_length": 0.3,
+    "end_wrap_length": 0.1
+  },
+  "grip_origin": {
+    "description": "Exact center of bō staff (center cloth grip)",
+    "distance_from_bottom_m": 0.8,
+    "distance_to_top_m": 0.8
+  },
+  "flat_palette_5_tones": {
+    "wood_dark_tips": "#2a190e",
+    "wood_stave": "#5b3a20",
+    "wood_bevel": "#81572f",
+    "hemp_cord": "#a07c3b",
+    "cloth_wraps": "#736b61",
+    "outline": "#090807"
+  },
+  "files": {
+    "reference_sheet": "vara_madera_ref_sheet.png",
+    "icon_48x48_native": "icon_vara_madera_48x48.png",
+    "icon_16x16_chunky": "icon_vara_madera_16x16.png",
+    "icon_16x16_x3_48x48": "icon_vara_madera_16x16_x3_48x48.png"
+  }
+}

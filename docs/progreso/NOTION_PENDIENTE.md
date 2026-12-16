@@ -33,3 +33,4 @@ Al pasarlo, se borra de la lista.
   **Lanzables** no tienen combos: se lanzan de uno en uno (con tirabuzón si lo tienen), se mejoran más adelante (diseño
   pendiente). Granadas rodando por el suelo, estrella ninja atraviesa girando. **Cuchillas quitadas** por ahora.
 - De momento en el juego solo está el golpe inicial de cada arma; armas dobles y hacha fuera hasta que se diseñen.
+- Armas de la Fase 1 de Gemini ya en el juego (modelos e iconos). Rifle de caza cutre quitado (también del artefacto). Bomba I más simple: negra con mecha.

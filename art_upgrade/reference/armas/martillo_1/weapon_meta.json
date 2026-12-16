@@ -1,0 +1,33 @@
+{
+  "weapon_id": "martillo_1",
+  "tier": "hierro_1",
+  "category": "iron_warhammer_pick",
+  "style": "clean_cool_iron_light_wood_langets",
+  "dimensions_meters": {
+    "total_length": 0.8,
+    "head_width_with_pick": 0.25,
+    "head_height": 0.09,
+    "head_depth": 0.08,
+    "langet_length": 0.22,
+    "shaft_diameter": 0.032
+  },
+  "grip_origin": {
+    "description": "Center of black grip band at lower shaft",
+    "distance_from_butt_m": 0.162,
+    "distance_to_top_m": 0.638
+  },
+  "flat_palette_5_tones": {
+    "iron_dark_and_black_band": "#2b2d30",
+    "iron_clean_langets": "#5f6266",
+    "iron_face_and_pick": "#8e9195",
+    "edge_highlight_rivets": "#b9bbbb",
+    "clean_light_wood": "#a8794c",
+    "outline": "#090807"
+  },
+  "files": {
+    "reference_sheet": "martillo_1_ref_sheet.png",
+    "icon_48x48_native": "icon_martillo_1_48x48.png",
+    "icon_16x16_chunky": "icon_martillo_1_16x16.png",
+    "icon_16x16_x3_48x48": "icon_martillo_1_16x16_x3_48x48.png"
+  }
+}

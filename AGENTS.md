@@ -257,7 +257,7 @@ jugadores (`_spawn_player` corre en todos los peers y pone el dueño). Un client
   - **Equipo**: solo se usa lo que llevas puesto (no hay barra de objetos). `equipment` (ranuras de `EQUIP_SLOTS`) y la
     bolsa `inventory` viven en su ordenador; `equip_from_bag`, `unequip`, `move_in_bag`, `slot_for(item)`. Sin arma =
     `unarmed` (puños). Empieza con `starting_main_hand` (espada) y `starting_bag` (arco); **F7** (`debug_test_bag`)
-    mete en la bolsa las de prueba (`test_bag`: manos de rayo, dagas, espadón, martillo, rifle, lanza y lanzables...).
+    mete en la bolsa las de prueba (`test_bag`: manos de rayo y todas las armas de la Fase 1).
   - **Maestría** (nodo `Mastery`, `WeaponMastery`, `src/progression/`): cada arma tiene familia (`Weapon3DData.family`,
     `FamilyData` en `src/progression/families/`: Ligeras, Pesadas, Rango, Marcial, Lanzables; sin familia = todo abierto). La
     familia sube con los golpes (`register_hit`) y las bajas. Nivel 0 = 1 casilla de combo y la primera pieza; cada
@@ -395,7 +395,7 @@ jugadores (`_spawn_player` corre en todos los peers y pone el dueño). Un client
   4. **Filo metálico**: el metal va en tres capas (plancha `#4a4540`, filo `#8f877b` más ancho y fino, y un brillo
      `#bdb5a6` en el borde): como el material no tiene brillos, el metal se lee por ese borde claro.
   5. Arco y rifle tienen otros ejes: el arco curva hacia +Y (la cuerda; en Godot queda a -Z, como el arco viejo) y el
-     rifle se escribe con -Y = hacia la boca y Z = arriba (en Godot, cañón a +Z), con `tools/sculta/gen_rifle.py`.
+     rifle se escribe con -Y = hacia la boca y Z = arriba (en Godot, cañón a +Z), con `tools/sculta/gen_fase1.py`.
   Armas hechas así y con qué ataques tenían (ahora solo el primero; el resto en `archive/armas/`):
   | Arma (`items/`) | Ataques |
   |---|---|
@@ -405,8 +405,11 @@ jugadores (`_spawn_player` corre en todos los peers y pone el dueño). Un client
   | `martillo_cutre` | propio: martillazo, barrido, giro; carga = terremoto; der = salto aplastante; mantener der = molino |
   | `daga_simple`, `karambit_cutre`, `carnicero_daga` | daga (una mano); las dagas lanzadas usan el modelo de la daga simple |
   | `arco_madera` | arco largo: disparo, tensar, lluvia de flechas |
-  | `rifle_caza_cutre` | rifle: cadera, plancha, bala imantada, apuntado |
-  | `lanza_1`, `estrella_ninja_1`, `bomba_1`, `granada_1` | lanzar (modelos provisionales de Claude; los de verdad, de Gemini: `art_upgrade/ARMAS_FASE1.md`) |
+  | `lanza_1`, `estrella_ninja_1`, `bomba_1`, `granada_1` | lanzar |
+  | Fase 1 (`daga_1`, `espada_1`, `espadon_1`, `martillo_1`, `garrote_1`, `hacha_1`, `hacha_pequena_1`, `vara_1`, `vara_madera`, `arco_cutre`, `arco_1`, `arco_pesado_1`, `rifle_1`) | solo el golpe inicial (hachas y garrote: de arriba abajo, provisional; varas: golpe recto) |
+  Las de la Fase 1 y los lanzables salen de `tools/sculta/gen_fase1.py` (escribe sus .sculta; encargo a Gemini en
+  `art_upgrade/ARMAS_FASE1.md`). Los iconos son los de Gemini, salvo la bomba (más simple que la lámina, lo pidió el dueño:
+  pintado con `weapon_shots`). El rifle de caza cutre se quitó (sus ataques, en `archive/armas/`).
 - **Aura de la esquiva**: `Player3D.dash_fx` (`src/combat/fx/dash_aura.tscn`, un `AuraFX`: efecto encima + tinte del
   cuerpo un rato). Sale en todos los peers por la RPC `_spawn_dash_fx`.
 - En red, los ataques se identifican por clave `"<conjunto>:<hueco>"` (`0:combo2`, `1:alt`, `2:heavy/rel`, `0:seq3`,

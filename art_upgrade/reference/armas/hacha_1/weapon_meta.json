@@ -1,0 +1,32 @@
+{
+  "weapon_id": "hacha_1",
+  "tier": "hierro_1",
+  "category": "iron_greataxe_crescent",
+  "style": "clean_cool_iron_light_wood_ferrule",
+  "dimensions_meters": {
+    "total_length": 1.1,
+    "head_height": 0.4,
+    "head_width": 0.36,
+    "decorative_hole_diameter": 0.078,
+    "shaft_diameter": 0.045
+  },
+  "grip_origin": {
+    "description": "Main hand grip on black band of 2H light-wood shaft",
+    "distance_from_butt_m": 0.41,
+    "distance_to_top_m": 0.69
+  },
+  "flat_palette_5_tones": {
+    "iron_dark_and_black_band": "#2b2d30",
+    "iron_clean_crescent": "#5f6266",
+    "iron_edge": "#8e9195",
+    "edge_highlight": "#b9bbbb",
+    "clean_light_wood": "#a8794c",
+    "outline": "#090807"
+  },
+  "files": {
+    "reference_sheet": "hacha_1_ref_sheet.png",
+    "icon_48x48_native": "icon_hacha_1_48x48.png",
+    "icon_16x16_chunky": "icon_hacha_1_16x16.png",
+    "icon_16x16_x3_48x48": "icon_hacha_1_16x16_x3_48x48.png"
+  }
+}

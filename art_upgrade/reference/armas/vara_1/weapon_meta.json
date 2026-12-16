@@ -1,0 +1,35 @@
+{
+  "weapon_id": "vara_1",
+  "tier": "hierro_1",
+  "category": "iron_shod_bo_staff",
+  "style": "dark_wood_clean_iron_caps_rings",
+  "dimensions_meters": {
+    "total_length": 1.6,
+    "shaft_diameter": 0.036,
+    "cap_length": 0.13,
+    "ring_positions_m": [
+      0.53,
+      1.07
+    ],
+    "center_band_length": 0.28
+  },
+  "grip_origin": {
+    "description": "Exact center of dark-wood bō (black grip band)",
+    "distance_from_bottom_m": 0.8,
+    "distance_to_top_m": 0.8
+  },
+  "flat_palette_5_tones": {
+    "black_grip_band": "#2b2d30",
+    "iron_caps_rings": "#5f6266",
+    "iron_edge": "#8e9195",
+    "edge_highlight_rivets": "#b9bbbb",
+    "clean_dark_wood": "#4a3120",
+    "outline": "#090807"
+  },
+  "files": {
+    "reference_sheet": "vara_1_ref_sheet.png",
+    "icon_48x48_native": "icon_vara_1_48x48.png",
+    "icon_16x16_chunky": "icon_vara_1_16x16.png",
+    "icon_16x16_x3_48x48": "icon_vara_1_16x16_x3_48x48.png"
+  }
+}

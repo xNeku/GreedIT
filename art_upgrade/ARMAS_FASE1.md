@@ -1,5 +1,7 @@
 # Armas de la Fase 1 para Gemini (conceptos → modelos de Claude con Sculta)
 
+> **Entregado** (diciembre 2026): las 17 están en `art_upgrade/reference/armas/<id>/` y modeladas en el juego.
+
 Encargo del dueño (diciembre 2026). Las armas de la progresión que aún **no tienen modelo**. Lo que vale para el juego
 es la lista de **Progresión de objetos** (https://claude.ai/artifact/1o3JVHXZuxGKqGXRMghNkg): si cambia algo allí,
 manda el artefacto.
@@ -86,11 +88,11 @@ un anillo de latón limpio. ~0,7 m. Silueta compacta y contundente.
 
 ### `bomba_1` · Bomba I
 Esfera de hierro limpio con **dos bandas cruzadas** y remaches, cuello de latón y mecha trenzada. ~0,17 m de diámetro.
-Se lanza en arco y gira en el aire. (En el juego hay un modelo provisional.)
+Se lanza en arco y gira en el aire.
 
 ### `granada_1` · Granada I
 Granada de mano de hierro: cuerpo ovalado con **gajos** marcados (cuadrícula), tapa con palanca y anilla. ~0,12 m. Se
-tira rodando por el suelo. (Modelo provisional en el juego; el verde provisional no es definitivo, que sea hierro.)
+tira rodando por el suelo. 
 
 ### `arco_1` · Arco I
 Arco recurvo de madera clara con las **puntas forradas de hierro** y una pletina de hierro en el centro (el agarre),

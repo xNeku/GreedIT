@@ -1,0 +1,34 @@
+{
+  "weapon_id": "lanza_1",
+  "tier": "mineral_cutre",
+  "category": "shabby_spear",
+  "style": "blackened_iron_rust_rough_wood",
+  "dimensions_meters": {
+    "total_length": 1.7,
+    "head_length": 0.34,
+    "head_max_width": 0.19,
+    "head_thickness": 0.012,
+    "shaft_length": 1.25,
+    "shaft_diameter": 0.036,
+    "butt_cap_length": 0.11
+  },
+  "grip_origin": {
+    "description": "Throwing/thrusting balance point (wrapped leather grip)",
+    "distance_from_butt_m": 0.82,
+    "distance_to_tip_m": 0.88
+  },
+  "flat_palette_5_tones": {
+    "blackened_iron": "#22201e",
+    "forged_iron": "#4a4540",
+    "burnished_edge": "#736b61",
+    "wood_and_rust": "#5c321d",
+    "cord_lashing": "#a07c3b",
+    "outline": "#090807"
+  },
+  "files": {
+    "reference_sheet": "lanza_1_ref_sheet.png",
+    "icon_48x48_native": "icon_lanza_1_48x48.png",
+    "icon_16x16_chunky": "icon_lanza_1_16x16.png",
+    "icon_16x16_x3_48x48": "icon_lanza_1_16x16_x3_48x48.png"
+  }
+}

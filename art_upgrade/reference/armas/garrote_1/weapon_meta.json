@@ -1,0 +1,32 @@
+{
+  "weapon_id": "garrote_1",
+  "tier": "hierro_1",
+  "category": "iron_flanged_mace",
+  "style": "clean_cool_iron_black_leather_brass_ring",
+  "dimensions_meters": {
+    "total_length": 0.7,
+    "head_height": 0.19,
+    "head_diameter": 0.15,
+    "flange_count": 6,
+    "grip_length": 0.21
+  },
+  "grip_origin": {
+    "description": "Center of black leather grip below brass ring",
+    "distance_from_pommel_bottom_m": 0.135,
+    "distance_to_top_m": 0.565
+  },
+  "flat_palette_5_tones": {
+    "black_leather_and_core": "#2b2d30",
+    "iron_clean": "#5f6266",
+    "iron_flanges": "#8e9195",
+    "flange_highlight": "#b9bbbb",
+    "clean_brass_ring": "#b08d4a",
+    "outline": "#090807"
+  },
+  "files": {
+    "reference_sheet": "garrote_1_ref_sheet.png",
+    "icon_48x48_native": "icon_garrote_1_48x48.png",
+    "icon_16x16_chunky": "icon_garrote_1_16x16.png",
+    "icon_16x16_x3_48x48": "icon_garrote_1_16x16_x3_48x48.png"
+  }
+}
