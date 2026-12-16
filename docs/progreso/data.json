@@ -262,17 +262,32 @@
    "notion": "43883a899d678174b3c7ecdbd6557cb0"
   },
   {
-   "id": "nucleo",
-   "name": "Núcleo de sangre (gema)",
+   "id": "gema_piedra",
+   "name": "Gema piedra",
    "tipo": "Gema",
+   "familia": "",
+   "rareza": "",
+   "origen": "Boss",
+   "fuente": "Troll de sangre, siempre: una para cada jugador",
+   "pn": 100,
+   "pp": 100,
+   "stats": "¿Qué es? ¿La piedra para volver a la base?",
+   "estado": "todo",
+   "notion": "43883a899d678128b4add204400c114b",
+   "fase": 1
+  },
+  {
+   "id": "nucleo",
+   "name": "Núcleo de sangre",
+   "tipo": "Material",
    "familia": "",
    "rareza": "Mítico",
    "origen": "Boss",
-   "fuente": "Troll de sangre, siempre: uno para cada jugador",
+   "fuente": "Troll de sangre, siempre (loot global)",
    "pn": 100,
    "pp": 100,
-   "stats": "Gema para engastar en el yunque · mod por decidir",
-   "estado": "ok",
+   "stats": "Material de crafteo / mejora. Uso por decidir",
+   "estado": "prov",
    "notion": "43883a899d67812db977ef976b60171c"
   },
   {
@@ -567,7 +582,7 @@
       ],
       [
        "Objetos",
-       "37 en la base de datos"
+       "38 en la base de datos"
       ],
       [
        "Pendientes",
@@ -1447,7 +1462,7 @@
      ],
      "table": {
       "head": [
-       "Loot (global salvo el núcleo)",
+       "Loot (global salvo la gema piedra)",
        "Normal",
        "Troll +"
       ],
@@ -1458,45 +1473,50 @@
         "50 / 50"
        ],
        [
-        "2 · Núcleo de sangre (gema)",
+        "2 · Gema piedra",
         "1 por jugador",
         "1 por jugador"
        ],
        [
-        "3 · Cabeza del Troll (trofeo)",
+        "3 · Núcleo de sangre (material)",
         "100 %",
         "100 %"
        ],
        [
-        "4 · Únicos (siempre cae uno): el otro arma",
+        "4 · Cabeza del Troll (trofeo)",
+        "100 %",
+        "100 %"
+       ],
+       [
+        "5 · Únicos (siempre cae uno): el otro arma",
         "50 %",
-        "40 %*"
+        "40 %"
        ],
        [
         "    Lucero",
         "30 %",
-        "30 %*"
+        "30 %"
        ],
        [
         "    Collar de huesos",
         "18 %",
-        "25 %*"
+        "25 %"
        ],
        [
         "    Hombrera de la cabeza muerta",
         "2 %",
-        "5 %*"
+        "5 %"
        ]
       ]
      },
      "facts": [
       [
-       "Siempre caen 4 cosas",
-       "Arma, núcleo, cabeza y un único"
+       "Siempre caen 5 cosas",
+       "Arma, gema piedra, núcleo, cabeza y un único"
       ],
       [
-       "* = provisional",
-       "El Troll + solo sube collar y hombrera"
+       "Troll +",
+       "Solo sube collar y hombrera"
       ],
       [
        "Vida y daño",
@@ -1619,6 +1639,13 @@
      "item": "cana",
      "x": 1185,
      "y": -195
+    },
+    {
+     "id": "gema_piedra",
+     "kind": "item",
+     "item": "gema_piedra",
+     "x": 1880,
+     "y": 285
     }
    ],
    "edges": [
@@ -1959,6 +1986,11 @@
      "to": "pesca",
      "k": "need",
      "label": "para pescar"
+    },
+    {
+     "from": "troll",
+     "to": "gema_piedra",
+     "k": "loot"
     }
    ]
   }
@@ -2036,18 +2068,13 @@
   },
   {
    "g": "Preguntas",
-   "t": "GDD: el primer boss suelta una piedra para volver a la base. ¿Sigue? He entendido que la «gema piedra» del Troll es el núcleo de sangre; si era esta piedra, dímelo.",
+   "t": "GDD: el primer boss suelta una piedra para volver a la base. ¿Es la «gema piedra» del Troll (una por jugador)? El núcleo de sangre es otra cosa (material, uso por decidir).",
    "where": "Troll de sangre"
   },
   {
    "g": "Preguntas",
    "t": "Muerte: sueltas los materiales en un saco. ¿Sigue?",
    "where": "Loot y rarezas"
-  },
-  {
-   "g": "Preguntas",
-   "t": "Troll +: puse de prueba 40 / 30 / 25 / 5 % (otra arma / lucero / collar / hombrera). ¿Valen?",
-   "where": "Troll"
   }
  ]
 }

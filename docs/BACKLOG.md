@@ -268,8 +268,9 @@ Notion «❓ Preguntas y contradicciones».
 - [ ] Maestría por familia de arma (Ligeras, Pesadas, Lanzables, Rango, Marcial) con casillas de combo (ver Notion): se
   empieza con un clic izquierdo y uno derecho, sin combos recomendados; los golpes de cada arma son piezas que se colocan
 - [ ] Pico y caña: se hacen una vez en el taller; luego cambian de skin con el nivel de la profesión
-- [ ] Loot del Troll: espadón o arco (50/50), núcleo de sangre (gema, uno por jugador), cabeza (trofeo) y un único
-  (el otro arma 50 %, lucero 30 %, collar 18 %, hombrera 2 %)
+- [ ] Loot del Troll: espadón o arco (50/50), gema piedra (una por jugador; qué es, por decidir), núcleo de sangre
+  (material de crafteo/mejora), cabeza (trofeo) y un único (el otro arma 50 %, lucero 30 %, collar 18 %, hombrera 2 %;
+  en el Troll + 40/30/25/5)
 - [x] Árbol de Legado (T): 4 columnas (Fuerza, Agilidad, Vida, Magia), rangos, requisitos por fila y por talento,
   talento clave abajo; suma estadísticas al jugador (`src/progression/`)
 - [ ] Talentos de verdad (los de ahora son de ejemplo; el diseño es del dueño). Quitar desaprender gratis (clic derecho)

@@ -11,7 +11,8 @@ Si cambias una convención, actualiza este archivo en el mismo commit.
 - **Diseño del dueño = Notion** (página Greedit): 🗺️ Progreso (fases en orden, base de datos Objetos, ❓ Preguntas y
   contradicciones) y ⚙️ Sistemas (familias de armas, loot, crafteo y gemas, profesiones, Legado, Armas, magias). Se ve en
   el **mapa de progreso** (https://claude.ai/artifact/Dj6ocnWYdrGEZc1XNHdzW5; su código y `data.json` en `docs/progreso/`).
-  Flujo: el dueño edita Notion y avisa; se contrasta con el resto, se actualizan `data.json` y el mapa (se publica en la
+  **Notion se toca solo al final de la sesión o cuando el dueño lo pida** (cada llamada pide permiso y corta el trabajo):
+  mientras tanto se apunta lo que hay que cambiar. Flujo: el dueño edita Notion y avisa; se contrasta con el resto, se actualizan `data.json` y el mapa (se publica en la
   misma URL) y lo que choque se apunta en ❓. Si Notion y el GDD no coinciden, manda Notion.
 
 ## Norma de arte: las decisiones artísticas las toma el dueño
