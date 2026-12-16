@@ -477,7 +477,7 @@ function closeDrawer(){ drawerTab = null; $('#drawer').hidden = true; $('#bItems
 $('#bItems').onclick = () => drawerTab === 'items' ? closeDrawer() : openDrawer('items');
 $('#bQs').onclick = () => drawerTab === 'qs' ? closeDrawer() : openDrawer('qs');
 $('#dClose').onclick = closeDrawer;
-const TIPOS = ['Todo','Arma','Armadura','Abalorio','Material','Base','Trofeo','Gema','Consumible'];
+const TIPOS = ['Todo','Arma','Armadura','Abalorio','Material','Base','Trofeo','Gema','Consumible','Herramienta'];
 function drawItems(){
   $('#dTitle').textContent = 'Objetos';
   const body = $('#dBody');

@@ -1,2016 +1,2053 @@
 {
-"updated": "2026-12-16",
-"notion": {
-"progreso": "43883a899d6781c9ba8ccbfd9fb3469c",
-"objetos": "43883a899d6781119486d12455232d81",
-"preguntas": "43883a899d6781e6a5a7d864f1eda27b",
-"sistemas": "43883a899d678113841ad523e09296e2"
-},
-"items": [
-{
-"id": "espada_madera",
-"name": "Espada de madera",
-"tipo": "Arma",
-"familia": "Ligeras",
-"rareza": "Cutre",
-"origen": "Inicio",
-"fuente": "Agujero de la base, al empezar",
-"stats": "Daño 12 · alcance 2 m · espada de estilo: rectos, contraataque, marca y vuelta",
-"estado": "ok",
-"game": true,
-"img": "img/espada_madera.png",
-"notion": "43883a899d6781ddb134e835bd776994"
-},
-{
-"id": "arco_madera",
-"name": "Arco de madera",
-"tipo": "Arma",
-"familia": "Rango",
-"rareza": "Cutre",
-"origen": "Inicio",
-"fuente": "Agujero de la base, al empezar",
-"stats": "Daño 16 · arco largo: disparo, tensar, lluvia de flechas",
-"estado": "ok",
-"game": true,
-"img": "img/arco_madera.png",
-"notion": "43883a899d6781a4a0b5f96c9b7bb4e1"
-},
-{
-"id": "escudo",
-"name": "Escudo redondo",
-"tipo": "Arma",
-"familia": "Escudo",
-"rareza": "Cutre",
-"origen": "?",
-"fuente": "En el juego es la mano izquierda inicial. ¿Dónde sale?",
-"stats": "Clic derecho = escudo (bloqueo y golpes del escudo)",
-"estado": "todo",
-"game": true,
-"img": "img/shield_round.png",
-"notion": "43883a899d67818cb024d9edddc89080"
-},
-{
-"id": "hacha_cutre",
-"name": "Hacha cutre",
-"tipo": "Arma",
-"familia": "Ligeras",
-"rareza": "Cutre",
-"origen": "Crafteo",
-"fuente": "Taller (primeras armas cutres)",
-"stats": "Daño 15 · alcance 1,9 m · una mano o con escudo: hachazos, furia, remolino",
-"estado": "prov",
-"game": true,
-"img": "img/hacha_cutre.png",
-"notion": "43883a899d6781518b28efedeb3ddb02"
-},
-{
-"id": "machete",
-"name": "Machete de carnicero",
-"tipo": "Arma",
-"familia": "Ligeras",
-"rareza": "Cutre",
-"origen": "Crafteo",
-"fuente": "Taller (primeras armas cutres)",
-"stats": "Daño 14 · alcance 2 m · diagonales, subida, lanzar la espada, baile del demonio",
-"estado": "prov",
-"game": true,
-"img": "img/carnicero_guerrero.png",
-"notion": "43883a899d6781a19818de6bfa881fb1"
-},
-{
-"id": "daga_simple",
-"name": "Daga simple",
-"tipo": "Arma",
-"familia": "Ligeras",
-"rareza": "Cutre",
-"origen": "Crafteo",
-"fuente": "Taller (primeras armas cutres)",
-"stats": "Daño 8 · alcance 1,7 m · Arte de la Daga; con dos, Arte de las Gemelas",
-"estado": "prov",
-"game": true,
-"img": "img/daga_simple.png",
-"notion": "43883a899d67813ea8fef26d857f2eb6"
-},
-{
-"id": "karambit",
-"name": "Karambit cutre",
-"tipo": "Arma",
-"familia": "Ligeras",
-"rareza": "Cutre",
-"origen": "Drop de bicho",
-"fuente": "Arma de bandido: ¿la sueltan los goblins rateros o los forajidos?",
-"stats": "Daño 7 · alcance 1,7 m · moveset de daga (una o dos)",
-"estado": "prov",
-"game": true,
-"img": "img/karambit_cutre.png",
-"notion": "43883a899d67819e95d3cea5169d0f41"
-},
-{
-"id": "cuchilla",
-"name": "Cuchilla de carnicero",
-"tipo": "Arma",
-"familia": "Ligeras",
-"rareza": "Cutre",
-"origen": "Crafteo",
-"fuente": "Taller (primeras armas cutres)",
-"stats": "Daño 10 · alcance 1,7 m · moveset de daga (una o dos)",
-"estado": "prov",
-"game": true,
-"img": "img/carnicero_daga.png",
-"notion": "43883a899d6781428cfac6393dea8f54"
-},
-{
-"id": "espadon_cutre",
-"name": "Espadón cutre",
-"tipo": "Arma",
-"familia": "Pesadas",
-"rareza": "Cutre",
-"origen": "Crafteo",
-"fuente": "Taller (primeras armas cutres)",
-"stats": "Daño 20 · alcance 2,6 m · lateral, por encima, guardia con furia",
-"estado": "prov",
-"game": true,
-"img": "img/espadon_cutre.png",
-"notion": "43883a899d678197ab1acee42aa4aeea"
-},
-{
-"id": "martillo_cutre",
-"name": "Martillo cutre",
-"tipo": "Arma",
-"familia": "Pesadas",
-"rareza": "Cutre",
-"origen": "Crafteo",
-"fuente": "Taller (primeras armas cutres)",
-"stats": "Daño 22 · alcance 2,4 m · barrido, martillazo, giro; cargar = terremoto; derecho = salto aplastante; mantener derecho = molino",
-"estado": "prov",
-"game": true,
-"img": "img/martillo_cutre.png",
-"notion": "43883a899d6781ca9ccad0edb0f6e221"
-},
-{
-"id": "rifle",
-"name": "Rifle de caza cutre",
-"tipo": "Arma",
-"familia": "Rango",
-"rareza": "Cutre",
-"origen": "?",
-"fase": "Sin fase",
-"fuente": "¿En qué fase entran las armas de fuego?",
-"stats": "Daño 22 · cadera, plancha cada 4, bala imantada, apuntado",
-"estado": "todo",
-"game": true,
-"img": "img/rifle_caza_cutre.png",
-"notion": "43883a899d6781d6abe4e56afdddcdf5"
-},
-{
-"id": "manos_rayo",
-"name": "Manos de rayo",
-"tipo": "Arma",
-"familia": "Magia",
-"rareza": "",
-"origen": "Pergamino",
-"fase": "Sin fase",
-"fuente": "¿Qué pergamino y dónde cae?",
-"stats": "Cadena de rayos, canalizar, rayo del cielo, tormenta · Q = Lord of Thunder · E = Queen of Thunder",
-"estado": "ok",
-"game": true,
-"img": "img/manos_rayo.png",
-"notion": "43883a899d67811a8dcacbcb2ce0be3a"
-},
-{
-"id": "espadon_troll",
-"name": "Espadón del Troll",
-"tipo": "Arma",
-"familia": "Pesadas",
-"rareza": "Épico",
-"origen": "Boss",
-"fuente": "Troll de sangre (una sola tirada de arma)",
-"pn": 10,
-"pp": 15,
-"stats": "Por diseñar",
-"estado": "prov",
-"notion": "43883a899d6781b6853af819b3f659b0"
-},
-{
-"id": "arco_pesado",
-"name": "Arco pesado del Troll",
-"tipo": "Arma",
-"familia": "Rango",
-"rareza": "Épico",
-"origen": "Boss",
-"fuente": "Troll de sangre (una sola tirada de arma)",
-"pn": 10,
-"pp": 15,
-"stats": "Arco pesado: disparo cargado. Resto por diseñar",
-"estado": "prov",
-"notion": "43883a899d6781548c15e0133d1949c2"
-},
-{
-"id": "lucero",
-"name": "Lucero",
-"tipo": "Arma",
-"familia": "Pesadas",
-"rareza": "Legendario",
-"origen": "Boss",
-"fuente": "Troll de sangre. Como su grillete: la más especial y la más rara",
-"pn": 2,
-"pp": 5,
-"stats": "Arma especial con cosas únicas, por diseñar",
-"estado": "prov",
-"notion": "43883a899d6781739bc2d9e3b751049f"
-},
-{
-"id": "collar",
-"name": "Collar de huesos",
-"tipo": "Abalorio",
-"familia": "",
-"rareza": "Épico",
-"origen": "Boss",
-"fuente": "Troll de sangre",
-"pn": 3,
-"pp": 5,
-"stats": "Robo de vida por cada crítico · +10 % velocidad de ataque",
-"estado": "prov",
-"notion": "43883a899d67817c9e3ae7daddc5f4f0"
-},
-{
-"id": "hombrera",
-"name": "Hombrera de la cabeza muerta",
-"tipo": "Armadura",
-"familia": "",
-"rareza": "Legendario",
-"origen": "Boss",
-"fuente": "Troll de sangre. Solo se ve en un hombro; el diseño es una cabeza muerta. Nombre por decidir",
-"pn": 1,
-"pp": 5,
-"stats": "Por diseñar",
-"estado": "ok",
-"notion": "43883a899d6781c5a5b3f5c035badee2"
-},
-{
-"id": "cabeza_troll",
-"name": "Cabeza del Troll",
-"tipo": "Trofeo",
-"familia": "",
-"rareza": "",
-"origen": "Boss",
-"fuente": "Troll de sangre, siempre",
-"pn": 100,
-"pp": 100,
-"stats": "Se cuelga en la base · bufo por decidir",
-"estado": "ok",
-"notion": "43883a899d678174b3c7ecdbd6557cb0"
-},
-{
-"id": "nucleo",
-"name": "Núcleo de sangre",
-"tipo": "Material",
-"familia": "",
-"rareza": "Mítico",
-"origen": "Boss",
-"fuente": "Troll de sangre, siempre",
-"pn": 100,
-"pp": 100,
-"stats": "Objeto mítico de ejemplo para craftear o mejorar · receta por decidir",
-"estado": "prov",
-"notion": "43883a899d67812db977ef976b60171c"
-},
-{
-"id": "set_oso",
-"name": "Set de cuero de oso",
-"tipo": "Armadura",
-"familia": "",
-"rareza": "",
-"origen": "Crafteo",
-"fuente": "Pieles de oso (Forajidos)",
-"stats": "Pesado: + armadura, + vida, − velocidad · completo: más efecto de área (o más tamaño) y + 5 % vida",
-"receta": "Piezas y mesa por decidir",
-"estado": "prov",
-"notion": "43883a899d678128aad4d1cc01711dae"
-},
-{
-"id": "set_lobo",
-"name": "Set de lobo",
-"tipo": "Armadura",
-"familia": "",
-"rareza": "",
-"origen": "Crafteo",
-"fuente": "Pieles de lobo (Forajidos, No muertos)",
-"stats": "Evasión y crítico · completo: + 10 % velocidad",
-"receta": "Piezas y mesa por decidir",
-"estado": "prov",
-"notion": "43883a899d67813389e9c77b7356a9de"
-},
-{
-"id": "piel_oso",
-"name": "Piel de oso",
-"tipo": "Material",
-"familia": "",
-"rareza": "",
-"origen": "Drop de bicho",
-"fuente": "Osos (Forajidos, de día)",
-"stats": "Para el set de cuero de oso",
-"estado": "prov",
-"notion": "43883a899d6781ad9f00c1984b976edd"
-},
-{
-"id": "piel_lobo",
-"name": "Piel de lobo",
-"tipo": "Material",
-"familia": "",
-"rareza": "",
-"origen": "Drop de bicho",
-"fuente": "Lobos (Forajidos de día, No muertos de noche)",
-"stats": "Para el set de lobo",
-"estado": "prov",
-"notion": "43883a899d6781358869cd93c60e2e7d"
-},
-{
-"id": "madera",
-"name": "Madera",
-"tipo": "Material",
-"familia": "",
-"rareza": "",
-"origen": "Tala",
-"fuente": "Árboles (con los puños ya se puede)",
-"stats": "Objetos base, herramientas básicas, componentes",
-"estado": "ok",
-"notion": "43883a899d6781619fe4f6ece6e29e09"
-},
-{
-"id": "piedra",
-"name": "Piedra",
-"tipo": "Material",
-"familia": "",
-"rareza": "",
-"origen": "Minería",
-"fuente": "Menas de las bajadas limpias",
-"stats": "",
-"estado": "prov",
-"notion": "43883a899d67812c8063d0aa6ed403f1"
-},
-{
-"id": "oro",
-"name": "Oro",
-"tipo": "Material",
-"familia": "",
-"rareza": "",
-"origen": "Minería",
-"fuente": "Menas de las bajadas limpias",
-"stats": "",
-"estado": "prov",
-"notion": "43883a899d6781a58b0ad968dd162ad0"
-},
-{
-"id": "plata",
-"name": "Plata",
-"tipo": "Material",
-"familia": "",
-"rareza": "",
-"origen": "Minería",
-"fuente": "Menas de las bajadas limpias",
-"stats": "",
-"estado": "prov",
-"notion": "43883a899d678146b36cd63b4e85b167"
-},
-{
-"id": "aluminio",
-"name": "Aluminio",
-"tipo": "Material",
-"familia": "",
-"rareza": "",
-"origen": "Minería",
-"fuente": "Menas de las bajadas limpias",
-"stats": "",
-"estado": "prov",
-"notion": "43883a899d67814885a9f07f331d0d97"
-},
-{
-"id": "flechas",
-"name": "Flechas",
-"tipo": "Consumible",
-"familia": "",
-"rareza": "",
-"origen": "Crafteo",
-"fuente": "Taller",
-"receta": "Por decidir",
-"stats": "",
-"estado": "prov",
-"notion": "43883a899d6781f585e0c4fe41923160"
-},
-{
-"id": "hoguera",
-"name": "Hoguera",
-"tipo": "Base",
-"familia": "",
-"rareza": "",
-"origen": "Inicio",
-"fuente": "La base, desde el principio",
-"stats": "Cocinar, bufos, luz · se mejora (tamaño y diseño)",
-"estado": "ok",
-"notion": "43883a899d678175abdff318f9328ad5"
-},
-{
-"id": "agujero",
-"name": "Agujero (cofre)",
-"tipo": "Base",
-"familia": "",
-"rareza": "",
-"origen": "Inicio",
-"fuente": "La base, desde el principio",
-"stats": "El único cofre: categorías y búsqueda · se amplía con mejoras",
-"estado": "ok",
-"notion": "43883a899d678176a92fcbf3aedf71d6"
-},
-{
-"id": "hamaca",
-"name": "Hamaca",
-"tipo": "Base",
-"familia": "",
-"rareza": "",
-"origen": "Inicio",
-"fuente": "La base, entre dos árboles",
-"stats": "Reposar · ¿da algo?",
-"estado": "ok",
-"notion": "43883a899d6781ffb86bc374c02d5ae8"
-},
-{
-"id": "taller",
-"name": "Taller",
-"tipo": "Base",
-"familia": "",
-"rareza": "",
-"origen": "Paisano",
-"fuente": "Lo construye el Paisano a las 100 bajas",
-"stats": "Armas cutres, muros, cosas de la base, horno, mejoras del cofre, flechas",
-"estado": "ok",
-"notion": "43883a899d678157b0eacbc52c4d0eb5"
-},
-{
-"id": "horno",
-"name": "Horno",
-"tipo": "Base",
-"familia": "",
-"rareza": "",
-"origen": "Crafteo",
-"fuente": "Taller",
-"stats": "Fundir minerales",
-"receta": "Por decidir",
-"estado": "ok",
-"notion": "43883a899d6781078f0ad8ae9987333e"
-},
-{
-"id": "yunque",
-"name": "Yunque",
-"tipo": "Base",
-"familia": "",
-"rareza": "",
-"origen": "?",
-"fuente": "¿Lo hace el Paisano o se craftea?",
-"stats": "Engastar gemas en las armas",
-"receta": "Por decidir",
-"estado": "todo",
-"notion": "43883a899d67817eae62db54f81b5559"
-},
-{
-"id": "muros",
-"name": "Muros de la base",
-"tipo": "Base",
-"familia": "",
-"rareza": "",
-"origen": "Crafteo",
-"fuente": "Taller",
-"receta": "Por decidir",
-"stats": "",
-"estado": "prov",
-"notion": "43883a899d67817d8478dc0d95f5738f"
-},
-{
-"id": "mejora_cofre",
-"name": "Mejora del cofre",
-"tipo": "Base",
-"familia": "",
-"rareza": "",
-"origen": "Crafteo",
-"fuente": "Taller",
-"stats": "Más espacio en el agujero",
-"receta": "Por decidir",
-"estado": "prov",
-"notion": "43883a899d67816cb743df7cc8176701"
-},
-{
-"id": "esmeralda",
-"name": "Esmeralda (gema de ejemplo)",
-"tipo": "Gema",
-"familia": "",
-"rareza": "Cutre",
-"origen": "?",
-"fase": "Sin fase",
-"fuente": "¿Minería, bajadas, bichos?",
-"stats": "Mods según rareza · 5 esmeraldas = efecto mejorado (kit)",
-"estado": "todo",
-"notion": "43883a899d67815a9e24eac1e0b2b733"
-}
-],
-"maps": {
-"mundo": {
-"title": "El mundo",
-"nodes": [
-{
-"id": "f1",
-"kind": "fase",
-"title": "Fase 1 · El Bosque",
-"sub": "Alpha del juego",
-"x": 0,
-"y": 0,
-"s": "ok",
-"img": "img/bosque.jpg",
-"go": "f1",
-"notion": "43883a899d678144a357d8420bd23da2",
-"desc": "Todo el desarrollo del personaje y del gameplay desde que spawneas hasta que limpias el contenido inicial del bosque. Si esta fase divierte de principio a fin, el juego funciona.",
-"facts": [
-[
-"Pasos",
-"10, del despertar al fin de fase"
-],
-[
-"Bosses",
-"2 bosses y 2 minibosses (diseñado: Troll de sangre)"
-],
-[
-"Objetos",
-"35 en la base de datos"
-],
-[
-"Pendientes",
-"Bichos, recetas, bajadas, boss 2"
-]
-],
-"cta": "Entrar en la fase"
-},
-{
-"id": "desierto",
-"kind": "fase",
-"title": "Desierto",
-"sub": "Mundo normal · orden por decidir",
-"x": 520,
-"y": -170,
-"s": "todo",
-"desc": "Bioma grande del mundo normal (GDD). Ya se genera en el juego, sin caminos dibujados.",
-"facts": [
-[
-"Estado",
-"Por diseñar"
-]
-]
-},
-{
-"id": "jungla",
-"kind": "fase",
-"title": "Jungla",
-"sub": "Mundo normal · orden por decidir",
-"x": 520,
-"y": 40,
-"s": "todo",
-"desc": "Bioma del mundo normal (GDD).",
-"facts": [
-[
-"Estado",
-"Por diseñar"
-]
-]
-},
-{
-"id": "montana",
-"kind": "fase",
-"title": "Montaña",
-"sub": "Mundo normal · orden por decidir",
-"x": 520,
-"y": 250,
-"s": "todo",
-"desc": "Bioma del mundo normal (GDD). Las cordilleras dividen zonas y esconden puertas a dungeons.",
-"facts": [
-[
-"Estado",
-"Por diseñar"
-]
-]
-},
-{
-"id": "nieve",
-"kind": "fase",
-"title": "Nieve",
-"sub": "Mundo normal · orden por decidir",
-"x": 520,
-"y": 460,
-"s": "todo",
-"desc": "Bioma del mundo normal (GDD).",
-"facts": [
-[
-"Estado",
-"Por diseñar"
-]
-]
-},
-{
-"id": "infierno",
-"kind": "fase",
-"title": "Infierno",
-"sub": "Segundo mundo",
-"x": 960,
-"y": 140,
-"s": "todo",
-"desc": "Al vencer al último boss del mundo normal se abre un pozo portal. Un infierno vacío lleno de bestias, dungeons y bosses: pura guerra, poca zona tranquila, algunos recursos que farmear.",
-"facts": [
-[
-"Se abre",
-"Pozo portal tras el último boss del mundo normal"
-],
-[
-"Estado",
-"Por diseñar"
-]
-]
-},
-{
-"id": "cielo",
-"kind": "fase",
-"title": "El cielo",
-"sub": "Tercer mundo",
-"x": 1360,
-"y": 140,
-"s": "todo",
-"desc": "Tras superar el infierno, un evento trae una legión de ángeles. Al matarlos se abre un haz de luz que te sube al cielo: zona limpia y bonita, catedrales como dungeons, ángeles y clérigos como enemigos.",
-"facts": [
-[
-"Se abre",
-"Evento de los ángeles tras el infierno"
-],
-[
-"Estado",
-"Por diseñar"
-]
-]
-},
-{
-"id": "sistemas",
-"kind": "sistema",
-"title": "Sistemas del juego",
-"sub": "Valen para todas las fases",
-"x": 0,
-"y": 330,
-"s": "ok",
-"notion": "43883a899d678113841ad523e09296e2",
-"desc": "Las reglas que no dependen de la fase. Cada una tiene su página en Notion.",
-"table": {
-"head": [
-"Sistema",
-"Lo esencial"
-],
-"rows": [
-[
-"Familias de armas",
-"Ligeras, Pesadas, Lanzables, Rango, Marcial (+ Magia). Nivel por familia"
-],
-[
-"Casillas de combo",
-"Empiezas con 1; eliges qué hace cada clic; retos y pergaminos dan habilidades"
-],
-[
-"Loot",
-"Estilo Terraria: recursos y XP; equipo ≈ 30 % por drop, el resto se craftea"
-],
-[
-"Gemas",
-"En el yunque; mods, kits y brillo según rareza"
-],
-[
-"Profesiones",
-"Minería y pesca con nivel; la tala no"
-],
-[
-"Legado",
-"100 niveles, 4 ramas conectadas, sin clases"
-]
-]
-}
-}
-],
-"edges": [
-{
-"from": "f1",
-"to": "desierto",
-"k": "main"
-},
-{
-"from": "f1",
-"to": "jungla",
-"k": "main"
-},
-{
-"from": "f1",
-"to": "montana",
-"k": "main"
-},
-{
-"from": "f1",
-"to": "nieve",
-"k": "main"
-},
-{
-"from": "desierto",
-"to": "infierno",
-"k": "main"
-},
-{
-"from": "jungla",
-"to": "infierno",
-"k": "main"
-},
-{
-"from": "montana",
-"to": "infierno",
-"k": "main"
-},
-{
-"from": "nieve",
-"to": "infierno",
-"k": "main",
-"label": "último boss"
-},
-{
-"from": "infierno",
-"to": "cielo",
-"k": "main",
-"label": "ángeles"
-}
-]
-},
-"f1": {
-"title": "Fase 1 · El Bosque",
-"parent": "mundo",
-"nodes": [
-{
-"id": "despertar",
-"kind": "paso",
-"n": 1,
-"title": "Despertar",
-"sub": "En ropa interior, en la base",
-"x": 0,
-"y": 0,
-"s": "ok",
-"notion": "43883a899d67813eb154edcbbe52099e",
-"desc": "Te levantas del suelo como si estuvieras desmayado. El Paisano te pregunta quién eres, le dices tu nombre y te manda mirar en el agujero: dentro hay una espada y un arco. En cuanto coges algo: «Vuelve a verme cuando sepas algo».",
-"facts": [
-[
-"Abre",
-"Salir al bosque"
-],
-[
-"En el juego",
-"Base segura en el origen. Empiezas con espada de madera + escudo y la bolsa llena de pruebas"
-]
-]
-},
-{
-"id": "base",
-"kind": "lugar",
-"title": "La base",
-"sub": "La única zona segura",
-"x": -40,
-"y": -250,
-"s": "ok",
-"notion": "43883a899d67813eb154edcbbe52099e",
-"desc": "Un par de árboles, a modo de campamento. Es el único sitio para crear, guardar y reposar. Se va mejorando (el Paisano lo llama «este cuchitril»).",
-"facts": [
-[
-"Tiene",
-"Hoguera, agujero (cofre), hamaca"
-],
-[
-"Llega después",
-"Taller (100 bajas), horno, yunque, cabeza del Troll"
-],
-[
-"En el juego",
-"Solo el anillo de zona segura"
-]
-],
-"game": true
-},
-{
-"id": "paisano",
-"kind": "npc",
-"title": "El Paisano",
-"sub": "Anciano tribal · Mutenroshi indígena",
-"x": 290,
-"y": -280,
-"s": "ok",
-"notion": "43883a899d67813eb154edcbbe52099e",
-"desc": "Basado en el Maestro Mutenroshi pero con un aspecto tribal e indígena; mayor pero fuerte. Te recibe de chill. Arte pendiente (Gemini).",
-"table": {
-"head": [
-"Cuándo",
-"Qué dice o hace"
-],
-"rows": [
-[
-"Al empezar",
-"«¿Quién eres?» · «Mira en el agujero» · «Vuelve a verme cuando sepas algo»"
-],
-[
-"1.er nivel de arma",
-"Abre el panel del Maestro de armas"
-],
-[
-"Después, en bucle",
-"«No tengo nada más que enseñarte, siéntete como en casa, puedes mejorar este cuchitril...»"
-],
-[
-"100 bajas",
-"Construye el taller"
-],
-[
-"Tras un tiempo",
-"Pista del ritual del altar (cuándo, por decidir)"
-]
-]
-}
-},
-{
-"id": "hoguera",
-"kind": "item",
-"item": "hoguera",
-"x": -330,
-"y": -380
-},
-{
-"id": "agujero",
-"kind": "item",
-"item": "agujero",
-"x": -330,
-"y": -275
-},
-{
-"id": "hamaca",
-"kind": "item",
-"item": "hamaca",
-"x": -330,
-"y": -170
-},
-{
-"id": "espada_madera",
-"kind": "item",
-"item": "espada_madera",
-"x": -200,
-"y": 170
-},
-{
-"id": "arco_madera",
-"kind": "item",
-"item": "arco_madera",
-"x": -200,
-"y": 265
-},
-{
-"id": "escudo",
-"kind": "item",
-"item": "escudo",
-"x": -200,
-"y": 360
-},
-{
-"id": "bosque",
-"kind": "paso",
-"n": 2,
-"title": "Salir al bosque",
-"sub": "Matar bichos, subir el primer nivel",
-"x": 330,
-"y": 0,
-"s": "ok",
-"img": "img/bosque_montana.jpg",
-"notion": "43883a899d67819082c3fb634bf56c87",
-"desc": "Bosque mítico, simple y fácil: ríos, lagos, árboles y animalillos pacíficos. De día los bichos están acampados en zonas concretas; de noche el spawn es basto. Sueltan recursos, XP y poco más.",
-"facts": [
-[
-"Rareza máxima",
-"Ultra, solo en bajadas (≈ 5 %)"
-],
-[
-"% de cada rareza",
-"Por decidir"
-],
-[
-"En el juego",
-"Bichos de prueba (orcos y elfos) que sueltan armas estilo Diablo"
-]
-],
-"game": true
-},
-{
-"id": "leprosos",
-"kind": "bicho",
-"title": "Leprosos",
-"sub": "Día",
-"x": 250,
-"y": 200,
-"s": "ok",
-"notion": "43883a899d67819082c3fb634bf56c87",
-"desc": "Ecosistema de día.",
-"facts": [
-[
-"Bichos",
-"Humanos leprosos, goblins rateros, ratas"
-],
-[
-"Estilos",
-"Por decidir"
-],
-[
-"Sueltan",
-"Por decidir"
-]
-]
-},
-{
-"id": "forajidos",
-"kind": "bicho",
-"title": "Forajidos",
-"sub": "Día",
-"x": 480,
-"y": 200,
-"s": "ok",
-"notion": "43883a899d67819082c3fb634bf56c87",
-"desc": "Ecosistema de día. De todo: druidas, arqueros, magos, con sus osos y lobos.",
-"facts": [
-[
-"Bichos",
-"Druidas, arqueros, magos, osos, lobos"
-],
-[
-"Sueltan",
-"Pieles de oso y de lobo (provisional)"
-]
-]
-},
-{
-"id": "esqueletos",
-"kind": "bicho",
-"title": "Esqueletos",
-"sub": "Noche",
-"x": 250,
-"y": 330,
-"s": "ok",
-"notion": "43883a899d67819082c3fb634bf56c87",
-"desc": "Ecosistema de noche.",
-"facts": [
-[
-"Bichos",
-"Esqueletos, goblins oscuros, ratas, ratas gigantes"
-],
-[
-"Sueltan",
-"Por decidir"
-]
-]
-},
-{
-"id": "nomuertos",
-"kind": "bicho",
-"title": "No muertos",
-"sub": "Noche",
-"x": 480,
-"y": 330,
-"s": "ok",
-"notion": "43883a899d67819082c3fb634bf56c87",
-"desc": "Ecosistema de noche.",
-"facts": [
-[
-"Bichos",
-"No muertos, escorpiones, lobos"
-],
-[
-"Sueltan",
-"Pieles de lobo (provisional), resto por decidir"
-]
-]
-},
-{
-"id": "piel_oso",
-"kind": "item",
-"item": "piel_oso",
-"x": 700,
-"y": 215
-},
-{
-"id": "piel_lobo",
-"kind": "item",
-"item": "piel_lobo",
-"x": 700,
-"y": 330
-},
-{
-"id": "maestro",
-"kind": "paso",
-"n": 3,
-"title": "Maestro de armas",
-"sub": "Primer nivel de familia",
-"x": 660,
-"y": -40,
-"s": "ok",
-"notion": "43883a899d67815d9d35fe53178f8a45",
-"desc": "Al subir tu primer nivel de arma hablas con el Paisano y abre el panel del Maestro de armas: las líneas de cada familia, las casillas de combo, habilidades y pasivas. El árbol de Legado sigue aparte.",
-"table": {
-"head": [
-"Pieza",
-"Cómo va"
-],
-"rows": [
-[
-"Casillas de combo",
-"Empiezas con 1; cada nivel de familia abre más; hay habilidades que ocupan 2"
-],
-[
-"Clic derecho",
-"Se elige igual, pero no es combo"
-],
-[
-"Retos",
-"P. ej. 1000 bajas con dagas"
-],
-[
-"Pergaminos",
-"Caen y dan habilidades"
-],
-[
-"Solo 2",
-"Usar 2 cosas aunque tengas 6 casillas, y que se bufen"
-]
-]
-},
-"facts": [
-[
-"Nivel de familia al acabar la fase",
-"Por decidir"
-],
-[
-"En el juego",
-"Combos fijos, sin niveles ni casillas"
-]
-]
-},
-{
-"id": "tala",
-"kind": "actividad",
-"title": "Tala",
-"sub": "Sin nivel",
-"x": 560,
-"y": -260,
-"s": "ok",
-"notion": "43883a899d67819c806ef60d386ea2d8",
-"desc": "No es profesión. Los árboles dan madera para lo básico; con los puños ya se puede. Al talar alguno aparece una bajada oculta.",
-"facts": [
-[
-"Da",
-"Madera"
-]
-]
-},
-{
-"id": "madera",
-"kind": "item",
-"item": "madera",
-"x": 560,
-"y": -400
-},
-{
-"id": "taller",
-"kind": "paso",
-"n": 4,
-"title": "El taller",
-"sub": "A las 100 bajas",
-"x": 1000,
-"y": 0,
-"s": "ok",
-"notion": "43883a899d6781b5ac2fe7785d6e4a41",
-"desc": "Con 100 bajas el Paisano construye un mini taller en la base. Empieza el camino de crafteo, rollo Terraria.",
-"facts": [
-[
-"Craftea",
-"Armas cutres, muros, cosas de la base, horno, mejoras del cofre, flechas"
-],
-[
-"Herramientas",
-"No: el pico y la caña son siempre los mismos (cambian de skin)"
-],
-[
-"Recetas",
-"Por decidir (columna Receta de Objetos)"
-]
-]
-},
-{
-"id": "flechas",
-"kind": "item",
-"item": "flechas",
-"x": 890,
-"y": -250
-},
-{
-"id": "muros",
-"kind": "item",
-"item": "muros",
-"x": 1060,
-"y": -250
-},
-{
-"id": "mejora_cofre",
-"kind": "item",
-"item": "mejora_cofre",
-"x": 1060,
-"y": -350
-},
-{
-"id": "hacha_cutre",
-"kind": "item",
-"item": "hacha_cutre",
-"x": 880,
-"y": 170
-},
-{
-"id": "machete",
-"kind": "item",
-"item": "machete",
-"x": 880,
-"y": 265
-},
-{
-"id": "daga_simple",
-"kind": "item",
-"item": "daga_simple",
-"x": 880,
-"y": 360
-},
-{
-"id": "cuchilla",
-"kind": "item",
-"item": "cuchilla",
-"x": 880,
-"y": 455
-},
-{
-"id": "espadon_cutre",
-"kind": "item",
-"item": "espadon_cutre",
-"x": 1120,
-"y": 170
-},
-{
-"id": "martillo_cutre",
-"kind": "item",
-"item": "martillo_cutre",
-"x": 1120,
-"y": 265
-},
-{
-"id": "karambit",
-"kind": "item",
-"item": "karambit",
-"x": 700,
-"y": 445
-},
-{
-"id": "set_oso",
-"kind": "item",
-"item": "set_oso",
-"x": 1120,
-"y": 380
-},
-{
-"id": "set_lobo",
-"kind": "item",
-"item": "set_lobo",
-"x": 1120,
-"y": 475
-},
-{
-"id": "bajadas",
-"kind": "paso",
-"n": 5,
-"title": "Bajadas",
-"sub": "Mazmorras instanciadas",
-"x": 1340,
-"y": 0,
-"s": "ok",
-"notion": "43883a899d67816e81e5e2b48fa263e3",
-"desc": "Entradas en el suelo, empotradas u ocultas bajo un árbol. Instancias con pantalla de carga: muchísimos enemigos, elites, mejor loot, cofres. Bastante extensas.",
-"facts": [
-[
-"Cuántas",
-"Mínimo 2-3 de cada tipo en el bosque"
-],
-[
-"Tipos",
-"Por decidir"
-],
-[
-"Rareza",
-"Aquí pueden salir ultras (≈ 5 %)"
-],
-[
-"En el juego",
-"El mapa tiene sitios de dungeon, vacíos"
-]
-]
-},
-{
-"id": "mineria",
-"kind": "actividad",
-"title": "Minería",
-"sub": "Profesión con nivel",
-"x": 1340,
-"y": 200,
-"s": "ok",
-"notion": "43883a899d67819c806ef60d386ea2d8",
-"desc": "En el bosque se mina dentro de las bajadas una vez limpias. Se puede hacer AFK: abrir menús no corta nada.",
-"facts": [
-[
-"Mena",
-"≈ 1000 de vida; cada golpe quita 1 y puede dar recursos"
-],
-[
-"Nivel",
-"Mejores drops y poder picar menas de otros biomas"
-],
-[
-"Respawn",
-"Las menas rotas vuelven con el tiempo"
-],
-[
-"Pico",
-"Siempre el mismo; cambia de skin"
-]
-]
-},
-{
-"id": "piedra",
-"kind": "item",
-"item": "piedra",
-"x": 1250,
-"y": 345
-},
-{
-"id": "oro",
-"kind": "item",
-"item": "oro",
-"x": 1440,
-"y": 345
-},
-{
-"id": "plata",
-"kind": "item",
-"item": "plata",
-"x": 1250,
-"y": 440
-},
-{
-"id": "aluminio",
-"kind": "item",
-"item": "aluminio",
-"x": 1440,
-"y": 440
-},
-{
-"id": "forja",
-"kind": "paso",
-"n": 6,
-"title": "Horno, yunque y gemas",
-"sub": "Fundir y engastar",
-"x": 1680,
-"y": -40,
-"s": "ok",
-"notion": "43883a899d6781439a51dca8b9df2f0c",
-"desc": "El horno funde lo que sale de las menas. Con el yunque se engastan gemas en las armas: mods, sinergias y kits, y el arma brilla más cuanto más rara es la gema.",
-"facts": [
-[
-"Mods de ejemplo",
-"Robo de vida · 5 % explotar al matar · 10 % rayo"
-],
-[
-"Kits",
-"P. ej. 5 esmeraldas = efecto mejorado"
-],
-[
-"Rarezas",
-"Como las de los bichos, empezando en cutre"
-],
-[
-"Ranuras por arma",
-"Por decidir"
-]
-]
-},
-{
-"id": "horno",
-"kind": "item",
-"item": "horno",
-"x": 1600,
-"y": -250
-},
-{
-"id": "yunque",
-"kind": "item",
-"item": "yunque",
-"x": 1780,
-"y": -250
-},
-{
-"id": "esmeralda",
-"kind": "item",
-"item": "esmeralda",
-"x": 1700,
-"y": 170
-},
-{
-"id": "pesca",
-"kind": "actividad",
-"title": "Pesca",
-"sub": "Profesión con nivel · chill",
-"x": 1340,
-"y": -280,
-"s": "ok",
-"notion": "43883a899d67819c806ef60d386ea2d8",
-"desc": "Minijuego tranquilo con su propio nivel y mejoras. Da peces para cocina y alquimia, y algunos materiales de armadura. La caña es siempre la misma.",
-"facts": [
-[
-"Peces del bosque",
-"Por decidir"
-]
-]
-},
-{
-"id": "altar",
-"kind": "evento",
-"n": 7,
-"title": "Ritual del altar",
-"sub": "166 bajas en oleadas",
-"x": 2000,
-"y": 0,
-"s": "ok",
-"notion": "43883a899d678142bb04d7123d7c6eee",
-"desc": "Tras un tiempo, el Paisano suelta una pista. En algún borde del bioma sale al azar el campamento de una tribu indígena con un altar. Te pide bendecirlo: mata exactamente 166 bichos que llegan en oleadas y sale el Troll.",
-"table": {
-"head": [
-"Regla",
-"Cómo va"
-],
-"rows": [
-[
-"Área",
-"Solo cuentan las bajas cerca del altar; fuera un rato = se acaba"
-],
-[
-"Muerte",
-"Si mueres, se acaba el evento o el boss"
-],
-[
-"Coop",
-"Siguen siendo 166; sube la vida de los bichos por jugador"
-],
-[
-"Repetir",
-"Se repite volviendo a hacer el ritual"
-],
-[
-"Versión +",
-"166 bajas en menos de X → Troll + (X por decidir)"
-]
-]
-}
-},
-{
-"id": "troll",
-"kind": "boss",
-"n": 8,
-"title": "Troll de sangre",
-"sub": "Boss 1 · gigante con grillete",
-"x": 2340,
-"y": 0,
-"s": "ok",
-"notion": "43883a899d678142bb04d7123d7c6eee",
-"desc": "Troll de sangre gigante con un grillete en un pie, traído del infierno por las tribus. Mucha vida, pega muchísimo, lentísimo salvo en la última fase. Avisos de ataque con juice, diseñados juntos.",
-"phases": [
-[
-"100–50 %",
-"Embiste girando el grillete en círculos; al acabar, puñetazo rápido al suelo hacia ti (área)"
-],
-[
-"50–25 %",
-"Enfurecido. Al pararse para embestir derrama sangre: te chupa vida y se la da, y te ralentiza. Se seca con el tiempo; sin tope de cura"
-],
-[
-"25–0 %",
-"Todo un 150 % más rápido; en vez de un puñetazo, 3 seguidos en arco, con más área y distancia"
-]
-],
-"table": {
-"head": [
-"Loot (global)",
-"Normal",
-"Troll +"
-],
-"rows": [
-[
-"Cabeza del Troll",
-"100 %",
-"100 %"
-],
-[
-"Núcleo de sangre",
-"100 %",
-"100 %"
-],
-[
-"Espadón del Troll",
-"10 %*",
-"15 %*"
-],
-[
-"Arco pesado del Troll",
-"10 %*",
-"15 %*"
-],
-[
-"Lucero",
-"2 %*",
-"5 %"
-],
-[
-"Collar de huesos",
-"3 %*",
-"5 %"
-],
-[
-"Hombrera de la cabeza muerta",
-"1 %",
-"5 %"
-]
-]
-},
-"facts": [
-[
-"* = provisional",
-"Una sola tirada de arma; cae una vez y el grupo se lo reparte"
-],
-[
-"Vida y daño",
-"Por decidir al implementarlo"
-]
-]
-},
-{
-"id": "cabeza_troll",
-"kind": "item",
-"item": "cabeza_troll",
-"x": 2150,
-"y": 190
-},
-{
-"id": "nucleo",
-"kind": "item",
-"item": "nucleo",
-"x": 2150,
-"y": 285
-},
-{
-"id": "espadon_troll",
-"kind": "item",
-"item": "espadon_troll",
-"x": 2390,
-"y": 190
-},
-{
-"id": "arco_pesado",
-"kind": "item",
-"item": "arco_pesado",
-"x": 2390,
-"y": 285
-},
-{
-"id": "lucero",
-"kind": "item",
-"item": "lucero",
-"x": 2630,
-"y": 190
-},
-{
-"id": "collar",
-"kind": "item",
-"item": "collar",
-"x": 2630,
-"y": 285
-},
-{
-"id": "hombrera",
-"kind": "item",
-"item": "hombrera",
-"x": 2630,
-"y": 380
-},
-{
-"id": "minis",
-"kind": "boss",
-"title": "2 minibosses",
-"sub": "Por diseñar",
-"x": 2700,
-"y": -240,
-"s": "todo",
-"notion": "43883a899d6781d5a9e4dd2759c30e77",
-"desc": "El bosque tiene 2 minibosses. Ni cómo se encuentran, ni cómo pelean, ni qué sueltan está decidido.",
-"facts": [
-[
-"Estado",
-"Por diseñar"
-]
-]
-},
-{
-"id": "boss2",
-"kind": "boss",
-"n": 9,
-"title": "Boss 2",
-"sub": "Final del bosque · por diseñar",
-"x": 2880,
-"y": 0,
-"s": "todo",
-"notion": "43883a899d6781d5a9e4dd2759c30e77",
-"desc": "El segundo boss del bosque. Por diseñar.",
-"facts": [
-[
-"Estado",
-"Por diseñar"
-]
-]
-},
-{
-"id": "fin",
-"kind": "paso",
-"n": 10,
-"title": "Fin de la fase",
-"sub": "¿Qué abre la Fase 2?",
-"x": 3200,
-"y": 0,
-"s": "todo",
-"notion": "43883a899d6781d5a9e4dd2759c30e77",
-"desc": "Qué marca que has limpiado el bosque y qué abre el siguiente bioma: por diseñar.",
-"facts": [
-[
-"Estado",
-"Por diseñar"
-]
-]
-}
-],
-"edges": [
-{
-"from": "despertar",
-"to": "bosque",
-"k": "main"
-},
-{
-"from": "bosque",
-"to": "maestro",
-"k": "main",
-"label": "1.er nivel"
-},
-{
-"from": "maestro",
-"to": "taller",
-"k": "main",
-"label": "100 bajas"
-},
-{
-"from": "taller",
-"to": "bajadas",
-"k": "main"
-},
-{
-"from": "bajadas",
-"to": "forja",
-"k": "main",
-"label": "menas"
-},
-{
-"from": "forja",
-"to": "altar",
-"k": "main"
-},
-{
-"from": "altar",
-"to": "troll",
-"k": "main",
-"label": "166"
-},
-{
-"from": "troll",
-"to": "boss2",
-"k": "main"
-},
-{
-"from": "boss2",
-"to": "fin",
-"k": "main"
-},
-{
-"from": "despertar",
-"to": "base",
-"k": "side"
-},
-{
-"from": "base",
-"to": "hoguera",
-"k": "side"
-},
-{
-"from": "base",
-"to": "agujero",
-"k": "side"
-},
-{
-"from": "base",
-"to": "hamaca",
-"k": "side"
-},
-{
-"from": "base",
-"to": "paisano",
-"k": "side"
-},
-{
-"from": "agujero",
-"to": "espada_madera",
-"k": "loot"
-},
-{
-"from": "agujero",
-"to": "arco_madera",
-"k": "loot"
-},
-{
-"from": "paisano",
-"to": "maestro",
-"k": "side",
-"label": "abre el panel"
-},
-{
-"from": "paisano",
-"to": "taller",
-"k": "side",
-"label": "lo construye"
-},
-{
-"from": "paisano",
-"to": "altar",
-"k": "side",
-"label": "pista"
-},
-{
-"from": "bosque",
-"to": "leprosos",
-"k": "side"
-},
-{
-"from": "bosque",
-"to": "forajidos",
-"k": "side"
-},
-{
-"from": "bosque",
-"to": "esqueletos",
-"k": "side"
-},
-{
-"from": "bosque",
-"to": "nomuertos",
-"k": "side"
-},
-{
-"from": "forajidos",
-"to": "piel_oso",
-"k": "loot"
-},
-{
-"from": "forajidos",
-"to": "piel_lobo",
-"k": "loot"
-},
-{
-"from": "nomuertos",
-"to": "piel_lobo",
-"k": "loot"
-},
-{
-"from": "leprosos",
-"to": "karambit",
-"k": "loot",
-"label": "?"
-},
-{
-"from": "bosque",
-"to": "tala",
-"k": "side"
-},
-{
-"from": "tala",
-"to": "madera",
-"k": "loot"
-},
-{
-"from": "taller",
-"to": "flechas",
-"k": "craft"
-},
-{
-"from": "taller",
-"to": "muros",
-"k": "craft"
-},
-{
-"from": "taller",
-"to": "mejora_cofre",
-"k": "craft"
-},
-{
-"from": "taller",
-"to": "hacha_cutre",
-"k": "craft"
-},
-{
-"from": "taller",
-"to": "machete",
-"k": "craft"
-},
-{
-"from": "taller",
-"to": "daga_simple",
-"k": "craft"
-},
-{
-"from": "taller",
-"to": "cuchilla",
-"k": "craft"
-},
-{
-"from": "taller",
-"to": "espadon_cutre",
-"k": "craft"
-},
-{
-"from": "taller",
-"to": "martillo_cutre",
-"k": "craft"
-},
-{
-"from": "taller",
-"to": "set_oso",
-"k": "craft"
-},
-{
-"from": "taller",
-"to": "set_lobo",
-"k": "craft"
-},
-{
-"from": "taller",
-"to": "horno",
-"k": "craft"
-},
-{
-"from": "piel_oso",
-"to": "set_oso",
-"k": "need"
-},
-{
-"from": "piel_lobo",
-"to": "set_lobo",
-"k": "need"
-},
-{
-"from": "bajadas",
-"to": "mineria",
-"k": "side",
-"label": "limpias"
-},
-{
-"from": "mineria",
-"to": "piedra",
-"k": "loot"
-},
-{
-"from": "mineria",
-"to": "oro",
-"k": "loot"
-},
-{
-"from": "mineria",
-"to": "plata",
-"k": "loot"
-},
-{
-"from": "mineria",
-"to": "aluminio",
-"k": "loot"
-},
-{
-"from": "forja",
-"to": "horno",
-"k": "side"
-},
-{
-"from": "forja",
-"to": "yunque",
-"k": "side"
-},
-{
-"from": "yunque",
-"to": "esmeralda",
-"k": "side",
-"label": "engasta"
-},
-{
-"from": "base",
-"to": "pesca",
-"k": "side"
-},
-{
-"from": "troll",
-"to": "cabeza_troll",
-"k": "loot"
-},
-{
-"from": "troll",
-"to": "nucleo",
-"k": "loot"
-},
-{
-"from": "troll",
-"to": "espadon_troll",
-"k": "loot"
-},
-{
-"from": "troll",
-"to": "arco_pesado",
-"k": "loot"
-},
-{
-"from": "troll",
-"to": "lucero",
-"k": "loot"
-},
-{
-"from": "troll",
-"to": "collar",
-"k": "loot"
-},
-{
-"from": "troll",
-"to": "hombrera",
-"k": "loot"
-},
-{
-"from": "troll",
-"to": "minis",
-"k": "side"
-},
-{
-"from": "agujero",
-"to": "escudo",
-"k": "loot",
-"label": "en el juego"
-}
-]
-}
-},
-"questions": [
-{
-"g": "Contradicciones",
-"t": "Maestría por arma (notas viejas, GDD) o por familia (lo nuevo). Tomo lo nuevo.",
-"where": "Familias de armas"
-},
-{
-"g": "Contradicciones",
-"t": "Tus páginas de Armas tienen combos fijos; ahora el jugador elige con casillas. Propuesta: esos golpes son las piezas y tu combo es el «recomendado».",
-"where": "Familias de armas"
-},
-{
-"g": "Contradicciones",
-"t": "GameCore: el taller hace herramientas de madera. Lo nuevo: pico y caña siempre iguales. Tomo lo nuevo.",
-"where": "El taller"
-},
-{
-"g": "Contradicciones",
-"t": "El juego suelta armas con rareza estilo Diablo; el diseño es estilo Terraria. Hay que cambiarlo.",
-"where": "Loot y rarezas"
-},
-{
-"g": "Contradicciones",
-"t": "GDD: los materiales deciden los afijos. Ahora los mods van en gemas. ¿Los materiales dan algo?",
-"where": "Crafteo y gemas"
-},
-{
-"g": "Contradicciones",
-"t": "El lanzallamas sigue en la página Armas de fuego; está eliminado.",
-"where": "Familias de armas"
-},
-{
-"g": "Contradicciones",
-"t": "La vara (mono, toro, serpiente) pasa a bastón en Marcial: ¿mantiene las posturas?",
-"where": "Familias de armas"
-},
-{
-"g": "Contradicciones",
-"t": "Artista marcial «pierde progreso si usas otras armas»: ¿sigue con niveles por familia?",
-"where": "Familias de armas"
-},
-{
-"g": "Contradicciones",
-"t": "La guadaña está en Ligeras y en Pesadas.",
-"where": "Familias de armas"
-},
-{
-"g": "Contradicciones",
-"t": "GDD: los bichos escalan por progreso del mundo. Notas viejas: por tu nivel. ¿Cuál?",
-"where": "Legado"
-},
-{
-"g": "Contradicciones",
-"t": "Notas viejas: cocina y alquimia son profesiones. Lo nuevo solo nombra minería y pesca. ¿Tienen nivel?",
-"where": "Profesiones"
-},
-{
-"g": "Contradicciones",
-"t": "Diseño: espada + arco en el agujero. Juego: espada + escudo y una bolsa de pruebas.",
-"where": "Despertar"
-},
-{
-"g": "Preguntas",
-"t": "Una sola escala de rareza de objetos: cutre, común, raro, épico, legendario, mítico.",
-"where": "Loot y rarezas"
-},
-{
-"g": "Preguntas",
-"t": "% de spawn de cada rareza de bicho en el bosque.",
-"where": "El Bosque"
-},
-{
-"g": "Preguntas",
-"t": "Tiempo X para el Troll +.",
-"where": "Troll de sangre"
-},
-{
-"g": "Preguntas",
-"t": "¿Cuándo da el Paisano la pista del altar?",
-"where": "Despertar"
-},
-{
-"g": "Preguntas",
-"t": "Piezas de los sets de oso y lobo, y en qué mesa.",
-"where": "El taller"
-},
-{
-"g": "Preguntas",
-"t": "¿Quién hace el yunque y con qué?",
-"where": "Horno, yunque y gemas"
-},
-{
-"g": "Preguntas",
-"t": "Tipos de bajada y si tienen jefe.",
-"where": "Bajadas"
-},
-{
-"g": "Preguntas",
-"t": "Menas del bosque y qué sueltan.",
-"where": "Bajadas"
-},
-{
-"g": "Preguntas",
-"t": "Nivel de familia y casillas al acabar la Fase 1.",
-"where": "Maestro de armas"
-},
-{
-"g": "Preguntas",
-"t": "Minibosses, boss 2 y qué cierra la fase.",
-"where": "Minibosses"
-},
-{
-"g": "Preguntas",
-"t": "GDD: el primer boss suelta una piedra para volver a la base. ¿Sigue?",
-"where": "Troll de sangre"
-},
-{
-"g": "Preguntas",
-"t": "Muerte: sueltas los materiales en un saco. ¿Sigue?",
-"where": "Loot y rarezas"
-}
-]
+ "updated": "2026-12-16",
+ "notion": {
+  "progreso": "43883a899d6781c9ba8ccbfd9fb3469c",
+  "objetos": "43883a899d6781119486d12455232d81",
+  "preguntas": "43883a899d6781e6a5a7d864f1eda27b",
+  "sistemas": "43883a899d678113841ad523e09296e2"
+ },
+ "items": [
+  {
+   "id": "espada_madera",
+   "name": "Espada de madera",
+   "tipo": "Arma",
+   "familia": "Ligeras",
+   "rareza": "Cutre",
+   "origen": "Inicio",
+   "fuente": "Agujero de la base, al empezar",
+   "stats": "Daño 12 · alcance 2 m · espada de estilo: rectos, contraataque, marca y vuelta",
+   "estado": "ok",
+   "game": true,
+   "img": "img/espada_madera.png",
+   "notion": "43883a899d6781ddb134e835bd776994"
+  },
+  {
+   "id": "arco_madera",
+   "name": "Arco de madera",
+   "tipo": "Arma",
+   "familia": "Rango",
+   "rareza": "Cutre",
+   "origen": "Inicio",
+   "fuente": "Agujero de la base, al empezar",
+   "stats": "Daño 16 · arco largo: disparo, tensar, lluvia de flechas",
+   "estado": "ok",
+   "game": true,
+   "img": "img/arco_madera.png",
+   "notion": "43883a899d6781a4a0b5f96c9b7bb4e1"
+  },
+  {
+   "id": "escudo",
+   "name": "Escudo redondo",
+   "tipo": "Arma",
+   "familia": "Escudo",
+   "rareza": "Cutre",
+   "origen": "?",
+   "fuente": "En el juego es la mano izquierda inicial. ¿Dónde sale?",
+   "stats": "Clic derecho = escudo (bloqueo y golpes del escudo)",
+   "estado": "todo",
+   "game": true,
+   "img": "img/shield_round.png",
+   "notion": "43883a899d67818cb024d9edddc89080"
+  },
+  {
+   "id": "hacha_cutre",
+   "name": "Hacha cutre",
+   "tipo": "Arma",
+   "familia": "Ligeras",
+   "rareza": "Cutre",
+   "origen": "Crafteo",
+   "fuente": "Taller (primeras armas cutres)",
+   "stats": "Daño 15 · alcance 1,9 m · una mano o con escudo: hachazos, furia, remolino",
+   "estado": "prov",
+   "game": true,
+   "img": "img/hacha_cutre.png",
+   "notion": "43883a899d6781518b28efedeb3ddb02"
+  },
+  {
+   "id": "machete",
+   "name": "Machete de carnicero",
+   "tipo": "Arma",
+   "familia": "Ligeras",
+   "rareza": "Cutre",
+   "origen": "Crafteo",
+   "fuente": "Taller (primeras armas cutres)",
+   "stats": "Daño 14 · alcance 2 m · diagonales, subida, lanzar la espada, baile del demonio",
+   "estado": "prov",
+   "game": true,
+   "img": "img/carnicero_guerrero.png",
+   "notion": "43883a899d6781a19818de6bfa881fb1"
+  },
+  {
+   "id": "daga_simple",
+   "name": "Daga simple",
+   "tipo": "Arma",
+   "familia": "Ligeras",
+   "rareza": "Cutre",
+   "origen": "Crafteo",
+   "fuente": "Taller (primeras armas cutres)",
+   "stats": "Daño 8 · alcance 1,7 m · Arte de la Daga; con dos, Arte de las Gemelas",
+   "estado": "prov",
+   "game": true,
+   "img": "img/daga_simple.png",
+   "notion": "43883a899d67813ea8fef26d857f2eb6"
+  },
+  {
+   "id": "karambit",
+   "name": "Karambit cutre",
+   "tipo": "Arma",
+   "familia": "Ligeras",
+   "rareza": "Cutre",
+   "origen": "Drop de bicho",
+   "fuente": "Arma de bandido: ¿la sueltan los goblins rateros o los forajidos?",
+   "stats": "Daño 7 · alcance 1,7 m · moveset de daga (una o dos)",
+   "estado": "prov",
+   "game": true,
+   "img": "img/karambit_cutre.png",
+   "notion": "43883a899d67819e95d3cea5169d0f41"
+  },
+  {
+   "id": "cuchilla",
+   "name": "Cuchilla de carnicero",
+   "tipo": "Arma",
+   "familia": "Ligeras",
+   "rareza": "Cutre",
+   "origen": "Crafteo",
+   "fuente": "Taller (primeras armas cutres)",
+   "stats": "Daño 10 · alcance 1,7 m · moveset de daga (una o dos)",
+   "estado": "prov",
+   "game": true,
+   "img": "img/carnicero_daga.png",
+   "notion": "43883a899d6781428cfac6393dea8f54"
+  },
+  {
+   "id": "espadon_cutre",
+   "name": "Espadón cutre",
+   "tipo": "Arma",
+   "familia": "Pesadas",
+   "rareza": "Cutre",
+   "origen": "Crafteo",
+   "fuente": "Taller (primeras armas cutres)",
+   "stats": "Daño 20 · alcance 2,6 m · lateral, por encima, guardia con furia",
+   "estado": "prov",
+   "game": true,
+   "img": "img/espadon_cutre.png",
+   "notion": "43883a899d678197ab1acee42aa4aeea"
+  },
+  {
+   "id": "martillo_cutre",
+   "name": "Martillo cutre",
+   "tipo": "Arma",
+   "familia": "Pesadas",
+   "rareza": "Cutre",
+   "origen": "Crafteo",
+   "fuente": "Taller (primeras armas cutres)",
+   "stats": "Daño 22 · alcance 2,4 m · barrido, martillazo, giro; cargar = terremoto; derecho = salto aplastante; mantener derecho = molino",
+   "estado": "prov",
+   "game": true,
+   "img": "img/martillo_cutre.png",
+   "notion": "43883a899d6781ca9ccad0edb0f6e221"
+  },
+  {
+   "id": "rifle",
+   "name": "Rifle de caza cutre",
+   "tipo": "Arma",
+   "familia": "Rango",
+   "rareza": "Cutre",
+   "origen": "?",
+   "fase": "Sin fase",
+   "fuente": "¿En qué fase entran las armas de fuego?",
+   "stats": "Daño 22 · cadera, plancha cada 4, bala imantada, apuntado",
+   "estado": "todo",
+   "game": true,
+   "img": "img/rifle_caza_cutre.png",
+   "notion": "43883a899d6781d6abe4e56afdddcdf5"
+  },
+  {
+   "id": "manos_rayo",
+   "name": "Manos de rayo",
+   "tipo": "Arma",
+   "familia": "Magia",
+   "rareza": "",
+   "origen": "Pergamino",
+   "fase": "Sin fase",
+   "fuente": "¿Qué pergamino y dónde cae?",
+   "stats": "Cadena de rayos, canalizar, rayo del cielo, tormenta · Q = Lord of Thunder · E = Queen of Thunder",
+   "estado": "ok",
+   "game": true,
+   "img": "img/manos_rayo.png",
+   "notion": "43883a899d67811a8dcacbcb2ce0be3a"
+  },
+  {
+   "id": "espadon_troll",
+   "name": "Espadón del Troll",
+   "tipo": "Arma",
+   "familia": "Pesadas",
+   "rareza": "Épico",
+   "origen": "Boss",
+   "fuente": "Troll de sangre: siempre cae el espadón o el arco (50/50). El otro puede salir en la tirada de únicos",
+   "pn": 50,
+   "pp": 50,
+   "stats": "Por diseñar",
+   "estado": "ok",
+   "notion": "43883a899d6781b6853af819b3f659b0"
+  },
+  {
+   "id": "arco_pesado",
+   "name": "Arco pesado del Troll",
+   "tipo": "Arma",
+   "familia": "Rango",
+   "rareza": "Épico",
+   "origen": "Boss",
+   "fuente": "Troll de sangre: siempre cae el espadón o el arco (50/50). El otro puede salir en la tirada de únicos",
+   "pn": 50,
+   "pp": 50,
+   "stats": "Arco pesado: disparo cargado. Resto por diseñar",
+   "estado": "ok",
+   "notion": "43883a899d6781548c15e0133d1949c2"
+  },
+  {
+   "id": "lucero",
+   "name": "Lucero",
+   "tipo": "Arma",
+   "familia": "Pesadas",
+   "rareza": "Legendario",
+   "origen": "Boss",
+   "fuente": "Troll de sangre, tirada de únicos (siempre cae uno). La más especial",
+   "pn": 30,
+   "pp": 30,
+   "stats": "Arma especial con cosas únicas, por diseñar",
+   "estado": "ok",
+   "notion": "43883a899d6781739bc2d9e3b751049f"
+  },
+  {
+   "id": "collar",
+   "name": "Collar de huesos",
+   "tipo": "Abalorio",
+   "familia": "",
+   "rareza": "Épico",
+   "origen": "Boss",
+   "fuente": "Troll de sangre, tirada de únicos (siempre cae uno)",
+   "pn": 18,
+   "pp": 25,
+   "stats": "Robo de vida por cada crítico · +10 % velocidad de ataque",
+   "estado": "ok",
+   "notion": "43883a899d67817c9e3ae7daddc5f4f0"
+  },
+  {
+   "id": "hombrera",
+   "name": "Hombrera de la cabeza muerta",
+   "tipo": "Armadura",
+   "familia": "",
+   "rareza": "Legendario",
+   "origen": "Boss",
+   "fuente": "Troll de sangre, tirada de únicos (siempre cae uno). Solo se ve en un hombro; el diseño es una cabeza muerta. Nombre por decidir",
+   "pn": 2,
+   "pp": 5,
+   "stats": "Por diseñar",
+   "estado": "ok",
+   "notion": "43883a899d6781c5a5b3f5c035badee2"
+  },
+  {
+   "id": "cabeza_troll",
+   "name": "Cabeza del Troll",
+   "tipo": "Trofeo",
+   "familia": "",
+   "rareza": "",
+   "origen": "Boss",
+   "fuente": "Troll de sangre, siempre",
+   "pn": 100,
+   "pp": 100,
+   "stats": "Se cuelga en la base · bufo por decidir",
+   "estado": "ok",
+   "notion": "43883a899d678174b3c7ecdbd6557cb0"
+  },
+  {
+   "id": "nucleo",
+   "name": "Núcleo de sangre (gema)",
+   "tipo": "Gema",
+   "familia": "",
+   "rareza": "Mítico",
+   "origen": "Boss",
+   "fuente": "Troll de sangre, siempre: uno para cada jugador",
+   "pn": 100,
+   "pp": 100,
+   "stats": "Gema para engastar en el yunque · mod por decidir",
+   "estado": "ok",
+   "notion": "43883a899d67812db977ef976b60171c"
+  },
+  {
+   "id": "set_oso",
+   "name": "Set de cuero de oso",
+   "tipo": "Armadura",
+   "familia": "",
+   "rareza": "",
+   "origen": "Crafteo",
+   "fuente": "Pieles de oso (Forajidos)",
+   "stats": "Pesado: + armadura, + vida, − velocidad · completo: más efecto de área (o más tamaño) y + 5 % vida",
+   "receta": "Piezas y mesa por decidir",
+   "estado": "prov",
+   "notion": "43883a899d678128aad4d1cc01711dae"
+  },
+  {
+   "id": "set_lobo",
+   "name": "Set de lobo",
+   "tipo": "Armadura",
+   "familia": "",
+   "rareza": "",
+   "origen": "Crafteo",
+   "fuente": "Pieles de lobo (Forajidos, No muertos)",
+   "stats": "Evasión y crítico · completo: + 10 % velocidad",
+   "receta": "Piezas y mesa por decidir",
+   "estado": "prov",
+   "notion": "43883a899d67813389e9c77b7356a9de"
+  },
+  {
+   "id": "piel_oso",
+   "name": "Piel de oso",
+   "tipo": "Material",
+   "familia": "",
+   "rareza": "",
+   "origen": "Drop de bicho",
+   "fuente": "Osos (Forajidos, de día)",
+   "stats": "Para el set de cuero de oso",
+   "estado": "prov",
+   "notion": "43883a899d6781ad9f00c1984b976edd"
+  },
+  {
+   "id": "piel_lobo",
+   "name": "Piel de lobo",
+   "tipo": "Material",
+   "familia": "",
+   "rareza": "",
+   "origen": "Drop de bicho",
+   "fuente": "Lobos (Forajidos de día, No muertos de noche)",
+   "stats": "Para el set de lobo",
+   "estado": "prov",
+   "notion": "43883a899d6781358869cd93c60e2e7d"
+  },
+  {
+   "id": "madera",
+   "name": "Madera",
+   "tipo": "Material",
+   "familia": "",
+   "rareza": "",
+   "origen": "Tala",
+   "fuente": "Árboles (con los puños ya se puede)",
+   "stats": "Objetos base, herramientas básicas, componentes",
+   "estado": "ok",
+   "notion": "43883a899d6781619fe4f6ece6e29e09"
+  },
+  {
+   "id": "piedra",
+   "name": "Piedra",
+   "tipo": "Material",
+   "familia": "",
+   "rareza": "",
+   "origen": "Minería",
+   "fuente": "Menas de las bajadas limpias",
+   "stats": "",
+   "estado": "prov",
+   "notion": "43883a899d67812c8063d0aa6ed403f1"
+  },
+  {
+   "id": "oro",
+   "name": "Oro",
+   "tipo": "Material",
+   "familia": "",
+   "rareza": "",
+   "origen": "Minería",
+   "fuente": "Menas de las bajadas limpias",
+   "stats": "",
+   "estado": "prov",
+   "notion": "43883a899d6781a58b0ad968dd162ad0"
+  },
+  {
+   "id": "plata",
+   "name": "Plata",
+   "tipo": "Material",
+   "familia": "",
+   "rareza": "",
+   "origen": "Minería",
+   "fuente": "Menas de las bajadas limpias",
+   "stats": "",
+   "estado": "prov",
+   "notion": "43883a899d678146b36cd63b4e85b167"
+  },
+  {
+   "id": "aluminio",
+   "name": "Aluminio",
+   "tipo": "Material",
+   "familia": "",
+   "rareza": "",
+   "origen": "Minería",
+   "fuente": "Menas de las bajadas limpias",
+   "stats": "",
+   "estado": "prov",
+   "notion": "43883a899d67814885a9f07f331d0d97"
+  },
+  {
+   "id": "flechas",
+   "name": "Flechas",
+   "tipo": "Consumible",
+   "familia": "",
+   "rareza": "",
+   "origen": "Crafteo",
+   "fuente": "Taller",
+   "receta": "Por decidir",
+   "stats": "",
+   "estado": "prov",
+   "notion": "43883a899d6781f585e0c4fe41923160"
+  },
+  {
+   "id": "pico",
+   "name": "Pico",
+   "tipo": "Herramienta",
+   "familia": "",
+   "rareza": "",
+   "origen": "Crafteo",
+   "fuente": "Taller, una sola vez",
+   "receta": "Por decidir",
+   "stats": "Siempre el mismo; con el nivel de minería cambia de skin",
+   "estado": "ok",
+   "notion": "43883a899d6781a488baf92c70b26a09",
+   "fase": 1
+  },
+  {
+   "id": "cana",
+   "name": "Caña de pescar",
+   "tipo": "Herramienta",
+   "familia": "",
+   "rareza": "",
+   "origen": "Crafteo",
+   "fuente": "Taller, una sola vez",
+   "receta": "Por decidir",
+   "stats": "Siempre la misma; con el nivel de pesca cambia de skin",
+   "estado": "ok",
+   "notion": "43883a899d67818eb8cdcf2fc7e884a1",
+   "fase": 1
+  },
+  {
+   "id": "hoguera",
+   "name": "Hoguera",
+   "tipo": "Base",
+   "familia": "",
+   "rareza": "",
+   "origen": "Inicio",
+   "fuente": "La base, desde el principio",
+   "stats": "Cocinar, bufos, luz · se mejora (tamaño y diseño)",
+   "estado": "ok",
+   "notion": "43883a899d678175abdff318f9328ad5"
+  },
+  {
+   "id": "agujero",
+   "name": "Agujero (cofre)",
+   "tipo": "Base",
+   "familia": "",
+   "rareza": "",
+   "origen": "Inicio",
+   "fuente": "La base, desde el principio",
+   "stats": "El único cofre: categorías y búsqueda · se amplía con mejoras",
+   "estado": "ok",
+   "notion": "43883a899d678176a92fcbf3aedf71d6"
+  },
+  {
+   "id": "hamaca",
+   "name": "Hamaca",
+   "tipo": "Base",
+   "familia": "",
+   "rareza": "",
+   "origen": "Inicio",
+   "fuente": "La base, entre dos árboles",
+   "stats": "Reposar · ¿da algo?",
+   "estado": "ok",
+   "notion": "43883a899d6781ffb86bc374c02d5ae8"
+  },
+  {
+   "id": "taller",
+   "name": "Taller",
+   "tipo": "Base",
+   "familia": "",
+   "rareza": "",
+   "origen": "Paisano",
+   "fuente": "Lo construye el Paisano a las 100 bajas",
+   "stats": "Armas cutres, muros, cosas de la base, horno, mejoras del cofre, flechas",
+   "estado": "ok",
+   "notion": "43883a899d678157b0eacbc52c4d0eb5"
+  },
+  {
+   "id": "horno",
+   "name": "Horno",
+   "tipo": "Base",
+   "familia": "",
+   "rareza": "",
+   "origen": "Crafteo",
+   "fuente": "Taller",
+   "stats": "Fundir minerales",
+   "receta": "Por decidir",
+   "estado": "ok",
+   "notion": "43883a899d6781078f0ad8ae9987333e"
+  },
+  {
+   "id": "yunque",
+   "name": "Yunque",
+   "tipo": "Base",
+   "familia": "",
+   "rareza": "",
+   "origen": "?",
+   "fuente": "¿Lo hace el Paisano o se craftea?",
+   "stats": "Engastar gemas en las armas",
+   "receta": "Por decidir",
+   "estado": "todo",
+   "notion": "43883a899d67817eae62db54f81b5559"
+  },
+  {
+   "id": "muros",
+   "name": "Muros de la base",
+   "tipo": "Base",
+   "familia": "",
+   "rareza": "",
+   "origen": "Crafteo",
+   "fuente": "Taller",
+   "receta": "Por decidir",
+   "stats": "",
+   "estado": "prov",
+   "notion": "43883a899d67817d8478dc0d95f5738f"
+  },
+  {
+   "id": "mejora_cofre",
+   "name": "Mejora del cofre",
+   "tipo": "Base",
+   "familia": "",
+   "rareza": "",
+   "origen": "Crafteo",
+   "fuente": "Taller",
+   "stats": "Más espacio en el agujero",
+   "receta": "Por decidir",
+   "estado": "prov",
+   "notion": "43883a899d67816cb743df7cc8176701"
+  },
+  {
+   "id": "esmeralda",
+   "name": "Esmeralda (gema de ejemplo)",
+   "tipo": "Gema",
+   "familia": "",
+   "rareza": "Cutre",
+   "origen": "?",
+   "fase": "Sin fase",
+   "fuente": "¿Minería, bajadas, bichos?",
+   "stats": "Mods según rareza · 5 esmeraldas = efecto mejorado (kit)",
+   "estado": "todo",
+   "notion": "43883a899d67815a9e24eac1e0b2b733"
+  }
+ ],
+ "maps": {
+  "mundo": {
+   "title": "El mundo",
+   "nodes": [
+    {
+     "id": "f1",
+     "kind": "fase",
+     "title": "Fase 1 · El Bosque",
+     "sub": "Alpha del juego",
+     "x": 0,
+     "y": 0,
+     "s": "ok",
+     "img": "img/bosque.jpg",
+     "go": "f1",
+     "notion": "43883a899d678144a357d8420bd23da2",
+     "desc": "Todo el desarrollo del personaje y del gameplay desde que spawneas hasta que limpias el contenido inicial del bosque. Si esta fase divierte de principio a fin, el juego funciona.",
+     "facts": [
+      [
+       "Pasos",
+       "10, del despertar al fin de fase"
+      ],
+      [
+       "Bosses",
+       "2 bosses y 2 minibosses (diseñado: Troll de sangre)"
+      ],
+      [
+       "Objetos",
+       "37 en la base de datos"
+      ],
+      [
+       "Pendientes",
+       "Bichos, recetas, bajadas, boss 2"
+      ]
+     ],
+     "cta": "Entrar en la fase"
+    },
+    {
+     "id": "desierto",
+     "kind": "fase",
+     "title": "Desierto",
+     "sub": "Mundo normal · orden por decidir",
+     "x": 520,
+     "y": -170,
+     "s": "todo",
+     "desc": "Bioma grande del mundo normal (GDD). Ya se genera en el juego, sin caminos dibujados.",
+     "facts": [
+      [
+       "Estado",
+       "Por diseñar"
+      ]
+     ]
+    },
+    {
+     "id": "jungla",
+     "kind": "fase",
+     "title": "Jungla",
+     "sub": "Mundo normal · orden por decidir",
+     "x": 520,
+     "y": 40,
+     "s": "todo",
+     "desc": "Bioma del mundo normal (GDD).",
+     "facts": [
+      [
+       "Estado",
+       "Por diseñar"
+      ]
+     ]
+    },
+    {
+     "id": "montana",
+     "kind": "fase",
+     "title": "Montaña",
+     "sub": "Mundo normal · orden por decidir",
+     "x": 520,
+     "y": 250,
+     "s": "todo",
+     "desc": "Bioma del mundo normal (GDD). Las cordilleras dividen zonas y esconden puertas a dungeons.",
+     "facts": [
+      [
+       "Estado",
+       "Por diseñar"
+      ]
+     ]
+    },
+    {
+     "id": "nieve",
+     "kind": "fase",
+     "title": "Nieve",
+     "sub": "Mundo normal · orden por decidir",
+     "x": 520,
+     "y": 460,
+     "s": "todo",
+     "desc": "Bioma del mundo normal (GDD).",
+     "facts": [
+      [
+       "Estado",
+       "Por diseñar"
+      ]
+     ]
+    },
+    {
+     "id": "infierno",
+     "kind": "fase",
+     "title": "Infierno",
+     "sub": "Segundo mundo",
+     "x": 960,
+     "y": 140,
+     "s": "todo",
+     "desc": "Al vencer al último boss del mundo normal se abre un pozo portal. Un infierno vacío lleno de bestias, dungeons y bosses: pura guerra, poca zona tranquila, algunos recursos que farmear.",
+     "facts": [
+      [
+       "Se abre",
+       "Pozo portal tras el último boss del mundo normal"
+      ],
+      [
+       "Estado",
+       "Por diseñar"
+      ]
+     ]
+    },
+    {
+     "id": "cielo",
+     "kind": "fase",
+     "title": "El cielo",
+     "sub": "Tercer mundo",
+     "x": 1360,
+     "y": 140,
+     "s": "todo",
+     "desc": "Tras superar el infierno, un evento trae una legión de ángeles. Al matarlos se abre un haz de luz que te sube al cielo: zona limpia y bonita, catedrales como dungeons, ángeles y clérigos como enemigos.",
+     "facts": [
+      [
+       "Se abre",
+       "Evento de los ángeles tras el infierno"
+      ],
+      [
+       "Estado",
+       "Por diseñar"
+      ]
+     ]
+    },
+    {
+     "id": "sistemas",
+     "kind": "sistema",
+     "title": "Sistemas del juego",
+     "sub": "Valen para todas las fases",
+     "x": 0,
+     "y": 330,
+     "s": "ok",
+     "notion": "43883a899d678113841ad523e09296e2",
+     "desc": "Las reglas que no dependen de la fase. Cada una tiene su página en Notion.",
+     "table": {
+      "head": [
+       "Sistema",
+       "Lo esencial"
+      ],
+      "rows": [
+       [
+        "Familias de armas",
+        "Ligeras, Pesadas, Lanzables, Rango, Marcial (+ Magia). Nivel por familia"
+       ],
+       [
+        "Casillas de combo",
+        "Empiezas con 1; eliges qué hace cada clic; retos y pergaminos dan habilidades"
+       ],
+       [
+        "Loot",
+        "Estilo Terraria: recursos y XP; equipo ≈ 30 % por drop, el resto se craftea"
+       ],
+       [
+        "Gemas",
+        "En el yunque; mods, kits y brillo según rareza"
+       ],
+       [
+        "Profesiones",
+        "Minería y pesca con nivel; la tala no"
+       ],
+       [
+        "Legado",
+        "100 niveles, 4 ramas conectadas, sin clases"
+       ]
+      ]
+     }
+    }
+   ],
+   "edges": [
+    {
+     "from": "f1",
+     "to": "desierto",
+     "k": "main"
+    },
+    {
+     "from": "f1",
+     "to": "jungla",
+     "k": "main"
+    },
+    {
+     "from": "f1",
+     "to": "montana",
+     "k": "main"
+    },
+    {
+     "from": "f1",
+     "to": "nieve",
+     "k": "main"
+    },
+    {
+     "from": "desierto",
+     "to": "infierno",
+     "k": "main"
+    },
+    {
+     "from": "jungla",
+     "to": "infierno",
+     "k": "main"
+    },
+    {
+     "from": "montana",
+     "to": "infierno",
+     "k": "main"
+    },
+    {
+     "from": "nieve",
+     "to": "infierno",
+     "k": "main",
+     "label": "último boss"
+    },
+    {
+     "from": "infierno",
+     "to": "cielo",
+     "k": "main",
+     "label": "ángeles"
+    }
+   ]
+  },
+  "f1": {
+   "title": "Fase 1 · El Bosque",
+   "parent": "mundo",
+   "nodes": [
+    {
+     "id": "despertar",
+     "kind": "paso",
+     "n": 1,
+     "title": "Despertar",
+     "sub": "En ropa interior, en la base",
+     "x": 0,
+     "y": 0,
+     "s": "ok",
+     "notion": "43883a899d67813eb154edcbbe52099e",
+     "desc": "Te levantas del suelo como si estuvieras desmayado. El Paisano te pregunta quién eres, le dices tu nombre y te manda mirar en el agujero: dentro hay una espada y un arco. En cuanto coges algo: «Vuelve a verme cuando sepas algo».",
+     "facts": [
+      [
+       "Abre",
+       "Salir al bosque"
+      ],
+      [
+       "En el juego",
+       "Base segura en el origen. Empiezas con espada de madera + escudo y la bolsa llena de pruebas"
+      ]
+     ]
+    },
+    {
+     "id": "base",
+     "kind": "lugar",
+     "title": "La base",
+     "sub": "La única zona segura",
+     "x": -40,
+     "y": -250,
+     "s": "ok",
+     "notion": "43883a899d67813eb154edcbbe52099e",
+     "desc": "Un par de árboles, a modo de campamento. Es el único sitio para crear, guardar y reposar. Se va mejorando (el Paisano lo llama «este cuchitril»).",
+     "facts": [
+      [
+       "Tiene",
+       "Hoguera, agujero (cofre), hamaca"
+      ],
+      [
+       "Llega después",
+       "Taller (100 bajas), horno, yunque, cabeza del Troll"
+      ],
+      [
+       "En el juego",
+       "Solo el anillo de zona segura"
+      ]
+     ],
+     "game": true
+    },
+    {
+     "id": "paisano",
+     "kind": "npc",
+     "title": "El Paisano",
+     "sub": "Anciano tribal · Mutenroshi indígena",
+     "x": 290,
+     "y": -280,
+     "s": "ok",
+     "notion": "43883a899d67813eb154edcbbe52099e",
+     "desc": "Basado en el Maestro Mutenroshi pero con un aspecto tribal e indígena; mayor pero fuerte. Te recibe de chill. Arte pendiente (Gemini).",
+     "table": {
+      "head": [
+       "Cuándo",
+       "Qué dice o hace"
+      ],
+      "rows": [
+       [
+        "Al empezar",
+        "«¿Quién eres?» · «Mira en el agujero» · «Vuelve a verme cuando sepas algo»"
+       ],
+       [
+        "1.er nivel de arma",
+        "Abre el panel del Maestro de armas"
+       ],
+       [
+        "Después, en bucle",
+        "«No tengo nada más que enseñarte, siéntete como en casa, puedes mejorar este cuchitril...»"
+       ],
+       [
+        "100 bajas",
+        "Construye el taller"
+       ],
+       [
+        "Tras un tiempo",
+        "Pista del ritual del altar (cuándo, por decidir)"
+       ]
+      ]
+     }
+    },
+    {
+     "id": "hoguera",
+     "kind": "item",
+     "item": "hoguera",
+     "x": -330,
+     "y": -380
+    },
+    {
+     "id": "agujero",
+     "kind": "item",
+     "item": "agujero",
+     "x": -330,
+     "y": -275
+    },
+    {
+     "id": "hamaca",
+     "kind": "item",
+     "item": "hamaca",
+     "x": -330,
+     "y": -170
+    },
+    {
+     "id": "espada_madera",
+     "kind": "item",
+     "item": "espada_madera",
+     "x": -200,
+     "y": 170
+    },
+    {
+     "id": "arco_madera",
+     "kind": "item",
+     "item": "arco_madera",
+     "x": -200,
+     "y": 265
+    },
+    {
+     "id": "escudo",
+     "kind": "item",
+     "item": "escudo",
+     "x": -200,
+     "y": 360
+    },
+    {
+     "id": "bosque",
+     "kind": "paso",
+     "n": 2,
+     "title": "Salir al bosque",
+     "sub": "Matar bichos, subir el primer nivel",
+     "x": 330,
+     "y": 0,
+     "s": "ok",
+     "img": "img/bosque_montana.jpg",
+     "notion": "43883a899d67819082c3fb634bf56c87",
+     "desc": "Bosque mítico, simple y fácil: ríos, lagos, árboles y animalillos pacíficos. De día los bichos están acampados en zonas concretas; de noche el spawn es basto. Sueltan recursos, XP y poco más.",
+     "facts": [
+      [
+       "Rareza máxima",
+       "Ultra, solo en bajadas (≈ 5 %)"
+      ],
+      [
+       "% de cada rareza",
+       "Por decidir"
+      ],
+      [
+       "En el juego",
+       "Bichos de prueba (orcos y elfos) que sueltan armas estilo Diablo"
+      ]
+     ],
+     "game": true
+    },
+    {
+     "id": "leprosos",
+     "kind": "bicho",
+     "title": "Leprosos",
+     "sub": "Día",
+     "x": 250,
+     "y": 200,
+     "s": "ok",
+     "notion": "43883a899d67819082c3fb634bf56c87",
+     "desc": "Ecosistema de día.",
+     "facts": [
+      [
+       "Bichos",
+       "Humanos leprosos, goblins rateros, ratas"
+      ],
+      [
+       "Estilos",
+       "Por decidir"
+      ],
+      [
+       "Sueltan",
+       "Por decidir"
+      ]
+     ]
+    },
+    {
+     "id": "forajidos",
+     "kind": "bicho",
+     "title": "Forajidos",
+     "sub": "Día",
+     "x": 480,
+     "y": 200,
+     "s": "ok",
+     "notion": "43883a899d67819082c3fb634bf56c87",
+     "desc": "Ecosistema de día. De todo: druidas, arqueros, magos, con sus osos y lobos.",
+     "facts": [
+      [
+       "Bichos",
+       "Druidas, arqueros, magos, osos, lobos"
+      ],
+      [
+       "Sueltan",
+       "Pieles de oso y de lobo (provisional)"
+      ]
+     ]
+    },
+    {
+     "id": "esqueletos",
+     "kind": "bicho",
+     "title": "Esqueletos",
+     "sub": "Noche",
+     "x": 250,
+     "y": 330,
+     "s": "ok",
+     "notion": "43883a899d67819082c3fb634bf56c87",
+     "desc": "Ecosistema de noche.",
+     "facts": [
+      [
+       "Bichos",
+       "Esqueletos, goblins oscuros, ratas, ratas gigantes"
+      ],
+      [
+       "Sueltan",
+       "Por decidir"
+      ]
+     ]
+    },
+    {
+     "id": "nomuertos",
+     "kind": "bicho",
+     "title": "No muertos",
+     "sub": "Noche",
+     "x": 480,
+     "y": 330,
+     "s": "ok",
+     "notion": "43883a899d67819082c3fb634bf56c87",
+     "desc": "Ecosistema de noche.",
+     "facts": [
+      [
+       "Bichos",
+       "No muertos, escorpiones, lobos"
+      ],
+      [
+       "Sueltan",
+       "Pieles de lobo (provisional), resto por decidir"
+      ]
+     ]
+    },
+    {
+     "id": "piel_oso",
+     "kind": "item",
+     "item": "piel_oso",
+     "x": 700,
+     "y": 215
+    },
+    {
+     "id": "piel_lobo",
+     "kind": "item",
+     "item": "piel_lobo",
+     "x": 700,
+     "y": 330
+    },
+    {
+     "id": "maestro",
+     "kind": "paso",
+     "n": 3,
+     "title": "Maestro de armas",
+     "sub": "Primer nivel de familia",
+     "x": 660,
+     "y": -40,
+     "s": "ok",
+     "notion": "43883a899d67815d9d35fe53178f8a45",
+     "desc": "Al subir tu primer nivel de arma hablas con el Paisano y abre el panel del Maestro de armas: las líneas de cada familia, las casillas de combo, habilidades y pasivas. El árbol de Legado sigue aparte.",
+     "table": {
+      "head": [
+       "Pieza",
+       "Cómo va"
+      ],
+      "rows": [
+       [
+        "Casillas de combo",
+        "Empiezas con un clic izquierdo y uno derecho; al subir en la familia se abren más; hay habilidades que ocupan 2"
+       ],
+       [
+        "Clic derecho",
+        "Se elige igual, pero no es combo"
+       ],
+       [
+        "Sin combo recomendado",
+        "El jugador va poniendo y aprendiendo: los golpes de cada arma son piezas"
+       ],
+       [
+        "Retos",
+        "P. ej. 1000 bajas con dagas"
+       ],
+       [
+        "Pergaminos",
+        "Caen y dan habilidades"
+       ],
+       [
+        "Solo 2",
+        "Usar 2 cosas aunque tengas 6 casillas, y que se bufen"
+       ]
+      ]
+     },
+     "facts": [
+      [
+       "Nivel de familia al acabar la fase",
+       "Por decidir"
+      ],
+      [
+       "En el juego",
+       "Combos fijos, sin niveles ni casillas"
+      ]
+     ]
+    },
+    {
+     "id": "tala",
+     "kind": "actividad",
+     "title": "Tala",
+     "sub": "Sin nivel",
+     "x": 560,
+     "y": -260,
+     "s": "ok",
+     "notion": "43883a899d67819c806ef60d386ea2d8",
+     "desc": "No es profesión. Los árboles dan madera para lo básico; con los puños ya se puede. Al talar alguno aparece una bajada oculta.",
+     "facts": [
+      [
+       "Da",
+       "Madera"
+      ]
+     ]
+    },
+    {
+     "id": "madera",
+     "kind": "item",
+     "item": "madera",
+     "x": 560,
+     "y": -400
+    },
+    {
+     "id": "taller",
+     "kind": "paso",
+     "n": 4,
+     "title": "El taller",
+     "sub": "A las 100 bajas",
+     "x": 1000,
+     "y": 0,
+     "s": "ok",
+     "notion": "43883a899d6781b5ac2fe7785d6e4a41",
+     "desc": "Con 100 bajas el Paisano construye un mini taller en la base. Empieza el camino de crafteo, rollo Terraria.",
+     "facts": [
+      [
+       "Craftea",
+       "Armas cutres, muros, cosas de la base, horno, mejoras del cofre, flechas"
+      ],
+      [
+       "Herramientas",
+       "El pico y la caña se hacen aquí una vez y ya está (luego cambian de skin)"
+      ],
+      [
+       "Recetas",
+       "Por decidir (columna Receta de Objetos)"
+      ]
+     ]
+    },
+    {
+     "id": "flechas",
+     "kind": "item",
+     "item": "flechas",
+     "x": 890,
+     "y": -250
+    },
+    {
+     "id": "muros",
+     "kind": "item",
+     "item": "muros",
+     "x": 1060,
+     "y": -250
+    },
+    {
+     "id": "mejora_cofre",
+     "kind": "item",
+     "item": "mejora_cofre",
+     "x": 1060,
+     "y": -350
+    },
+    {
+     "id": "hacha_cutre",
+     "kind": "item",
+     "item": "hacha_cutre",
+     "x": 880,
+     "y": 170
+    },
+    {
+     "id": "machete",
+     "kind": "item",
+     "item": "machete",
+     "x": 880,
+     "y": 265
+    },
+    {
+     "id": "daga_simple",
+     "kind": "item",
+     "item": "daga_simple",
+     "x": 880,
+     "y": 360
+    },
+    {
+     "id": "cuchilla",
+     "kind": "item",
+     "item": "cuchilla",
+     "x": 880,
+     "y": 455
+    },
+    {
+     "id": "espadon_cutre",
+     "kind": "item",
+     "item": "espadon_cutre",
+     "x": 1120,
+     "y": 170
+    },
+    {
+     "id": "martillo_cutre",
+     "kind": "item",
+     "item": "martillo_cutre",
+     "x": 1120,
+     "y": 265
+    },
+    {
+     "id": "karambit",
+     "kind": "item",
+     "item": "karambit",
+     "x": 700,
+     "y": 445
+    },
+    {
+     "id": "set_oso",
+     "kind": "item",
+     "item": "set_oso",
+     "x": 1120,
+     "y": 380
+    },
+    {
+     "id": "set_lobo",
+     "kind": "item",
+     "item": "set_lobo",
+     "x": 1120,
+     "y": 475
+    },
+    {
+     "id": "bajadas",
+     "kind": "paso",
+     "n": 5,
+     "title": "Bajadas",
+     "sub": "Mazmorras instanciadas",
+     "x": 1340,
+     "y": 0,
+     "s": "ok",
+     "notion": "43883a899d67816e81e5e2b48fa263e3",
+     "desc": "Entradas en el suelo, empotradas u ocultas bajo un árbol. Instancias con pantalla de carga: muchísimos enemigos, elites, mejor loot, cofres. Bastante extensas.",
+     "facts": [
+      [
+       "Cuántas",
+       "Mínimo 2-3 de cada tipo en el bosque"
+      ],
+      [
+       "Tipos",
+       "Por decidir"
+      ],
+      [
+       "Rareza",
+       "Aquí pueden salir ultras (≈ 5 %)"
+      ],
+      [
+       "En el juego",
+       "El mapa tiene sitios de dungeon, vacíos"
+      ]
+     ]
+    },
+    {
+     "id": "mineria",
+     "kind": "actividad",
+     "title": "Minería",
+     "sub": "Profesión con nivel",
+     "x": 1340,
+     "y": 200,
+     "s": "ok",
+     "notion": "43883a899d67819c806ef60d386ea2d8",
+     "desc": "En el bosque se mina dentro de las bajadas una vez limpias. Se puede hacer AFK: abrir menús no corta nada.",
+     "facts": [
+      [
+       "Mena",
+       "≈ 1000 de vida; cada golpe quita 1 y puede dar recursos"
+      ],
+      [
+       "Nivel",
+       "Mejores drops y poder picar menas de otros biomas"
+      ],
+      [
+       "Respawn",
+       "Las menas rotas vuelven con el tiempo"
+      ],
+      [
+       "Pico",
+       "Siempre el mismo; cambia de skin"
+      ]
+     ]
+    },
+    {
+     "id": "piedra",
+     "kind": "item",
+     "item": "piedra",
+     "x": 1250,
+     "y": 345
+    },
+    {
+     "id": "oro",
+     "kind": "item",
+     "item": "oro",
+     "x": 1440,
+     "y": 345
+    },
+    {
+     "id": "plata",
+     "kind": "item",
+     "item": "plata",
+     "x": 1250,
+     "y": 440
+    },
+    {
+     "id": "aluminio",
+     "kind": "item",
+     "item": "aluminio",
+     "x": 1440,
+     "y": 440
+    },
+    {
+     "id": "forja",
+     "kind": "paso",
+     "n": 6,
+     "title": "Horno, yunque y gemas",
+     "sub": "Fundir y engastar",
+     "x": 1680,
+     "y": -40,
+     "s": "ok",
+     "notion": "43883a899d6781439a51dca8b9df2f0c",
+     "desc": "El horno funde lo que sale de las menas. Con el yunque se engastan gemas en las armas: mods, sinergias y kits, y el arma brilla más cuanto más rara es la gema.",
+     "facts": [
+      [
+       "Mods de ejemplo",
+       "Robo de vida · 5 % explotar al matar · 10 % rayo"
+      ],
+      [
+       "Kits",
+       "P. ej. 5 esmeraldas = efecto mejorado"
+      ],
+      [
+       "Rarezas",
+       "Como las de los bichos, empezando en cutre"
+      ],
+      [
+       "Ranuras por arma",
+       "Por decidir"
+      ]
+     ]
+    },
+    {
+     "id": "horno",
+     "kind": "item",
+     "item": "horno",
+     "x": 1600,
+     "y": -250
+    },
+    {
+     "id": "yunque",
+     "kind": "item",
+     "item": "yunque",
+     "x": 1780,
+     "y": -250
+    },
+    {
+     "id": "esmeralda",
+     "kind": "item",
+     "item": "esmeralda",
+     "x": 1700,
+     "y": 170
+    },
+    {
+     "id": "pesca",
+     "kind": "actividad",
+     "title": "Pesca",
+     "sub": "Profesión con nivel · chill",
+     "x": 1340,
+     "y": -280,
+     "s": "ok",
+     "notion": "43883a899d67819c806ef60d386ea2d8",
+     "desc": "Minijuego tranquilo con su propio nivel y mejoras. Da peces para cocina y alquimia, y algunos materiales de armadura. La caña es siempre la misma.",
+     "facts": [
+      [
+       "Peces del bosque",
+       "Por decidir"
+      ]
+     ]
+    },
+    {
+     "id": "altar",
+     "kind": "evento",
+     "n": 7,
+     "title": "Ritual del altar",
+     "sub": "166 bajas en oleadas",
+     "x": 2000,
+     "y": 0,
+     "s": "ok",
+     "notion": "43883a899d678142bb04d7123d7c6eee",
+     "desc": "Tras un tiempo, el Paisano suelta una pista. En algún borde del bioma sale al azar el campamento de una tribu indígena con un altar. Te pide bendecirlo: mata exactamente 166 bichos que llegan en oleadas y sale el Troll.",
+     "table": {
+      "head": [
+       "Regla",
+       "Cómo va"
+      ],
+      "rows": [
+       [
+        "Área",
+        "Solo cuentan las bajas cerca del altar; fuera un rato = se acaba"
+       ],
+       [
+        "Muerte",
+        "Si mueres, se acaba el evento o el boss"
+       ],
+       [
+        "Coop",
+        "Siguen siendo 166; sube la vida de los bichos por jugador"
+       ],
+       [
+        "Repetir",
+        "Se repite volviendo a hacer el ritual"
+       ],
+       [
+        "Versión +",
+        "166 bajas en menos de X → Troll + (X por decidir)"
+       ]
+      ]
+     }
+    },
+    {
+     "id": "troll",
+     "kind": "boss",
+     "n": 8,
+     "title": "Troll de sangre",
+     "sub": "Boss 1 · gigante con grillete",
+     "x": 2340,
+     "y": 0,
+     "s": "ok",
+     "notion": "43883a899d678142bb04d7123d7c6eee",
+     "desc": "Troll de sangre gigante con un grillete en un pie, traído del infierno por las tribus. Mucha vida, pega muchísimo, lentísimo salvo en la última fase. Avisos de ataque con juice, diseñados juntos.",
+     "phases": [
+      [
+       "100–50 %",
+       "Embiste girando el grillete en círculos; al acabar, puñetazo rápido al suelo hacia ti (área)"
+      ],
+      [
+       "50–25 %",
+       "Enfurecido. Al pararse para embestir derrama sangre: te chupa vida y se la da, y te ralentiza. Se seca con el tiempo; sin tope de cura"
+      ],
+      [
+       "25–0 %",
+       "Todo un 150 % más rápido; en vez de un puñetazo, 3 seguidos en arco, con más área y distancia"
+      ]
+     ],
+     "table": {
+      "head": [
+       "Loot (global salvo el núcleo)",
+       "Normal",
+       "Troll +"
+      ],
+      "rows": [
+       [
+        "1 · Espadón o arco del Troll",
+        "50 / 50",
+        "50 / 50"
+       ],
+       [
+        "2 · Núcleo de sangre (gema)",
+        "1 por jugador",
+        "1 por jugador"
+       ],
+       [
+        "3 · Cabeza del Troll (trofeo)",
+        "100 %",
+        "100 %"
+       ],
+       [
+        "4 · Únicos (siempre cae uno): el otro arma",
+        "50 %",
+        "40 %*"
+       ],
+       [
+        "    Lucero",
+        "30 %",
+        "30 %*"
+       ],
+       [
+        "    Collar de huesos",
+        "18 %",
+        "25 %*"
+       ],
+       [
+        "    Hombrera de la cabeza muerta",
+        "2 %",
+        "5 %*"
+       ]
+      ]
+     },
+     "facts": [
+      [
+       "Siempre caen 4 cosas",
+       "Arma, núcleo, cabeza y un único"
+      ],
+      [
+       "* = provisional",
+       "El Troll + solo sube collar y hombrera"
+      ],
+      [
+       "Vida y daño",
+       "Por decidir al implementarlo"
+      ]
+     ]
+    },
+    {
+     "id": "cabeza_troll",
+     "kind": "item",
+     "item": "cabeza_troll",
+     "x": 2150,
+     "y": 190
+    },
+    {
+     "id": "nucleo",
+     "kind": "item",
+     "item": "nucleo",
+     "x": 2150,
+     "y": 285
+    },
+    {
+     "id": "espadon_troll",
+     "kind": "item",
+     "item": "espadon_troll",
+     "x": 2390,
+     "y": 190
+    },
+    {
+     "id": "arco_pesado",
+     "kind": "item",
+     "item": "arco_pesado",
+     "x": 2390,
+     "y": 285
+    },
+    {
+     "id": "lucero",
+     "kind": "item",
+     "item": "lucero",
+     "x": 2630,
+     "y": 190
+    },
+    {
+     "id": "collar",
+     "kind": "item",
+     "item": "collar",
+     "x": 2630,
+     "y": 285
+    },
+    {
+     "id": "hombrera",
+     "kind": "item",
+     "item": "hombrera",
+     "x": 2630,
+     "y": 380
+    },
+    {
+     "id": "minis",
+     "kind": "boss",
+     "title": "2 minibosses",
+     "sub": "Por diseñar",
+     "x": 2700,
+     "y": -240,
+     "s": "todo",
+     "notion": "43883a899d6781d5a9e4dd2759c30e77",
+     "desc": "El bosque tiene 2 minibosses. Ni cómo se encuentran, ni cómo pelean, ni qué sueltan está decidido.",
+     "facts": [
+      [
+       "Estado",
+       "Por diseñar"
+      ]
+     ]
+    },
+    {
+     "id": "boss2",
+     "kind": "boss",
+     "n": 9,
+     "title": "Boss 2",
+     "sub": "Final del bosque · por diseñar",
+     "x": 2880,
+     "y": 0,
+     "s": "todo",
+     "notion": "43883a899d6781d5a9e4dd2759c30e77",
+     "desc": "El segundo boss del bosque. Por diseñar.",
+     "facts": [
+      [
+       "Estado",
+       "Por diseñar"
+      ]
+     ]
+    },
+    {
+     "id": "fin",
+     "kind": "paso",
+     "n": 10,
+     "title": "Fin de la fase",
+     "sub": "¿Qué abre la Fase 2?",
+     "x": 3200,
+     "y": 0,
+     "s": "todo",
+     "notion": "43883a899d6781d5a9e4dd2759c30e77",
+     "desc": "Qué marca que has limpiado el bosque y qué abre el siguiente bioma: por diseñar.",
+     "facts": [
+      [
+       "Estado",
+       "Por diseñar"
+      ]
+     ]
+    },
+    {
+     "id": "pico",
+     "kind": "item",
+     "item": "pico",
+     "x": 1185,
+     "y": -105
+    },
+    {
+     "id": "cana",
+     "kind": "item",
+     "item": "cana",
+     "x": 1185,
+     "y": -195
+    }
+   ],
+   "edges": [
+    {
+     "from": "despertar",
+     "to": "bosque",
+     "k": "main"
+    },
+    {
+     "from": "bosque",
+     "to": "maestro",
+     "k": "main",
+     "label": "1.er nivel"
+    },
+    {
+     "from": "maestro",
+     "to": "taller",
+     "k": "main",
+     "label": "100 bajas"
+    },
+    {
+     "from": "taller",
+     "to": "bajadas",
+     "k": "main"
+    },
+    {
+     "from": "bajadas",
+     "to": "forja",
+     "k": "main",
+     "label": "menas"
+    },
+    {
+     "from": "forja",
+     "to": "altar",
+     "k": "main"
+    },
+    {
+     "from": "altar",
+     "to": "troll",
+     "k": "main",
+     "label": "166"
+    },
+    {
+     "from": "troll",
+     "to": "boss2",
+     "k": "main"
+    },
+    {
+     "from": "boss2",
+     "to": "fin",
+     "k": "main"
+    },
+    {
+     "from": "despertar",
+     "to": "base",
+     "k": "side"
+    },
+    {
+     "from": "base",
+     "to": "hoguera",
+     "k": "side"
+    },
+    {
+     "from": "base",
+     "to": "agujero",
+     "k": "side"
+    },
+    {
+     "from": "base",
+     "to": "hamaca",
+     "k": "side"
+    },
+    {
+     "from": "base",
+     "to": "paisano",
+     "k": "side"
+    },
+    {
+     "from": "agujero",
+     "to": "espada_madera",
+     "k": "loot"
+    },
+    {
+     "from": "agujero",
+     "to": "arco_madera",
+     "k": "loot"
+    },
+    {
+     "from": "paisano",
+     "to": "maestro",
+     "k": "side",
+     "label": "abre el panel"
+    },
+    {
+     "from": "paisano",
+     "to": "taller",
+     "k": "side",
+     "label": "lo construye"
+    },
+    {
+     "from": "paisano",
+     "to": "altar",
+     "k": "side",
+     "label": "pista"
+    },
+    {
+     "from": "bosque",
+     "to": "leprosos",
+     "k": "side"
+    },
+    {
+     "from": "bosque",
+     "to": "forajidos",
+     "k": "side"
+    },
+    {
+     "from": "bosque",
+     "to": "esqueletos",
+     "k": "side"
+    },
+    {
+     "from": "bosque",
+     "to": "nomuertos",
+     "k": "side"
+    },
+    {
+     "from": "forajidos",
+     "to": "piel_oso",
+     "k": "loot"
+    },
+    {
+     "from": "forajidos",
+     "to": "piel_lobo",
+     "k": "loot"
+    },
+    {
+     "from": "nomuertos",
+     "to": "piel_lobo",
+     "k": "loot"
+    },
+    {
+     "from": "leprosos",
+     "to": "karambit",
+     "k": "loot",
+     "label": "?"
+    },
+    {
+     "from": "bosque",
+     "to": "tala",
+     "k": "side"
+    },
+    {
+     "from": "tala",
+     "to": "madera",
+     "k": "loot"
+    },
+    {
+     "from": "taller",
+     "to": "flechas",
+     "k": "craft"
+    },
+    {
+     "from": "taller",
+     "to": "muros",
+     "k": "craft"
+    },
+    {
+     "from": "taller",
+     "to": "mejora_cofre",
+     "k": "craft"
+    },
+    {
+     "from": "taller",
+     "to": "hacha_cutre",
+     "k": "craft"
+    },
+    {
+     "from": "taller",
+     "to": "machete",
+     "k": "craft"
+    },
+    {
+     "from": "taller",
+     "to": "daga_simple",
+     "k": "craft"
+    },
+    {
+     "from": "taller",
+     "to": "cuchilla",
+     "k": "craft"
+    },
+    {
+     "from": "taller",
+     "to": "espadon_cutre",
+     "k": "craft"
+    },
+    {
+     "from": "taller",
+     "to": "martillo_cutre",
+     "k": "craft"
+    },
+    {
+     "from": "taller",
+     "to": "set_oso",
+     "k": "craft"
+    },
+    {
+     "from": "taller",
+     "to": "set_lobo",
+     "k": "craft"
+    },
+    {
+     "from": "taller",
+     "to": "horno",
+     "k": "craft"
+    },
+    {
+     "from": "piel_oso",
+     "to": "set_oso",
+     "k": "need"
+    },
+    {
+     "from": "piel_lobo",
+     "to": "set_lobo",
+     "k": "need"
+    },
+    {
+     "from": "bajadas",
+     "to": "mineria",
+     "k": "side",
+     "label": "limpias"
+    },
+    {
+     "from": "mineria",
+     "to": "piedra",
+     "k": "loot"
+    },
+    {
+     "from": "mineria",
+     "to": "oro",
+     "k": "loot"
+    },
+    {
+     "from": "mineria",
+     "to": "plata",
+     "k": "loot"
+    },
+    {
+     "from": "mineria",
+     "to": "aluminio",
+     "k": "loot"
+    },
+    {
+     "from": "forja",
+     "to": "horno",
+     "k": "side"
+    },
+    {
+     "from": "forja",
+     "to": "yunque",
+     "k": "side"
+    },
+    {
+     "from": "yunque",
+     "to": "esmeralda",
+     "k": "side",
+     "label": "engasta"
+    },
+    {
+     "from": "base",
+     "to": "pesca",
+     "k": "side"
+    },
+    {
+     "from": "troll",
+     "to": "cabeza_troll",
+     "k": "loot"
+    },
+    {
+     "from": "troll",
+     "to": "nucleo",
+     "k": "loot"
+    },
+    {
+     "from": "troll",
+     "to": "espadon_troll",
+     "k": "loot"
+    },
+    {
+     "from": "troll",
+     "to": "arco_pesado",
+     "k": "loot"
+    },
+    {
+     "from": "troll",
+     "to": "lucero",
+     "k": "loot"
+    },
+    {
+     "from": "troll",
+     "to": "collar",
+     "k": "loot"
+    },
+    {
+     "from": "troll",
+     "to": "hombrera",
+     "k": "loot"
+    },
+    {
+     "from": "troll",
+     "to": "minis",
+     "k": "side"
+    },
+    {
+     "from": "agujero",
+     "to": "escudo",
+     "k": "loot",
+     "label": "en el juego"
+    },
+    {
+     "from": "taller",
+     "to": "pico",
+     "k": "craft"
+    },
+    {
+     "from": "taller",
+     "to": "cana",
+     "k": "craft"
+    },
+    {
+     "from": "pico",
+     "to": "mineria",
+     "k": "need",
+     "label": "para minar"
+    },
+    {
+     "from": "cana",
+     "to": "pesca",
+     "k": "need",
+     "label": "para pescar"
+    }
+   ]
+  }
+ },
+ "questions": [
+  {
+   "g": "Contradicciones",
+   "t": "Artista marcial «pierde progreso si usas otras armas»: ¿sigue con niveles por familia? (El arte marcial se diseñará aparte.)",
+   "where": "Familias de armas"
+  },
+  {
+   "g": "Contradicciones",
+   "t": "GDD: los bichos escalan por progreso del mundo. Notas viejas: por tu nivel. ¿Cuál?",
+   "where": "Legado"
+  },
+  {
+   "g": "Contradicciones",
+   "t": "Notas viejas: cocina y alquimia son profesiones. Lo nuevo solo nombra minería y pesca. ¿Tienen nivel?",
+   "where": "Profesiones"
+  },
+  {
+   "g": "Contradicciones",
+   "t": "Diseño: espada + arco en el agujero. Juego: espada + escudo y una bolsa de pruebas.",
+   "where": "Despertar"
+  },
+  {
+   "g": "Preguntas",
+   "t": "Una sola escala de rareza de objetos: cutre, común, raro, épico, legendario, mítico.",
+   "where": "Loot y rarezas"
+  },
+  {
+   "g": "Preguntas",
+   "t": "% de spawn de cada rareza de bicho en el bosque.",
+   "where": "El Bosque"
+  },
+  {
+   "g": "Preguntas",
+   "t": "Tiempo X para el Troll +.",
+   "where": "Troll de sangre"
+  },
+  {
+   "g": "Preguntas",
+   "t": "¿Cuándo da el Paisano la pista del altar?",
+   "where": "Despertar"
+  },
+  {
+   "g": "Preguntas",
+   "t": "Piezas de los sets de oso y lobo, y en qué mesa.",
+   "where": "El taller"
+  },
+  {
+   "g": "Preguntas",
+   "t": "¿Quién hace el yunque y con qué?",
+   "where": "Horno, yunque y gemas"
+  },
+  {
+   "g": "Preguntas",
+   "t": "Tipos de bajada y si tienen jefe.",
+   "where": "Bajadas"
+  },
+  {
+   "g": "Preguntas",
+   "t": "Menas del bosque y qué sueltan.",
+   "where": "Bajadas"
+  },
+  {
+   "g": "Preguntas",
+   "t": "Nivel de familia y casillas al acabar la Fase 1.",
+   "where": "Maestro de armas"
+  },
+  {
+   "g": "Preguntas",
+   "t": "Minibosses, boss 2 y qué cierra la fase.",
+   "where": "Minibosses"
+  },
+  {
+   "g": "Preguntas",
+   "t": "GDD: el primer boss suelta una piedra para volver a la base. ¿Sigue? He entendido que la «gema piedra» del Troll es el núcleo de sangre; si era esta piedra, dímelo.",
+   "where": "Troll de sangre"
+  },
+  {
+   "g": "Preguntas",
+   "t": "Muerte: sueltas los materiales en un saco. ¿Sigue?",
+   "where": "Loot y rarezas"
+  },
+  {
+   "g": "Preguntas",
+   "t": "Troll +: puse de prueba 40 / 30 / 25 / 5 % (otra arma / lucero / collar / hombrera). ¿Valen?",
+   "where": "Troll"
+  }
+ ]
 }

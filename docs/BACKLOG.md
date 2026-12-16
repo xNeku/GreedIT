@@ -265,7 +265,11 @@ Notion «❓ Preguntas y contradicciones».
 
 ## Sistemas de build (diseño pendiente)
 
-- [ ] Maestría por familia de arma (Ligeras, Pesadas, Lanzables, Rango, Marcial) con casillas de combo (ver Notion)
+- [ ] Maestría por familia de arma (Ligeras, Pesadas, Lanzables, Rango, Marcial) con casillas de combo (ver Notion): se
+  empieza con un clic izquierdo y uno derecho, sin combos recomendados; los golpes de cada arma son piezas que se colocan
+- [ ] Pico y caña: se hacen una vez en el taller; luego cambian de skin con el nivel de la profesión
+- [ ] Loot del Troll: espadón o arco (50/50), núcleo de sangre (gema, uno por jugador), cabeza (trofeo) y un único
+  (el otro arma 50 %, lucero 30 %, collar 18 %, hombrera 2 %)
 - [x] Árbol de Legado (T): 4 columnas (Fuerza, Agilidad, Vida, Magia), rangos, requisitos por fila y por talento,
   talento clave abajo; suma estadísticas al jugador (`src/progression/`)
 - [ ] Talentos de verdad (los de ahora son de ejemplo; el diseño es del dueño). Quitar desaprender gratis (clic derecho)
@@ -273,7 +277,7 @@ Notion «❓ Preguntas y contradicciones».
 - [ ] Peso de armas vs fuerza (penalización suave)
 - [ ] Dual wield
 - [ ] Agarre a dos manos para armas pesadas (ahora todas van a una mano; la mano libre flota)
-- [ ] Gemas en el yunque (mods, kits, brillo por rareza); ¿los materiales también dan afijos? (pregunta abierta)
+- [ ] Gemas en el yunque (mods, kits, brillo por rareza). Lo crafteado tiene stats base y solo se mejora con gemas
 - [ ] Brebajes: ingredientes con propiedades por bioma
 
 ## Arte
@@ -317,7 +321,7 @@ Notion «❓ Preguntas y contradicciones».
   martillo (ataques nuevos), cuchilla de carnicero, arco de madera y rifle de caza; las tres dagas en versión sola y doble.
   Quitadas las armas viejas de KayKit y las de prueba por código; quitadas sin sustituto: vara (bō), ballesta (arco corto),
   pistola láser, lanzallamas y espadas del berserk (sus ataques, en el commit e3784b9)
-  - [ ] Modelos que faltan para volver a meter: vara (ahora bastón, familia Marcial), ballesta/arco corto, pistola láser, espadas del berserk (el lanzallamas se ha eliminado del diseño)
+  - [ ] Modelos que faltan para volver a meter: vara = bastón (familia Marcial, con sus posturas como antes), ballesta/arco corto, pistola láser, espadas del berserk (el lanzallamas se ha eliminado del diseño)
     (dos espadas), escudo propio (sigue el de KayKit) y flechas propias
   - [ ] Iconos propios para las versiones dobles de las dagas (ahora usan el de la sola)
   - [ ] Martillo: probar y ajustar sus ataques (barrido, martillazo, giro, terremoto, salto aplastante, molino)

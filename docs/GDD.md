@@ -176,8 +176,8 @@ builds iguales.
 ## 5. Profesiones, forja y brebajes
 
 - Minería, pesca, alquimia y cocina.
-- **Forja**: los materiales que usas deciden los **modificadores (afijos)** del arma o armadura.
-  El crafteo ES el sistema de afijos.
+- **Forja** (cambiado en Notion): lo crafteado sale con sus stats base y se mejora **con gemas** en el yunque.
+  Los materiales no dan afijos.
 - **Brebajes**: cada ingrediente tiene propiedades según su bioma (ardiente, vital, volátil, helado...).
   Combinarlas da efectos. Cocina = buffs largos, alquimia = buffs cortos y fuertes.
 
