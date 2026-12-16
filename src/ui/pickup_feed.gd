@@ -8,10 +8,17 @@ extends VBoxContainer
 
 
 func add(item: ItemData, rarity: RarityData) -> void:
+	# los materiales (común, apilables) sin la rareza detrás
+	var tail := " · " + rarity.display_name if rarity and item is EquipmentData else ""
+	add_text("+ %s%s" % [item.display_name, tail], rarity.color if rarity and item is EquipmentData else Color.TRANSPARENT)
+
+
+## Una línea cualquiera (subidas de maestría, avisos). `color` transparente = el del tema.
+func add_text(text: String, color := Color.TRANSPARENT) -> void:
 	var entry := entry_scene.instantiate() as Label
-	entry.text = "+ %s · %s" % [item.display_name, rarity.display_name if rarity else ""]
-	if rarity:
-		entry.add_theme_color_override(&"font_color", rarity.color)
+	entry.text = text
+	if color.a > 0.0:
+		entry.add_theme_color_override(&"font_color", color)
 	add_child(entry)
 	while get_child_count() > max_entries:
 		var oldest := get_child(0)

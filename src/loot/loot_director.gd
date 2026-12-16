@@ -12,8 +12,10 @@ extends Node
 @export var drop_scene: PackedScene
 ## Rarezas de peor a mejor (cada una con su peso y su espectáculo).
 @export var rarities: Array[RarityData] = []
-## Tabla de los bichos que no traen la suya.
+## Tabla de los bichos que no traen la suya (estilo Terraria: materiales, y equipo muy de vez en cuando).
 @export var default_table: LootTable
+## Tabla de la tecla de prueba L (las armas de prueba, una de cada rareza).
+@export var test_table: LootTable
 ## Suerte: por cada nivel del bicho por encima de 1, las rarezas buenas salen un tanto así más (0.15 = un 15 %
 ## más por nivel y escalón de rareza).
 @export var luck_per_level := 0.15
@@ -30,11 +32,12 @@ var _counter := 0
 func _ready() -> void:
 	spawner.spawn_function = _spawn_drop
 	Events.mob_died.connect(_on_mob_died)
+	Events.tree_felled.connect(_on_tree_felled)
 
 
 ## Tecla de prueba (L, solo el host): tira un objeto de cada rareza junto a ti.
 func _unhandled_input(event: InputEvent) -> void:
-	if event.is_action_pressed("debug_loot") and multiplayer.is_server() and default_table:
+	if event.is_action_pressed("debug_loot") and multiplayer.is_server() and test_table:
 		var me := get_tree().get_first_node_in_group(&"players") as Player3D
 		for node in get_tree().get_nodes_in_group(&"players"):
 			if (node as Player3D).is_local():
@@ -43,7 +46,7 @@ func _unhandled_input(event: InputEvent) -> void:
 			return
 		var forward := Vector3(sin(me.yaw), 0, cos(me.yaw))
 		for i in rarities.size():
-			drop(default_table.roll_item(), i, me.global_position + forward * 3.0)
+			drop(test_table.roll_item(), i, me.global_position + forward * 3.0)
 
 
 func _on_mob_died(mob: Node) -> void:
@@ -51,13 +54,37 @@ func _on_mob_died(mob: Node) -> void:
 	if not multiplayer.is_server() or dead == null:
 		return
 	_give_xp(dead)
+	_credit_kill(dead)
 	var table := dead.data.loot if dead.data.loot else default_table
 	if table == null or randf() > table.drop_chance:
 		return
 	for i in randi_range(table.min_drops, table.max_drops):
 		var item := table.roll_item()
 		if item:
-			drop(item, roll_rarity(dead.level), dead.global_position)
+			drop(item, _rarity_for(item, dead.level), dead.global_position)
+
+
+## Los materiales salen siempre comunes (la rareza es del equipo).
+func _rarity_for(item: ItemData, level: int) -> int:
+	return roll_rarity(level) if item is EquipmentData else 0
+
+
+## La baja es de quien dio el último golpe: se la cuenta su jugador (bajas y maestría de su arma).
+func _credit_kill(dead: Mob3D) -> void:
+	if dead.killer_peer <= 0:
+		return
+	for node in get_tree().get_nodes_in_group(&"players"):
+		var player := node as Player3D
+		if player and player.get_multiplayer_authority() == dead.killer_peer:
+			player.credit_kill.rpc_id(dead.killer_peer, StringName(dead.data.resource_path if dead.data else ""))
+
+
+## Al caer un árbol (solo el host) suelta su madera.
+func _on_tree_felled(at: Vector3, tree: TreeData) -> void:
+	if not multiplayer.is_server() or tree.wood == null:
+		return
+	for i in randi_range(tree.wood_min, tree.wood_max):
+		drop(tree.wood, 0, at + Vector3(0, 0.6, 0))
 
 
 ## Tira un objeto al suelo desde `origin` (solo el host). Devuelve el nombre del objeto en el suelo.

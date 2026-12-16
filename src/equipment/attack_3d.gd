@@ -33,6 +33,14 @@ enum ZoneAt {
 	FRONT, ## delante de ti
 }
 
+## Nombre en el panel del Maestro de armas (vacío = «Golpe N»).
+@export var display_name := ""
+@export_group("Maestría")
+## Nivel de familia que lo desbloquea como pieza de combo (-1 = su posición en el combo: el 1.º a nivel 0...).
+@export var unlock_level := -1
+## Casillas que ocupa en el combo.
+@export_range(1, 3) var slot_cost := 1
+
 @export_group("Animación")
 ## Animación del modelo. Vacía = sigue la que esté (golpes al aterrizar).
 @export var clip := ""

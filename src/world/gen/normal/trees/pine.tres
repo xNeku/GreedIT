@@ -1,6 +1,7 @@
 [gd_resource type="Resource" script_class="TreeData" format=3]
 
 [ext_resource type="Script" path="res://src/world/gen/tree_data.gd" id="1_tree"]
+[ext_resource type="Resource" path="res://src/equipment/items/materials/madera.tres" id="2_wood"]
 
 [resource]
 script = ExtResource("1_tree")
@@ -11,3 +12,4 @@ foliage_ramp = PackedColorArray(0.0627, 0.1255, 0.102, 1, 0.0941, 0.1882, 0.1412
 snow = false
 block_radius = 0.25
 weight = 1.4
+wood = ExtResource("2_wood")

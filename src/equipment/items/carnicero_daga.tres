@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" path="res://src/equipment/weapons/carnicero_daga.tscn" id="5_jxp88"]
 [ext_resource type="Script" path="res://src/equipment/weapon_3d_data.gd" id="6_mu2s3"]
 [ext_resource type="Script" path="res://src/equipment/combo_sequence.gd" id="7_cm1tj"]
+[ext_resource type="Resource" path="res://src/progression/families/ligeras.tres" id="fam_ligeras"]
 
 [sub_resource type="Resource" id="Resource_7j233"]
 script = ExtResource("1_0c3n2")
@@ -118,6 +119,7 @@ fx_attached = true
 
 [resource]
 script = ExtResource("6_mu2s3")
+family = ExtResource("fam_ligeras")
 trail_color = Color(0.9, 0.55, 0.45, 0.9)
 moves_hint = "Clic: estocada, diagonales, subida con mortal atrás y carrera fantasma · Mantén tras el 1º: ráfaga · Der: daga que marca · Der sobre el marcado: tras él y puñalada (crítico)"
 base_damage = 10.0

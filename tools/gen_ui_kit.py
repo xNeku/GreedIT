@@ -39,6 +39,8 @@ RAMPS = {
     "fuego": [hexc(c) for c in ("#3a0c05", "#7a1d08", "#c2410e", "#f2861f", "#ffd36b")],
     "rayo": [hexc(c) for c in ("#10213f", "#1f4c86", "#3d8fd0", "#8fd0f5", "#f2fbff")],
     "oro": [hexc(c) for c in ("#2a1f10", "#5a4119", "#8e6a2c", "#c49a48", "#f0d58c")],
+    "oso": [hexc(c) for c in ("#1c120c", "#352218", "#553624", "#7a5236", "#a3774f")],
+    "lobo": [hexc(c) for c in ("#18191b", "#2f3134", "#4f5256", "#7c7f82", "#b3b4b2")],
 }
 
 BAYER = np.array([[0, 8, 2, 10], [12, 4, 14, 6], [3, 11, 1, 9], [15, 7, 13, 5]], float) / 16.0 + 1.0 / 32.0
@@ -1001,6 +1003,37 @@ MASKS = {
 .##...........
 ##............
 ..............""",
+    # materiales (de prueba, hasta que haya iconos de verdad)
+    "log": """
+..............
+..............
+........####..
+......##....#.
+....##..##..#.
+..##...#..#.#.
+.#....#.##.##.
+.#....#.#..#..
+.#.....#..##..
+..#.....###...
+...######.....
+..............
+..............
+..............""",
+    "hide": """
+..##......##..
+.####....####.
+..##########..
+...########...
+..##########..
+.############.
+.############.
+..##########..
+...########...
+...########...
+..###.##.###..
+..##..##..##..
+.##........##.
+..............""",
 }
 
 
@@ -1086,6 +1119,9 @@ def main():
     icon("orb", RAMPS["rayo"], 3, "lightning_ball", os.path.join(OUT, "..", "icons"))
     icon("bolt", RAMPS["rayo"], 3, "lightning_bolt", os.path.join(OUT, "..", "icons"))
     icon("crystal", RAMPS["oro"], 1, "legacy_point")
+    icon("log", RAMPS["madera"], 3, "madera", os.path.join(OUT, "..", "icons"))
+    icon("hide", RAMPS["oso"], 3, "piel_oso", os.path.join(OUT, "..", "icons"))
+    icon("hide", RAMPS["lobo"], 3, "piel_lobo", os.path.join(OUT, "..", "icons"))
     print("kit generado en", os.path.abspath(OUT))
 
 

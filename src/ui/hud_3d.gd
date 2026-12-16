@@ -10,6 +10,7 @@ extends CanvasLayer
 @export var pixel_view: PixelView
 @export var character_panel: CharacterPanel
 @export var talent_panel: TalentPanel
+@export var mastery_panel: MasteryPanel
 ## Segundos que se ve el nombre del hechizo al cambiarlo con la rueda.
 @export var spell_name_time := 1.4
 
@@ -52,6 +53,9 @@ func set_player(new_player: Player3D) -> void:
 	player.spell_changed.connect(_set_spell.bind(true))
 	player.xp_changed.connect(xp_bar.set_xp)
 	player.item_received.connect(%PickupFeed.add)
+	player.mastery.level_up.connect(func(family: FamilyData, lv: int) -> void:
+		%PickupFeed.add_text("%s: nivel %d de maestría · %d casillas" % [family.display_name, lv, family.slots_at(lv)],
+			Color("e8c25a")))
 	xp_bar.set_xp(player.level, player.xp, player.xp_to_next())
 	health_orb.set_value(player.health, player.max_health)
 	mana_orb.set_value(player.mana, player.max_mana)
@@ -64,15 +68,17 @@ func set_player(new_player: Player3D) -> void:
 		character_panel.set_player(player)
 	if talent_panel:
 		talent_panel.set_player(player)
+	if mastery_panel:
+		mastery_panel.set_player(player)
 
 
-## Abre o cierra los paneles (C, T) y los cierra con Esc antes que el menú de opciones.
+## Abre o cierra los paneles (C, T, K) y los cierra con Esc antes que el menú de opciones.
 func _input(event: InputEvent) -> void:
 	if player == null:
 		return
 	if event.is_action_pressed("leave_game"):
 		var closed := false
-		for panel: Control in [character_panel, talent_panel]:
+		for panel: Control in [character_panel, talent_panel, mastery_panel]:
 			if panel and panel.visible:
 				panel.hide()
 				closed = true
@@ -83,6 +89,9 @@ func _input(event: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 	elif event.is_action_pressed("toggle_talents") and talent_panel:
 		talent_panel.visible = not talent_panel.visible
+		get_viewport().set_input_as_handled()
+	elif event.is_action_pressed("toggle_mastery") and mastery_panel:
+		mastery_panel.visible = not mastery_panel.visible
 		get_viewport().set_input_as_handled()
 
 

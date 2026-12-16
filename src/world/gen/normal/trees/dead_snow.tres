@@ -1,6 +1,7 @@
 [gd_resource type="Resource" script_class="TreeData" format=3]
 
 [ext_resource type="Script" path="res://src/world/gen/tree_data.gd" id="1_tree"]
+[ext_resource type="Resource" path="res://src/equipment/items/materials/madera.tres" id="2_wood"]
 
 [resource]
 script = ExtResource("1_tree")
@@ -12,3 +13,7 @@ snow = true
 snow_color = Color(0.9490, 0.9647, 0.9843, 1)
 block_radius = 0.2
 weight = 0.6
+wood = ExtResource("2_wood")
+wood_min = 1
+wood_max = 2
+chop_hits = 3

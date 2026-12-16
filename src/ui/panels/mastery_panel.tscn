@@ -1,0 +1,101 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/ui/panels/mastery_panel.gd" id="1_panel"]
+[ext_resource type="PackedScene" path="res://src/ui/panels/mastery_piece.tscn" id="2_piece"]
+[ext_resource type="PackedScene" path="res://src/ui/panels/close_button.tscn" id="3_close"]
+
+[node name="MasteryPanel" type="Control"]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_panel")
+piece_scene = ExtResource("2_piece")
+
+[node name="Window" type="PanelContainer" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -180.0
+offset_top = -140.0
+offset_right = 180.0
+offset_bottom = 110.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBox" type="VBoxContainer" parent="Window"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="Header" type="HBoxContainer" parent="Window/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="Title" type="Label" parent="Window/VBox/Header"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"TitleLabel"
+text = "Maestro de armas"
+
+[node name="Close" parent="Window/VBox/Header" node_paths=PackedStringArray("target") instance=ExtResource("3_close")]
+layout_mode = 2
+target = NodePath("../../../..")
+
+[node name="Sep" type="HSeparator" parent="Window/VBox"]
+layout_mode = 2
+
+[node name="Family" type="Label" parent="Window/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Ligeras · Espada de madera"
+
+[node name="Level" type="Label" parent="Window/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"MutedLabel"
+text = "Nivel 0 · 0 / 40"
+
+[node name="Xp" type="ProgressBar" parent="Window/VBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 6)
+layout_mode = 2
+max_value = 1.0
+step = 0.001
+show_percentage = false
+
+[node name="SlotsLabel" type="Label" parent="Window/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"TitleLabel"
+text = "Casillas de combo"
+
+[node name="Slots" type="HFlowContainer" parent="Window/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="PiecesLabel" type="Label" parent="Window/VBox"]
+layout_mode = 2
+theme_type_variation = &"TitleLabel"
+text = "Piezas"
+
+[node name="Pieces" type="HFlowContainer" parent="Window/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="Extras" type="Label" parent="Window/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"MutedLabel"
+
+[node name="Footer" type="Label" parent="Window/VBox"]
+layout_mode = 2
+theme_type_variation = &"MutedLabel"
+text = "Sube la familia usando sus armas (golpes y bajas) · Clic en pieza: añadir · Clic en casilla: quitar"
+autowrap_mode = 3

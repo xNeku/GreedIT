@@ -15,3 +15,7 @@ signal hitstop_requested(duration: float)
 signal local_player_ready(player: Player3D)
 ## Un bicho ha muerto (solo en el host, que es quien lo simula): botín y experiencia.
 signal mob_died(mob: Node)
+
+## Ha caído un árbol talado (solo en el host): el botín suelta su madera.
+@warning_ignore("unused_signal")
+signal tree_felled(at: Vector3, tree: TreeData)

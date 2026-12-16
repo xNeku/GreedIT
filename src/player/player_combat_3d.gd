@@ -198,7 +198,7 @@ func _update_moves() -> void:
 func set_stance(index: int) -> void:
 	if weapon == null or weapon.stances.is_empty() or index < 0 or index >= weapon.stances.size():
 		return
-	if index == stance or _stance_cooldown > 0.0:
+	if index == stance or _stance_cooldown > 0.0 or not _allows(&"stances"):
 		return
 	_stance_cooldown = weapon.stance_cooldown
 	var mid_combo := _combo_timer > 0.0 or attack != null
@@ -282,7 +282,8 @@ func secondary_down() -> void:
 		player.stamina_denied.emit()
 		return
 	# contraataque: clic derecho justo después de un clic izquierdo
-	if moves.alt_counter and (_is_combo_attack() or _since_primary < moves.combo_window):
+	var extras := _allows(&"alt_extra")
+	if extras and moves.alt_counter and (_is_combo_attack() or _since_primary < moves.combo_window):
 		cancel()
 		_since_primary = 99.0
 		start(moves.alt_counter, _k("counter"))
@@ -291,17 +292,17 @@ func secondary_down() -> void:
 		if not is_attacking():
 			_start_guard(moves)
 		return
-	if not player.is_on_floor() and moves.alt_air:
+	if extras and not player.is_on_floor() and moves.alt_air:
 		if not is_attacking() or attack == moves.alt_air:
 			if start(moves.alt_air, _k("alt_air"), 1.0, 1.0, true) and moves.alt_air.channel:
 				_channel_button = 2
 		return
-	if moves.alt_recast and _can_recast():
+	if extras and moves.alt_recast and _can_recast():
 		if is_attacking():
 			cancel()
 		start(moves.alt_recast, _k("recast"))
 		return
-	if moves.alt_hold:
+	if extras and moves.alt_hold:
 		_secondary_pending = true
 		return
 	_alt_attack()
@@ -385,7 +386,7 @@ func _tick_holds(delta: float) -> void:
 		return
 	if _primary_down:
 		_primary_time += delta
-		var held := _primary_time >= moves.hold_threshold
+		var held := _primary_time >= moves.hold_threshold and _allows(&"hold")
 		match moves.hold_mode:
 			Weapon3DData.HoldMode.CHARGE:
 				if _primary_pending and held and not is_attacking():
@@ -453,18 +454,37 @@ func faces_aim() -> bool:
 
 # --- Ataques -------------------------------------------------------------------------
 
+## Los golpes del combo que salen con el clic izquierdo (índices de `moves.combo`): las piezas que el jugador ha
+## puesto en sus casillas (WeaponMastery). Sin maestría (copias, armas sin familia), el combo entero.
+func combo_chain() -> Array[int]:
+	if player and player.mastery and weapon:
+		return player.mastery.loadout(weapon, stance)
+	var all: Array[int] = []
+	for i in (moves.combo.size() if moves else 0):
+		all.append(i)
+	return all
+
+
+## true si el nivel de familia del arma abre ese extra (ver WeaponMastery.allows).
+func _allows(what: StringName) -> bool:
+	return player == null or player.mastery == null or player.mastery.allows(weapon, what)
+
+
 func _light_attack(speed_scale: float = 1.0) -> void:
 	if moves == null or moves.combo.is_empty():
 		return
 	if is_attacking():
 		_queued = true
 		return
+	var chain := combo_chain()
+	if chain.is_empty():
+		return
 	_since_primary = 0.0
-	var step := _combo_step % moves.combo.size()
-	var chosen := moves.combo[step]
-	var slot := "combo%d" % step
+	var step := _combo_step % chain.size()
+	var chosen := moves.combo[chain[step]]
+	var slot := "combo%d" % chain[step] # la clave lleva el índice original: las copias lo buscan en el arma
 	# secuencias (artista marcial): si los últimos golpes + este forman una, sale el remate
-	if not weapon.sequences.is_empty():
+	if not weapon.sequences.is_empty() and _allows(&"sequences"):
 		var history := _stance_history.duplicate()
 		history.append(stance + 1)
 		for i in weapon.sequences.size():
@@ -476,7 +496,7 @@ func _light_attack(speed_scale: float = 1.0) -> void:
 				break
 		_stance_history = history
 	# cada tantos tiros sale el especial (el rifle se tira en plancha)
-	if moves.nth_every > 0 and moves.nth_attack and slot.begins_with("combo"):
+	if moves.nth_every > 0 and moves.nth_attack and slot.begins_with("combo") and _allows(&"nth"):
 		_nth_count += 1
 		if _nth_count >= moves.nth_every:
 			_nth_count = 0
@@ -488,7 +508,7 @@ func _light_attack(speed_scale: float = 1.0) -> void:
 		_same_stance_hits += 1
 	if not start(chosen, _k(slot) if not slot.begins_with("seq") else "0:" + slot, bonus, speed_scale):
 		return
-	_combo_step = (_combo_step + 1) % moves.combo.size()
+	_combo_step = (_combo_step + 1) % chain.size()
 	_combo_timer = moves.combo_window
 	if moves.speed_per_hit > 0.0:
 		_speed_stacks += 1
@@ -826,12 +846,24 @@ func _strike(a: Attack3D, index: int) -> void:
 			Events.camera_shake_requested.emit(a.shake, 0.15)
 		if a.fx_scene and a.fx_on_hit:
 			_spawn_fx.rpc(key)
+		_try_chop(a)
 	if a.zone_scene and (index == 0 or a.zone_each_hit):
 		var at := _zone_position(a)
 		if a.zone_scatter > 0.0:
 			var angle := randf() * TAU
 			at += Vector3(cos(angle), 0.0, sin(angle)) * a.zone_scatter * sqrt(randf())
 		_spawn_zone.rpc(key, at)
+
+
+## Tala: cualquier golpe cuerpo a cuerpo (puños incluidos) cuenta contra el árbol que tenga delante.
+func _try_chop(a: Attack3D) -> void:
+	if not player.is_local() or a.projectiles > 0 or a.chain_targets > 0 or a.damage_multiplier <= 0.0:
+		return
+	if a.shape == Attack3D.Shape.AREA:
+		player.try_chop(player.global_position, maxf(a.area_radius, 1.0))
+	elif a.shape == Attack3D.Shape.FRONT:
+		var reach := moves.reach if moves else 1.5
+		player.try_chop(player.global_position + player.forward() * reach * 0.6, maxf(reach * 0.6, 1.0))
 
 
 func _zone_position(a: Attack3D) -> Vector3:

@@ -80,10 +80,17 @@ var _tuft_mesh: QuadMesh
 var _road_buckets := {} # Vector2i -> PackedVector2Array (pares de puntos: segmentos)
 var _meshes := {} # PackedScene -> Array[[Mesh, Transform3D]]
 var _shapes := {} # radio -> CylinderShape3D
+# tala: cada árbol montado tiene un id fijo ("cx,cz,i": sale de la semilla, igual en todos los peers)
+var _trees := {} # Vector2i -> Array[Dictionary] {id, td, pos, mm, index, xf, collider}
+var _tree_by_id := {} # id -> Dictionary (el mismo de _trees)
+var _felled := {} # id -> msec en que vuelve a salir
+var _tree_hp := {} # id -> golpes que le quedan (solo el host)
+var _regrow_check := 0.0
 
 
 ## Genera (o carga) el mapa y monta los trozos alrededor del inicio. Llamar antes de crear a los jugadores.
 func prepare() -> void:
+	add_to_group(&"land")
 	map = _load_or_generate()
 	_detail = _noise(world_seed + 101, 0.035, 3, FastNoiseLite.TYPE_SIMPLEX_SMOOTH)
 	_warp = _noise(world_seed + 104, 0.02, 2, FastNoiseLite.TYPE_SIMPLEX_SMOOTH)
@@ -147,9 +154,13 @@ func _settings_hash() -> int:
 
 # --- Trozos que se cargan y descargan -----------------------------------------------------------------------
 
-func _process(_delta: float) -> void:
+func _process(delta: float) -> void:
 	if map == null:
 		return
+	_regrow_check -= delta
+	if _regrow_check <= 0.0:
+		_regrow_check = 1.0
+		_regrow_trees()
 	# monta lo que ya se ha calculado en otro hilo
 	for id: int in _jobs.keys():
 		if WorkerThreadPool.is_task_completed(id):
@@ -182,6 +193,9 @@ func _process(_delta: float) -> void:
 			if _chunks[cell]:
 				(_chunks[cell] as Node).queue_free()
 			_chunks.erase(cell)
+			for rec: Dictionary in _trees.get(cell, []):
+				_tree_by_id.erase(rec.id)
+			_trees.erase(cell)
 
 
 ## true si el trozo de ese punto ya está montado (con su suelo y su colisión).
@@ -727,26 +741,35 @@ func _mount(cell: Vector2i, data: Dictionary) -> void:
 	collider.shape = shape
 	collider.position = Vector3(size * 0.5, 0.0, size * 0.5)
 	body.add_child(collider)
-	_mount_trees(chunk, body, data.trees)
+	_mount_trees(chunk, body, data.trees, cell)
 	_mount_tufts(chunk, data.tufts)
 	_scatter(chunk, cell, origin, body)
 
 
-func _mount_trees(chunk: Node3D, body: StaticBody3D, trees: Array) -> void:
-	var groups := {} # ArrayMesh -> Array[[Transform3D, Color]]
-	for t in trees:
+func _mount_trees(chunk: Node3D, body: StaticBody3D, trees: Array, cell: Vector2i) -> void:
+	var groups := {} # ArrayMesh -> Array[[Transform3D, Color, registro]]
+	var records: Array[Dictionary] = []
+	for i in trees.size():
+		var t: Array = trees[i]
 		var td: TreeData = t[0]
 		var mesh: ArrayMesh = (_tree_meshes[td] as Array)[t[1]]
 		var xf: Transform3D = t[2]
 		var rows: Vector2i = _tree_rows[td]
+		var rec := {}
+		if td.wood:
+			rec = {id = "%d,%d,%d" % [cell.x, cell.y, i], td = td, pos = chunk.position + xf.origin, xf = xf}
+			records.append(rec)
+			_tree_by_id[rec.id] = rec
 		if not groups.has(mesh):
 			groups[mesh] = []
-		(groups[mesh] as Array).append([xf, Color(rows.x / 255.0, rows.y / 255.0, 1.0 if td.snow else 0.0, 0.0)])
+		(groups[mesh] as Array).append([xf, Color(rows.x / 255.0, rows.y / 255.0, 1.0 if td.snow else 0.0, 0.0), rec])
 		if td.block_radius > 0.0:
 			var collider := CollisionShape3D.new()
 			collider.shape = _cylinder(snappedf(td.block_radius * xf.basis.get_scale().x, 0.05))
 			collider.position = xf.origin + Vector3(0, 1.0, 0)
 			body.add_child(collider)
+			if not rec.is_empty():
+				rec.collider = collider
 	for mesh: ArrayMesh in groups:
 		var list: Array = groups[mesh]
 		var mm := MultiMesh.new()
@@ -757,11 +780,116 @@ func _mount_trees(chunk: Node3D, body: StaticBody3D, trees: Array) -> void:
 		for i in list.size():
 			mm.set_instance_transform(i, list[i][0])
 			mm.set_instance_custom_data(i, list[i][1])
+			var rec: Dictionary = list[i][2]
+			if not rec.is_empty():
+				rec.mm = mm
+				rec.index = i
 		var mmi := MultiMeshInstance3D.new()
 		mmi.name = "Trees"
 		mmi.multimesh = mm
 		mmi.material_override = _tree_material
 		chunk.add_child(mmi)
+	_trees[cell] = records
+	for rec in records:
+		if _felled.has(rec.id):
+			_show_tree(rec, false)
+
+
+# --- Tala ------------------------------------------------------------------------------------------------------
+
+## El árbol talable más cercano a `at` dentro de `radius` (su id, o "" si no hay).
+func tree_near(at: Vector3, radius: float) -> String:
+	var best := ""
+	var best_d := INF
+	var c := Vector2i(floori(at.x / chunk_size), floori(at.z / chunk_size))
+	for dx in range(-1, 2):
+		for dz in range(-1, 2):
+			for rec: Dictionary in _trees.get(c + Vector2i(dx, dz), []):
+				if _felled.has(rec.id):
+					continue
+				var p: Vector3 = rec.pos
+				var d := Vector2(p.x - at.x, p.z - at.z).length() - (rec.td as TreeData).block_radius
+				if d < radius and d < best_d:
+					best_d = d
+					best = rec.id
+	return best
+
+
+## Un jugador le ha dado a un árbol: lo cuenta el host (todos los golpes cuerpo a cuerpo valen lo mismo).
+@rpc("any_peer", "call_local", "reliable")
+func request_chop(id: String) -> void:
+	if not multiplayer.is_server():
+		return
+	var rec: Dictionary = _tree_by_id.get(id, {})
+	if rec.is_empty() or _felled.has(id):
+		return
+	var td: TreeData = rec.td
+	var hp: int = _tree_hp.get(id, td.chop_hits) - 1
+	_tree_hp[id] = hp
+	if hp > 0:
+		_tree_hit.rpc(id, false)
+		return
+	_tree_hp.erase(id)
+	_tree_hit.rpc(id, true)
+	Events.tree_felled.emit(rec.pos, td)
+
+
+## Efecto del golpe en todos: se sacude, o cae y desaparece.
+@rpc("authority", "call_local", "reliable")
+func _tree_hit(id: String, felled: bool) -> void:
+	var rec: Dictionary = _tree_by_id.get(id, {})
+	if felled:
+		var td: TreeData = rec.td if not rec.is_empty() else null
+		_felled[id] = Time.get_ticks_msec() + int((td.regrow_time if td else 300.0) * 1000.0)
+	if rec.is_empty() or not rec.has("mm"):
+		return
+	var mm: MultiMesh = rec.mm
+	var i: int = rec.index
+	var xf: Transform3D = rec.xf
+	var side := Vector3(randf_range(-1.0, 1.0), 0.0, randf_range(-1.0, 1.0)).normalized()
+	if side == Vector3.ZERO:
+		side = Vector3.RIGHT
+	var axis := side.cross(Vector3.UP).normalized()
+	var tween := create_tween()
+	if felled:
+		if rec.has("collider"):
+			(rec.collider as CollisionShape3D).set_deferred(&"disabled", true)
+		# cae hacia un lado (girando sobre la base), se hunde y desaparece
+		tween.tween_method(func(t: float) -> void:
+			if rec.get("mm") == mm:
+				var b := Basis(axis, t * t * PI * 0.5) * xf.basis
+				mm.set_instance_transform(i, Transform3D(b, xf.origin - Vector3(0, maxf(t - 0.8, 0.0) * 4.0, 0))),
+			0.0, 1.05, 0.9)
+		tween.tween_callback(func() -> void:
+			if rec.get("mm") == mm and _felled.has(id):
+				_show_tree(rec, false))
+	else:
+		tween.tween_method(func(t: float) -> void:
+			if rec.get("mm") == mm:
+				var b := Basis(axis, sin(t * TAU * 2.0) * (1.0 - t) * 0.09) * xf.basis
+				mm.set_instance_transform(i, Transform3D(b, xf.origin)),
+			0.0, 1.0, 0.35)
+
+
+func _show_tree(rec: Dictionary, visible_now: bool) -> void:
+	if rec.has("mm"):
+		var xf: Transform3D = rec.xf
+		(rec.mm as MultiMesh).set_instance_transform(rec.index, xf if visible_now else Transform3D(Basis.from_scale(Vector3.ONE * 0.0001), xf.origin))
+	if rec.has("collider"):
+		(rec.collider as CollisionShape3D).set_deferred(&"disabled", not visible_now)
+
+
+## Los árboles talados vuelven a salir pasado su `regrow_time` (cada peer con su reloj: da igual un segundo arriba o abajo).
+func _regrow_trees() -> void:
+	if _felled.is_empty():
+		return
+	var now := Time.get_ticks_msec()
+	for id: String in _felled.keys():
+		if now >= int(_felled[id]):
+			_felled.erase(id)
+			var rec: Dictionary = _tree_by_id.get(id, {})
+			if not rec.is_empty():
+				_show_tree(rec, true)
 
 
 func _mount_tufts(chunk: Node3D, tufts: Array) -> void:

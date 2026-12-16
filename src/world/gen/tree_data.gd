@@ -18,3 +18,13 @@ enum Kind { OAK, PINE, DEAD, SAGUARO, PRICKLY_PEAR, BARREL }
 @export var snow_color := Color("f2f6fb")
 ## Radio del tronco que no deja pasar (m, a tamaño 1). 0 = se atraviesa.
 @export var block_radius := 0.3
+
+@export_group("Tala")
+## Lo que da al talarlo (null = no se tala, p. ej. los cactus).
+@export var wood: ItemData
+@export_range(0, 20) var wood_min := 2
+@export_range(0, 20) var wood_max := 4
+## Golpes cuerpo a cuerpo que aguanta antes de caer (los puños cuentan igual).
+@export_range(1, 30) var chop_hits := 5
+## Segundos hasta que vuelve a salir.
+@export var regrow_time := 300.0

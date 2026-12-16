@@ -65,8 +65,9 @@ func _run() -> void:
 	camera.set(&"target", _focus)
 	_player.max_health = 99999.0
 	_player.health = 99999.0
+	_equip_test_gear()
 	var weapons: Array[Weapon3DData] = [_player.starting_main_hand]
-	for item in _player.starting_bag:
+	for item in _player.starting_bag + _player.test_bag:
 		if item is Weapon3DData:
 			weapons.append(item)
 	weapons.append(_player.unarmed)
@@ -377,3 +378,14 @@ func _record_sequence(w: Weapon3DData, index: int) -> void:
 
 func _wait(seconds: float) -> void:
 	await get_tree().create_timer(seconds, true, false, true).timeout
+
+
+## Las armas de prueba (F7) y el escudo en la mano izquierda, como empezaba antes el jugador.
+func _equip_test_gear() -> void:
+	_player.mastery.unlock_all = true # todos los golpes de cada arma, sin subir la maestría
+	_player.give_test_bag()
+	for i in _player.inventory.size():
+		var entry: Dictionary = _player.inventory[i]
+		if entry.item is EquipmentData and (entry.item as EquipmentData).slot == EquipmentData.Slot.OFF_HAND:
+			_player.equip_from_bag(i)
+			break

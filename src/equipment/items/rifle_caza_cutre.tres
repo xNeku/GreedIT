@@ -8,6 +8,7 @@
 [ext_resource type="PackedScene" path="res://src/equipment/weapons/rifle_caza_cutre.tscn" id="6_dkm4g"]
 [ext_resource type="Script" path="res://src/equipment/weapon_3d_data.gd" id="7_8y376"]
 [ext_resource type="Script" path="res://src/equipment/combo_sequence.gd" id="8_6v70b"]
+[ext_resource type="Resource" path="res://src/progression/families/rango.tres" id="fam_rango"]
 
 [sub_resource type="Resource" id="Resource_6yvoe"]
 script = ExtResource("2_5wm8k")
@@ -57,6 +58,7 @@ projectiles = 1
 
 [resource]
 script = ExtResource("7_8y376")
+family = ExtResource("fam_rango")
 trail_color = Color(1, 0.85, 0.5, 0.7)
 kind = 1
 moves_hint = "Clic: disparo de cadera (te empuja atrás; las balas lanzan) · cada 4 disparos: plancha hacia delante · Mantén: bala imantada que atrae y explota · Der: disparo apuntado (quieto, atraviesa, +50% crítico)"

@@ -58,7 +58,7 @@ assets/                 arte (solo datos, sin lógica)
                         tools/gen_ground.py (como el kit de la UI: se cambia el script y se vuelve a ejecutar)
   vfx/binbun/           efectos de BinbunVFX (CC0, de prueba): fuego, rayo y estados (ver assets/vfx/README.md)
   vfx/rayo/             dibujos de la magia de rayo en 5 grises (Gemini, lote 7): los colorea el juego con la rampa
-  ui/icons/             iconos de objetos (bolsa, equipo, HUD)
+  ui/icons/             iconos de objetos (bolsa, equipo, HUD; los de materiales, provisionales, de gen_ui_kit.py)
   ui/kit/               arte de la interfaz (marcos, huecos, orbes, tubo, iconos de talentos y de ranuras): lo GENERA
                         tools/gen_ui_kit.py (no se pinta a mano; se cambia el script y se vuelve a ejecutar)
   ui/fonts/             Jacquard 12 (títulos) y Jersey 10 (texto), OFL
@@ -72,7 +72,8 @@ src/
   player/               Player3D (equipo, bolsa, estamina, racha de golpes, talentos)
   magic/fx/             efectos de magia: MagicSprite3D (dibujo en 5 grises animado), LightningArc3D (rayo entre puntos),
                         MagicAura3D (auras de bufos), shaders/ (magic_sprite: rampa de 5 colores) y rayo/ (escenas)
-  progression/          TalentData y TalentTree: árbol de Legado (talents/*.tres, trees/*.tres)
+  progression/          TalentData y TalentTree: árbol de Legado (talents/*.tres, trees/*.tres); FamilyData
+                        (families/*.tres) y WeaponMastery: maestría por familia de armas y casillas de combo
   enemies/              Mob3D (mob.tscn) + MobData (types/*.tres), MobDirector (aparición), muñeco de entrenamiento
   loot/                 LootDirector (botín y experiencia al matar), LootDrop (objeto en el suelo), RarityData
                         (rarities/*.tres), LootTable (tables/*.tres), fx/ (haz, anillo, chispas, subir de nivel)
@@ -83,7 +84,7 @@ src/
     ground/             shaders del suelo pixel art, de los árboles y de las matas
   ui/                   menú principal, menú de Esc, HUD (hud_3d), nombres del botín, lista de lo recogido, mapa (M)
     hud/                orbes de vida y maná, barras (estamina, combo), tubo de experiencia, shaders pixelados
-    panels/             personaje y bolsa (C), árbol de Legado (T), huecos de objeto, ayudas (tooltips)
+    panels/             personaje y bolsa (C), árbol de Legado (T), Maestro de armas (K), huecos de objeto, ayudas (tooltips)
     theme/              greedit_theme.tres: el tema de TODA la interfaz (puesto en el proyecto)
 assets_v2/              arte v2 aprobado (lo copia art_upgrade/tools/postprocess.py --approve; map.json dice qué sustituye)
 art_upgrade/            arte v2 con Gemini: inventario, guía (STYLE.md), manifest, referencias, postproceso, compare.html
@@ -173,7 +174,7 @@ jugadores (`_spawn_player` corre en todos los peers y pone el dueño). Un client
     enfriamiento, el icono a oscuras con los segundos). A la izquierda
     el tubo de experiencia (`XpBar`), todo el alto y pegado al borde. Lo que se toca con el ratón (orbes, tubo) enseña sus números al pasar por encima.
   - Paneles: **C** = personaje (equipo alrededor del muñeco 3D, que gira arrastrando) + bolsa + estadísticas;
-    **T** = árbol de Legado. Esc los cierra antes que el menú. Los huecos se arrastran o se usan con clic derecho.
+    **T** = árbol de Legado; **K** = Maestro de armas (casillas de combo). Esc los cierra antes que el menú. Los huecos se arrastran o se usan con clic derecho.
 - **Mundo generado** (diseño en `docs/GDD.md` §2; forma probada en el World Lab,
   https://claude.ai/artifact/N2H9aTAHKYeqoNqyyE3R6k):
   - `WorldGenerator` saca de la **semilla** el mapa grande (`WorldMap`: celdas de ~35 m con bioma, montaña, camino,
@@ -223,7 +224,18 @@ jugadores (`_spawn_player` corre en todos los peers y pone el dueño). Un client
   (`LootDrop`) cae en un arco y se recoge pasando por encima; su nombre lo pinta el HUD (`LootLabels`, nítido y sin
   pisarse). Nivel: `Player3D.level` (sincronizado), `xp`, `xp_to_next()`, 1 punto de Legado por nivel
   (`legacy_points`); lo recogido va a la bolsa (`Player3D.inventory`, panel C). **Tecla L** (prueba, solo el host):
-  tira un objeto de cada rareza delante de ti. Capturas: `tests/loot_shots.tscn` (con render).
+  tira un objeto de cada rareza delante de ti (tabla `test_table`). Capturas: `tests/loot_shots.tscn` (con render).
+  - **Estilo Terraria**: los bichos sueltan sobre todo materiales y experiencia; el equipo sale rara vez
+    (`tables/bosque.tres`, la de por defecto). Los materiales (`src/equipment/items/materials/`) son `ItemData` con
+    `max_stack` > 1: `Player3D.add_item()` los apila (`"count"` en la entrada de la bolsa; el hueco enseña el número) y
+    salen siempre comunes.
+  - **Bajas**: `Mob3D.killer_peer` = quien dio el último golpe; el host le manda `credit_kill` (solo se acepta del host):
+    suma `Player3D.kills` (el taller a las 100, el altar a las 166) y experiencia de familia.
+  - **Tala**: cualquier golpe cuerpo a cuerpo (FRONT o AREA, puños incluidos) llama a `Player3D.try_chop()`, que busca
+    el árbol con `WorldStreamer.tree_near()` y se lo pide al host (`request_chop`). El host cuenta los golpes
+    (`TreeData.chop_hits`), avisa a todos con `_tree_hit` (se sacude o cae) y emite `Events.tree_felled`: `LootDirector`
+    tira la madera (`TreeData.wood`, `wood_min`..`wood_max`). Vuelve a salir a los `regrow_time` s. Los ids de los
+    árboles ("cx,cz,i") salen de la semilla, iguales en todos los peers. Los cactus no se talan (`wood` vacío).
 - **Personaje** = `Avatar3D` (`src/characters/hero/hero.tscn`): la Universal Animation Library de Quaternius
   (`UAL1_Standard.glb`: esqueleto + animaciones; su maniquí va oculto) **retargeteada** al humanoide de Godot
   (`assets/models/retarget/`). Lo que lleva puesto es equipo de serie (`default_items`): `BODY` (cuerpo en ropa
@@ -238,7 +250,16 @@ jugadores (`_spawn_player` corre en todos los peers y pone el dueño). Un client
   en su punto de salida; tras un golpe es invulnerable un momento.
   - **Equipo**: solo se usa lo que llevas puesto (no hay barra de objetos). `equipment` (ranuras de `EQUIP_SLOTS`) y la
     bolsa `inventory` viven en su ordenador; `equip_from_bag`, `unequip`, `move_in_bag`, `slot_for(item)`. Sin arma =
-    `unarmed` (puños). Empieza con `starting_main_hand`, `starting_off_hand` y `starting_bag` (las armas de prueba).
+    `unarmed` (puños). Empieza con `starting_main_hand` (espada) y `starting_bag` (arco); **F7** (`debug_test_bag`)
+    mete en la bolsa las de prueba (`test_bag`: escudo, manos de rayo, dagas, hacha, espadón, martillo, rifle...).
+  - **Maestría** (nodo `Mastery`, `WeaponMastery`, `src/progression/`): cada arma tiene familia (`Weapon3DData.family`,
+    `FamilyData` en `src/progression/families/`: Ligeras, Pesadas, Rango, Marcial; sin familia = todo abierto). La
+    familia sube con los golpes (`register_hit`) y las bajas. Nivel 0 = 1 casilla de combo y la primera pieza; cada
+    nivel abre una casilla más (`max_slots`) y desbloquea piezas (`Attack3D.unlock_level`, -1 = su posición; ocupan
+    `slot_cost`) y extras (`hold_level`, `alt_extra_level`, `nth_level`, `stance_level`, `sequence_level`). El jugador
+    pone las piezas en orden en el panel del **Maestro de armas (K)**, sin combos recomendados; `PlayerCombat3D.combo_chain()`
+    es lo que sale con el clic izquierdo. Vive en el ordenador del dueño: la clave de red lleva el índice original
+    (`0:combo2`), así que las copias no la necesitan. Los tests ponen `mastery.unlock_all` para probar todos los golpes.
   - **Estamina** (`max_stamina`, `stamina_regen` tras `stamina_regen_delay`): la esquiva gasta `dodge_stamina_cost`
     (`jump_stamina_cost` está a 0); sin bastante, `stamina_denied` hace parpadear la barra.
   - **Racha de golpes** (barra de combo): `register_hit()` en cada golpe nuestro (cuerpo a cuerpo, proyectil o
@@ -276,8 +297,8 @@ jugadores (`_spawn_player` corre en todos los peers y pone el dueño). Un client
   - Los **estados** de los enemigos (aturdido, lento, vulnerable, quemado, sangrando, marcas) los lleva su nodo
     `Status` (`CombatStatus3D`, `src/combat/combat_status.tscn`), dentro de `mob.tscn` y del muñeco. Los iconos son de
     prueba (puntos de color).
-  - Para añadir un arma: duplica un `.tres` de `src/equipment/items/`, ponle icono (`assets/ui/icons/`) y métela en
-    `starting_bag` de `player_3d.tscn` (o en una tabla de botín). Todas las armas usan modelos propios (ver «Armas
+  - Para añadir un arma: duplica un `.tres` de `src/equipment/items/`, ponle icono (`assets/ui/icons/`) y familia, y
+    métela en `test_bag` de `player_3d.tscn` (o en una tabla de botín). Todas las armas usan modelos propios (ver «Armas
     diseñadas con Gemini y modeladas con Sculta»). Las del dueño sin modelo se quitaron (vara, ballesta, láser,
     lanzallamas, espadas del berserk); sus ataques están en el historial de git (commit e3784b9, el anterior a quitarlas).
 - **Hechizos**: `Player3D.spells` (lista de `Spell3DData`); **girar la rueda** cambia de hechizo (`spell_index`, el HUD

@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="LootTable" format=3]
+
+[ext_resource type="Script" path="res://src/loot/loot_table.gd" id="1_table"]
+[ext_resource type="Script" path="res://src/equipment/item_data.gd" id="2_itemdata"]
+[ext_resource type="Resource" path="res://src/equipment/items/materials/piel_lobo.tres" id="3_lobo"]
+[ext_resource type="Resource" path="res://src/equipment/items/materials/piel_oso.tres" id="4_oso"]
+[ext_resource type="Resource" path="res://src/equipment/items/karambit_cutre.tres" id="5_karambit"]
+
+[resource]
+script = ExtResource("1_table")
+items = Array[ExtResource("2_itemdata")]([ExtResource("3_lobo"), ExtResource("4_oso"), ExtResource("5_karambit")])
+item_weights = PackedFloat32Array(6, 3, 0.3)
+drop_chance = 0.45
+max_drops = 2

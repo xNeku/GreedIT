@@ -18,6 +18,8 @@ enum Kind { MELEE, RANGED, MAGIC }
 enum HoldMode { NONE, CHARGE, REPEAT, CHANNEL, SPRINT }
 
 @export var kind: Kind = Kind.MELEE
+## Familia (Ligeras, Pesadas, Rango, Marcial): su nivel abre casillas de combo y extras. Sin familia = todo abierto.
+@export var family: FamilyData
 ## Arma de la otra mano (dagas dobles...). Se equipa a la vez.
 @export var offhand_scene: PackedScene
 ## Si se puede llevar escudo en la otra mano (armas de una mano sin arma secundaria).

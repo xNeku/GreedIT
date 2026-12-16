@@ -13,12 +13,14 @@
 [ext_resource type="Texture2D" path="res://assets/ui/kit/box_frame.png" id="14_box"]
 [ext_resource type="PackedScene" path="res://src/ui/panels/character_panel.tscn" id="15_char"]
 [ext_resource type="PackedScene" path="res://src/ui/panels/talent_panel.tscn" id="16_talent"]
+[ext_resource type="PackedScene" path="res://src/ui/panels/mastery_panel.tscn" id="17_mastery"]
 [ext_resource type="PackedScene" path="res://src/ui/hud/hud_effect_slot.tscn" id="17_effect"]
 
-[node name="HUD" type="CanvasLayer" node_paths=PackedStringArray("character_panel", "talent_panel")]
+[node name="HUD" type="CanvasLayer" node_paths=PackedStringArray("character_panel", "talent_panel", "mastery_panel")]
 script = ExtResource("1_hud3dgd")
 character_panel = NodePath("Panels/CharacterPanel")
 talent_panel = NodePath("Panels/TalentPanel")
+mastery_panel = NodePath("Panels/MasteryPanel")
 
 [node name="LootLabels" type="Control" parent="."]
 unique_name_in_owner = true
@@ -186,6 +188,9 @@ mouse_filter = 2
 layout_mode = 1
 
 [node name="TalentPanel" parent="Panels" instance=ExtResource("16_talent")]
+layout_mode = 1
+
+[node name="MasteryPanel" parent="Panels" instance=ExtResource("17_mastery")]
 layout_mode = 1
 
 [node name="WorldMap" type="Control" parent="."]

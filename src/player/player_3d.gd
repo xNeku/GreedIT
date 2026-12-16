@@ -25,6 +25,9 @@ signal xp_changed(level: int, xp: int, needed: int)
 signal item_received(item: ItemData, rarity: RarityData)
 ## Cambió la bolsa o lo equipado (solo en el ordenador de este jugador).
 signal inventory_changed
+signal kills_changed(kills: int)
+## Baja contada por el host (`mob_id` = el MobData del bicho, por su ruta o nombre).
+signal kill_credited(mob_id: StringName)
 signal stamina_changed(stamina: float, max_stamina: float)
 ## Intentó algo sin estamina suficiente (el HUD hace parpadear la barra).
 signal stamina_denied
@@ -76,8 +79,10 @@ const EQUIP_SLOTS: Array[StringName] = [&"head", &"neck", &"shoulders", &"chest"
 @export var starting_main_hand: Weapon3DData
 ## Mano izquierda con la que empiezas (escudo; solo se ve con armas que lo admiten, `allows_shield`).
 @export var starting_off_hand: EquipmentData
-## Lo que llevas en la bolsa al empezar (para probar armas desde el panel del personaje).
+## Lo que llevas en la bolsa al empezar.
 @export var starting_bag: Array[ItemData] = []
+## Armas de prueba: la tecla F7 (`debug_test_bag`) las mete en la bolsa.
+@export var test_bag: Array[ItemData] = []
 ## Huecos de la bolsa.
 @export var bag_size := 40
 ## Arma cuando no llevas ninguna (los puños).
@@ -191,6 +196,8 @@ var xp := 0
 var legacy_points := 0
 ## Bolsa: {"item": ItemData, "rarity": RarityData} en orden (el panel del personaje la enseña).
 var inventory: Array[Dictionary] = []
+## Bichos matados (el último golpe fue nuestro). Lo usan el taller (100) y el altar (166).
+var kills := 0
 ## Lo equipado por ranura (`EQUIP_SLOTS`): {"item": ItemData, "rarity": RarityData}.
 var equipment: Dictionary[StringName, Dictionary] = {}
 ## Puntos puestos en cada talento.
@@ -247,6 +254,8 @@ var _jump_direction := Vector3.ZERO
 @onready var area_hitbox: Hitbox3D = $AreaHitbox
 @onready var area_shape: CollisionShape3D = $AreaHitbox/Shape
 @onready var hurtbox: Hurtbox3D = $Hurtbox
+## Maestría por familia de armas y casillas de combo (solo cuenta en el dueño).
+@onready var mastery: WeaponMastery = $Mastery
 @onready var charge_glow: Node3D = $AvatarHolder/ChargeGlow
 @onready var trail_main: WeaponTrail3D = $TrailMain
 @onready var trail_off: WeaponTrail3D = $TrailOff
@@ -328,6 +337,8 @@ func _unhandled_input(event: InputEvent) -> void:
 		cast_effect(&"buff")
 	elif event.is_action_pressed("imbue"):
 		cast_effect(&"imbue")
+	elif event.is_action_pressed("debug_test_bag"):
+		give_test_bag()
 	elif event.is_action_pressed("spell_next"):
 		next_spell(1)
 	elif event.is_action_pressed("spell_prev"):
@@ -951,6 +962,20 @@ func _setup_starting_gear() -> void:
 	_sync_hands()
 
 
+## Prueba (F7): mete en la bolsa las armas de `test_bag` que aún no tengas.
+func give_test_bag() -> void:
+	for item in test_bag:
+		if item and count_of(item) == 0 and not _is_equipped(item):
+			add_item(item)
+
+
+func _is_equipped(item: ItemData) -> bool:
+	for slot: StringName in equipment:
+		if equipment[slot].get("item") == item:
+			return true
+	return false
+
+
 func _load_item(path: String) -> Resource:
 	if path.begins_with("res://") and ResourceLoader.exists(path):
 		return load(path)
@@ -1021,6 +1046,35 @@ func unequip(slot: StringName, to_index: int = -1) -> bool:
 	return true
 
 
+## Mete un objeto en la bolsa. Los que se apilan (`max_stack` > 1: materiales) se suman al montón que haya del
+## mismo objeto; cada entrada lleva su cantidad en "count".
+func add_item(item: ItemData, rarity: RarityData = null, count: int = 1) -> void:
+	var left := count
+	if item.max_stack > 1:
+		for entry in inventory:
+			if left <= 0:
+				break
+			if entry.item == item and int(entry.get("count", 1)) < item.max_stack:
+				var room := item.max_stack - int(entry.get("count", 1))
+				var put := mini(room, left)
+				entry["count"] = int(entry.get("count", 1)) + put
+				left -= put
+	while left > 0:
+		var put := mini(left, maxi(item.max_stack, 1))
+		inventory.append({"item": item, "rarity": rarity, "count": put})
+		left -= put
+	inventory_changed.emit()
+
+
+## Cuántos hay de un objeto en la bolsa (sumando montones).
+func count_of(item: ItemData) -> int:
+	var total := 0
+	for entry in inventory:
+		if entry.item == item:
+			total += int(entry.get("count", 1))
+	return total
+
+
 ## Mueve un objeto dentro de la bolsa (para ordenarla arrastrando).
 func move_in_bag(from: int, to: int) -> void:
 	if from < 0 or from >= inventory.size() or from == to:
@@ -1073,6 +1127,8 @@ func register_hit(crit: bool = false) -> void:
 	streak_hits += 1
 	_streak_timer = streak_timeout
 	streak_changed.emit(streak_hits, 1.0)
+	if current_weapon and current_weapon.family:
+		mastery.add_xp(current_weapon.family, current_weapon.family.xp_per_hit)
 
 
 # --- Legado: talentos y estadísticas (solo el dueño) ----------------------------------------------------
@@ -1208,6 +1264,30 @@ func gain_xp(amount: int) -> void:
 	xp_changed.emit(level, xp, xp_to_next())
 
 
+## El host nos cuenta una baja (el último golpe fue nuestro). Solo vale si la manda el host.
+@rpc("any_peer", "call_local", "reliable")
+func credit_kill(mob_id: StringName) -> void:
+	if not is_local() or multiplayer.get_remote_sender_id() != 1:
+		return
+	kills += 1
+	kills_changed.emit(kills)
+	if current_weapon and current_weapon.family:
+		mastery.add_xp(current_weapon.family, current_weapon.family.xp_per_kill)
+	kill_credited.emit(mob_id)
+
+
+## Golpe cuerpo a cuerpo: si hay un árbol talable en la zona, se le pide al host que lo cuente.
+func try_chop(at: Vector3, radius: float) -> void:
+	if not is_local():
+		return
+	var land := get_tree().get_first_node_in_group(&"land") as WorldStreamer
+	if land == null:
+		return
+	var id := land.tree_near(at, radius)
+	if id != "":
+		land.request_chop.rpc_id(1, id)
+
+
 ## El host nos da un objeto que hemos recogido del suelo.
 @rpc("any_peer", "call_local", "reliable")
 func receive_item(item_path: String, rarity_path: String) -> void:
@@ -1219,9 +1299,8 @@ func receive_item(item_path: String, rarity_path: String) -> void:
 	var rarity := load(rarity_path) as RarityData
 	if item == null:
 		return
-	inventory.append({"item": item, "rarity": rarity})
+	add_item(item, rarity)
 	item_received.emit(item, rarity)
-	inventory_changed.emit()
 
 
 @rpc("authority", "call_local", "reliable")

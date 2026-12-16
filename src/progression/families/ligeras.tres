@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="FamilyData" format=3]
+
+[ext_resource type="Script" path="res://src/progression/family_data.gd" id="1_family"]
+
+[resource]
+script = ExtResource("1_family")
+id = &"ligeras"
+display_name = "Ligeras"
+description = "Espadas de una mano, hachas, dagas y cuchillas: rápidas, combos largos."
+xp_per_hit = 1
+xp_per_kill = 8
+max_slots = 6
+hold_level = 2
+alt_extra_level = 3
+nth_level = 3
+stance_level = 2
+sequence_level = 4

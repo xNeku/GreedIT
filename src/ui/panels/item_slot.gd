@@ -19,6 +19,7 @@ signal dropped(from: ItemSlot, to: ItemSlot)
 @onready var ghost: TextureRect = $Ghost
 @onready var icon_rect: TextureRect = $Icon
 @onready var hover: NinePatchRect = $Hover
+@onready var count_label: Label = %Count
 
 ## Índice en la bolsa (-1 en las ranuras de equipo).
 var bag_index := -1
@@ -47,6 +48,9 @@ func set_entry(new_entry: Dictionary) -> void:
 	glow.visible = item != null and rarity != null and rarity.weight < 50.0
 	if rarity:
 		glow.self_modulate = rarity.color
+	var count := int(entry.get("count", 1))
+	count_label.visible = item != null and count > 1
+	count_label.text = str(count)
 	tooltip_text = " " if (item or display_name != "") else ""
 
 

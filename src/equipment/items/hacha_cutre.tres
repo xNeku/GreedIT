@@ -4,6 +4,7 @@
 [ext_resource type="Script" path="res://src/equipment/weapon_3d_data.gd" id="2_weapon3dda"]
 [ext_resource type="PackedScene" path="res://src/equipment/weapons/hacha_cutre.tscn" id="3_axe1handed"]
 [ext_resource type="Texture2D" path="res://assets/ui/icons/hacha_cutre.png" id="9_axepng"]
+[ext_resource type="Resource" path="res://src/progression/families/ligeras.tres" id="fam_ligeras"]
 
 [sub_resource type="Resource" id="Resource_8"]
 script = ExtResource("1_attack3dgd")
@@ -39,6 +40,7 @@ lunge = 4.0
 
 [resource]
 script = ExtResource("2_weapon3dda")
+family = ExtResource("fam_ligeras")
 trail_color = Color(1, 0.75, 0.3, 0.9)
 allows_shield = true
 moves_hint = "Clic: hachazos · Mantén: furia (ráfaga) · Der: remolino · En el aire: golpe aéreo"

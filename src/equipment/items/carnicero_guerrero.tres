@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" path="res://src/equipment/weapons/carnicero_guerrero.tscn" id="4_ut11n"]
 [ext_resource type="Script" path="res://src/equipment/weapon_3d_data.gd" id="5_xq4jc"]
 [ext_resource type="Script" path="res://src/equipment/combo_sequence.gd" id="6_61qjf"]
+[ext_resource type="Resource" path="res://src/progression/families/ligeras.tres" id="fam_ligeras"]
 
 [sub_resource type="Resource" id="Resource_3gl2t"]
 script = ExtResource("1_hlvjr")
@@ -128,6 +129,7 @@ projectile_range = 9.0
 
 [resource]
 script = ExtResource("5_xq4jc")
+family = ExtResource("fam_ligeras")
 trail_color = Color(1, 0.32, 0.36, 0.9)
 moves_hint = "Clic: diagonal, diagonal, barrido, barrido, subida (lanza) y salto por encima con estocada · Mantén: lanza la espada y apareces en ella girando (te cura) · Der: baile del demonio (carrera con 4 golpes, sangra; en el aire voltereta invulnerable)"
 base_damage = 14.0

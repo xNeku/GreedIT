@@ -260,8 +260,17 @@ Notion «❓ Preguntas y contradicciones».
 - [ ] Fase 1 en el juego, en este orden: base (hoguera, agujero, hamaca, Paisano) → bichos del bosque por ecosistema
   (día/noche) → niveles por familia de arma y casillas de combo → taller a las 100 bajas y crafteo → bajadas y minería →
   horno, yunque y gemas → ritual del altar (166) y Troll de sangre
-- [ ] Loot estilo Terraria: los bichos sueltan recursos y XP (ahora sueltan armas estilo Diablo)
-- [ ] Empezar con espada + arco en el agujero (ahora espada + escudo y la bolsa de pruebas)
+- [x] (Claude) Loot estilo Terraria: materiales apilables (`ItemData.max_stack`, número en el hueco), tabla del bosque
+  (pieles de lobo y oso, rara vez un arma), tala con cualquier golpe cuerpo a cuerpo (madera; el árbol vuelve a salir),
+  contador de bajas (`Player3D.kills`, el último golpe), empezar con espada + arco (armas de prueba con F7)
+  - Pendiente: iconos de los materiales provisionales (madera, pieles); los árboles talados no se sincronizan a quien
+    entra tarde; bolsa llena = el objeto se pierde
+- [x] (Claude) Maestría por familia y casillas de combo: `FamilyData` (Ligeras, Pesadas, Rango, Marcial), nivel con
+  golpes y bajas, 1 casilla a nivel 0 y una más por nivel, piezas (`Attack3D.unlock_level`, `slot_cost`) y extras
+  (mantener, clic derecho avanzado, especial, posturas, secuencias) por nivel; panel del Maestro de armas (K)
+  - Pendiente (diseño del dueño): elegir el clic derecho, la opción «Solo 2», qué familia sube con las manos de rayo,
+    nombres de los golpes (`Attack3D.display_name`), guardar la maestría (no hay partidas guardadas aún), curva de
+    experiencia y niveles de cada extra (están a ojo en `src/progression/families/`)
 
 ## Sistemas de build (diseño pendiente)
 

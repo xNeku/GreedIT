@@ -10,6 +10,7 @@
 [ext_resource type="Resource" path="res://src/loot/rarities/epico.tres" id="116_epico"]
 [ext_resource type="Resource" path="res://src/loot/rarities/legendario.tres" id="117_legendario"]
 [ext_resource type="Resource" path="res://src/loot/tables/test_loot.tres" id="118_testloot"]
+[ext_resource type="Resource" path="res://src/loot/tables/bosque.tres" id="119_bosqueloot"]
 [ext_resource type="PackedScene" path="res://src/loot/fx/loot_burst.tscn" id="119_lootburst"]
 [ext_resource type="PackedScene" path="res://src/loot/fx/loot_beam.tscn" id="120_lootbeam"]
 [ext_resource type="PackedScene" path="res://src/loot/fx/loot_sparkles.tscn" id="121_lootsparkles"]
@@ -415,7 +416,8 @@ spawner = NodePath("../LootSpawner")
 land = NodePath("../Land")
 drop_scene = ExtResource("111_lootdrop")
 rarities = Array[ExtResource("112_rarity")]([ExtResource("113_comun"), ExtResource("114_pococomun"), ExtResource("115_raro"), ExtResource("116_epico"), ExtResource("117_legendario")])
-default_table = ExtResource("118_testloot")
+default_table = ExtResource("119_bosqueloot")
+test_table = ExtResource("118_testloot")
 
 [node name="HUD" parent="." node_paths=PackedStringArray("pixel_view") instance=ExtResource("68_hud3dtscn")]
 pixel_view = NodePath("../PixelView")

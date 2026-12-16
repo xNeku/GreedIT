@@ -45,6 +45,8 @@ var _hit_done := false
 var _stagger := 0.0
 var _knock := Vector3.ZERO
 var _dead := false
+## Peer del último jugador que le pegó (el que se lleva la baja; las quemaduras no traen golpe).
+var killer_peer := 0
 var _dead_time := 0.0
 ## En el aire por un golpe (lanzado): sin IA hasta que cae.
 var _airborne := false
@@ -292,6 +294,7 @@ func _take_damage(amount: int, is_crit: bool, hit: HitData) -> bool:
 		flags |= HitFX.Flag.PLAIN if hit.shock > 0.0 else 0 # el rayo trae su chispazo
 		if hit.source and hit.source.is_inside_tree():
 			source_peer = hit.source.get_multiplayer_authority()
+			killer_peer = source_peer
 	if health <= 0.0:
 		flags |= HitFX.Flag.LETHAL
 	_show_hit.rpc(amount, is_crit, push, flags, source_peer if hit else -1)

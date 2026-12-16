@@ -97,6 +97,11 @@ func _run_client() -> void:
 	else:
 		print("[cliente] veo al host (%s)" % (_world.players.get_node("1") as Player3D).avatar.name)
 	me.equip_weapon_item(load("res://src/equipment/items/espada_madera.tres")) # espada y escudo
+	me.give_test_bag() # el escudo ya no viene de serie: está entre las armas de prueba (F7)
+	for i in me.inventory.size():
+		if me.inventory[i].item is EquipmentData and (me.inventory[i].item as EquipmentData).slot == EquipmentData.Slot.OFF_HAND:
+			me.equip_from_bag(i)
+			break
 	await _wait(0.3)
 
 	# 1) Espada: el host aplica el daño y nos devuelve los efectos.

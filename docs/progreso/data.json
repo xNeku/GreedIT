@@ -326,7 +326,8 @@
    "fuente": "Osos (Forajidos, de día)",
    "stats": "Para el set de cuero de oso",
    "estado": "prov",
-   "notion": "43883a899d6781ad9f00c1984b976edd"
+   "notion": "43883a899d6781ad9f00c1984b976edd",
+   "game": true
   },
   {
    "id": "piel_lobo",
@@ -338,7 +339,8 @@
    "fuente": "Lobos (Forajidos de día, No muertos de noche)",
    "stats": "Para el set de lobo",
    "estado": "prov",
-   "notion": "43883a899d6781358869cd93c60e2e7d"
+   "notion": "43883a899d6781358869cd93c60e2e7d",
+   "game": true
   },
   {
    "id": "madera",
@@ -350,7 +352,8 @@
    "fuente": "Árboles (con los puños ya se puede)",
    "stats": "Objetos base, herramientas básicas, componentes",
    "estado": "ok",
-   "notion": "43883a899d6781619fe4f6ece6e29e09"
+   "notion": "43883a899d6781619fe4f6ece6e29e09",
+   "game": true
   },
   {
    "id": "piedra",

@@ -45,8 +45,10 @@ func _run() -> void:
 	await _shot("00_overview")
 
 	await _test_movement()
+	await _test_mastery()
+	_equip_test_gear()
 	var weapons: Array[Weapon3DData] = [_player.starting_main_hand]
-	for item in _player.starting_bag:
+	for item in _player.starting_bag + _player.test_bag:
 		if item is Weapon3DData:
 			weapons.append(item)
 	weapons.append(null)
@@ -58,6 +60,7 @@ func _run() -> void:
 	await _test_menu()
 	await _test_mobs()
 	await _test_loot()
+	await _test_chop()
 	_finish()
 
 
@@ -491,11 +494,12 @@ func _test_loot() -> void:
 		_fail("no se ve el nombre del objeto del suelo")
 	await _shot("97_loot")
 	var got: Array = []
-	var bag_before := _player.inventory.size()
+	var drop_item := drop.item
+	var bag_before := _player.count_of(drop_item)
 	_player.item_received.connect(func(item: ItemData, _r: RarityData) -> void: got.append(item), CONNECT_ONE_SHOT)
 	_player.global_position = drop.global_position + Vector3(0, 0.3, 0)
 	await _wait(0.6)
-	if got.is_empty() or _player.inventory.size() <= bag_before:
+	if got.is_empty() or _player.count_of(drop_item) <= bag_before: # los materiales se apilan
 		_fail("pasar por encima no recoge el objeto")
 	if is_instance_valid(drop) and not drop.is_queued_for_deletion():
 		_fail("el objeto recogido sigue en el suelo")
@@ -659,3 +663,67 @@ func _test_effects() -> void:
 	await _wait(0.2)
 	if _player.auras != "" or not is_equal_approx(_player.move_speed, speed):
 		_fail("los bufos no se apagan al acabar")
+
+
+## Las armas de prueba (F7) y el escudo en la mano izquierda, como empezaba antes el jugador.
+func _equip_test_gear() -> void:
+	_player.mastery.unlock_all = true # todos los golpes de cada arma, sin subir la maestría
+	_player.give_test_bag()
+	for i in _player.inventory.size():
+		var entry: Dictionary = _player.inventory[i]
+		if entry.item is EquipmentData and (entry.item as EquipmentData).slot == EquipmentData.Slot.OFF_HAND:
+			_player.equip_from_bag(i)
+			break
+
+
+## Maestría: se empieza con 1 casilla y la primera pieza; cada nivel de familia abre otra y desbloquea piezas.
+func _test_mastery() -> void:
+	var m := _player.mastery
+	var w := _player.current_weapon
+	if w.family == null:
+		_fail("el arma inicial no tiene familia")
+		return
+	if str(m.loadout(w, 0)) != "[0]" or m.slots_for(w.family) != 1:
+		_fail("la maestría no empieza con una casilla y la primera pieza (%s)" % [m.loadout(w, 0)])
+	if m.allows(w, &"hold") or m.add_piece(w, 0, 1):
+		_fail("a nivel 0 no debería poder mantener ni poner la segunda pieza")
+	m.add_xp(w.family, w.family.xp_to_next(0))
+	if m.level_of(w.family) != 1 or not m.add_piece(w, 0, 1) or str(m.loadout(w, 0)) != "[0, 1]":
+		_fail("a nivel 1 debería caber la segunda pieza (%s)" % [m.loadout(w, 0)])
+	if str(_player.combat.combo_chain()) != "[0, 1]":
+		_fail("el combo del clic izquierdo no usa las casillas")
+	if not m.remove_piece(w, 0, 1) or m.loadout(w, 0).size() != 1 or m.remove_piece(w, 0, 0):
+		_fail("quitar piezas no funciona (o deja el combo vacío)")
+	var panel: MasteryPanel = _scene.hud.mastery_panel
+	if panel:
+		panel.show()
+		await get_tree().process_frame
+		if panel.get_node("%Pieces").get_child_count() != w.combo.size():
+			_fail("el panel del Maestro de armas no enseña las piezas del arma")
+		panel.hide()
+	print("maestría: %s nivel %d, combo %s" % [w.family.display_name, m.level_of(w.family), m.loadout(w, 0)])
+
+
+## Tala: un árbol cargado aguanta `chop_hits` golpes, cae y suelta madera.
+func _test_chop() -> void:
+	var land := _scene.land
+	var rec := {}
+	for id: String in land._tree_by_id:
+		rec = land._tree_by_id[id]
+		break
+	if rec.is_empty():
+		print("tala: no hay árboles cargados cerca, se salta")
+		return
+	var td: TreeData = rec.td
+	var before := get_tree().get_nodes_in_group(&"loot_drops").size()
+	if land.tree_near(rec.pos, 1.5) != rec.id:
+		_fail("tree_near no encuentra el árbol que tiene al lado")
+	for i in td.chop_hits:
+		land.request_chop(rec.id)
+	await _wait(1.2)
+	if not land._felled.has(rec.id) or land.tree_near(rec.pos, 1.5) == rec.id:
+		_fail("el árbol no cae tras %d golpes" % td.chop_hits)
+	var drops := get_tree().get_nodes_in_group(&"loot_drops").size() - before
+	if drops < td.wood_min:
+		_fail("el árbol talado no suelta madera (%d)" % drops)
+	print("tala: %s cae y suelta %d de madera" % [td.resource_name, drops])

@@ -7,3 +7,9 @@ Al pasarlo, se borra de la lista.
 - 7 · Ritual del altar y el Troll: en el loot, la gema piedra es una gema para el yunque (qué mod da, por decidir).
   Quitar la pregunta de si es la piedra para volver a la base.
 - ❓ Preguntas: la "piedra para volver a la base" del GDD viejo no es la gema piedra (sigue abierta aparte o se quita).
+- Fase 1 › en el juego ya: materiales apilables y tabla del bosque (pieles de lobo y oso, arma rara), tala (madera,
+  cualquier golpe cuerpo a cuerpo), contador de bajas, inicio con espada + arco, maestría por familia con casillas de
+  combo y panel del Maestro de armas (K). Marcar como hecho en 🗺️ Progreso.
+- ⚙️ Sistemas › Familias de armas: apuntar los números provisionales (1 casilla a nivel 0, +1 por nivel hasta 6/5;
+  mantener a nivel 2, clic derecho avanzado y especial a nivel 3, posturas a nivel 2 (marcial 1), secuencias a nivel 4
+  (marcial 3); 1 de experiencia por golpe, 8 por baja). ❓ ¿Cómo se elige el clic derecho? ¿Qué es «Solo 2»?
