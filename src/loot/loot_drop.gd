@@ -182,6 +182,11 @@ func _check_pickup(delta: float) -> void:
 	var d := me.global_position - global_position
 	if Vector2(d.x, d.z).length() < pickup_radius and absf(d.y) < 2.0:
 		_request_cooldown = 0.5
+		# la bolsa la conoce su dueño: si no cabe, ni se pide (se queda en el suelo hasta que caduca, `lifetime`)
+		if not me.has_room_for(item):
+			me.bag_full.emit()
+			_request_cooldown = 2.0
+			return
 		_request_pickup.rpc_id(1)
 
 

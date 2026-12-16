@@ -13,3 +13,11 @@ Al pasarlo, se borra de la lista.
 - ⚙️ Sistemas › Familias de armas: apuntar los números provisionales (1 casilla a nivel 0, +1 por nivel hasta 6/5;
   mantener a nivel 2, clic derecho avanzado y especial a nivel 3, posturas a nivel 2 (marcial 1), secuencias a nivel 4
   (marcial 3); 1 de experiencia por golpe, 8 por baja). ❓ ¿Cómo se elige el clic derecho? ¿Qué es «Solo 2»?
+- Bajas: cuentan para todos los que le hicieron daño al bicho (no solo el último golpe). Con la bolsa llena el objeto se
+  queda en el suelo y desaparece a los 5 min.
+- ❓ Preguntas ya contestadas en Notion (quitarlas o marcarlas): escala de rarezas única (cutre → divine), qué se
+  pierde al morir (materiales y gemas), quién hace el yunque (lingotes del horno), arma inicial (espada + arco, ya en
+  el juego).
+- ❓ Nuevas: al morir, ¿se pierden también las gemas engastadas o solo las sueltas? ¿Cuántos huecos de gema por arma?
+  ¿Cuánto crece el personaje con la vida (tope)? El escudo, ¿de qué familia es?
+- Objetos y armaduras de cada fase: se apuntan en el artefacto «Progresión de objetos» (enlazarlo desde 🗺️ Progreso).

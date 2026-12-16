@@ -25,6 +25,8 @@ signal xp_changed(level: int, xp: int, needed: int)
 signal item_received(item: ItemData, rarity: RarityData)
 ## Cambió la bolsa o lo equipado (solo en el ordenador de este jugador).
 signal inventory_changed
+## Se ha intentado recoger algo sin sitio en la bolsa.
+signal bag_full
 signal kills_changed(kills: int)
 ## Baja contada por el host (`mob_id` = el MobData del bicho, por su ruta o nombre).
 signal kill_credited(mob_id: StringName)
@@ -1064,6 +1066,17 @@ func add_item(item: ItemData, rarity: RarityData = null, count: int = 1) -> void
 		inventory.append({"item": item, "rarity": rarity, "count": put})
 		left -= put
 	inventory_changed.emit()
+
+
+## true si cabe al menos uno más en la bolsa (en un montón con sitio o en un hueco libre).
+func has_room_for(item: ItemData) -> bool:
+	if inventory.size() < bag_size:
+		return true
+	if item.max_stack > 1:
+		for entry in inventory:
+			if entry.item == item and int(entry.get("count", 1)) < item.max_stack:
+				return true
+	return false
 
 
 ## Cuántos hay de un objeto en la bolsa (sumando montones).

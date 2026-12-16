@@ -69,14 +69,14 @@ func _rarity_for(item: ItemData, level: int) -> int:
 	return roll_rarity(level) if item is EquipmentData else 0
 
 
-## La baja es de quien dio el último golpe: se la cuenta su jugador (bajas y maestría de su arma).
+## La baja cuenta para todos los que le hicieron daño: se la apunta cada jugador (bajas y maestría de su arma).
 func _credit_kill(dead: Mob3D) -> void:
-	if dead.killer_peer <= 0:
-		return
+	var mob_id := StringName(dead.data.resource_path if dead.data else "")
 	for node in get_tree().get_nodes_in_group(&"players"):
 		var player := node as Player3D
-		if player and player.get_multiplayer_authority() == dead.killer_peer:
-			player.credit_kill.rpc_id(dead.killer_peer, StringName(dead.data.resource_path if dead.data else ""))
+		var peer := player.get_multiplayer_authority() if player else 0
+		if peer > 0 and (dead.damagers.has(peer) or dead.killer_peer == peer):
+			player.credit_kill.rpc_id(peer, mob_id)
 
 
 ## Al caer un árbol (solo el host) suelta su madera.

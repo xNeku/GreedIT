@@ -262,9 +262,9 @@ Notion «❓ Preguntas y contradicciones».
   horno, yunque y gemas → ritual del altar (166) y Troll de sangre
 - [x] (Claude) Loot estilo Terraria: materiales apilables (`ItemData.max_stack`, número en el hueco), tabla del bosque
   (pieles de lobo y oso, rara vez un arma), tala con cualquier golpe cuerpo a cuerpo (madera; el árbol vuelve a salir),
-  contador de bajas (`Player3D.kills`, el último golpe), empezar con espada + arco (armas de prueba con F7)
+  contador de bajas (`Player3D.kills`, para todos los que hicieron daño), empezar con espada + arco (armas de prueba con F7)
   - Pendiente: iconos de los materiales provisionales (madera, pieles); los árboles talados no se sincronizan a quien
-    entra tarde; bolsa llena = el objeto se pierde
+    entra tarde
 - [x] (Claude) Maestría por familia y casillas de combo: `FamilyData` (Ligeras, Pesadas, Rango, Marcial), nivel con
   golpes y bajas, 1 casilla a nivel 0 y una más por nivel, piezas (`Attack3D.unlock_level`, `slot_cost`) y extras
   (mantener, clic derecho avanzado, especial, posturas, secuencias) por nivel; panel del Maestro de armas (K)

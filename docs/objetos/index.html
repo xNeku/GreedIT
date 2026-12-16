@@ -1,0 +1,421 @@
+<title>Progresión de objetos</title>
+<meta name="claude:search" content="Herramienta para diseñar la progresión de objetos de un ARPG por fases: tablas editables de armas por familia y subfamilia, y sets de armadura con sus piezas. Cada objeto se abre en una ficha con stats, skill propia, aspecto para el concepto y notas. Oscura, estilo hierro y latón, como una hoja de cálculo de diseño de juego.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Jacquard+12&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: hoja de diseño que el dueño rellena a diario
+   IDEA el libro de forja del herrero: pestañas por fase, una tabla por familia
+   PICTURE la propia tabla de armas, grande y a la vista nada más abrir
+   COLOUR noche de la base (como el mapa de progreso), tinta pergamino, latón y sangre; rarezas en su color
+   TYPE Jacquard 12 para títulos + Source Sans 3
+   LAYOUT pestañas de fase y Armas/Armaduras arriba, familias en fila, tabla a todo el ancho, ficha a la derecha */
+:root{color-scheme:dark;
+--bg:#111410;--ink:#ece4cf;--muted:#a59c86;--panel:#1c1e17;--panel2:#24271e;--edge:#3f4134;--edge2:#5d5948;
+--brass:#d8ab43;--blood:#e2493c;--moss:#93b45c;--sky:#70b4d4}
+*{box-sizing:border-box;min-width:0}
+html,body{background:var(--bg);color:var(--ink)}
+body{margin:0;font:15px/1.45 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1240px;margin:0 auto;padding-block:20px 80px;padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+h1{font:400 46px/1 "Jacquard 12",serif;margin:0;color:var(--brass);letter-spacing:.01em}
+h2{font:400 30px/1 "Jacquard 12",serif;margin:0;color:var(--ink)}
+.top{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;justify-content:space-between;margin-bottom:14px}
+.sub{color:var(--muted);margin:4px 0 0;font-size:14px}
+button,select,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+.tabs{display:flex;gap:4px;overflow-x:auto;border-bottom:2px solid var(--edge2)}
+.tab{flex:none;background:none;border:0;border-bottom:3px solid transparent;margin-bottom:-2px;padding:10px 16px;min-height:44px;font:400 24px/1 "Jacquard 12",serif;color:var(--muted)}
+.tab[aria-selected=true]{color:var(--brass);border-color:var(--brass)}
+.tab.add{font:600 14px/1 "Source Sans 3";color:var(--muted)}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:16px 0 12px}
+.seg{display:inline-flex;border:1px solid var(--edge2);border-radius:8px;overflow:hidden}
+.seg button{background:none;border:0;padding:8px 16px;min-height:40px;font-weight:600;color:var(--muted)}
+.seg button[aria-pressed=true]{background:var(--brass);color:#1a1408}
+.search{flex:1 1 200px;max-width:320px;background:var(--panel);border:1px solid var(--edge2);border-radius:8px;padding:9px 12px;font-size:16px}
+.chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;margin-bottom:12px}
+.chip{flex:none;display:flex;gap:8px;align-items:center;background:var(--panel);border:1px solid var(--edge);border-radius:20px;padding:6px 14px;min-height:38px;font-weight:600;color:var(--muted)}
+.chip b{font-weight:700;color:var(--ink);opacity:.6;font-size:13px}
+.chip[aria-pressed=true]{border-color:var(--brass);color:var(--ink);background:var(--panel2)}
+.chip[aria-pressed=true] b{color:var(--brass);opacity:1}
+.btn{background:var(--panel2);border:1px solid var(--edge2);border-radius:8px;padding:8px 14px;min-height:40px;font-weight:600}
+.btn.main{background:var(--brass);color:#1a1408;border-color:var(--brass)}
+.btn.ghost{background:none}
+.btn:hover{border-color:var(--brass)}
+:focus-visible{outline:2px solid var(--sky);outline-offset:1px}
+.group{margin:18px 0 6px;display:flex;align-items:baseline;gap:12px}
+.group h3{margin:0;font:400 22px/1 "Jacquard 12",serif;color:var(--brass)}
+.group .n{color:var(--muted);font-size:13px}
+.group .btn{margin-left:auto;min-height:34px;padding:4px 12px;font-size:14px}
+.tw{overflow-x:auto;border:1px solid var(--edge);border-radius:10px;background:var(--panel)}
+table{width:100%;border-collapse:collapse}
+th{text-align:left;font-size:12px;font-weight:700;color:var(--muted);padding:8px 8px;border-bottom:1px solid var(--edge2);white-space:nowrap}
+td{border-bottom:1px solid var(--edge);padding:2px 4px;vertical-align:middle}
+tr:last-child td{border-bottom:0}
+tr.row:hover td{background:#ffffff06}
+tr.row.sel td{background:#d8ab4314}
+td input,td select{width:100%;background:none;border:1px solid transparent;border-radius:6px;padding:8px 6px;font-size:15px;min-height:38px}
+td input:hover,td select:hover{border-color:var(--edge2)}
+td input:focus,td select:focus{border-color:var(--brass);background:var(--bg);outline:none}
+td select{appearance:none;cursor:pointer}
+td.nm input{font-weight:700}
+td.ic{width:44px;text-align:center}
+.ico{width:32px;height:32px;border-radius:6px;display:inline-grid;place-items:center;background:var(--panel2);border:1px solid var(--rc,var(--edge2));font:400 20px/1 "Jacquard 12";color:var(--rc,var(--muted));image-rendering:pixelated;object-fit:contain}
+td.act{width:1%;white-space:nowrap;text-align:right}
+.mini{background:none;border:1px solid transparent;border-radius:6px;min-width:36px;min-height:36px;color:var(--muted);font-weight:700}
+.mini:hover{border-color:var(--edge2);color:var(--ink)}
+.mini.open{color:var(--brass)}
+.flag{display:inline-block;font-size:11px;font-weight:700;color:#1a1408;background:var(--moss);border-radius:4px;padding:1px 5px;margin-left:4px;vertical-align:2px}
+.empty{padding:28px 18px;text-align:center;color:var(--muted)}
+.empty strong{display:block;color:var(--ink);font:400 26px/1.1 "Jacquard 12";margin-bottom:6px}
+.sets{display:grid;gap:16px}
+.set{border:1px solid var(--edge);border-radius:12px;background:var(--panel);overflow:hidden}
+.sethead{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr) auto;gap:8px;padding:12px;background:var(--panel2);border-bottom:1px solid var(--edge2)}
+.sethead input,.sethead textarea{width:100%;background:none;border:1px solid transparent;border-radius:6px;padding:6px;font-size:15px;resize:vertical}
+.sethead input:hover,.sethead textarea:hover{border-color:var(--edge2)}
+.sethead input:focus,.sethead textarea:focus{border-color:var(--brass);background:var(--bg);outline:none}
+.sethead .nm{font:400 26px/1 "Jacquard 12";color:var(--brass)}
+.sethead label{display:block;font-size:12px;font-weight:700;color:var(--muted);padding-left:6px}
+.bon{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+.set .tw{border:0;border-radius:0}
+.setfoot{display:flex;gap:8px;padding:8px 12px;border-top:1px solid var(--edge)}
+/* ficha */
+.sheet{position:fixed;top:0;right:0;bottom:0;width:min(440px,100vw);background:var(--panel);border-left:2px solid var(--brass);box-shadow:-20px 0 40px #0008;transform:translateX(105%);transition:transform .2s;display:flex;flex-direction:column;z-index:20;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+.sheet.on{transform:none}
+.sh{display:flex;gap:12px;align-items:center;padding:14px 16px;border-bottom:1px solid var(--edge2)}
+.sh h2{flex:1;font-size:30px;overflow-wrap:anywhere}
+.sb{overflow:auto;padding:14px 16px 30px;display:grid;gap:16px}
+.f label,.lab{display:block;font-size:12px;font-weight:700;color:var(--muted);margin-bottom:4px}
+.f input,.f select,.f textarea{width:100%;background:var(--bg);border:1px solid var(--edge2);border-radius:8px;padding:9px 10px;font-size:16px}
+.f textarea{min-height:76px;resize:vertical}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.stats{display:grid;gap:6px}
+.st{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) 36px;gap:6px}
+.st input{width:100%;background:var(--bg);border:1px solid var(--edge2);border-radius:8px;padding:8px 10px;font-size:16px}
+.presets{display:flex;flex-wrap:wrap;gap:6px}
+.presets button{background:none;border:1px dashed var(--edge2);border-radius:14px;padding:4px 10px;min-height:32px;font-size:13px;color:var(--muted)}
+.presets button:hover{color:var(--ink);border-color:var(--brass)}
+.box{border:1px solid var(--edge2);border-radius:10px;padding:12px;display:grid;gap:10px}
+.box.on{border-color:var(--moss)}
+.tg{display:flex;gap:10px;align-items:center;font-weight:700}
+.tg input{width:20px;height:20px;accent-color:var(--moss)}
+.toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);border-radius:10px;padding:10px 14px;display:flex;gap:14px;align-items:center;font-weight:600;z-index:30;max-width:calc(100vw - 32px)}
+.toast[hidden]{display:none}
+.toast button{background:none;border:0;color:#7a1b12;font-weight:800;min-height:32px}
+.note{color:var(--muted);font-size:13px;margin-top:8px}
+.warn{color:var(--blood);font-weight:600}
+@media(max-width:700px){
+ h1{font-size:38px}
+ .sethead{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.sethead .nmw{grid-column:1/-1}.bon{grid-template-columns:minmax(0,1fr)}
+ .stack thead{display:none}.stack tr{display:grid;grid-template-columns:44px minmax(0,1fr) auto;padding:6px 4px;border-bottom:1px solid var(--edge)}
+ .stack td{border:0;padding:0 2px}.stack td.ic{grid-row:span 4}.stack td.act{grid-row:1;grid-column:3}
+ .stack td:not(.ic):not(.act){grid-column:2}
+ .stack td[data-l]:not(.ic):not(.act):not(.nm)::before{content:attr(data-l);display:block;font-size:11px;color:var(--muted);padding-left:6px}
+}
+@media(prefers-reduced-motion:reduce){.sheet{transition:none}}
+</style>
+
+<div class="wrap">
+ <div class="top">
+  <div><h1>Progresión de objetos</h1><p class="sub">Armas por familia y sets de armadura, fase a fase. Todo se guarda solo.</p></div>
+  <div id="st" class="sub" aria-live="polite">Cargando…</div>
+ </div>
+ <div class="tabs" id="phases" role="tablist"></div>
+ <div class="bar">
+  <div class="seg" role="group" aria-label="Qué ver">
+   <button id="vArmas" aria-pressed="true">Armas</button><button id="vArm" aria-pressed="false">Armaduras</button>
+  </div>
+  <input id="q" class="search" type="search" placeholder="Buscar nombre, skill, cómo se obtiene…" autocomplete="off">
+ </div>
+ <div id="view"></div>
+</div>
+
+<aside class="sheet" id="sheet" aria-label="Ficha del objeto"><div class="sh"><div id="shIco"></div><h2 id="shT"></h2><button class="mini" id="shX" aria-label="Cerrar">✕</button></div><div class="sb" id="sb"></div></aside>
+<div class="toast" id="toast" hidden><span id="toastT"></span><button id="toastU">Deshacer</button></div>
+
+<datalist id="dlObt"><option>Inicial (agujero)</option><option>Taller</option><option>Yunque</option><option>Telar</option><option>Horno</option><option>Drop de bicho</option><option>Drop de bicho raro</option><option>Troll de sangre</option><option>Troll +</option><option>Cofre</option><option>Pergamino</option><option>Reto</option><option>Paisano</option></datalist>
+<datalist id="dlSub"></datalist>
+
+<script>
+{
+const FAM = ['Ligeras','Pesadas','Lanzables','Rango','Marcial','Especiales','Magia'];
+const SUBS = {Ligeras:['Dagas','Hachas pequeñas','Machetes pequeños','Espadas'],Pesadas:['Martillos','Espadones','Luceros','Hachas','Garrotes'],
+ Lanzables:['Bombas','Granadas','Cuchillas','Estrellas ninja'],Rango:['Arcos','Arcos pesados','Rifles','Láser','Lanzas'],
+ Marcial:['Varas','Puños','Palmas','Patadas'],Especiales:['Guadañas'],Magia:['Rayo','Fuego','Hielo','Luz']};
+const RAR = [['','—'],['cutre','Cutre'],['comun','Común'],['raro','Raro'],['epico','Épico'],['ultra','Ultra'],['demon','Demon'],['divine','Divine']];
+const RC = {cutre:'#8c8676',comun:'#d9d2bf',raro:'#4fa3e0',epico:'#b46ee8',ultra:'#e8a33c',demon:'#e2493c',divine:'#f4e27a'};
+const SLOTS = ['Casco','Hombreras','Peto','Guantes','Pantalones','Botas','Capa','Trinket'];
+const PRE_W = ['Daño','Vel. de ataque','Alcance','Crítico %','Daño crítico','Estamina por golpe','Peso'];
+const PRE_A = ['Armadura','Vida','Maná','Regen. maná','Evasión %','Crítico %','Velocidad','Daño mágico'];
+const ART = [['','—'],['idea','Idea'],['concepto','Concepto (Gemini)'],['modelo','Modelo (Sculta)'],['juego','En el juego']];
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let db = null, ro = false;
+const S = {items:new Map(), sets:new Map(), phases:['Fase 1'], phase:'Fase 1', view:'armas', fam:'Ligeras', q:'', open:null, ready:{i:false,s:false,m:false}};
+try { const v = JSON.parse(localStorage.getItem('progobj') || '{}'); Object.assign(S, {phase:v.phase||S.phase, view:v.view||S.view, fam:v.fam||S.fam}); } catch(e) {}
+const remember = () => { try { localStorage.setItem('progobj', JSON.stringify({phase:S.phase, view:S.view, fam:S.fam})); } catch(e) {} };
+
+// --- guardado: una escritura a la vez por documento, juntando cambios rápidos ---
+const queues = new Map();
+function save(col, id, patch, whole) {
+  if (!db || ro) return;
+  let q = queues.get(id);
+  if (!q) { q = {col, patch:{}, whole:null, busy:false, t:0}; queues.set(id, q); }
+  if (whole) { q.whole = whole; q.patch = {}; } else Object.assign(q.patch, patch);
+  clearTimeout(q.t); q.t = setTimeout(() => flush(id), 350);
+  status('Guardando…');
+}
+async function flush(id) {
+  const q = queues.get(id); if (!q || q.busy) return;
+  const whole = q.whole, patch = q.patch; q.whole = null; q.patch = {};
+  if (!whole && !Object.keys(patch).length) { queues.delete(id); status(''); return; }
+  q.busy = true;
+  try {
+    const ref = db.collection(q.col).doc(id);
+    if (whole) await ref.set(cur(q.col, id)); else await ref.update(patch); // al crear, el estado entero (con lo que se haya escrito mientras)
+    status('Guardado');
+  } catch (e) {
+    if (e && e.code === 'invalid_argument' && !whole) { try { await db.collection(q.col).doc(id).set(Object.assign({}, cur(q.col, id), patch)); status('Guardado'); } catch (e2) { fail(e2); } }
+    else fail(e);
+  }
+  q.busy = false;
+  if (q.whole || Object.keys(q.patch).length) flush(id); else queues.delete(id);
+}
+function cur(col, id) { const m = col === 'sets' ? S.sets : S.items; return Object.assign({}, m.get(id) || {}); }
+function fail(e) {
+  if (e && (e.code === 'invalid_argument' || e.code === 'not_granted')) { ro = true; status('Solo lectura: no tienes permiso para editar', true); render(); }
+  else if (e && e.code === 'quota_exceeded') status('No caben más objetos (' + e.message + ')', true);
+  else status('No se ha podido guardar; vuelve a intentarlo', true);
+}
+let stT = 0;
+function status(t, bad) { const el = $('#st'); el.textContent = t; el.className = 'sub' + (bad ? ' warn' : ''); clearTimeout(stT); if (t === 'Guardado') stT = setTimeout(() => { el.textContent = ''; }, 1500); }
+
+// --- datos en memoria ---
+const newId = p => p + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+function setLocal(col, id, patch) { const m = col === 'sets' ? S.sets : S.items; m.set(id, Object.assign({}, m.get(id) || {}, patch)); }
+function edit(col, id, patch) { setLocal(col, id, patch); save(col, id, patch); }
+function create(col, body) { const id = newId(col === 'sets' ? 's' : 'o'); body.order = Date.now(); setLocal(col, id, body); save(col, id, null, body); return id; }
+let undo = null, toastT = 0;
+function remove(col, id, label) {
+  const m = col === 'sets' ? S.sets : S.items; const body = m.get(id); if (!body) return;
+  const kids = col === 'sets' ? [...S.items].filter(([, it]) => it.setId === id) : [];
+  m.delete(id); kids.forEach(([k]) => S.items.delete(k));
+  if (S.open === id) closeSheet();
+  if (db && !ro) { db.collection(col).doc(id).delete().catch(fail); kids.forEach(([k]) => db.collection('items').doc(k).delete().catch(fail)); }
+  undo = () => { setLocal(col, id, body); save(col, id, null, body); kids.forEach(([k, b]) => { setLocal('items', k, b); save('items', k, null, b); }); render(); };
+  $('#toastT').textContent = 'Borrado: ' + (label || 'sin nombre') + (kids.length ? ' y sus ' + kids.length + ' piezas' : '');
+  $('#toast').hidden = false; clearTimeout(toastT); toastT = setTimeout(() => { $('#toast').hidden = true; undo = null; }, 7000);
+  render();
+}
+$('#toastU').onclick = () => { if (undo) undo(); undo = null; $('#toast').hidden = true; };
+
+// --- pintar ---
+const inPhase = it => (it.phase || 'Fase 1') === S.phase;
+const match = it => !S.q || [it.name, it.obtain, it.sub, it.family, it.slot, it.skill && it.skill.name, it.skill && it.skill.desc, it.notes, it.look].join(' ').toLowerCase().includes(S.q);
+const byOrder = (a, b) => (a[1].order || 0) - (b[1].order || 0);
+function icon(it) {
+  const rc = RC[it.rarity] ? `--rc:${RC[it.rarity]}` : '';
+  return it.icon ? `<img class="ico" style="${rc}" src="${esc(it.icon)}" alt="">` : `<span class="ico" style="${rc}">${esc((it.name || '?').trim()[0] || '?')}</span>`;
+}
+const opts = (list, val) => list.map(o => { const [v, l] = Array.isArray(o) ? o : [o, o]; return `<option value="${esc(v)}"${v === (val || '') ? ' selected' : ''}>${esc(l)}</option>`; }).join('');
+
+function renderPhases() {
+  $('#phases').innerHTML = S.phases.map(p => `<button class="tab" role="tab" aria-selected="${p === S.phase}" data-ph="${esc(p)}">${esc(p)}</button>`).join('')
+    + (ro ? '' : `<button class="tab add" id="addPh">+ Fase</button>`);
+}
+function weaponRow(id, it) {
+  return `<tr class="row${S.open === id ? ' sel' : ''}" data-id="${esc(id)}">
+   <td class="ic" data-l="">${icon(it)}</td>
+   <td class="nm" data-l="Nombre"><input data-k="name" value="${esc(it.name)}" placeholder="Nombre" aria-label="Nombre"${ro ? ' readonly' : ''}></td>
+   <td data-l="Familia"><select data-k="family" aria-label="Familia"${ro ? ' disabled' : ''}>${opts(FAM, it.family)}</select></td>
+   <td data-l="Familia interna"><input data-k="sub" list="dlSub" value="${esc(it.sub)}" placeholder="Subfamilia" aria-label="Familia interna"${ro ? ' readonly' : ''}></td>
+   <td data-l="Cómo se obtiene"><input data-k="obtain" list="dlObt" value="${esc(it.obtain)}" placeholder="Cómo se obtiene" aria-label="Cómo se obtiene"${ro ? ' readonly' : ''}></td>
+   <td data-l="Rareza"><select data-k="rarity" aria-label="Rareza" style="color:${RC[it.rarity] || 'inherit'}"${ro ? ' disabled' : ''}>${opts(RAR, it.rarity)}</select></td>
+   <td class="act"><button class="mini open" data-open aria-label="Abrir ficha">Ficha${it.skill && it.skill.on ? '<span class="flag">skill</span>' : ''}</button>${ro ? '' : '<button class="mini" data-del aria-label="Borrar">✕</button>'}</td></tr>`;
+}
+function table(rows, head) {
+  return `<div class="tw"><table class="stack"><thead><tr>${head.map(h => `<th>${h}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table></div>`;
+}
+function renderWeapons() {
+  const all = [...S.items].filter(([, it]) => it.kind !== 'armadura' && inPhase(it));
+  const counts = Object.fromEntries(FAM.map(f => [f, all.filter(([, it]) => it.family === f).length]));
+  let h = `<div class="chips" role="group" aria-label="Familias">${['Todas', ...FAM].map(f => `<button class="chip" data-fam="${f}" aria-pressed="${S.fam === f}">${f}<b>${f === 'Todas' ? all.length : counts[f]}</b></button>`).join('')}</div>`;
+  const list = all.filter(([, it]) => (S.fam === 'Todas' || it.family === S.fam) && match(it)).sort(byOrder);
+  const fams = S.fam === 'Todas' ? FAM : [S.fam];
+  const head = ['', 'Nombre', 'Familia', 'Familia interna', 'Cómo se obtiene', 'Rareza', ''];
+  let any = false;
+  for (const f of fams) {
+    const mine = list.filter(([, it]) => it.family === f);
+    if (S.fam === 'Todas' && !mine.length) continue;
+    // agrupado por familia interna, en el orden de la lista de diseño
+    const subs = [...new Set([...(SUBS[f] || []), ...mine.map(([, it]) => it.sub || '')])];
+    const groups = subs.map(s => [s, mine.filter(([, it]) => (it.sub || '') === s)]).filter(([s, g]) => g.length || (S.fam !== 'Todas' && !S.q && s));
+    if (S.fam === 'Todas') h += `<div class="group"><h3 style="font-size:28px;color:var(--ink)">${esc(f)}</h3><span class="n">${mine.length} armas</span></div>`;
+    for (const [s, g] of groups) {
+      any = any || g.length > 0;
+      h += `<div class="group"><h3>${esc(s || 'Sin familia interna')}</h3><span class="n">${g.length ? g.length + (g.length === 1 ? ' arma' : ' armas') : 'vacía'}</span>${ro ? '' : `<button class="btn ghost" data-addw="${esc(f)}" data-sub="${esc(s)}">+ Arma</button>`}</div>`;
+      if (g.length) h += table(g.map(([id, it]) => weaponRow(id, it)).join(''), head);
+    }
+  }
+  if (!any) h += `<div class="tw"><div class="empty"><strong>${S.q ? 'Nada con esa búsqueda' : 'Aún no hay armas aquí'}</strong>${S.q ? 'Prueba con otra palabra.' : 'Añade la primera con «+ Arma» en su familia interna.'}</div></div>`;
+  if (!ro && S.fam !== 'Todas') h += `<p class="note">¿Otra familia interna? Escríbela en la columna «Familia interna» de cualquier arma y saldrá su grupo.</p>`;
+  return h;
+}
+function pieceRow(id, it) {
+  return `<tr class="row${S.open === id ? ' sel' : ''}" data-id="${esc(id)}">
+   <td class="ic" data-l="">${icon(it)}</td>
+   <td data-l="Pieza"><select data-k="slot" aria-label="Pieza"${ro ? ' disabled' : ''}>${opts(SLOTS, it.slot)}</select></td>
+   <td class="nm" data-l="Nombre"><input data-k="name" value="${esc(it.name)}" placeholder="Nombre" aria-label="Nombre"${ro ? ' readonly' : ''}></td>
+   <td data-l="Cómo se obtiene"><input data-k="obtain" list="dlObt" value="${esc(it.obtain)}" placeholder="Cómo se obtiene" aria-label="Cómo se obtiene"${ro ? ' readonly' : ''}></td>
+   <td data-l="Rareza"><select data-k="rarity" aria-label="Rareza" style="color:${RC[it.rarity] || 'inherit'}"${ro ? ' disabled' : ''}>${opts(RAR, it.rarity)}</select></td>
+   <td class="act"><button class="mini open" data-open aria-label="Abrir ficha">Ficha${it.skill && it.skill.on ? '<span class="flag">skill</span>' : ''}</button>${ro ? '' : '<button class="mini" data-del aria-label="Borrar">✕</button>'}</td></tr>`;
+}
+function renderArmor() {
+  const sets = [...S.sets].filter(([, s]) => inPhase(s)).sort(byOrder);
+  let h = '';
+  const shown = sets.filter(([sid, s]) => !S.q || match(s) || [...S.items].some(([, it]) => it.setId === sid && match(it)));
+  if (!shown.length) h += `<div class="tw"><div class="empty"><strong>${S.q ? 'Nada con esa búsqueda' : 'Aún no hay sets en esta fase'}</strong>${S.q ? 'Prueba con otra palabra.' : 'Crea el primero y añádele sus piezas.'}</div></div>`;
+  h += '<div class="sets">' + shown.map(([sid, s]) => {
+    const pieces = [...S.items].filter(([, it]) => it.setId === sid && (!S.q || match(it) || match(s))).sort((a, b) => SLOTS.indexOf(a[1].slot) - SLOTS.indexOf(b[1].slot) || byOrder(a, b));
+    const r = ro ? ' readonly' : '';
+    return `<section class="set" data-set="${esc(sid)}">
+     <div class="sethead">
+      <div class="nmw"><label>Set</label><input class="nm" data-sk="name" value="${esc(s.name)}" placeholder="Nombre del set"${r}></div>
+      <div><label>Mesa</label><input data-sk="mesa" list="dlObt" value="${esc(s.mesa)}" placeholder="Taller, telar…"${r}></div>
+      <div><label>Material</label><input data-sk="material" value="${esc(s.material)}" placeholder="Piel de oso, tela…"${r}></div>
+      <div style="align-self:end">${ro ? '' : '<button class="mini" data-delset aria-label="Borrar set">✕</button>'}</div>
+      <div class="bon"><div><label>Por pieza</label><textarea rows="2" data-sk="piece" placeholder="+ armadura, + vida…"${r}>${esc(s.piece)}</textarea></div>
+      <div><label>Set completo</label><textarea rows="2" data-sk="full" placeholder="+5 % vida…"${r}>${esc(s.full)}</textarea></div></div>
+     </div>
+     ${pieces.length ? table(pieces.map(([id, it]) => pieceRow(id, it)).join(''), ['', 'Pieza', 'Nombre', 'Cómo se obtiene', 'Rareza', '']) : '<div class="empty" style="padding:16px">Sin piezas todavía.</div>'}
+     ${ro ? '' : `<div class="setfoot"><button class="btn" data-addp="${esc(sid)}">+ Pieza</button></div>`}
+    </section>`;
+  }).join('') + '</div>';
+  if (!ro && !S.q) h += `<div class="bar"><button class="btn main" id="addSet">+ Set de armadura</button></div>`;
+  return h;
+}
+let pending = false;
+function busy() { const a = document.activeElement; return a && a !== document.body && (a.matches('input,textarea,select') ) && ($('#view').contains(a) || $('#sheet').contains(a)); }
+function render() {
+  if (busy()) { pending = true; return; }
+  pending = false;
+  renderPhases();
+  $('#vArmas').setAttribute('aria-pressed', S.view === 'armas'); $('#vArm').setAttribute('aria-pressed', S.view !== 'armas');
+  const subs = new Set(Object.values(SUBS).flat()); S.items.forEach(it => it.sub && subs.add(it.sub));
+  $('#dlSub').innerHTML = [...subs].map(s => `<option value="${esc(s)}">`).join('');
+  $('#view').innerHTML = S.view === 'armas' ? renderWeapons() : renderArmor();
+  if (S.open) renderSheet();
+}
+document.addEventListener('focusout', () => setTimeout(() => { if (pending && !busy()) render(); }, 0));
+
+// --- ficha ---
+function renderSheet() {
+  const id = S.open, it = S.items.get(id);
+  if (!it) { closeSheet(); return; }
+  if (busy() && $('#sheet').contains(document.activeElement)) return;
+  const arm = it.kind === 'armadura', r = ro ? ' readonly' : '', d = ro ? ' disabled' : '';
+  const sk = it.skill || {};
+  $('#shIco').innerHTML = icon(it);
+  $('#shT').textContent = it.name || 'Sin nombre';
+  const stats = it.stats || [];
+  $('#sb').innerHTML = `
+   <div class="two">${arm
+     ? `<div class="f"><label for="fSlot">Pieza</label><select id="fSlot" data-k="slot"${d}>${opts(SLOTS, it.slot)}</select></div><div class="f"><label for="fSet">Set</label><select id="fSet" data-k="setId"${d}>${[...S.sets].map(([sid, s]) => `<option value="${esc(sid)}"${sid === it.setId ? ' selected' : ''}>${esc(s.name || 'Sin nombre')}</option>`).join('')}</select></div>`
+     : `<div class="f"><label for="fFam">Familia</label><select id="fFam" data-k="family"${d}>${opts(FAM, it.family)}</select></div><div class="f"><label for="fSub">Familia interna</label><input id="fSub" data-k="sub" list="dlSub" value="${esc(it.sub)}"${r}></div>`}</div>
+   <div class="two"><div class="f"><label for="fObt">Cómo se obtiene</label><input id="fObt" data-k="obtain" list="dlObt" value="${esc(it.obtain)}"${r}></div>
+    <div class="f"><label for="fRar">Rareza</label><select id="fRar" data-k="rarity"${d}>${opts(RAR, it.rarity)}</select></div></div>
+   <div class="f"><label for="fName">Nombre</label><input id="fName" data-k="name" value="${esc(it.name)}"${r}></div>
+   <div><span class="lab">Stats</span><div class="stats" id="stats">${stats.map((s, i) => `<div class="st" data-i="${i}"><input data-sv="k" value="${esc(s.k)}" placeholder="Stat" aria-label="Stat"${r}><input data-sv="v" value="${esc(s.v)}" placeholder="Valor" aria-label="Valor"${r}>${ro ? '' : '<button class="mini" data-sdel aria-label="Quitar stat">✕</button>'}</div>`).join('') || '<p class="note" style="margin:0">Sin stats aún.</p>'}</div>
+    ${ro ? '' : `<div class="presets" style="margin-top:8px">${(arm ? PRE_A : PRE_W).filter(p => !stats.some(s => s.k === p)).map(p => `<button data-pre="${esc(p)}">+ ${esc(p)}</button>`).join('')}<button data-pre="">+ Otra</button></div>`}</div>
+   <div class="box${sk.on ? ' on' : ''}"><label class="tg"><input type="checkbox" id="fSk" ${sk.on ? 'checked' : ''}${d}> Tiene skill propia <span class="note" style="margin:0;font-weight:400">(además de las de su familia interna)</span></label>
+    ${sk.on ? `<div class="f"><label for="fSkN">Nombre de la skill</label><input id="fSkN" data-skk="name" value="${esc(sk.name)}"${r}></div><div class="two"><div class="f"><label for="fSkB">Botón</label><select id="fSkB" data-skk="input"${d}>${opts(['', 'Clic izquierdo', 'Clic derecho', 'Mantener', 'Pasiva', 'Q', 'E', 'Al golpear', 'Al matar'], sk.input)}</select></div><div class="f"><label for="fSkC">Enfriamiento / coste</label><input id="fSkC" data-skk="cost" value="${esc(sk.cost)}"${r}></div></div><div class="f"><label for="fSkD">Qué hace</label><textarea id="fSkD" data-skk="desc"${r}>${esc(sk.desc)}</textarea></div>` : ''}</div>
+   <div class="f"><label for="fLook">Aspecto (para el concepto de Gemini)</label><textarea id="fLook" data-k="look" placeholder="Materiales, forma, colores, detalles…"${r}>${esc(it.look)}</textarea></div>
+   <div class="two"><div class="f"><label for="fArt">Arte</label><select id="fArt" data-k="art"${d}>${opts(ART, it.art)}</select></div><div class="f"><label for="fPh">Fase</label><select id="fPh" data-k="phase"${d}>${opts(S.phases, it.phase || 'Fase 1')}</select></div></div>
+   <div class="f"><label for="fNotes">Notas</label><textarea id="fNotes" data-k="notes"${r}>${esc(it.notes)}</textarea></div>
+   ${ro ? '' : `<button class="btn" data-delopen style="justify-self:start;color:var(--blood)">Borrar ${arm ? 'pieza' : 'arma'}</button>`}`;
+}
+function openSheet(id) { S.open = id; $('#sheet').classList.add('on'); render(); renderSheet(); }
+function closeSheet() { S.open = null; $('#sheet').classList.remove('on'); document.querySelectorAll('tr.sel').forEach(t => t.classList.remove('sel')); }
+$('#shX').onclick = closeSheet;
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && S.open) closeSheet(); });
+const sb = $('#sb');
+sb.addEventListener('input', e => {
+  const t = e.target, id = S.open, it = S.items.get(id); if (!it || ro) return;
+  if (t.dataset.k) { edit('items', id, {[t.dataset.k]: t.value}); if (t.dataset.k === 'name') $('#shT').textContent = t.value || 'Sin nombre'; pending = true; }
+  else if (t.dataset.sv) { const i = +t.closest('.st').dataset.i; const st = (it.stats || []).map(s => Object.assign({}, s)); st[i][t.dataset.sv] = t.value; edit('items', id, {stats: st}); }
+  else if (t.dataset.skk) { edit('items', id, {skill: Object.assign({}, it.skill, {[t.dataset.skk]: t.value})}); pending = true; }
+});
+sb.addEventListener('change', e => {
+  const t = e.target, id = S.open, it = S.items.get(id); if (!it || ro) return;
+  if (t.id === 'fSk') { t.blur(); edit('items', id, {skill: Object.assign({}, it.skill, {on: t.checked})}); renderSheet(); render(); }
+  else if (t.matches('select[data-k]')) { t.blur(); render(); }
+});
+sb.addEventListener('click', e => {
+  const t = e.target.closest('button'); if (!t || ro) return;
+  const id = S.open, it = S.items.get(id); if (!it) return;
+  if (t.dataset.pre !== undefined) { const st = (it.stats || []).concat([{k: t.dataset.pre, v: ''}]); edit('items', id, {stats: st}); renderSheet(); const rows = sb.querySelectorAll('.st'); const last = rows[rows.length - 1]; if (last) last.querySelector(t.dataset.pre ? '[data-sv=v]' : '[data-sv=k]').focus(); }
+  else if (t.hasAttribute('data-sdel')) { const i = +t.closest('.st').dataset.i; const st = (it.stats || []).filter((_, j) => j !== i); edit('items', id, {stats: st}); renderSheet(); }
+  else if (t.hasAttribute('data-delopen')) remove('items', id, it.name);
+});
+
+// --- tabla y controles ---
+const view = $('#view');
+view.addEventListener('input', e => {
+  const t = e.target; if (ro) return;
+  const row = t.closest('tr[data-id]');
+  if (row && t.dataset.k && t.tagName === 'INPUT') { edit('items', row.dataset.id, {[t.dataset.k]: t.value}); if (S.open === row.dataset.id) pending = true; return; }
+  const set = t.closest('[data-set]');
+  if (set && t.dataset.sk) edit('sets', set.dataset.set, {[t.dataset.sk]: t.value});
+});
+view.addEventListener('change', e => {
+  const t = e.target; if (ro) return;
+  const row = t.closest('tr[data-id]');
+  if (row && t.tagName === 'SELECT') { edit('items', row.dataset.id, {[t.dataset.k]: t.value}); t.blur(); render(); }
+});
+view.addEventListener('click', e => {
+  const b = e.target.closest('button');
+  const row = e.target.closest('tr[data-id]');
+  if (!b) { if (row && !e.target.closest('input,select')) openSheet(row.dataset.id); return; }
+  if (b.dataset.fam) { S.fam = b.dataset.fam; remember(); render(); return; }
+  if (b.hasAttribute('data-open')) { openSheet(row.dataset.id); return; }
+  if (ro) return;
+  if (b.hasAttribute('data-del')) { const it = S.items.get(row.dataset.id); remove('items', row.dataset.id, it && it.name); }
+  else if (b.dataset.addw) { const id = create('items', {kind: 'arma', phase: S.phase, family: b.dataset.addw, sub: b.dataset.sub, name: '', obtain: '', rarity: '', stats: [], skill: {on: false}}); render(); focusName(id); }
+  else if (b.dataset.addp) { const used = [...S.items].filter(([, it]) => it.setId === b.dataset.addp).map(([, it]) => it.slot); const id = create('items', {kind: 'armadura', phase: S.phase, setId: b.dataset.addp, slot: SLOTS.find(s => !used.includes(s)) || 'Casco', name: '', obtain: '', rarity: '', stats: [], skill: {on: false}}); render(); focusName(id); }
+  else if (b.hasAttribute('data-delset')) { const sid = b.closest('[data-set]').dataset.set; remove('sets', sid, (S.sets.get(sid) || {}).name); }
+  else if (b.id === 'addSet') { create('sets', {phase: S.phase, name: '', mesa: '', material: '', piece: '', full: ''}); render(); const all = view.querySelectorAll('.set .nm'); if (all.length) all[all.length - 1].focus(); }
+});
+function focusName(id) { const el = view.querySelector(`tr[data-id="${CSS.escape(id)}"] [data-k=name]`); if (el) { el.focus(); el.scrollIntoView({block: 'nearest'}); } }
+$('#phases').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.id === 'addPh') { const n = 'Fase ' + (S.phases.length + 1); S.phases = S.phases.concat([n]); S.phase = n; remember(); if (db && !ro) db.doc('meta/config').set({phases: S.phases}).catch(fail); render(); return; }
+  S.phase = b.dataset.ph; remember(); closeSheet(); render();
+});
+$('#vArmas').onclick = () => { S.view = 'armas'; remember(); closeSheet(); render(); };
+$('#vArm').onclick = () => { S.view = 'armaduras'; remember(); closeSheet(); render(); };
+$('#q').addEventListener('input', e => { S.q = e.target.value.trim().toLowerCase(); render(); e.target.focus(); });
+
+// --- conexión ---
+render();
+(async () => {
+  const timer = setTimeout(() => status('No llega la base de datos todavía; lo que ves puede no estar al día', true), 10000);
+  try { db = await (window.claude && window.claude.use ? window.claude.use('db') : null); } catch (e) { db = null; }
+  if (!db) { clearTimeout(timer); ro = true; status('Sin base de datos en esta vista: solo lectura', true); render(); return; }
+  const done = k => { S.ready[k] = true; if (S.ready.i && S.ready.s && S.ready.m) { clearTimeout(timer); status(''); } };
+  const apply = (map, snap, k) => {
+    for (const ch of snap.docChanges()) {
+      if (queues.has(ch.doc.id)) continue; // lo nuestro sin confirmar manda
+      if (ch.type === 'removed') map.delete(ch.doc.id); else map.set(ch.doc.id, ch.doc.data());
+    }
+    if (!snap.metadata.fromCache) done(k);
+    render();
+  };
+  const err = e => { clearTimeout(timer); status(e && e.code === 'revoked' ? 'Sin conexión con la base de datos' : 'Error al leer los datos', true); };
+  db.collection('items').onSnapshot(s => apply(S.items, s, 'i'), err);
+  db.collection('sets').onSnapshot(s => apply(S.sets, s, 's'), err);
+  db.doc('meta/config').onSnapshot(s => {
+    const p = s.exists && s.data().phases; if (Array.isArray(p) && p.length) { S.phases = p.slice(); if (!S.phases.includes(S.phase)) S.phase = S.phases[0]; }
+    if (!s.metadata.fromCache) done('m'); render();
+  }, err);
+})();
+}
+</script>

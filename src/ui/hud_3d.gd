@@ -11,6 +11,8 @@ extends CanvasLayer
 @export var character_panel: CharacterPanel
 @export var talent_panel: TalentPanel
 @export var mastery_panel: MasteryPanel
+
+var _bag_full_at := -10000
 ## Segundos que se ve el nombre del hechizo al cambiarlo con la rueda.
 @export var spell_name_time := 1.4
 
@@ -53,6 +55,11 @@ func set_player(new_player: Player3D) -> void:
 	player.spell_changed.connect(_set_spell.bind(true))
 	player.xp_changed.connect(xp_bar.set_xp)
 	player.item_received.connect(%PickupFeed.add)
+	player.bag_full.connect(func() -> void:
+		var now := Time.get_ticks_msec()
+		if now - _bag_full_at > 3000: # el aviso, como mucho cada 3 s
+			_bag_full_at = now
+			%PickupFeed.add_text("Bolsa llena", Color("d0603f")))
 	player.mastery.level_up.connect(func(family: FamilyData, lv: int) -> void:
 		%PickupFeed.add_text("%s: nivel %d de maestría · %d casillas" % [family.display_name, lv, family.slots_at(lv)],
 			Color("e8c25a")))

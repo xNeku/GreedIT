@@ -11,6 +11,8 @@ Si cambias una convención, actualiza este archivo en el mismo commit.
 - **Diseño del dueño = Notion** (página Greedit): 🗺️ Progreso (fases en orden, base de datos Objetos, ❓ Preguntas y
   contradicciones) y ⚙️ Sistemas (familias de armas, loot, crafteo y gemas, profesiones, Legado, Armas, magias). Se ve en
   el **mapa de progreso** (https://claude.ai/artifact/Dj6ocnWYdrGEZc1XNHdzW5; su código y `data.json` en `docs/progreso/`).
+  Las armas y armaduras de cada fase se apuntan en **Progresión de objetos** (https://claude.ai/artifact/1o3JVHXZuxGKqGXRMghNkg;
+  código en `docs/objetos/`, los datos viven en la base de datos del artefacto).
   **Notion se toca solo al final de la sesión o cuando el dueño lo pida** (cada llamada pide permiso y corta el trabajo):
   mientras tanto se apunta lo que hay que cambiar. Flujo: el dueño edita Notion y avisa; se contrasta con el resto, se actualizan `data.json` y el mapa (se publica en la
   misma URL) y lo que choque se apunta en ❓. Si Notion y el GDD no coinciden, manda Notion.
@@ -229,8 +231,11 @@ jugadores (`_spawn_player` corre en todos los peers y pone el dueño). Un client
     (`tables/bosque.tres`, la de por defecto). Los materiales (`src/equipment/items/materials/`) son `ItemData` con
     `max_stack` > 1: `Player3D.add_item()` los apila (`"count"` en la entrada de la bolsa; el hueco enseña el número) y
     salen siempre comunes.
-  - **Bajas**: `Mob3D.killer_peer` = quien dio el último golpe; el host le manda `credit_kill` (solo se acepta del host):
-    suma `Player3D.kills` (el taller a las 100, el altar a las 166) y experiencia de familia.
+  - **Bajas**: cuentan para todos los que le hicieron daño (`Mob3D.damagers`; `killer_peer` = el último golpe). El host
+    les manda `credit_kill` (solo se acepta del host): suma `Player3D.kills` (el taller a las 100, el altar a las 166) y
+    experiencia de familia.
+  - **Bolsa llena**: no se recoge (`Player3D.has_room_for()`, aviso «Bolsa llena» con `bag_full`); el objeto se queda en
+    el suelo hasta que desaparece (`LootDrop.lifetime`).
   - **Tala**: cualquier golpe cuerpo a cuerpo (FRONT o AREA, puños incluidos) llama a `Player3D.try_chop()`, que busca
     el árbol con `WorldStreamer.tree_near()` y se lo pide al host (`request_chop`). El host cuenta los golpes
     (`TreeData.chop_hits`), avisa a todos con `_tree_hit` (se sacude o cae) y emite `Events.tree_felled`: `LootDirector`
