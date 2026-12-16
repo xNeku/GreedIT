@@ -263,7 +263,11 @@ jugadores (`_spawn_player` corre en todos los peers y pone el dueño). Un client
     nivel abre una casilla más (`max_slots`) y desbloquea piezas (`Attack3D.unlock_level`, -1 = su posición; ocupan
     `slot_cost`) y extras (`hold_level`, `alt_extra_level`, `nth_level`, `stance_level`, `sequence_level`). El jugador
     pone las piezas en orden en el panel del **Maestro de armas (K)**, sin combos recomendados; `PlayerCombat3D.combo_chain()`
-    es lo que sale con el clic izquierdo. Vive en el ordenador del dueño: la clave de red lleva el índice original
+    es lo que sale con el clic izquierdo. **Golpe inicial por subfamilia** (diseño del dueño, «Tipos de golpe 1»; es
+    la primera pieza del combo): daga = apuñalada hacia delante (muy rápida), machete = tajo de lado (rápida), espada =
+    diagonal (media rápida), espadón = diagonal (media lenta), martillo = de arriba abajo (lenta), lucero = hacia delante
+    (lenta), vara = golpe recto, puños/palmas/patadas = el 1 de cada postura. **Rango** no hace cadena de combo
+    (`max_slots = 1`, solo el disparo básico); sube con efectos (cada tantos disparos, mantener, apuntar). Vive en el ordenador del dueño: la clave de red lleva el índice original
     (`0:combo2`), así que las copias no la necesitan. Los tests ponen `mastery.unlock_all` para probar todos los golpes.
   - **Estamina** (`max_stamina`, `stamina_regen` tras `stamina_regen_delay`): la esquiva gasta `dodge_stamina_cost`
     (`jump_stamina_cost` está a 0); sin bastante, `stamina_denied` hace parpadear la barra.
@@ -387,9 +391,9 @@ jugadores (`_spawn_player` corre en todos los peers y pone el dueño). Un client
   |---|---|
   | `espada_madera` (arma inicial) | espada de estilo: rectos, contraataque, marca y vuelta |
   | `hacha_cutre` | hachazos, furia, remolino |
-  | `carnicero_guerrero` | espada: diagonales, subida, lanzar la espada (la que vuela es este modelo), baile del demonio |
+  | `carnicero_guerrero` (machete) | tajo de lado, diagonales, subida, lanzar la espada (la que vuela es este modelo), baile del demonio |
   | `espadon_cutre` | espadón: lateral, por encima, guardia con furia |
-  | `martillo_cutre` | propio: barrido, martillazo, giro; carga = terremoto; der = salto aplastante; mantener der = molino |
+  | `martillo_cutre` | propio: martillazo, barrido, giro; carga = terremoto; der = salto aplastante; mantener der = molino |
   | `daga_simple`, `karambit_cutre`, `carnicero_daga` | daga (una mano); las dagas lanzadas usan el modelo de la daga simple |
   | `*_doble` de las tres dagas | dagas gemelas (`offhand_scene` = el mismo modelo en la otra mano) |
   | `arco_madera` | arco largo: disparo, tensar, lluvia de flechas |

@@ -6,10 +6,10 @@
 script = ExtResource("1_family")
 id = &"rango"
 display_name = "Rango"
-description = "Arcos y rifles: disparos, tensar y apuntar."
+description = "Arcos y rifles: sin cadena de combo (disparo básico con el clic); suben con efectos: cada tantos disparos, mantener, apuntar."
 xp_per_hit = 1
 xp_per_kill = 8
-max_slots = 5
+max_slots = 1
 hold_level = 2
 alt_extra_level = 3
 nth_level = 3

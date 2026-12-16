@@ -26,3 +26,6 @@ Al pasarlo, se borra de la lista.
   gema: 0 → 1 → 2, hasta 3 en algunas cosas de late, en la Fase 1 como mucho 1. Escudos fuera del juego por ahora.
 - Escalones de armas: madera (martillo, vara), mineral cutre (daga cutre, espadón cutre, estrella ninja I, arco
   cutre), hierro (todas las familias e internas menos las especiales, «<arma> I»). Están en Progresión de objetos.
+- ⚙️ Familias de armas › «Tipos de golpe 1»: golpe inicial por subfamilia y ritmo (daga muy rápida, machete rápida,
+  espada media rápida, espadón media lenta, martillo y lucero lentas; vara y marcial según golpe y postura). Las armas
+  ligeras escalan mejor con la velocidad de ataque. Rango sin combos: disparo básico y efectos (cada tantos, mantener).

@@ -159,7 +159,7 @@ func _test_moves(tag: String, m: Weapon3DData) -> void:
 	_player.primary_up()
 	await _wait(0.4)
 	await _shot(tag + "_combo")
-	await _wait(0.6)
+	await _wait(1.2) # los golpes lentos (martillazo) pegan tarde
 	await _check("clic", hits)
 	# Mantener
 	_refill()
