@@ -8,6 +8,11 @@ Si cambias una convención, actualiza este archivo en el mismo commit.
 - Motor: **Godot 4.7**, GDScript con tipado estático, renderer *Compatibility* (OpenGL).
 - Juego: ARPG coop **3D con cámara isométrica** (estilo Diablo). Diseño en `docs/GDD.md`, tareas en `docs/BACKLOG.md`.
 - Idioma: comentarios, docs y textos del juego en **español**. Identificadores de código en **inglés**.
+- **Diseño del dueño = Notion** (página Greedit): 🗺️ Progreso (fases en orden, base de datos Objetos, ❓ Preguntas y
+  contradicciones) y ⚙️ Sistemas (familias de armas, loot, crafteo y gemas, profesiones, Legado, Armas, magias). Se ve en
+  el **mapa de progreso** (https://claude.ai/artifact/Dj6ocnWYdrGEZc1XNHdzW5; su código y `data.json` en `docs/progreso/`).
+  Flujo: el dueño edita Notion y avisa; se contrasta con el resto, se actualizan `data.json` y el mapa (se publica en la
+  misma URL) y lo que choque se apunta en ❓. Si Notion y el GDD no coinciden, manda Notion.
 
 ## Norma de arte: las decisiones artísticas las toma el dueño
 
@@ -84,7 +89,7 @@ art_upgrade/            arte v2 con Gemini: inventario, guía (STYLE.md), manife
 tools/                  scripts sueltos (gen_ui_kit.py, gen_ground.py, slim_glb.py); sculta/ = modelos de armas en Sculta-Pipe
                         (y gen_*.py que escriben los .sculta de las armas con muchas piezas)
 tests/                  test de humo, test de red (host + cliente) y capturas (ui_shots, loot_shots, world_shots)
-docs/                   GDD y backlog
+docs/                   GDD, backlog y progreso/ (código del mapa de progreso; el diseño vive en Notion, ver «Contexto»)
 ```
 
 Cada cosa vive en una carpeta por funcionalidad, con su escena, su script y sus datos juntos.

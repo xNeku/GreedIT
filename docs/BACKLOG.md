@@ -249,9 +249,23 @@ Leyenda: `[ ]` pendiente · `[~]` en curso (pon tu nombre) · `[x]` hecho
 - [ ] Estados elementales (quemado, congelado...) a través de `HitData.tags`
 - [ ] Rama de Magia del árbol de talentos que modifique los hechizos
 
+## Diseño y progresión (fuente: Notion «Progreso»)
+
+El diseño del dueño vive en Notion (Greedit › 🗺️ Progreso, ⚙️ Sistemas) y se ve en el **mapa de progreso**
+(https://claude.ai/artifact/Dj6ocnWYdrGEZc1XNHdzW5, código en `docs/progreso/`). Lo que choca con lo hecho está en
+Notion «❓ Preguntas y contradicciones».
+
+- [x] (Claude) Notion ordenado: Progreso › Fase 1 (8 páginas en orden), base de datos Objetos, Sistemas, Archivo
+- [x] (Claude) Mapa de progreso (artefacto): fases del mundo y camino de la Fase 1 con fichas, objetos y probabilidades
+- [ ] Fase 1 en el juego, en este orden: base (hoguera, agujero, hamaca, Paisano) → bichos del bosque por ecosistema
+  (día/noche) → niveles por familia de arma y casillas de combo → taller a las 100 bajas y crafteo → bajadas y minería →
+  horno, yunque y gemas → ritual del altar (166) y Troll de sangre
+- [ ] Loot estilo Terraria: los bichos sueltan recursos y XP (ahora sueltan armas estilo Diablo)
+- [ ] Empezar con espada + arco en el agujero (ahora espada + escudo y la bolsa de pruebas)
+
 ## Sistemas de build (diseño pendiente)
 
-- [ ] Maestría por familia de arma (puntos al usarla)
+- [ ] Maestría por familia de arma (Ligeras, Pesadas, Lanzables, Rango, Marcial) con casillas de combo (ver Notion)
 - [x] Árbol de Legado (T): 4 columnas (Fuerza, Agilidad, Vida, Magia), rangos, requisitos por fila y por talento,
   talento clave abajo; suma estadísticas al jugador (`src/progression/`)
 - [ ] Talentos de verdad (los de ahora son de ejemplo; el diseño es del dueño). Quitar desaprender gratis (clic derecho)
@@ -259,7 +273,7 @@ Leyenda: `[ ]` pendiente · `[~]` en curso (pon tu nombre) · `[x]` hecho
 - [ ] Peso de armas vs fuerza (penalización suave)
 - [ ] Dual wield
 - [ ] Agarre a dos manos para armas pesadas (ahora todas van a una mano; la mano libre flota)
-- [ ] Forja: materiales → afijos
+- [ ] Gemas en el yunque (mods, kits, brillo por rareza); ¿los materiales también dan afijos? (pregunta abierta)
 - [ ] Brebajes: ingredientes con propiedades por bioma
 
 ## Arte
@@ -303,7 +317,7 @@ Leyenda: `[ ]` pendiente · `[~]` en curso (pon tu nombre) · `[x]` hecho
   martillo (ataques nuevos), cuchilla de carnicero, arco de madera y rifle de caza; las tres dagas en versión sola y doble.
   Quitadas las armas viejas de KayKit y las de prueba por código; quitadas sin sustituto: vara (bō), ballesta (arco corto),
   pistola láser, lanzallamas y espadas del berserk (sus ataques, en el commit e3784b9)
-  - [ ] Modelos que faltan para volver a meter: vara, ballesta/arco corto, pistola láser, lanzallamas, espadas del berserk
+  - [ ] Modelos que faltan para volver a meter: vara (ahora bastón, familia Marcial), ballesta/arco corto, pistola láser, espadas del berserk (el lanzallamas se ha eliminado del diseño)
     (dos espadas), escudo propio (sigue el de KayKit) y flechas propias
   - [ ] Iconos propios para las versiones dobles de las dagas (ahora usan el de la sola)
   - [ ] Martillo: probar y ajustar sus ataques (barrido, martillazo, giro, terremoto, salto aplastante, molino)

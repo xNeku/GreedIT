@@ -2,6 +2,9 @@
 
 > Documento vivo. Lo que está aquí es la intención de diseño, no lo implementado.
 > Para lo implementado y lo pendiente, mira `BACKLOG.md`.
+> **El diseño al día está en Notion** (Greedit › Progreso y Sistemas) y en el mapa de progreso (`docs/progreso/`).
+> Si algo de aquí choca con Notion, manda Notion (p. ej. maestría por familia y casillas de combo, gemas en vez de
+> afijos por material, loot estilo Terraria).
 
 ## 1. Concepto
 
