@@ -31,6 +31,6 @@ scene = ExtResource("4_scene")
 mesh_names = PackedStringArray()
 hides_body_parts = PackedStringArray()
 id = &"lanza_1"
-display_name = "Lanza I"
+display_name = "Lanza cutre"
 description = "Asta de madera con punta de hierro. Se lanza o se clava."
 icon = ExtResource("6_icon")

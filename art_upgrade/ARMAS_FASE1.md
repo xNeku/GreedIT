@@ -33,25 +33,21 @@ limpia `#a8794c` o latón limpio `#b08d4a`.
 
 ## Madera
 
-### `martillo_madera` · Martillo de madera
-Mazo de carpintero grande: cabeza de tronco cilíndrico (más ancha que alta), aros de cáñamo en los dos extremos de la
-cabeza para que no se raje y una cuña de madera clavada donde entra el mango. Mango recto con la base envuelta en venda.
-Largo ~0,75 m, cabeza ~0,22 × 0,13 m. Golpe de arriba abajo: la cabeza tiene que leerse pesada.
-
 ### `vara_madera` · Vara de madera
 Bastón de bō recto, ~1,6 m, algo más grueso en el centro. Tres vendas: una en el centro (agarre) y una cerca de cada
 punta. Puntas redondeadas y algo más oscuras de usarla. Agarre = el centro.
 
 ## Mineral cutre
 
-### `daga_cutre` · Daga cutre
-Más tosca que la daga simple: hoja corta y ancha forjada a martillazos (bordes irregulares), sin guarda de verdad (una
-tira de hierro doblada), mango de cuero liado con un cordel. ~0,32 m. Apuñalada hacia delante: punta clara.
-
 ### `estrella_ninja_1` · Estrella ninja I
 Estrella de **cuatro puntas** plana con un agujero en el centro, hierro ennegrecido con el filo de las puntas bruñido
 (borde claro). Una punta un poco mellada. ~0,12 m de punta a punta, 4–6 mm de grosor. Se lanza girando y atraviesa: la
 silueta de las puntas es lo importante. (En el juego hay un modelo provisional de Claude.)
+
+### `lanza_1` · Lanza cutre
+Asta de madera mal desbastada (~1,7 m) con una punta de hierro ennegrecido en hoja ancha, atada con tiras de cuero y
+cordel; regatón de chapa doblada abajo. Se lanza: la punta tiene que leerse desde arriba. (Modelo provisional en el
+juego.)
 
 ### `arco_cutre` · Arco cutre
 Arco corto de una pieza de madera mal desbastada, con nudos, refuerzos de **chapa de hierro clavada** en las palas y
@@ -67,10 +63,6 @@ Hoja estrecha en punta de aguja, guarda pequeña recta, mango con **banda negra*
 ### `hacha_pequena_1` · Hacha pequeña I
 Hacha de mano con cabeza en barba (el filo baja más que el lomo) y un pico corto detrás. **Mango de madera clara y
 limpia**, ligeramente curvado, con una **banda negra** en la base. Dos remaches en el ojo. ~0,45 m.
-
-### `machete_1` · Machete I
-Hoja recta y ancha que se ensancha hacia la punta (de tajo, para el golpe de lado), lomo recto con el último tercio en
-falso filo. Sin guarda: un tope pequeño. Mango de dos cachas de cuero negro con tres remaches de hierro. ~0,6 m.
 
 ### `espada_1` · Espada I
 Espada de una mano sobria: hoja recta de doble filo con acanaladura, guarda en cruz recta con las puntas algo caídas,
@@ -112,18 +104,9 @@ y una pletina de apoyo para la flecha. Agarre ancho de cuero negro.
 Rifle de cerrojo sencillo: cañón de hierro largo con **abrazaderas** limpias, culata de madera clara recta, cerrojo con
 la manilla en bola, guardamonte. Sin óxido. ~1,1 m.
 
-### `lanza_1` · Lanza I
-Asta larga de madera clara (~1,8 m) con **punta de hoja de laurel** de hierro y una cruz corta (orejetas) bajo la hoja,
-regatón de hierro abajo y una banda negra donde se agarra. Se lanza: la punta tiene que leerse desde arriba. (Modelo
-provisional en el juego.)
-
 ### `vara_1` · Vara I
 Bō de madera oscura con **casquillos de hierro** en las dos puntas y dos anillos de hierro a un tercio de cada extremo.
 Centro con banda negra (agarre). ~1,6 m.
-
-### `punos_1` · Puños I
-Par de **nudilleras de hierro** con cuatro anillos y la placa de los nudillos con tres puntas romas, sobre una muñequera
-de cuero negro. Una por mano (lámina de la derecha; la izquierda es su espejo).
 
 ## Las del Troll (falta el diseño del dueño)
 
