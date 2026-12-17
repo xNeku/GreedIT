@@ -4,7 +4,8 @@ extends Node
 ## `tools/anim_lab_sheets.py` hace los vídeos y las tiras de fotogramas para revisarlos con el dueño.
 ## Uso (con pantalla; en la nube con xvfb-run):
 ##   godot --path . --fixed-fps 30 --rendering-driver opengl3 res://tests/anim_lab.tscn -- \
-##     --out=/tmp/anim_lab [--weapons=daga_1,espada_1] [--zoom=7] [--side_zoom=3.4]
+##     --out=/tmp/anim_lab [--weapons=daga_1,espada_1] [--zoom=7] [--side_zoom=3.4] [--clips=Punch_Jab,Sword_Dash]
+##   --clips: además del golpe de siempre, lo graba con cada una de esas animaciones (para elegir otra).
 
 const FASE1 := ["daga_1", "espada_1", "espadon_1", "martillo_1", "hacha_pequena_1", "hacha_1", "vara_madera",
 	"vara_1", "arco_cutre", "arco_1", "arco_pesado_1", "rifle_1", "lanza_1", "estrella_ninja_1", "bomba_1",
@@ -21,6 +22,8 @@ var _camera: Camera3D
 var _side: Camera3D
 var _focus: Node3D
 var _clips: Array[Dictionary] = []
+var _try_clips: PackedStringArray = []
+var _suffix := ""
 var _lean := 0.0
 
 
@@ -35,6 +38,8 @@ func _ready() -> void:
 	for arg in OS.get_cmdline_user_args():
 		if arg.begins_with("--out="):
 			_out = arg.trim_prefix("--out=")
+		elif arg.begins_with("--clips="):
+			_try_clips = arg.trim_prefix("--clips=").split(",", false)
 		elif arg.begins_with("--weapons="):
 			_only = arg.trim_prefix("--weapons=").split(",", false)
 		elif arg.begins_with("--zoom="):
@@ -87,9 +92,19 @@ func _run() -> void:
 		var w: Weapon3DData = weapons[id]
 		_player.equip_weapon_item(w)
 		await _wait(0.3)
-		print(w.display_name)
-		for view in ["iso", "side"]:
-			await _record(w, view)
+		# la animación de siempre y luego cada una de --clips (se cambia en el ataque y se deja como estaba)
+		var a: Attack3D = w.combo[0]
+		var keep := [a.clip, a.recovery_clip]
+		for clip in [""] + Array(_try_clips):
+			if clip != "":
+				a.clip = clip
+				a.recovery_clip = ""
+			_suffix = "" if clip == "" else "__" + clip
+			print(w.display_name, " ", a.clip)
+			for view in ["iso", "side"]:
+				await _record(w, view)
+		a.clip = keep[0]
+		a.recovery_clip = keep[1]
 	var file := FileAccess.open(_out.path_join("clips.json"), FileAccess.WRITE)
 	file.store_string(JSON.stringify(_clips, "\t"))
 	file.close()
@@ -116,7 +131,7 @@ func _record(w: Weapon3DData, view: String) -> void:
 	else:
 		_camera.make_current()
 	await _wait(0.5)
-	var dir := _out.path_join("%s_%s" % [w.id, view])
+	var dir := _out.path_join("%s%s_%s" % [w.id, _suffix, view])
 	DirAccess.make_dir_recursive_absolute(dir)
 	var combat := _player.combat
 	var frames: Array[Dictionary] = []
@@ -150,7 +165,7 @@ func _record(w: Weapon3DData, view: String) -> void:
 		if idle_frames >= 12:
 			break
 	_clips.append({
-		"weapon": w.id, "name": w.display_name, "view": view, "dir": dir.get_file(), "frames": frames,
+		"weapon": w.id + _suffix, "name": w.display_name + ("" if _suffix == "" else " · " + a.clip), "view": view, "dir": dir.get_file(), "frames": frames,
 		"clip": a.clip if a else "", "speed": a.speed if a else 0.0, "windup": a.windup if a else 0.0,
 		"hit_time": a.hit_time if a else 0.0, "hit_window": a.hit_window if a else 0.0,
 		"recovery_clip": a.recovery_clip if a else "", "attack": a.display_name if a else "",

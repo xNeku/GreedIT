@@ -7,6 +7,7 @@
 [ext_resource type="Script" path="res://src/characters/avatar_3d.gd" id="5_avatar3dgd"]
 [ext_resource type="PackedScene" path="res://assets/models/kaykit_adventurers/animations/KayKit_Animations.glb" id="6_kaykitanim"]
 [ext_resource type="PackedScene" path="res://assets/models/quaternius/Universal Animation Library 2[Standard]/Unreal-Godot/UAL2_Standard.glb" id="6_ual2"]
+[ext_resource type="Resource" path="res://src/characters/hero/mixes/dagger_step_stab.tres" id="8_mixdagger"]
 [ext_resource type="PackedScene" path="res://assets/models/quaternius/Universal Animation Library[Standard]/Unreal-Godot/UAL1_Standard.glb" id="7_ual1standa"]
 
 [node name="Hero" type="Node3D"]
@@ -27,6 +28,7 @@ body_parts = {
 }
 looping_clips = PackedStringArray("Idle", "Jog_Fwd", "Walk", "Sprint", "Zombie_Idle", "Zombie_Walk_Fwd", "Sword_Idle", "Spell_Simple_Idle", "Crouch_Idle", "Running_A", "Jump_Idle", "2H_Melee_Idle", "Unarmed_Idle", "2H_Ranged_Aiming")
 extra_animation_sources = Array[PackedScene]([ExtResource("6_ual2"), ExtResource("6_kaykitanim")])
+clip_mixes = Array[ClipMix]([ExtResource("8_mixdagger")])
 animation_bone_remap = {
 "hand.l": "LeftHand",
 "hand.r": "RightHand",

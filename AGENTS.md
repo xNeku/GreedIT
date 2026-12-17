@@ -248,7 +248,7 @@ jugadores (`_spawn_player` corre en todos los peers y pone el dueño). Un client
   interior de Universal Base Characters), `FACE` (ojos y cejas), `HAIR` y `BEARD`. Las animaciones de armas vienen de
   la Universal Animation Library 2 (`UAL2_Standard.glb`, mismo esqueleto) y KayKit (`KayKit_Animations.glb`,
   retargeteado igual) vía `extra_animation_sources`; `Attack3D.recovery_clip` = vuelta a la guardia (las de UAL2 traen `*_Rec`); `clip_aliases` cambia la
-  carrera/esquiva/golpe por las de Quaternius. Las armas se pegan a `HandR/GripR` y `HandL/GripL` (se colocan a mano
+  carrera/esquiva/golpe por las de Quaternius. **Animaciones mezcladas** (`clip_mixes`, `ClipMix` en `src/characters/clip_mix.gd`, recursos en `hero/mixes/`): una animación nueva con el cuerpo de una y unos huesos (las piernas) de un trozo de otra, y `bone_turns` para girar un hueso entero (p. ej. `WeaponR`: la hoja hacia delante). Ej.: `Dagger_Step_Stab` = directo de boxeo + paso de la caminata (golpe de la daga). Las armas se pegan a `HandR/GripR` y `HandL/GripL` (se colocan a mano
   en el editor). Cuando lleve ropa encima, el cuerpo debe usar `body_male_covered_material.tres` (solo dibuja cuello
   y cabeza) para que no asome por la ropa.
 - **Jugador** = `Player3D`: el dueño simula; por `Sync` viajan posición, `yaw`, `net_anim` ("clip#contador#velocidad"),
@@ -380,6 +380,7 @@ jugadores (`_spawn_player` corre en todos los peers y pone el dueño). Un client
     golpe inicial de cada arma (`--weapons=`; por defecto las de la Fase 1) desde la cámara del juego y de lado, con la fase
     de cada fotograma (arranque, golpe, recuperación) en `clips.json`; `tools/anim_lab_sheets.py` saca las tiras WebP y
     `lab.json` que usa la página. El dueño comenta cada arma en la página y Claude ajusta los `.tres` (o elige otra animación).
+    `--clips=A,B` graba además el golpe con otras animaciones para compararlas.
   - Capturas: `tests/combat_reel.tscn` (graba cada ataque de un arma contra el muñeco con Movie Maker:
     `--weapon=espada_madera --out=carpeta`, deja `clips.json`) y `tests/weapon_shots.tscn` (`--icons=carpeta` pinta los
     iconos 48x48 de las armas; sin argumentos, un escaparate girando).

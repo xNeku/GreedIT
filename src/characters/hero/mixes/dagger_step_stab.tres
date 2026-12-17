@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="ClipMix" format=3]
+
+[ext_resource type="Script" path="res://src/characters/clip_mix.gd" id="1_mix"]
+
+[resource]
+script = ExtResource("1_mix")
+name = "Dagger_Step_Stab"
+base = "Punch_Cross"
+other = "Walk"
+bone_turns = {
+"WeaponR": Vector3(150, 0, 0)
+}
+other_from = 1.04
+other_to = 1.333
+at_from = 0.0
+at_to = 0.3
+metadata/_comment = "Apuñalada de la daga (diseño del dueño): un paso medio con la pierna izquierda (la contraria a la daga) mientras el brazo va recto; el cuerpo no se echa adelante. Cuerpo y brazo del directo de boxeo, piernas del paso de la caminata; WeaponR girado para que la hoja apunte hacia delante."

@@ -7,16 +7,16 @@
 
 [sub_resource type="Resource" id="Resource_first"]
 script = ExtResource("1_atk")
-clip = "1H_Melee_Attack_Stab"
+clip = "Dagger_Step_Stab"
 speed = 2.4
 hit_time = 0.35
-lunge = 6.0
+lunge = 3.5
 
 [resource]
 script = ExtResource("2_weapon")
 family = ExtResource("5_family")
 trail_color = Color(0.8, 0.84, 0.88, 0.9)
-moves_hint = "Clic: apuñalada hacia delante (muy rápida)"
+moves_hint = "Clic: apuñalada recta dando un paso (muy rápida)"
 base_damage = 11.0
 crit_chance = 0.08
 reach = 1.7

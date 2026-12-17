@@ -36,6 +36,8 @@ extends Node3D
 ## Huesos de las animaciones de `extra_animation_sources` que en nuestro esqueleto se llaman distinto
 ## (p. ej. KayKit gira la muñeca con "hand.r", que en el nuestro es "RightHand").
 @export var animation_bone_remap := {}
+## Animaciones nuevas hechas juntando dos (`ClipMix`: p. ej. el cuerpo de un golpe con las piernas de un paso).
+@export var clip_mixes: Array[ClipMix] = []
 ## Huesos que añadimos al esqueleto: nombre -> [hueso padre, reposo (Transform3D)]. Sirven para el arma: KayKit
 ## gira el arma dentro de la mano al atacar (su hueso "handslot"), y eso llega a nuestro "WeaponR"/"WeaponL".
 @export var extra_bones := {}
@@ -53,6 +55,7 @@ func _ready() -> void:
 	animation_player = model.find_children("*", "AnimationPlayer", true, false)[0] as AnimationPlayer
 	_add_extra_bones()
 	_merge_animations()
+	_build_mixes()
 	for clip in looping_clips:
 		if animation_player.has_animation(clip):
 			animation_player.get_animation(clip).loop_mode = Animation.LOOP_LINEAR
@@ -96,6 +99,16 @@ func _merge_animations() -> void:
 	# las animaciones que no mueven los huesos añadidos los dejan en reposo (si no, se quedarían como en la anterior)
 	for clip_name in library.get_animation_list():
 		_add_rest_tracks(library.get_animation(clip_name))
+
+
+## Crea las animaciones de `clip_mixes` (una vez: la librería se comparte entre instancias).
+func _build_mixes() -> void:
+	var library := animation_player.get_animation_library(&"")
+	for mix in clip_mixes:
+		if mix and mix.name != "" and not library.has_animation(mix.name):
+			var anim := mix.build(animation_player)
+			if anim:
+				library.add_animation(mix.name, anim)
 
 
 func _add_rest_tracks(clip: Animation) -> void:
