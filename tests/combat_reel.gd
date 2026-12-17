@@ -47,9 +47,9 @@ func _run() -> void:
 	add_child(_scene)
 	await _wait(0.6)
 	(_scene.find_child("MobDirector", true, false) as MobDirector).enabled = false
-	var hud := _scene.find_child("HUD", false, false) as CanvasItem
+	var hud := _scene.find_child("HUD", false, false)
 	if hud:
-		hud.visible = false
+		hud.set(&"visible", false) # es un CanvasLayer
 	var cycle := _scene.find_child("DayNight", true, false)
 	if cycle and cycle.has_method("set_hour"):
 		cycle.call("set_hour", 11.0)

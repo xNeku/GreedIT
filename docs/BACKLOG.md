@@ -164,6 +164,9 @@ Leyenda: `[ ]` pendiente · `[~]` en curso (pon tu nombre) · `[x]` hecho
   muñeco + editor de efectos por capas (fantasma, impacto, sangre, polvo, rotura del suelo; magias de fuego, rayo, agua
   y viento). Cada parámetro de capa es uno de GPUParticles3D/ParticleProcessMaterial. Esperando la receta del dueño
   para pasar los efectos al juego (escenas de partículas + fantasmas + rayos) y los cambios de los ataques.
+- [~] (Claude) **Anim Lab** (https://claude.ai/artifact/FReje7SL6c8AXZjAZzMhkn): golpe inicial de las armas de la Fase 1
+  fotograma a fotograma (vista del juego y de lado) para pulir las animaciones con el dueño. Esperando sus comentarios;
+  después, los bichos y jefes con el mismo método (`tests/anim_lab.tscn` + `tools/anim_lab_sheets.py`)
 - [x] Fuera los efectos inventados de giro y golpe al suelo (whirl, slam)
 - [x] (de prueba, con BinbunVFX) Rueda del ratón = cambiar de magia (bola de fuego, llamarada, bola de rayo, rayo);
   aura roja tras la esquiva; área de fuego bajo los pies en el golpe cargado del mandoble. Pendiente: que el dueño

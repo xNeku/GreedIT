@@ -376,6 +376,10 @@ jugadores (`_spawn_player` corre en todos los peers y pone el dueño). Un client
   números de daño); lo que no tenga versión v2 se queda igual. Capturas antes/después: `tests/art_swap_shots.tscn`.
   Lotes 7, 8 y 9 = arte de la magia de rayo, fuego y hielo (guías `art_upgrade/RAYO.md`, `FUEGO.md`, `HIELO.md`;
   láminas guía en `art_upgrade/reference/rayo|fuego|hielo/`, las hace `tools/make_magic_refs.py`).
+  - **Anim Lab** (https://claude.ai/artifact/FReje7SL6c8AXZjAZzMhkn): `tests/anim_lab.tscn` graba fotograma a fotograma el
+    golpe inicial de cada arma (`--weapons=`; por defecto las de la Fase 1) desde la cámara del juego y de lado, con la fase
+    de cada fotograma (arranque, golpe, recuperación) en `clips.json`; `tools/anim_lab_sheets.py` saca las tiras WebP y
+    `lab.json` que usa la página. El dueño comenta cada arma en la página y Claude ajusta los `.tres` (o elige otra animación).
   - Capturas: `tests/combat_reel.tscn` (graba cada ataque de un arma contra el muñeco con Movie Maker:
     `--weapon=espada_madera --out=carpeta`, deja `clips.json`) y `tests/weapon_shots.tscn` (`--icons=carpeta` pinta los
     iconos 48x48 de las armas; sin argumentos, un escaparate girando).
