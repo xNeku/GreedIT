@@ -267,7 +267,7 @@ jugadores (`_spawn_player` corre en todos los peers y pone el dueño). Un client
     es lo que sale con el clic izquierdo. **Golpe inicial por subfamilia** (diseño del dueño, «Tipos de golpe 1»; es
     la primera pieza del combo): daga = apuñalada hacia delante (muy rápida), machete = tajo de lado (rápida), espada =
     diagonal (media rápida), espadón = diagonal (media lenta), martillo = de arriba abajo (lenta), lucero = hacia delante
-    (lenta), vara = golpe recto, puños/palmas/patadas = el 1 de cada postura. **Rango** no hace cadena de combo
+    (lenta), hachas = tajo de lado por el medio, vara = golpe recto, puños/palmas/patadas = el 1 de cada postura. **Rango** no hace cadena de combo
     (`max_slots = 1`, solo el disparo básico; la **lanza** es de Rango: clic = la lanzas) ni los **Lanzables** (igual); suben con efectos (cada tantos disparos, mantener, apuntar). Vive en el ordenador del dueño: la clave de red lleva el índice original
     (`0:combo2`), así que las copias no la necesitan. Los tests ponen `mastery.unlock_all` para probar todos los golpes.
   - **Estamina** (`max_stamina`, `stamina_regen` tras `stamina_regen_delay`): la esquiva gasta `dodge_stamina_cost`
@@ -406,7 +406,8 @@ jugadores (`_spawn_player` corre en todos los peers y pone el dueño). Un client
   | `daga_simple`, `karambit_cutre`, `carnicero_daga` | daga (una mano); las dagas lanzadas usan el modelo de la daga simple |
   | `arco_madera` | arco largo: disparo, tensar, lluvia de flechas |
   | `lanza_1`, `estrella_ninja_1`, `bomba_1`, `granada_1` | lanzar |
-  | Fase 1 (`daga_1`, `espada_1`, `espadon_1`, `martillo_1`, `garrote_1`, `hacha_1`, `hacha_pequena_1`, `vara_1`, `vara_madera`, `arco_cutre`, `arco_1`, `arco_pesado_1`, `rifle_1`) | solo el golpe inicial (hachas y garrote: de arriba abajo, provisional; varas: golpe recto) |
+  | Fase 1 (`daga_1`, `espada_1`, `espadon_1`, `martillo_1`, `hacha_1`, `hacha_pequena_1`, `vara_1`, `vara_madera`, `arco_cutre`, `arco_1`, `arco_pesado_1`, `rifle_1`) | solo el golpe inicial (hachas: tajo de lado por el medio; varas: golpe recto) |
+  | `garrote_1` = «Lucero (pruebas)» | fuera de la progresión (el dueño: su diseño es el de un lucero, no el del Troll); solo en la bolsa de prueba, golpe hacia delante |
   Las de la Fase 1 y los lanzables salen de `tools/sculta/gen_fase1.py` (escribe sus .sculta; encargo a Gemini en
   `art_upgrade/ARMAS_FASE1.md`). Los iconos son los de Gemini, salvo la bomba (más simple que la lámina, lo pidió el dueño:
   pintado con `weapon_shots`). El rifle de caza cutre se quitó (sus ataques, en `archive/armas/`).

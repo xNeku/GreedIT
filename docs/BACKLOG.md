@@ -344,7 +344,8 @@ Notion «❓ Preguntas y contradicciones».
   lanzables (estrella ninja I atraviesa girando, bomba I en arco, granada I rodando); cuchillas quitadas
   - [x] Armas de la Fase 1 de Gemini modeladas (`tools/sculta/gen_fase1.py`): daga, espada, espadón, martillo, garrote,
     hachas, varas, arcos (cutre, I, pesado), rifle I, lanza cutre y lanzables; quitado el rifle de caza cutre
-  - [ ] Golpe inicial de hachas y garrote (ahora de arriba abajo, provisional) y si la vara lleva posturas
+  - [x] Hachas: tajo de lado por el medio. Garrote fuera de la progresión: queda como «Lucero (pruebas)» en la bolsa de prueba
+  - [ ] Si la vara lleva posturas
   - [ ] Agarre a dos manos de hacha, espadón y arco pesado (la mano izquierda flota)
   - [ ] Ver en el juego cómo vuelan (punta de la lanza, altura de la granada al rodar) y mejorar sus iconos provisionales
   - [ ] Diseño de los lanzables (mejoras «que acaban haciendo movidas bien locas», lo hablará el dueño)

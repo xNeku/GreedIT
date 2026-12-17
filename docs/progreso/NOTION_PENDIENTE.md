@@ -34,3 +34,4 @@ Al pasarlo, se borra de la lista.
   pendiente). Granadas rodando por el suelo, estrella ninja atraviesa girando. **Cuchillas quitadas** por ahora.
 - De momento en el juego solo está el golpe inicial de cada arma; armas dobles y hacha fuera hasta que se diseñen.
 - Armas de la Fase 1 de Gemini ya en el juego (modelos e iconos). Rifle de caza cutre quitado (también del artefacto). Bomba I más simple: negra con mecha.
+- Hachas: golpe inicial = tajo de lado por el medio (⚙️ Familias › Tipos de golpe 1). Garrote I fuera de la progresión: su diseño es el de un lucero (no el del Troll); queda solo para pruebas.
